@@ -1,7 +1,7 @@
 # W11 · VNCCS 同一角色表情差分专项验收（S0 必做）
 2026-12-04；Windows DeepSeek Harness，默认 Flash High。任务基线：Windows e5259e7a4b3dbbf66bb43ab1003bc50d35124b0c，macOS 1dfc5c4bd911ad814044c368b32173d004a36212。上游 ComfyUI_VNCCS 已装 3.4.4，但 docs/windows/VNCCS_verification.md 明确仅有 CharacterCreator 配置探针，无 Sprites/Faces/Sheets 出图，未验证 CharacterCreator → Clothes → Emotions → 透明立绘。现有 5 张为同种子 txt2img + u2net，不算 VNCCS 成果。
 ## 目标与边界
-验证本地 RTX 3060 Laptop 6GiB / RAM 16GiB 上，VNCCS 能否真正输出固定身份、身体、服装、姿态、锚点的多表情立绘，并能在 Ren'Py 中无跳动切换。先验证实际项目功能和版本，不预设上游必然采用某种 inpaint 算法。当前 S0 集成包已按旧素材制作，作为冻结基线；实验独立，不覆盖原 handoff/windows-s0、现有素材批准、游戏代码或 main，不自行批准实验素材。仅使用测试成年角色、自有底图、已核查权重；不下载大型新权重、付费、不调用 Codex，若必需新依赖/权重，先报告体积、许可、显存要求并请求作者许可。不得为证明通过而改写上游实现或将普通 ComfyUI 工作流冒充 VNCCS。
+验证本地 RTX 3060 Laptop 6GiB / RAM 16GiB 上，VNCCS 能否真正输出固定身份、身体、服装、姿态、锚点的多表情立绘，并能在 Ren'Py 中无跳动切换。先验证实际项目功能和版本，不预设上游必然采用某种 inpaint 算法。当前 S0 集成包已按旧素材制作，作为冻结基线；实验独立，不覆盖原 handoff/windows-s0、现有素材批准、游戏代码或 main，不自行批准实验素材。仅使用测试成年角色、自有底图、已核查权重；不调用 Codex；必要免费依赖/权重按最新 Windows 自主执行规则核对并在预算内自行安装，付费或超预算等高风险动作另行确认。不得为证明通过而改写上游实现或将普通 ComfyUI 工作流冒充 VNCCS。
 ## W11.1 真实环境与上游流程
 复用 ComfyUI 0.47.0、VNCCS 3.4.4、现有 Illustrious XL v0.1；核对实际 Git commit、节点注册/object_info、模型中心所需组件、已装权重哈希、上游 wiki/本地文档对应版本。记录实际 CharacterCreator、Clothes、Emotions（名称以版本真实 UI/节点为准）工作流、配置与日志。先尝试导入现有 CHR_TEST_A 或 B 中性底图，如该版本不支持则在 VNCCS 内创建同一角色的中性底图、固定服装并记录差异。必须有实际生成文件、工作流和调用历史；单纯安装、写 config、截图菜单均不能算通过。优先运行一张微笑完成最小闭环，再扩大。显存不足先低显存/CPU offload、单张、降低工作分辨率；不同时跑音乐。每条路线最多两轮合理配置调整，仍阻塞则报告原始错误和条件，不无限重试。
 ## W11.2 对照实验
@@ -19,3 +19,6 @@ C组：仅当 B 不可用或原始输出身体漂移时，独立测试普通 Com
 - docs/windows/W11_vnccs_expression_acceptance.md：实际结果、各组区别、失败/限制、资源开销、推荐路线、人工审核待填；
 - handoff/vnccs-s0-experiment/：README、base/、A_same_seed/、B_vnccs/（必要时 B_composited/、C_inpaint/）、masks/、workflows/、logs/、previews/、metrics.csv、blind_scores.csv、复现命令及必要脚本；每项标 test_only:true、许可待核对，记录 SHA256。只提交轻量许可允许的成果，权重/大缓存/密钥禁止入库。
 验收分级：原生 VNCCS 实际生成6种并通过结构/切换、差异指标与作者质量审核 => 原生路线通过；原生失败但独立局部编辑/后处理路线验证成功 => 一致性技术可行、VNCCS 原生未通过，需 ChatGPT 决策替代路线，不能标全部通过；两者不行 => 专项阻塞。S0 此专项必须真实执行并有明确结论，原生未通过不能默认为完成；作者可明确批准替代方案后再结项。无需重复 BGM、背景、其他角色批量生产。Windows 最终 ZIP 验收和本专项并行，不以专项结果覆盖已冻结的旧素材包。
+
+## 最新状态与执行口径
+0319eb744c9f410ee5962738f8e735eef9fb4f13 已完成原生六表情生成及实机切换，技术任务完成；审美/公开许可待作者审核，不阻塞独立后续任务。不再重跑 W11。遵守 [Windows 自主执行规则](windows_autonomous_execution.md)，旧逐项请示条款失效；现有素材不得未经批准公开扩散。

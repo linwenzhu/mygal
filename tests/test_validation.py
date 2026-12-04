@@ -385,3 +385,26 @@ def test_import_never_downgrades_test_only_when_omitted(project, tmp_path):
     assert apply_handoff(project, directory, apply=True) == 1
     updated, _ = validate_assets(project / "assets")
     assert updated[asset["asset_id"]]["test_only"] is True
+
+
+def test_import_new_asset_forced_test_only(project, tmp_path):
+    asset = deepcopy(read_yaml(project / "assets/manifest.yaml")["assets"][0])
+    directory = make_handoff(project, tmp_path, asset, "room-dusk.webp",
+                             asset_id="BG_TEST_ROOM_DUSK", test_only=False)
+    assert apply_handoff(project, directory, apply=True) == 1
+    updated, _ = validate_assets(project / "assets")
+    assert updated["BG_TEST_ROOM_DUSK"]["test_only"] is True
+    with pytest.raises(DataError, match="public release"):
+        validate_assets(project / "assets", release=True)
+
+
+def test_import_new_asset_forced_test_only_when_omitted(project, tmp_path):
+    asset = deepcopy(read_yaml(project / "assets/manifest.yaml")["assets"][0])
+    directory = make_handoff(project, tmp_path, asset, "room-dusk.webp",
+                             asset_id="BG_TEST_ROOM_DUSK")
+    manifest = read_yaml(directory / "manifest.yaml")
+    manifest["assets"][0].pop("test_only")
+    put_yaml(directory / "manifest.yaml", manifest)
+    assert apply_handoff(project, directory, apply=True) == 1
+    updated, _ = validate_assets(project / "assets")
+    assert updated["BG_TEST_ROOM_DUSK"]["test_only"] is True

@@ -5,10 +5,11 @@ media and S0 compatibility rules, then reports which assets are importable and
 which still wait for quality/license approval. Import (``--apply``) requires
 both approvals for every asset.
 
-S0 isolation: replacing an indexed ``test_only`` placeholder can never clear
-that flag. An omitted or ``false`` ``test_only`` in the handoff is forced back
-to ``True`` for the installed row, so internal test assets cannot be silently
-promoted toward a public release; promotion needs a separate author decision.
+S0 isolation: every asset imported through this tool is internal test material,
+so the installed row always carries ``test_only: true`` — for replacements and
+for brand-new IDs alike. A handoff that omits the flag or sends ``false`` cannot
+clear it; promotion toward a public release needs a separate author decision,
+never this import path.
 """
 
 import argparse
@@ -71,10 +72,9 @@ def plan_handoff(root, directory):
         area = "audio" if row["type"] in AUDIO_TYPES else "images"
         name = f"game/{area}/imported/{key.lower()}-{row['sha256'][:16]}{source.suffix.lower()}"
         target = project_path(root, name, must_exist=False)
-        installed = {**row, "relative_path": name, "quality_status": "integrated"}
-        if previous is not None and previous.get("test_only") is True:
-            # S0: an internal-test placeholder is never silently promoted.
-            installed["test_only"] = True
+        # S0 imports are internal test material: force the marker even when the
+        # handoff omits it or sends false, for replacements and new IDs alike.
+        installed = {**row, "relative_path": name, "quality_status": "integrated", "test_only": True}
         plan.append((source, target, row["sha256"]))
         current[key] = installed
         licenses[key] = terms[key]

@@ -29,6 +29,9 @@ PUBLIC_LICENSE = "approved"
 IGNORED_PARTS = {"cache", "saves", ".git"}
 IGNORED_SUFFIXES = {".rpyc"}
 BUILD_INFO = "BUILD_CHANNEL.txt"
+DEDICATED_BUILD_ROOT = Path(".local") / "build"
+# Build output may never be placed inside these source-controlled areas, even when new.
+PROTECTED_TOP = {"story", "assets", "handoff", "game", ".git", ".agents", "docs", "tools", "tests", "evaluations"}
 
 
 def _attempt(label, func, violations):
@@ -66,7 +69,7 @@ def collect_gate_violations(root):
 
 
 def collect_internal_violations(root):
-    """Return every structural gate violation for the internal channel."""
+    """Return every structural gate violation for the internal channel (strict dialogue)."""
     root = Path(root).resolve()
     violations = []
     characters = _attempt("characters", lambda: read_registry(root), violations)
@@ -74,7 +77,8 @@ def collect_internal_violations(root):
         root / "assets", release=False, probe_audio=True, characters=characters), violations)
     _attempt("validate_story", lambda: load_stories(root), violations)
     _attempt("validate_storyboard", lambda: validate_storyboards(root), violations)
-    _attempt("check_dialogue", lambda: check_dialogue(root), violations)
+    # The internal integration package must not hand off an unintegrated scene.
+    _attempt("check_dialogue --strict", lambda: check_dialogue(root, strict=True), violations)
     return list(dict.fromkeys(violations))
 
 
@@ -131,6 +135,48 @@ def staging_plan(root, out_dir, channel):
     return copies, sorted(set(excluded)), media
 
 
+def validate_out_dir(root, out_dir, channel):
+    """Return the resolved output directory or refuse an unsafe one.
+
+    Safety rules (P0):
+    - never the source root, an ancestor of it, or inside ``game/``;
+    - never inside a protected source-controlled directory, even if new;
+    - an existing directory may only be reused when it is the dedicated
+      ``<root>/.local/build/<channel>`` location and carries this project's
+      build marker with the same channel;
+    - symlinked output paths are refused;
+    - every other output path must not exist yet, so nothing is ever deleted.
+    """
+    root = Path(root).resolve()
+    out_dir = Path(out_dir)
+    demand(channel in CHANNELS, f"unknown build channel: {channel}")
+    demand(not out_dir.is_symlink(), f"refusing symlinked build output: {out_dir}")
+    out = out_dir.resolve()
+    demand(out not in (root, root.parent), f"refusing to stage over the source tree: {out}")
+    demand(not root.is_relative_to(out), f"refusing to stage over the source tree: {out}")
+    if out.is_relative_to(root):
+        relative = out.relative_to(root)
+        first = relative.parts[0] if relative.parts else ""
+        demand(first not in PROTECTED_TOP,
+               f"refusing build output inside protected project directory: {out}")
+    demand(not out.is_relative_to(root / "game"),
+           f"refusing to stage inside the game source tree: {out}")
+    dedicated = (root / DEDICATED_BUILD_ROOT).resolve()
+    if out.exists():
+        demand(not out.is_symlink(), f"refusing symlinked build output: {out}")
+        demand(out.is_relative_to(dedicated),
+               f"refusing to reuse existing output directory outside {dedicated}: {out}")
+        marker = out / BUILD_INFO
+        demand(marker.is_file(),
+               f"refusing to reuse existing directory without a MyGal build marker: {out}")
+        text = marker.read_text(encoding="utf-8", errors="replace")
+        demand(text.startswith("MyGal clean build staging\n"),
+               f"refusing to reuse existing directory without a MyGal build marker: {out}")
+        demand(f"channel: {channel}\n" in text,
+               f"existing build directory belongs to another channel: {out}")
+    return out
+
+
 def _reset_dir(out_dir):
     if out_dir.is_symlink() or out_dir.is_file():
         out_dir.unlink()
@@ -161,12 +207,7 @@ def _build_info(root, channel):
 def stage_build(root, out_dir, channel):
     """Replace ``out_dir`` with a clean staged copy and return excluded media paths."""
     root = Path(root).resolve()
-    out_dir = Path(out_dir).resolve()
-    demand(channel in CHANNELS, f"unknown build channel: {channel}")
-    demand(not root.is_relative_to(out_dir),
-           f"refusing to stage over the source tree: {out_dir}")
-    demand(not out_dir.is_relative_to(root / "game"),
-           f"refusing to stage inside the game source tree: {out_dir}")
+    out_dir = validate_out_dir(root, out_dir, channel)
     copies, excluded, _ = staging_plan(root, out_dir, channel)
     _reset_dir(out_dir)
     for source, target in copies:
@@ -247,7 +288,9 @@ def main():
     if args.packages is not None and args.sdk is None:
         parser.error("--packages requires --sdk")
     root = args.root.resolve()
-    out_dir = (args.out or root / ".local/build" / args.channel).resolve()
+    # Keep the requested path unresolved so validate_out_dir can reject a
+    # symlinked --out before it is followed; validation returns the safe target.
+    out_dir = args.out if args.out is not None else root / DEDICATED_BUILD_ROOT / args.channel
     violations = (collect_gate_violations(root) if args.channel == "public"
                   else collect_internal_violations(root))
     if violations:
@@ -257,6 +300,7 @@ def main():
         return 1
     print(f"Build gate: passed ({args.channel})")
     try:
+        out_dir = validate_out_dir(root, out_dir, args.channel)
         if args.dry_run:
             _, excluded, media = staging_plan(root, out_dir, args.channel)
         else:

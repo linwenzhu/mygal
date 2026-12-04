@@ -30,4 +30,4 @@ licenses:
 
 先运行 `uv run python -m tools.import_assets` 做**结构预检**：清单、许可记录、文件存在、SHA256、图像尺寸/透明度、音频时长与路径约束都会校验；尚未取得质量或授权批准的条目会列为 `Pending approval`，预检本身不因此失败，但**不能导入**。
 
-用 `--apply` 导入时，每一项都必须同时具备质量批准（`quality_status` 为 `approved`/`integrated`）和许可批准（`license_status`/许可记录为 `approved`），缺一不可；未审批素材只能停留在结构预检。内部测试允许 `test_only: true`（仅用于内部包，导入仍需双批准），且 `test_only` 不会随导入被清除或降级：替换既有 `test_only` 占位时，交接清单遗漏或写成 `false` 都会被强制保留为 `true`。正式转正与公开发行另需作者批准，不能由导入命令隐式完成。原始交付文件保留，不覆盖。导入后运行全体验证、`check_dialogue --strict` 与 Ren’Py 测试；公开包还必须通过 `tools.build_entry --channel public` 的门禁入口。
+用 `--apply` 导入时，每一项都必须同时具备质量批准（`quality_status` 为 `approved`/`integrated`）和许可批准（`license_status`/许可记录为 `approved`），缺一不可；未审批素材只能停留在结构预检。内部测试允许 `test_only: true`（仅用于内部包，导入仍需双批准）。S0 通过本工具导入的素材一律写入 `test_only: true`：替换既有占位与全新 asset_id 都一样，交接清单遗漏或写成 `false` 都不会改变这一点。正式转正与公开发行另需作者批准，不能由导入命令隐式完成。原始交付文件保留，不覆盖。导入后运行全体验证、`check_dialogue --strict` 与 Ren’Py 测试；公开包还必须通过 `tools.build_entry --channel public` 的门禁入口。

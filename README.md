@@ -34,7 +34,7 @@ bash tools/test_renpy.sh
 
 程序在临时工程与独立存档中启动三个进程，先保存，再重启并读档。`ffprobe` 用于核验素材音频。项目级 Skill 的固定版本由安装脚本拉取，打开新的 Codex 会话后显式调用。
 
-`tools.release_gate` 汇总发行阻塞项（`test_only` 素材、fixture 或未批准剧本、未入库媒体）。公开/发行构建必须走 `tools.build_entry --channel public`：它先跑严格台词、素材、分镜与 release gate，再在干净暂存目录构建，任一失败即中止；`--channel internal` 单独出内部包，允许 `test_only`，不可对外。这些是构建入口的强制门禁，不是对任意 Ren'Py Launcher / 手动打包的全局拦截——绕过独立命令仍可能产生未验证包，不得因此宣称已验收。当前 S0 fixture 测试树会被公开入口拦截，不得作为正式发布包。
+`tools.release_gate` 汇总发行阻塞项（`test_only` 素材、fixture 或未批准剧本、未入库媒体）。公开/发行构建必须走 `tools.build_entry --channel public`：它先跑严格台词、素材、分镜与 release gate，再在干净暂存目录构建，任一失败即中止；`--channel internal` 单独出内部包（同样跑严格台词，允许 `test_only`，不可对外）。`--out` 只允许新建目录，或复用带本项目管理标记的 `.local/build/<channel>`；已有其他目录、受保护源码目录（story/assets/handoff/game/.git 等）与 symlink 一律拒绝，避免误删。这些是构建入口的强制门禁，不是对任意 Ren'Py Launcher / 手动打包的全局拦截——绕过独立命令仍可能产生未验证包，不得因此宣称已验收。当前 S0 fixture 测试树会被公开入口拦截，不得作为正式发布包。
 
 ## 制作文件
 

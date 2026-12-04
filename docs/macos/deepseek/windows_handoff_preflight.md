@@ -18,11 +18,13 @@
 1. **导入器规格校验（已实现并测试）**
    - 默认预检是**结构预检**：未批准条目显示为 Pending approval，不阻断结构校验；`--apply` 时每一项都必须 `quality_status ∈ {approved, integrated}` 且许可 `approved`，缺一不可；
    - 替换已有 ID 时强制 `type`、`character_id`、`dimensions`、`anchor` 与索引占位一致（立绘 500×760、背景 1920×1080；`anchor` 缺省语义 `bottom_center`）；
-   - 新增立绘必须是 500×760 画布；S0 替换既有 `test_only` 占位时，交接清单遗漏或写成 `false` 都会被**强制保留** `test_only: true`，不会隐式转正；
+   - 新增立绘必须是 500×760 画布；S0 通过导入工具写入的素材**一律** `test_only: true`（替换既有占位与全新 ID 相同），交接清单遗漏或写成 `false` 都不会隐式转正；
    - `validate_assets` 校验 SHA256、路径越界、图像尺寸/透明度、音频 ffprobe 时长；负例覆盖尺寸/锚点/回退降级。
 2. **干净构建入口（已实现并测试）**
    - `tools.build_entry --channel public` fail-closed：严格台词、素材（release）、分镜、release gate 全部先跑，任一失败即中止；构建在干净暂存目录进行。
-   - `--channel internal` 单独出内部包，允许 `test_only`，不用于公开发行。
+   - `--channel internal` 单独出内部包，同样跑严格台词，允许 `test_only`，不用于公开发行。
+   - `--out` 安全：只允许新建目录，或复用带本项目管理标记的 `.local/build/<channel>`；既有其他目录、受保护源码目录（story/assets/handoff/game/.git 等）与 symlink 一律拒绝，绝不递归删除未知目录。
+   - 本轮只验证 staging 与门禁；实际 SDK distribute、ZIP 哈希与双机实机要等真实素材到位后再做，staging 不等于打包通过。
    - 干净暂存只复制清单索引的媒体：未索引的旧占位/旧版本导入媒体不进入构建；源树只读，原交付保留。
    - 这是构建入口的强制门禁，**不是**对任意 Ren'Py Launcher 或手动打包的全局拦截；绕过该入口仍可能产生未验证包，不能据此宣称已验收。
 2. **真实管道演练（合成包，一次性目录 `.local/handoff-test`，未进仓库）**

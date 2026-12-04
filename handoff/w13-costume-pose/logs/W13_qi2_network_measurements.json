@@ -1,0 +1,31 @@
+{
+  "status": "network_limited_download_in_progress",
+  "authorized_by": "author approved the over-budget QI2/Klein model download on 2026-12-05",
+  "measured_bandwidth": {
+    "huggingface_direct_range_8mib_first": "0.24 MiB/s",
+    "huggingface_direct_range_8mib_repeat": ["0.95 MiB/s", "1.28 MiB/s"],
+    "huggingface_direct_range_32mib": "0.40 MiB/s",
+    "hf_mirror_range_32mib": "0.56 MiB/s (SSL certificate expired; not used)",
+    "plain_http_range_resumable": "about 0.66-0.70 MiB/s (44 MiB / 66 s, verified growing)",
+    "hf_hub_download_xet": "stalled at 0 bytes twice (xet enabled and HF_HUB_DISABLE_XET=1)"
+  },
+  "required_files": [
+    {"repo": "Comfy-Org/Qwen-Image-2.1", "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors", "mib": 6920.6,
+     "local_target": "ComfyUI/models/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors"},
+    {"repo": "Comfy-Org/Qwen-Image-2.1", "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors", "mib": 8919,
+     "local_target": "ComfyUI/models/text_encoders/qwen3vl_8b_int8_convrot.safetensors"},
+    {"repo": "Comfy-Org/Qwen-Image-2.1", "path": "vae/qwen_image_2.1_vae_bf16.safetensors", "mib": 645,
+     "local_target": "ComfyUI/models/vae/qwen_image_2.1_vae_bf16.safetensors"},
+    {"repo": "MIUProject/VNCCS_v3.0", "path": "models/loras/QI2.1/VNCCS/VNCCS_QI2_ClothesCoreV3.1.safetensors", "mib": 152,
+     "local_target": "ComfyUI/models/loras/QI2.1/VNCCS/VNCCS_QI2_ClothesCoreV3.1.safetensors"},
+    {"repo": "MIUProject/VNCCS_v3.0", "path": "models/loras/QI2.1/VNCCS/VNCCS_QI2_PoseStudioV3.safetensors", "mib": 152,
+     "local_target": "ComfyUI/models/loras/QI2.1/VNCCS/VNCCS_QI2_PoseStudioV3.safetensors"}
+  ],
+  "total_mib": 16788.6,
+  "eta_hours_at_0_7_mib_per_s": 6.7,
+  "download_mechanism": "detached plain-HTTP resumable downloader (work/w13-experiment/scripts/w13_qi2_http_download.py), PID 18320, started 2026-12-05T00:46:28+08:00",
+  "progress_log": "work/w13-experiment/logs/W13_qi2_http_progress.log",
+  "report_json": "work/w13-experiment/logs/W13_qi2_http_report.json",
+  "partial_data_committed": false,
+  "note": "Partial model files stay local under ComfyUI/models/*.part and are NOT committed. Native Clothes/Additional Poses re-run remains pending until the download finishes; W13 fallback results are already complete."
+}

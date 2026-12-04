@@ -1,0 +1,64 @@
+{
+  "purpose": "planned VNCCS Control Center node state for the native QI2 Clothes / Additional Poses run once the authorized model download completes",
+  "status": "pending_download_network_limited",
+  "repo_id": "MIUProject/VNCCS_v3.0",
+  "node_state": {
+    "output_slot_names": [],
+    "selected_models": {
+      "QI2:unet": "Qwen Image 2.1 Turbo INT8 ConvRot"
+    },
+    "selected_model": "Qwen Image 2.1 Turbo INT8 ConvRot",
+    "loras": [],
+    "selected_type": "unet",
+    "model_params": {
+      "steps": 8,
+      "cfg": 1,
+      "sampler": "euler",
+      "scheduler": "simple",
+      "turbo_previous_settings": null
+    },
+    "active_kind": "QI2",
+    "selected_types_by_kind": {
+      "QI2": "unet"
+    },
+    "model_params_by_kind": {
+      "QI2": {
+        "steps": 8,
+        "cfg": 1,
+        "sampler": "euler",
+        "scheduler": "simple",
+        "turbo_previous_settings": null
+      }
+    },
+    "qi2_cache": {
+      "device": "auto",
+      "dtype": "int8"
+    }
+  },
+  "required_local_models": [
+    "ComfyUI/models/diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors",
+    "ComfyUI/models/text_encoders/qwen3vl_8b_int8_convrot.safetensors",
+    "ComfyUI/models/vae/qwen_image_2.1_vae_bf16.safetensors",
+    "ComfyUI/models/loras/QI2.1/VNCCS/VNCCS_QI2_ClothesCoreV3.1.safetensors",
+    "ComfyUI/models/loras/QI2.1/VNCCS/VNCCS_QI2_PoseStudioV3.safetensors"
+  ],
+  "planned_runs": [
+    {
+      "run": "native_clothes_qi2",
+      "nodes": "VNCCS_ControlCenter -> ClothesDesigner -> VNCCS_PoseManager (Pose Studio) -> VNCCS_ClothesGenerator",
+      "widget_overrides": {"upscaler.mode": "off", "pose_generation.target_size": 1024},
+      "note": "Clothes Core QI2 LoRA is auto-resolved from the Control Center pipe because the file is present; no manual LoRA state needed."
+    },
+    {
+      "run": "native_additional_pose_qi2",
+      "nodes": "VNCCS_ControlCenter -> VNCCS_AdditionalPoses -> VNCCS_PoseManager (Pose Studio pose_data) -> VNCCS_AdditionalPosesGenerator",
+      "widget_overrides": {"upscaler.mode": "off", "pose_generation.target_size": 1024},
+      "note": "Pose Studio LoRA QI2 is auto-resolved from the pipe."
+    }
+  ],
+  "notes": [
+    "The official Step 2 / Additional Poses workflows use QI2 Turbo INT8 ConvRot with 8 steps and CFG 1; source upscaler (SeedVR2) is explicitly disabled to avoid a second large model download.",
+    "QI2 weights are 6.76 GiB diffusion + 8.71 GiB text encoder + 0.63 GiB VAE; on 6 GiB VRAM ComfyUI must offload, so the first run may be slow and needs the two-round configuration limit.",
+    "The fallback W13 results (ordinary ComfyUI local edit + img2img) are already complete and are not affected by this pending upgrade."
+  ]
+}

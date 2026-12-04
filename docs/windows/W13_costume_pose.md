@@ -89,3 +89,17 @@
 - 仓库内脱敏证据：`handoff/w13-costume-pose/`（README、workflows、logs、metrics、轮廓图；**不含彩色全身图**，全部文件 SHA256 见 `checksums.sha256`）
 - 本地未批准素材（不上传）：`F:\MyGal-AI\work\w13-experiment\raw\`（原生/替代立绘 792×1408 与 500×760）、`previews/`（对照图与 RenPy 截图）、`requests/`
 - 分支：`feature/s0-windows-assets` 提交并 push（自有分支，不合并 main）
+
+## 8. 作者批准后的原生升级尝试（网络受限，下载进行中）
+
+作者批准超预算下载后立即执行：
+
+| 动作 | 结果 |
+|---|---|
+| 安装 VNCCS-Utils（Pose Studio） | **完成**：`AHEKOT/ComfyUI_VNCCS_Utils` @`fffc6ed4be5ee4e221f0cc2bce1dedcc062e0c89`（MIT 0.7.10，76.7 MiB）+ 11 个免费 pip 依赖（torch 未替换）；ComfyUI 重启后 `VNCCS_PoseStudio` 已注册（总节点 1345），Additional Poses 的「缺 Pose Studio」阻塞已消除 |
+| QI2 最小模型集下载 | **进行中（网络受限）**：需 ≈16.4 GiB（Turbo INT8 6.76 GiB + Qwen3-VL 8B INT8 8.71 GiB + VAE 0.63 GiB + Clothes/Pose LoRA 各 0.148 GiB）。`hf_hub_download` 两次停在 0 字节（xet 开关无效）；HF 直连 Range 实测 **0.24–1.28 MiB/s**、hf-mirror 0.56 MiB/s（证书过期未用）。已改用**可续传纯 HTTP Range 下载器**（约 0.7 MiB/s，实测稳定增长），detached 后台运行，PID 18320，ETA ≈6.7 h；`.part` 文件仅本地、不入库 |
+| 原生 Clothes / Additional Poses 复跑 | **pending（模型未齐，未执行）**：已准备 Control Center QI2 node_state 与两条工作流计划（`handoff/w13-costume-pose/workflows/W13_qi2_pending_control_center_state.json`），模型就绪后可直接跑；下载完成前不无限重试 |
+| W13 既有 fallback | **不受影响，保持 completed**（见 §3/§4） |
+
+- 证据：`handoff/w13-costume-pose/logs/W13_qi2_network_measurements.json`、`logs/W13_vnccs_utils_install.json`、`workflows/W13_qi2_pending_control_center_state.json`；本地进度 `F:\MyGal-AI\work\w13-experiment\logs\W13_qi2_http_progress.log`。
+- 结论口径：**W13 技术验证仍按 §0（fallback 完成、原生模块网络/预算阻塞）**；原生模块复跑只等模型下载，无新增代码/设计工作。

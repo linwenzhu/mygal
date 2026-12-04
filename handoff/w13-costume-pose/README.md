@@ -66,3 +66,18 @@ python work\w13-experiment\scripts\w13_finalize.py
 
 - 全部条目 `test_only: true`、`quality_status: partial/generated`、`license_status: pending`；作者审美与公开发行审批未完成，不自行批准。
 - VNCCS 素材仍受 VNCCS/模型许可约束；未上传未批准彩色全身图；未覆盖 `handoff/windows-s0/`、W11 实验目录、W01–W07/W12；未合并 main。
+
+## 8. 作者批准后的原生升级尝试（2026-12-05，网络受限，下载进行中）
+
+作者批准超出本轮 10 GiB 预算的模型下载后，执行端立即推进原生 Clothes/Additional Poses 所需的 QI2 模型族：
+
+| 动作 | 结果 |
+|---|---|
+| 安装 VNCCS-Utils（Pose Studio 依赖） | **完成**：`AHEKOT/ComfyUI_VNCCS_Utils` @`fffc6ed4be5ee4e221f0cc2bce1dedcc062e0c89`（MIT，0.7.10，76.7 MiB），安装 11 个免费 pip 依赖（未替换 torch）；ComfyUI 重启后 `VNCCS_PoseStudio`/`VNCCS_PositionControl` 已注册（总节点 1345） |
+| QI2 模型下载（Turbo INT8 6.76 GiB + Qwen3-VL 8B INT8 8.71 GiB + VAE 0.63 GiB + Clothes/Pose LoRA 各 0.148 GiB，共 ≈16.4 GiB） | **进行中/网络受限**：`hf_hub_download` 两次停在 0 字节（xet 与禁用 xet 均如此）；实测 Hugging Face 直连 Range 仅 **0.24–1.28 MiB/s**、hf-mirror 0.56 MiB/s（证书过期未用）。已改用**可续传纯 HTTP Range 下载器**（约 0.7 MiB/s，实测稳定增长），detached 后台运行，ETA ≈6.7 h；部分文件在 `ComfyUI/models/*.part`，**不入库** |
+| 原生 Clothes/Additional Poses 复跑 | **pending**：模型未齐，未执行；已准备 Control Center QI2 node_state 与两条工作流计划（`workflows/W13_qi2_pending_control_center_state.json`），下载完成后可直接跑 |
+| W13 既有 fallback 结果 | 不受影响，仍为 completed（见 §3/§4） |
+
+- 网络测量与目标文件清单：`handoff/w13-costume-pose/logs/W13_qi2_network_measurements.json`；VNCCS-Utils 安装证据：`logs/W13_vnccs_utils_install.json`。
+- 下载进度本地日志：`F:\MyGal-AI\work\w13-experiment\logs\W13_qi2_http_progress.log`；detached PID 18320。下载完成前不再重复尝试（避免无限重试），技术结论保持「原生模块 blocked-by-network、替代路线完成」。
+- 若作者希望本轮内看到原生模块结果，需等待下载完成（约 6–7 h 或更快的网络/离线模型）；否则可接受 W13 现有替代结论。

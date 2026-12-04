@@ -1,0 +1,28 @@
+{
+  "purpose": "remove the VNCCS Pose Manager 'VNCCS-Utils Pose Studio missing' blocker for the native Additional Poses / Clothes workflows",
+  "repo": "https://github.com/AHEKOT/ComfyUI_VNCCS_Utils",
+  "pinned_commit": "fffc6ed4be5ee4e221f0cc2bce1dedcc062e0c89",
+  "commit_date": "2026-11-28T22:59:46Z",
+  "license": "MIT",
+  "package_version": "0.7.10",
+  "checkout_mib": 76.7,
+  "pip_packages_installed": [
+    "color-matcher==0.6.0", "ddt==1.7.2", "docutils==0.23.1", "dynamicprompts==0.34.2",
+    "lightning-utilities==0.15.3", "omegaconf==2.4.0", "pytorch-lightning==2.6.6",
+    "roma==1.8.0", "timm==1.0.31", "torchmetrics==1.9.0", "yacs==0.1.8"
+  ],
+  "torch_replaced": false,
+  "comfyui_restarted": true,
+  "verified_nodes": {
+    "VNCCS_PoseStudio": true,
+    "VNCCS_PositionControl": true,
+    "VNCCS_ClothesGenerator": true,
+    "VNCCS_EmotionsGenerator": true,
+    "FaceDetailer": true,
+    "UltralyticsDetectorProvider": true,
+    "total_object_info_nodes": 1345
+  },
+  "install_log": "work/w13-experiment/logs/W13_vnccs_utils_pip.log",
+  "comfyui_log": "F:/MyGal-AI/logs/comfy.w13.log",
+  "note": "Only the node pack + free pip dependencies were installed; no model weights are in the repo. The QI2 model download (network limited) is tracked separately in W13_qi2_network_measurements.json."
+}

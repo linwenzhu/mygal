@@ -39,3 +39,15 @@ dd53c85 已审阅，独立任务基本通过，保留 SC001 与 SC002 候选，�
 - P0 build_entry.py 禁止 --out 覆盖任意现有目录（特别 story/assets/handoff/.git、外部目录和 symlink）；仅安全专用构建目录可复用且须验证项目构建标记，其他输出必须不存在。负例使用临时假目录，禁止测试删除真实工程。不要运行危险参数。
 - S0 新 ID 也强制 test_only:true 或拒绝不合规输入；最终内部集成入口使用 strict 校验或显式前置 strict。补负例，复测。
 - 真实素材到位再做实际 SDK distribute、ZIP 哈希及双机实机；本轮 staging 不冒充打包通过。无必要重复 Skill/剧本/架构工作。见 docs/reviews/2026-12-04-s0-macos-residual.md。
+
+## 双端交付后的最新任务（优先）
+9b2b68e 已接受有限修复。Windows 6e76047 已交付全部10项。获取最新 main 管理文档，保留独立分支；从固定 Windows 提交只取 handoff/windows-s0 与 docs/windows 证据，保留原始待审清单和来源 commit。用最新 import_assets dry-run 实际预检10项，核对哈希/媒体/ID，产出简短审核单（每项质量、内部使用权、公开发行权分别记录）。禁止自行批准或 apply。未批准时暂停，不重复写作/架构。
+作者明确批准质量和内部测试使用权后，记录批准对象/哈希/范围，更新用于导入的双清单（test_only 永远 true），执行 --apply、全套校验、strict、pytest、Lint与5原生测试。新 build_entry 用不存在且无 symlink 的独立输出目录，拒绝覆盖任意已有目录；实际 SDK distribute mac/win，记录 ZIP SHA256、源码提交与素材清单，测试 Mac 解压后的两条路径和跨进程读档，把 Windows ZIP 交给 Windows 端同版本验收。公开构建仍应拒绝。若许可/素材不合格暂停并通知作者，不绕过门禁。不要合并 main、调用 Codex 或提前启动 S1。详见最新双端交付审阅。
+
+## 最新调度
+1dfc5c4 集成与 Mac 包验收证据已接受。保留固定8abf492的 ZIP、哈希、批准记录；协助作者传输 .local/build/final/MyGal-S0-win.zip 给 Windows 执行端，确认哈希一致。W11 在 Windows 独立开展，不替换当前包，不重复打包、剧本或工程加固。等待专项和同包 Windows 报告，不自行批准/合并 main。
+
+## 最新交付规则：禁止要求作者手工传文件（覆盖所有旧 ZIP 传输指令）
+作者要求所有跨端交付自动化。MyGal 当前 GitHub 仓库为 public，S0 内部测试包尚未获公开发行批准，禁止将 ZIP 上传 public Releases、公开网盘、Git LFS 或直接入 Git。既有文件不追加公开传播。无需改变仓库可见性、创建新仓库或配置额外账号。
+Windows 端直接从 GitHub 拉取已集成固定源码 commit 8abf49280db9fdff3378280174183cbe46b35faf（证据提交 1dfc5c4bd911ad814044c368b32173d004a36212），在单独 detached worktree 中重建 Windows 内部包；不得覆盖 Windows 素材分支。使用 Ren'Py 8.6.2.26112614、uv sync --locked、项目现有 build_entry --channel internal --sdk <SDK绝对路径> --packages win；默认使用该独立 worktree 中尚不存在的专用输出目录，不传入现有目录。先核对固定源码 commit、已集成10项清单 SHA256 和导入文件实际哈希，再运行 pytest、strict、Lint 和原生测试；实际构建、解压、运行 Windows ZIP，记录本地生成的 ZIP SHA256、两个分支、存读档/两路径/中文/音频/回滚/显示实机结果。若 Windows SDK CLI 参数不兼容，从本地 SDK 文档及实际 launcher 核实并使用安全等效命令，不绕过门禁。
+Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP（时间戳、构建环境等），禁止宣称是 Mac 原 ZIP 字节级同一包；本轮验收口径变更为同一固定源码、同一资产哈希、同一 SDK 版本下各自构建并真实运行，两端记录各自包哈希。Mac 已有包验收证据不重跑，保留本地旧 ZIP，仅需确保证据和源码可获取。若必须验证同一个二进制包，以后在用户明确批准私有访问受控渠道后由执行 Agent 自动上传下载；当前无需该条件，不要求作者手动传文件。W11 继续并行、不覆盖旧集成资产。不得公开发行、调用 Codex 或擅自合并 main。

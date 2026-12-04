@@ -1,0 +1,20 @@
+# S0-MC · macOS Codex
+目标：用有限 Codex 额度一次性完成高复用核心工程。读取 ../management/、../dependency_research.md 和当前三端任务。分支 feature/s0-macos-core。优先拥有 README.md、AGENTS.md、.gitignore、pyproject.toml、公共数据 schema、assets/、tools/、tests/、game/；不改其他端 Skill 和创作稿、不安装大型图像/音频模型、不重复纯调研。
+
+## MC01 核心契约优先交付
+检查本地已有成果，不重复实现。创建最小目录、uv Python 3.12 环境（Ren'Py SDK 自带 Python），记录实际 SDK 版本。与 DeepSeek 协调共用 SDK 路径。定义正式剧本行 ID、路线/场景 ID、素材与授权索引、分镜 YAML、缺失素材需求、演出能力注册表、测试/发布状态。遵循 architecture.md 中 Windows 交付字段与 ID 约定；不要破坏已有产物。为内容端提供清晰 schema、完整样例、版本及路径语义，明确 Markdown 由 YAML/同源结果生成或强校验。先提交此部分，报告 ChatGPT 审查冻结后再交接。
+已获得上游 renpy-storyboard Skill 复用授权，不自研替代 Skill，不部署完整 renpy-agent；DeepSeek 负责 Oh Story/分镜安装和内容测试。核心仅设计适配接口。
+
+## MC02 校验工具
+轻量 Python + pytest：validate_assets.py、validate_story.py、validate_storyboard.py、check_dialogue.py（可合理组织为统一 CLI）。验证唯一 ID、文件存在及 SHA256、路径不能越界、审核和授权分别判断、未知角色/素材/演出、无效跳转和分支、逐路径台词顺序与文本一致性（含分支旁白/选项）；检查未授权不能进入发布包。支持 Windows manifest 导入，保留原始素材。为错误路径写负例；不将正常测试占位误标为正式批准。
+
+## MC03 Ren'Py 最小游戏
+先以两名临时角色和约 500–1000 字占位测试剧情构建最小工程，之后接 DeepSeek 实际剧本及分镜。1920×1080，明确授权的中文字体，使用原生 GUI。实现中文对白/旁白、背景、立绘表情与站位、BGM/SFX、淡入淡出、两条可达分支及汇合点、结束、存读档、历史、快进/自动、音量。建立可复用 ATL（左右登场、渐显渐隐、轻震、跳动、居中、特写、后退、缓推）；必要时只提供已实测能力，不复制未经验证的参考代码。无 Live2D、3D、复杂 Shader。
+以实际分镜生成游戏，初期可直接写 .rpy；稳定后才实现最小转换器，避免大型 DSL。游戏运行不依赖模型 API。
+
+## MC04 验证及交接
+执行真实 pytest、Ren'Py Lint/自动测试，记录命令及退出码。验证两条路径，选项前保存、退出重启、读档走另一支；检查中文、动画、音频、快进、回滚。尝试生成 macOS/Windows 包；Mac 真机结果与 Windows 待实机严格分开。批量重复测试/文档可交 DeepSeek。Windows 真实素材到位后按契约导入，未到不阻塞。
+交付 docs/macos/S0_core_acceptance.md，记录 commit、schema、代码、测试证据、阻塞、交接路径。代码与协议按模块提交独立分支；不要合并 main。遇到复杂 Bug 集中解决；普通执行交 DeepSeek，节省额度。不得伪造 Skill 调用/测试或作者批准。
+
+## 最新状态
+核心提交 0feddb90eda3cd149d86b33578d531a56c8ce9f2 已审阅，内部工程基本通过；暂时停止新增 Codex 任务。保留现有分支，不重做 Skill、模板、工程或测试。后续仅在 ChatGPT 明确升级复杂问题时介入。参见 ../reviews/2026-12-04-s0-macos-core.md。

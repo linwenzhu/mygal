@@ -1,0 +1,158 @@
+scene_id: SC002
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC002.yaml
+shots:
+- shot_id: SC002_SH01
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 01 的机械映射（不新增演出）
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_DAY
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: right
+  - type: music
+    asset_id: BGM_TEST_DAILY
+    fadein: 2.0
+  - type: narration
+    line_id: SC002_L001
+  - type: dialogue
+    line_id: SC002_L002
+- shot_id: SC002_SH02
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 02 的机械映射（不新增演出）
+  events:
+  - type: sound
+    asset_id: SFX_TEST_TAPE
+  - type: narration
+    line_id: SC002_L003
+  - type: narration
+    line_id: SC002_L004
+- shot_id: SC002_SH03
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 03 的机械映射（不新增演出）
+  events:
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: close_up
+  - type: dialogue
+    line_id: SC002_L005
+  - type: dialogue
+    line_id: SC002_L006
+- shot_id: SC002_SH04
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 04 的机械映射（不新增演出）
+  events:
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: shake
+  - type: narration
+    line_id: SC002_L007
+  - type: dialogue
+    line_id: SC002_L008
+  - type: narration
+    line_id: SC002_L009
+  - type: dialogue
+    line_id: SC002_L010
+- shot_id: SC002_SH05
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 05 的机械映射（不新增演出）
+  events:
+  - type: narration
+    line_id: SC002_L011
+  - type: dialogue
+    line_id: SC002_L012
+  - type: dialogue
+    line_id: SC002_L013
+  - type: dialogue
+    line_id: SC002_L014
+- shot_id: SC002_SH06
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 06 的机械映射（不新增演出）
+  events:
+  - type: narration
+    line_id: SC002_L015
+  - type: dialogue
+    line_id: SC002_L016
+  - type: narration
+    line_id: SC002_L017
+  - type: narration
+    line_id: SC002_L018
+- shot_id: SC002_SH07
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 07 的机械映射（不新增演出）
+  events:
+  - type: dialogue
+    line_id: SC002_L019
+  - type: dialogue
+    line_id: SC002_L020
+- shot_id: SC002_SH08
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 08 的机械映射（不新增演出）
+  events:
+  - type: narration
+    line_id: SC002_L021
+  - type: dialogue
+    line_id: SC002_L022
+- shot_id: SC002_SH09
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 09 的机械映射（不新增演出）
+  events:
+  - type: dialogue
+    line_id: SC002_L023
+  - type: dialogue
+    line_id: SC002_L024
+  - type: narration
+    line_id: SC002_L025
+- shot_id: SC002_SH10
+  segment: sc002_intro
+  emotional_intent: 按 B 组上游模板镜头 10 的机械映射（不新增演出）
+  events:
+  - type: narration
+    line_id: SC002_L026
+  - type: jump
+    target: sc002_end
+- shot_id: SC002_SH11
+  segment: sc002_end
+  emotional_intent: 按 B 组上游模板镜头 11 的机械映射（不新增演出）
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_NIGHT
+  - type: sound
+    asset_id: SFX_TEST_RAIN
+  - type: narration
+    line_id: SC002_L027
+  - type: dialogue
+    line_id: SC002_L028
+- shot_id: SC002_SH12
+  segment: sc002_end
+  emotional_intent: 按 B 组上游模板镜头 12 的机械映射（不新增演出）
+  events:
+  - type: dialogue
+    line_id: SC002_L029
+  - type: narration
+    line_id: SC002_L030
+  - type: dialogue
+    line_id: SC002_L031
+  - type: dialogue
+    line_id: SC002_L032
+- shot_id: SC002_SH13
+  segment: sc002_end
+  emotional_intent: 按 B 组上游模板镜头 13 的机械映射（不新增演出）
+  events:
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: fade_out
+  - type: stop_music
+    fadeout: 0.5
+  - type: dialogue
+    line_id: SC002_L033
+  - type: dialogue
+    line_id: SC002_L034
+  - type: narration
+    line_id: SC002_L035

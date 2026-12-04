@@ -1,0 +1,152 @@
+scene_id: SC003
+route_id: ROUTE_COMMON
+title: 抽屉里的磁带
+status: reviewing
+use: internal_test
+start: sc003_intro
+segments:
+- label: sc003_intro
+  lines:
+  - line_id: SC003_L001
+    type: narration
+    text: 闭馆前的阅览室只剩靠窗一排灯亮着。我把推车上的旧书按编号排好，回头看时，桌上那只待归还盒正挡在过道中间。
+  - line_id: SC003_L002
+    type: narration
+    text: 这间阅览室不大，闭馆前得把推车推回门边，过道要留给最后一批还书的人。
+  - line_id: SC003_L003
+    type: narration
+    text: 我把它挪到窗下的空地上。盒子落地时里面轻轻撞了一声，闷闷的。磁带还躺在盒子原来的位置上。
+  - line_id: SC003_L004
+    type: narration
+    text: 门口站着周宁。她的手还绕在围巾里，没有往里走。
+  - line_id: SC003_L005
+    type: dialogue
+    text: 盒子原来在桌上。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L006
+    type: dialogue
+    text: 我上次走的时候，它在桌子右边。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L007
+    type: dialogue
+    text: 是我挪的。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L008
+    type: dialogue
+    text: 搬书的时候它挡在过道中间，推车推不过去。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L009
+    type: dialogue
+    text: 磁带还在里面吗？
+    character_id: CHR_TEST_B
+  - line_id: SC003_L010
+    type: dialogue
+    text: 在。我只挪了盒子，里面的东西没碰。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L011
+    type: dialogue
+    text: 我进门先看桌子。桌上是空的。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L012
+    type: narration
+    text: 她往前走了两步，目光从我手上移到窗下，又落回我脸上。围巾在她手里收紧了一点。
+  next: sc003_conflict
+- label: sc003_conflict
+  lines:
+  - line_id: SC003_L013
+    type: dialogue
+    text: 我以为你把磁带当阅览室的东西用了。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L014
+    type: narration
+    text: 我一时没接上话。
+  - line_id: SC003_L015
+    type: dialogue
+    text: 用它？
+    character_id: CHR_TEST_A
+  - line_id: SC003_L016
+    type: dialogue
+    text: 我以为这里的东西，谁整理谁就能拿去用。我的也一样。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L017
+    type: narration
+    text: 她讲得很平，一句一句都落在具体的地方。我听完，才意识到自己漏了哪一步。
+  - line_id: SC003_L018
+    type: dialogue
+    text: 我动盒子之前，该先跟你说一声。这件事我忘了说。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L019
+    type: narration
+    text: 话到这儿我停了一下，想把剩下的解释放后面，先让她听见我承认的那部分。
+  - line_id: SC003_L020
+    type: dialogue
+    text: 我把它当成桌上的一个盒子，忘了它是你的。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L021
+    type: dialogue
+    text: 它一直在盒子里。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L022
+    type: dialogue
+    text: 我知道。我只是不想让它挡着推车。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L023
+    type: dialogue
+    text: 你说只是挡了推车。跟我以为的，我分不出来。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L024
+    type: narration
+    text: 她抿了一下嘴，像是觉得这话太直，却没有收回去。
+  next: sc003_resolve
+- label: sc003_resolve
+  lines:
+  - line_id: SC003_L025
+    type: narration
+    text: 我把推车往后挪了半步，空出桌边那块位置。盒子还在窗下，桌上空着，怎么放由她定。
+  - line_id: SC003_L026
+    type: dialogue
+    text: 要我放回桌上吗？
+    character_id: CHR_TEST_A
+  - line_id: SC003_L027
+    type: dialogue
+    text: 不用。别放桌上，那儿人来人往。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L028
+    type: dialogue
+    text: 你说放哪儿，我照你说的放。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L029
+    type: narration
+    text: 她没有立刻回答。她把围巾绕好，蹲下去，双手把盒子端起来。
+  - line_id: SC003_L030
+    type: dialogue
+    text: 放架上。进门这一排，一眼看得见。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L031
+    type: narration
+    text: 架子离桌不远，比窗下显眼。她把盒子摆正，盒沿和架子的边对成一条线，才直起身。
+  - line_id: SC003_L032
+    type: dialogue
+    text: 下次我要动你的东西，先问一句。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L033
+    type: dialogue
+    text: 嗯。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L034
+    type: dialogue
+    text: 要是你先看见我动了，也直接说，别自己猜。
+    character_id: CHR_TEST_A
+  - line_id: SC003_L035
+    type: narration
+    text: 她看了我一眼，那一眼比刚才短。
+  - line_id: SC003_L036
+    type: dialogue
+    text: 我会说。
+    character_id: CHR_TEST_B
+  - line_id: SC003_L037
+    type: narration
+    text: 她说完往门口走，拿起搭在椅背上的外套，又回头看了一眼架上的盒子，才推门出去。
+  - line_id: SC003_L038
+    type: narration
+    text: 我关了靠窗那排灯。架上那个盒子在暗下来的房间里还看得清。这一回我没有再动它。

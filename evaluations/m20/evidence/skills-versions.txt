@@ -1,0 +1,14 @@
+# Skill versions used by M20
+
+  "skills": {
+    ".agents/skills/renpy-storyboard/SKILL.md": "6405a6474bdb338a162f7cc5796e0b00d75930a0499a786dbb4ba57354862219",
+    ".agents/skills/renpy-storyboard/assets/storyboard-template.md": "4f84265d0c309ff7b2a4525b28dde1417b2ed177f04a875798f158988c2ecad6",
+    ".agents/skills/renpy-storyboard/references/full-inventory.md": "b51794fb74f9cd05793a48c7f0c429648d0557998594925744a720afb229a7b4",
+    ".agents/skills/renpy-storyboard/references/effects-catalog.md": "fa0badfc11d79d0ad26aa3bab696c59f1a20e1731ecf1746d67504ae16edb165",
+    ".agents/skills/renpy-storyboard/references/renpy-mapping.md": "560ab7218269e27c54f15e3acaddcdc9743795d4bf42b10429bbd18120c56311",
+    ".agents/skills/mygal-storyboard/SKILL.md": "8e8a18dc4f24a427a50160039f339135cb1e37b97c1a46d8e99daaef483661e7"
+  },
+
+upstream renpy-storyboard pin: 9664c1af2d9e2920dcf1d00134e37417770984be
+verified by: diff -qr .local/renpy-agent/resources/renpy-storyboard .agents/skills/renpy-storyboard
+mygal-storyboard: extracted from fixed content commit 1dfc5c4

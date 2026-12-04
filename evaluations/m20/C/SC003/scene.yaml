@@ -1,0 +1,203 @@
+scene_id: SC003
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC003.yaml
+shots:
+- shot_id: SC003_SH01
+  segment: sc003_intro
+  emotional_intent: 闭馆前的安静例行，空场先把“待归还盒挡在过道中间”交代清楚
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_NIGHT
+    transition: fade
+  - type: music
+    asset_id: BGM_TEST_DAILY
+    fadein: 1.5
+  - type: narration
+    line_id: SC003_L001
+  - type: pause
+    seconds: 1.0
+- shot_id: SC003_SH02
+  segment: sc003_intro
+  emotional_intent: 例行整理里的一点日常质感，盒内轻撞的闷响先落地
+  events:
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: right
+    animation: fade_in
+  - type: narration
+    line_id: SC003_L002
+  - type: narration
+    line_id: SC003_L003
+  - type: sound
+    asset_id: SFX_TEST_TAPE
+  - type: pause
+    seconds: 0.6
+- shot_id: SC003_SH03
+  segment: sc003_intro
+  emotional_intent: 她停在门口、手绕在围巾里，不往里走的那一下迟疑
+  events:
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: left
+    animation: fade_in
+  - type: narration
+    line_id: SC003_L004
+  - type: pause
+    seconds: 0.6
+- shot_id: SC003_SH04
+  segment: sc003_intro
+  emotional_intent: 不安从“位置不对”开始，她的句子越短，顾虑越具体
+  events:
+  - type: dialogue
+    line_id: SC003_L005
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: dialogue
+    line_id: SC003_L006
+  - type: dialogue
+    line_id: SC003_L007
+  - type: dialogue
+    line_id: SC003_L008
+- shot_id: SC003_SH05
+  segment: sc003_intro
+  emotional_intent: 她先确认磁带还在，再走进过道；目光移动的过程比问句更紧
+  events:
+  - type: dialogue
+    line_id: SC003_L009
+  - type: dialogue
+    line_id: SC003_L010
+  - type: dialogue
+    line_id: SC003_L011
+  - type: position
+    character_id: CHR_TEST_B
+    position: center
+    animation: move_center
+  - type: narration
+    line_id: SC003_L012
+  - type: pause
+    seconds: 0.5
+  - type: jump
+    target: sc003_conflict
+- shot_id: SC003_SH06
+  segment: sc003_conflict
+  emotional_intent: 她把猜测说成陈述，语气平；林遥一时接不上话
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: dialogue
+    line_id: SC003_L013
+  - type: narration
+    line_id: SC003_L014
+  - type: pause
+    seconds: 0.8
+  - type: dialogue
+    line_id: SC003_L015
+  - type: dialogue
+    line_id: SC003_L016
+- shot_id: SC003_SH07
+  segment: sc003_conflict
+  emotional_intent: 旁白先认出自己漏的那一步，承认分两句说，中间留一拍
+  events:
+  - type: narration
+    line_id: SC003_L017
+  - type: dialogue
+    line_id: SC003_L018
+  - type: narration
+    line_id: SC003_L019
+  - type: pause
+    seconds: 1.0
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: close_up
+  - type: dialogue
+    line_id: SC003_L020
+- shot_id: SC003_SH08
+  segment: sc003_conflict
+  emotional_intent: 她用“分不出来”把界线重新划清；抿嘴那一下没收回去
+  events:
+  - type: dialogue
+    line_id: SC003_L021
+  - type: dialogue
+    line_id: SC003_L022
+  - type: dialogue
+    line_id: SC003_L023
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: narration
+    line_id: SC003_L024
+  - type: pause
+    seconds: 0.8
+  - type: jump
+    target: sc003_resolve
+- shot_id: SC003_SH09
+  segment: sc003_resolve
+  emotional_intent: 先让位、再问，主动权交回她手上
+  events:
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: step_back
+  - type: narration
+    line_id: SC003_L025
+  - type: dialogue
+    line_id: SC003_L026
+  - type: dialogue
+    line_id: SC003_L027
+  - type: dialogue
+    line_id: SC003_L028
+- shot_id: SC003_SH10
+  segment: sc003_resolve
+  emotional_intent: 她把盒子摆正、盒沿对成一条线；规则也在这一来一往中说定
+  events:
+  - type: narration
+    line_id: SC003_L029
+  - type: pause
+    seconds: 1.2
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: dialogue
+    line_id: SC003_L030
+  - type: narration
+    line_id: SC003_L031
+  - type: dialogue
+    line_id: SC003_L032
+  - type: dialogue
+    line_id: SC003_L033
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC003_L034
+- shot_id: SC003_SH11
+  segment: sc003_resolve
+  emotional_intent: 她只给一个短的眼神就离开；熄灯后盒子还在架上，这一次没有被碰
+  events:
+  - type: narration
+    line_id: SC003_L035
+  - type: dialogue
+    line_id: SC003_L036
+  - type: narration
+    line_id: SC003_L037
+  - type: hide_character
+    character_id: CHR_TEST_B
+    transition: fade
+  - type: pause
+    seconds: 1.0
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  - type: sound
+    asset_id: SFX_TEST_TAPE
+  - type: narration
+    line_id: SC003_L038
+  - type: stop_music
+    fadeout: 2.0
+  - type: transition
+    transition: fade
+  - type: pause
+    seconds: 1.0

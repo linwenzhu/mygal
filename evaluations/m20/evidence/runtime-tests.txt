@@ -1,0 +1,72 @@
+# SC001 runtime tests (three variants, one neutral converter/test suite)
+# runtime base: 8abf492 (Ren'Py 8.6.2.26112614)
+# date: 2026-12-05T00:02:52+08:00
+
+=== A/SC001 ===
+lint exit=0
+check_dialogue --strict: Ren'Py dialogue and options: 48 verified
+validate_storyboard: Storyboard scenes: 1 verified
+validate_assets: Assets: 10 verified
+-- lint
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
+-- save/load (process 1)
+[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+-- cross-process load/return (process 2)
+[rpytest] Assertions :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+-- rollback/preferences
+[rpytest] Assertions :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+
+=== B/SC001 ===
+lint exit=0
+check_dialogue --strict: Ren'Py dialogue and options: 48 verified
+validate_storyboard: Storyboard scenes: 1 verified
+validate_assets: Assets: 10 verified
+-- lint
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
+-- save/load (process 1)
+[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+-- cross-process load/return (process 2)
+[rpytest] Assertions :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+-- rollback/preferences
+[rpytest] Assertions :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+
+=== C/SC001 ===
+lint exit=0
+check_dialogue --strict: Ren'Py dialogue and options: 48 verified
+validate_storyboard: Storyboard scenes: 1 verified
+validate_assets: Assets: 10 verified
+-- lint
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
+-- save/load (process 1)
+[rpytest] Assertions :     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+-- cross-process load/return (process 2)
+[rpytest] Assertions :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+-- rollback/preferences
+[rpytest] Assertions :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+
+=== anonymous unified entry ===
+lint exit=0
+[rpytest] Assertions :     1 |     1 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+[rpytest] Assertions :     1 |     1 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+[rpytest] Assertions :     0 |     0 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+[rpytest] Assertions :     0 |     0 passed |     0 xfailed |     0 failed |     0 xpassed | 
+[rpytest] Status: PASSED 
+
+Anonymous screenshots: evidence/blind/ (6 files, no group labels)
+Anonymous entry (local, not committed): .local/m20/blind/project
+Local mapping (gitignored, not public): .local/m20/blind/anon-map.local.json

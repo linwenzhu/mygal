@@ -1,0 +1,7 @@
+# M20 C/SC002 missing-material requests (neutral conversion)
+requests: []
+notes: >
+  The native design records missing props/SFX/background variants in its own
+  material-notes section. No missing asset is referenced by scene.yaml and none
+  enters the runtime; no request objects were converted this round. Silent
+  substitution was not performed.

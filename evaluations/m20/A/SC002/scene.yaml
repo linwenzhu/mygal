@@ -1,0 +1,259 @@
+scene_id: SC002
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC002.yaml
+shots:
+- shot_id: SC002_SH01
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 01 的演出顺序（中立转换占位）
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_DAY
+    transition: fade
+  - type: music
+    asset_id: BGM_TEST_DAILY
+    fadein: 2.0
+  - type: narration
+    line_id: SC002_L001
+  - type: pause
+    seconds: 0.5
+- shot_id: SC002_SH02
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 02 的演出顺序（中立转换占位）
+  events:
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+    animation: enter_left
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: right
+    animation: enter_right
+  - type: dialogue
+    line_id: SC002_L002
+  - type: narration
+    line_id: SC002_L003
+  - type: pause
+    seconds: 0.3
+- shot_id: SC002_SH03
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 03 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: close_up
+  - type: narration
+    line_id: SC002_L004
+  - type: pause
+    seconds: 0.4
+- shot_id: SC002_SH04
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 04 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: step_back
+  - type: dialogue
+    line_id: SC002_L005
+  - type: dialogue
+    line_id: SC002_L006
+  - type: pause
+    seconds: 0.2
+- shot_id: SC002_SH05
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 05 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: slow_zoom
+  - type: narration
+    line_id: SC002_L007
+  - type: pause
+    seconds: 0.4
+- shot_id: SC002_SH06
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 06 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: step_back
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: dialogue
+    line_id: SC002_L008
+  - type: narration
+    line_id: SC002_L009
+  - type: dialogue
+    line_id: SC002_L010
+  - type: pause
+    seconds: 0.3
+- shot_id: SC002_SH07
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 07 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: close_up
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: narration
+    line_id: SC002_L011
+  - type: pause
+    seconds: 0.6
+- shot_id: SC002_SH08
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 08 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: step_back
+  - type: dialogue
+    line_id: SC002_L012
+  - type: dialogue
+    line_id: SC002_L013
+  - type: dialogue
+    line_id: SC002_L014
+  - type: pause
+    seconds: 0.3
+- shot_id: SC002_SH09
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 09 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: close_up
+  - type: narration
+    line_id: SC002_L015
+  - type: pause
+    seconds: 0.3
+  - type: dialogue
+    line_id: SC002_L016
+  - type: pause
+    seconds: 0.2
+- shot_id: SC002_SH10
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 10 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: step_back
+  - type: narration
+    line_id: SC002_L017
+  - type: pause
+    seconds: 0.4
+  - type: narration
+    line_id: SC002_L018
+  - type: dialogue
+    line_id: SC002_L019
+  - type: dialogue
+    line_id: SC002_L020
+  - type: pause
+    seconds: 0.3
+- shot_id: SC002_SH11
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 11 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: close_up
+  - type: narration
+    line_id: SC002_L021
+  - type: pause
+    seconds: 0.4
+  - type: dialogue
+    line_id: SC002_L022
+  - type: pause
+    seconds: 0.3
+- shot_id: SC002_SH12
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 12 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: step_back
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC002_L023
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: dialogue
+    line_id: SC002_L024
+  - type: narration
+    line_id: SC002_L025
+  - type: pause
+    seconds: 0.5
+- shot_id: SC002_SH13
+  segment: sc002_intro
+  emotional_intent: 保留 A 组原生镜头 13 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: slow_zoom
+  - type: narration
+    line_id: SC002_L026
+  - type: pause
+    seconds: 0.8
+  - type: jump
+    target: sc002_end
+- shot_id: SC002_SH14
+  segment: sc002_end
+  emotional_intent: 保留 A 组原生镜头 14 的演出顺序（中立转换占位）
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_NIGHT
+    transition: fade
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: narration
+    line_id: SC002_L027
+  - type: pause
+    seconds: 0.5
+- shot_id: SC002_SH15
+  segment: sc002_end
+  emotional_intent: 保留 A 组原生镜头 15 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC002_L028
+  - type: dialogue
+    line_id: SC002_L029
+  - type: narration
+    line_id: SC002_L030
+  - type: pause
+    seconds: 0.5
+- shot_id: SC002_SH16
+  segment: sc002_end
+  emotional_intent: 保留 A 组原生镜头 16 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: close_up
+  - type: dialogue
+    line_id: SC002_L031
+  - type: dialogue
+    line_id: SC002_L032
+  - type: dialogue
+    line_id: SC002_L033
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC002_L034
+  - type: pause
+    seconds: 0.5
+- shot_id: SC002_SH17
+  segment: sc002_end
+  emotional_intent: 保留 A 组原生镜头 17 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    animation: step_back
+  - type: narration
+    line_id: SC002_L035
+  - type: hide_character
+    character_id: CHR_TEST_B
+  - type: animation
+    animation: slow_zoom
+  - type: stop_music
+    fadeout: 2.5
+  - type: pause
+    seconds: 1.0

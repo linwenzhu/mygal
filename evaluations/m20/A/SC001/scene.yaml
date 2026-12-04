@@ -1,0 +1,322 @@
+scene_id: SC001
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC001.yaml
+shots:
+- shot_id: SC001_SH01
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 01 的演出顺序（中立转换占位）
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_DAY
+    transition: fade
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+    animation: fade_in
+  - type: music
+    asset_id: BGM_TEST_DAILY
+    fadein: 2.0
+  - type: narration
+    line_id: SC001_L001
+  - type: pause
+    seconds: 0.8
+- shot_id: SC001_SH02
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 02 的演出顺序（中立转换占位）
+  events:
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+    position: right
+    animation: enter_right
+  - type: dialogue
+    line_id: SC001_L002
+  - type: narration
+    line_id: SC001_L003
+  - type: pause
+    seconds: 0.5
+- shot_id: SC001_SH03
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 03 的演出顺序（中立转换占位）
+  events:
+  - type: dialogue
+    line_id: SC001_L004
+  - type: dialogue
+    line_id: SC001_L005
+  - type: dialogue
+    line_id: SC001_L006
+- shot_id: SC001_SH04
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 04 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: narration
+    line_id: SC001_L007
+  - type: pause
+    seconds: 0.6
+- shot_id: SC001_SH05
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 05 的演出顺序（中立转换占位）
+  events:
+  - type: dialogue
+    line_id: SC001_L008
+  - type: dialogue
+    line_id: SC001_L009
+- shot_id: SC001_SH06
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 06 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: close_up
+  - type: narration
+    line_id: SC001_L010
+  - type: dialogue
+    line_id: SC001_L011
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: step_back
+- shot_id: SC001_SH07
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 07 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: narration
+    line_id: SC001_L012
+  - type: pause
+    seconds: 1.0
+- shot_id: SC001_SH08
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 08 的演出顺序（中立转换占位）
+  events:
+  - type: dialogue
+    line_id: SC001_L013
+  - type: dialogue
+    line_id: SC001_L014
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: dialogue
+    line_id: SC001_L015
+- shot_id: SC001_SH09
+  segment: sc001_intro
+  emotional_intent: 保留 A 组原生镜头 09 的演出顺序（中立转换占位）
+  events:
+  - type: pause
+    seconds: 0.6
+  - type: choice
+    line_id: SC001_L016
+- shot_id: SC001_SH10
+  segment: sc001_stay
+  emotional_intent: 保留 A 组原生镜头 10 的演出顺序（中立转换占位）
+  events:
+  - type: dialogue
+    line_id: SC001_L017
+  - type: narration
+    line_id: SC001_L018
+  - type: sound
+    asset_id: SFX_TEST_TAPE
+- shot_id: SC001_SH11
+  segment: sc001_stay
+  emotional_intent: 保留 A 组原生镜头 11 的演出顺序（中立转换占位）
+  events:
+  - type: sound
+    asset_id: SFX_TEST_RAIN
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: slow_zoom
+  - type: narration
+    line_id: SC001_L019
+  - type: pause
+    seconds: 0.5
+  - type: dialogue
+    line_id: SC001_L020
+- shot_id: SC001_SH12
+  segment: sc001_stay
+  emotional_intent: 保留 A 组原生镜头 12 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: sound
+    asset_id: SFX_TEST_RAIN
+  - type: dialogue
+    line_id: SC001_L021
+  - type: narration
+    line_id: SC001_L022
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: step_back
+  - type: pause
+    seconds: 0.8
+- shot_id: SC001_SH13
+  segment: sc001_stay
+  emotional_intent: 保留 A 组原生镜头 13 的演出顺序（中立转换占位）
+  events:
+  - type: sound
+    asset_id: SFX_TEST_TAPE
+  - type: narration
+    line_id: SC001_L023
+  - type: pause
+    seconds: 0.5
+  - type: dialogue
+    line_id: SC001_L024
+- shot_id: SC001_SH14
+  segment: sc001_stay
+  emotional_intent: 保留 A 组原生镜头 14 的演出顺序（中立转换占位）
+  events:
+  - type: narration
+    line_id: SC001_L025
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L026
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L027
+  - type: jump
+    target: sc001_end
+- shot_id: SC001_SH15
+  segment: sc001_return
+  emotional_intent: 保留 A 组原生镜头 15 的演出顺序（中立转换占位）
+  events:
+  - type: narration
+    line_id: SC001_L028
+  - type: dialogue
+    line_id: SC001_L029
+- shot_id: SC001_SH16
+  segment: sc001_return
+  emotional_intent: 保留 A 组原生镜头 16 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: close_up
+  - type: narration
+    line_id: SC001_L030
+  - type: pause
+    seconds: 0.8
+  - type: dialogue
+    line_id: SC001_L031
+- shot_id: SC001_SH17
+  segment: sc001_return
+  emotional_intent: 保留 A 组原生镜头 17 的演出顺序（中立转换占位）
+  events:
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: step_back
+  - type: narration
+    line_id: SC001_L032
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: dialogue
+    line_id: SC001_L033
+- shot_id: SC001_SH18
+  segment: sc001_return
+  emotional_intent: 保留 A 组原生镜头 18 的演出顺序（中立转换占位）
+  events:
+  - type: dialogue
+    line_id: SC001_L034
+  - type: narration
+    line_id: SC001_L035
+  - type: narration
+    line_id: SC001_L036
+  - type: pause
+    seconds: 1.0
+- shot_id: SC001_SH19
+  segment: sc001_return
+  emotional_intent: 保留 A 组原生镜头 19 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L037
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L038
+- shot_id: SC001_SH20
+  segment: sc001_return
+  emotional_intent: 保留 A 组原生镜头 20 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: narration
+    line_id: SC001_L039
+  - type: pause
+    seconds: 0.5
+  - type: jump
+    target: sc001_end
+- shot_id: SC001_SH21
+  segment: sc001_end
+  emotional_intent: 保留 A 组原生镜头 21 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: background
+    asset_id: BG_TEST_ROOM_NIGHT
+    transition: fade
+  - type: narration
+    line_id: SC001_L040
+  - type: pause
+    seconds: 1.0
+- shot_id: SC001_SH22
+  segment: sc001_end
+  emotional_intent: 保留 A 组原生镜头 22 的演出顺序（中立转换占位）
+  events:
+  - type: dialogue
+    line_id: SC001_L041
+  - type: dialogue
+    line_id: SC001_L042
+- shot_id: SC001_SH23
+  segment: sc001_end
+  emotional_intent: 保留 A 组原生镜头 23 的演出顺序（中立转换占位）
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L043
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L044
+- shot_id: SC001_SH24
+  segment: sc001_end
+  emotional_intent: 保留 A 组原生镜头 24 的演出顺序（中立转换占位）
+  events:
+  - type: narration
+    line_id: SC001_L045
+  - type: dialogue
+    line_id: SC001_L046
+- shot_id: SC001_SH25
+  segment: sc001_end
+  emotional_intent: 保留 A 组原生镜头 25 的演出顺序（中立转换占位）
+  events:
+  - type: narration
+    line_id: SC001_L047
+  - type: stop_music
+    fadeout: 2.0
+  - type: pause
+    seconds: 1.2
+  - type: transition
+    transition: fade

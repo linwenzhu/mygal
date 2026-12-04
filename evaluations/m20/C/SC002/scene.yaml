@@ -1,0 +1,225 @@
+scene_id: SC002
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC002.yaml
+shots:
+- shot_id: SC002_SH01
+  segment: sc002_intro
+  emotional_intent: 午后整理开始，两人各守一侧的安静日常
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_DAY
+    transition: fade
+  - type: music
+    asset_id: BGM_TEST_DAILY
+    fadein: 1.5
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+    animation: fade_in
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: right
+    animation: fade_in
+  - type: narration
+    line_id: SC002_L001
+  - type: pause
+    seconds: 0.6
+  - type: dialogue
+    line_id: SC002_L002
+- shot_id: SC002_SH02
+  segment: sc002_intro
+  emotional_intent: 注意力落到她手上的动作，观察里带一点在意
+  events:
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: close_up
+  - type: narration
+    line_id: SC002_L003
+  - type: narration
+    line_id: SC002_L004
+- shot_id: SC002_SH03
+  segment: sc002_intro
+  emotional_intent: 她不多解释，林遥心里承认自己一直在一张张重填
+  events:
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: step_back
+  - type: dialogue
+    line_id: SC002_L005
+  - type: dialogue
+    line_id: SC002_L006
+  - type: pause
+    seconds: 0.5
+  - type: narration
+    line_id: SC002_L007
+- shot_id: SC002_SH04
+  segment: sc002_intro
+  emotional_intent: 被点出错误的窘迫，两人第一次就同一张卡对话
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: dialogue
+    line_id: SC002_L008
+  - type: narration
+    line_id: SC002_L009
+  - type: dialogue
+    line_id: SC002_L010
+- shot_id: SC002_SH05
+  segment: sc002_intro
+  emotional_intent: 她示范擦一半、再看一眼的分寸，动作压住情绪
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: narration
+    line_id: SC002_L011
+  - type: dialogue
+    line_id: SC002_L012
+  - type: pause
+    seconds: 1.0
+- shot_id: SC002_SH06
+  segment: sc002_intro
+  emotional_intent: 松了一口气的窘迫，被一句平铺的事实接住
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC002_L013
+  - type: dialogue
+    line_id: SC002_L014
+- shot_id: SC002_SH07
+  segment: sc002_intro
+  emotional_intent: 递出橡皮，把选择权交回给林遥
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  - type: narration
+    line_id: SC002_L015
+  - type: dialogue
+    line_id: SC002_L016
+  - type: pause
+    seconds: 0.8
+- shot_id: SC002_SH08
+  segment: sc002_intro
+  emotional_intent: 她不催、不越过桌角，体贴落在动作上
+  events:
+  - type: narration
+    line_id: SC002_L017
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: narration
+    line_id: SC002_L018
+  - type: pause
+    seconds: 1.0
+- shot_id: SC002_SH09
+  segment: sc002_intro
+  emotional_intent: 请教与纠正之间的轻松，笔尖上的小小失败
+  events:
+  - type: dialogue
+    line_id: SC002_L019
+  - type: dialogue
+    line_id: SC002_L020
+  - type: narration
+    line_id: SC002_L021
+  - type: pause
+    seconds: 0.8
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: dialogue
+    line_id: SC002_L022
+- shot_id: SC002_SH10
+  segment: sc002_intro
+  emotional_intent: 嘴上还完、手里接过，日常里的一次默许；空卡留白收段
+  events:
+  - type: dialogue
+    line_id: SC002_L023
+  - type: dialogue
+    line_id: SC002_L024
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: narration
+    line_id: SC002_L025
+  - type: pause
+    seconds: 1.0
+  - type: narration
+    line_id: SC002_L026
+  - type: pause
+    seconds: 1.2
+  - type: jump
+    target: sc002_end
+- shot_id: SC002_SH11
+  segment: sc002_end
+  emotional_intent: 钟声与发灰的窗，时间往前推；明天的约定说得平静
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_NIGHT
+    transition: fade
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+    position: right
+  - type: narration
+    line_id: SC002_L027
+  - type: pause
+    seconds: 1.0
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC002_L028
+  - type: dialogue
+    line_id: SC002_L029
+  - type: narration
+    line_id: SC002_L030
+  - type: pause
+    seconds: 0.8
+  - type: dialogue
+    line_id: SC002_L031
+- shot_id: SC002_SH12
+  segment: sc002_end
+  emotional_intent: 窗边那张别收，是全场唯一一次明确要求保留某样东西的交代
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: close_up
+  - type: dialogue
+    line_id: SC002_L032
+  - type: dialogue
+    line_id: SC002_L033
+  - type: pause
+    seconds: 0.8
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC002_L034
+  - type: pause
+    seconds: 1.2
+- shot_id: SC002_SH13
+  segment: sc002_end
+  emotional_intent: 收束到空卡与两盏灯，把余地留在原处
+  events:
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: step_back
+  - type: narration
+    line_id: SC002_L035
+  - type: stop_music
+    fadeout: 2.0
+  - type: pause
+    seconds: 2.0

@@ -1,0 +1,166 @@
+{
+  "experiment": "M20",
+  "group": "A",
+  "scene": "SC003",
+  "native_format": "free-form narrative storyboard with explicit event sequences",
+  "model": {
+    "requested": "deepseek-official/deepseek-flash",
+    "reasoning_effort": "high",
+    "actual": "deepseek-official/deepseek-flash (observed in each stage session log)"
+  },
+  "harness": {
+    "name": "DeepSeek Harness",
+    "version": "0.2.2-rc.5"
+  },
+  "inputs": {
+    "source_sha256": "0905bb90edfc918e47c9e100e2f65491e61bb4bdd7718dc2fbf3c8617b3f1188",
+    "input_hashes": {
+      "inputs/SC001.yaml": "01ffedcc91df4002392a599a80f0c389067cb07d28b958a53064025c322fffd0",
+      "inputs/SC002.yaml": "5fcb007918f17d062fd83c61c9297830170a480ffcf17bbba0a95330b201283a",
+      "inputs/SC003.yaml": "0905bb90edfc918e47c9e100e2f65491e61bb4bdd7718dc2fbf3c8617b3f1188",
+      "inputs/assets.md": "1e353280204d4a81818c5eb1262b770960b443c42ee018d08085e5955cd553f4",
+      "inputs/characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+      "inputs/manifest.yaml": "0a31cbd664951803061dda554557dd5f8270ec9b540e432f0500ec6309d29b21",
+      "inputs/previews/A_expressions.png": "6d5f0f729f0657bd0e1fef660aaf7b5551b4d20be2d426f1d9874f6a56d2275e",
+      "inputs/previews/B_expressions.png": "4df8feaeed2bd3245756261023fd26004c10621586784375d63d23f56f73f02e",
+      "inputs/previews/backgrounds.png": "8e56c74dafee3a5b7ec4bde548f14d8c0f3945ae6d387106a85428b0eb48159d",
+      "inputs/previews/bg_test_room_day-8e8ad4cfbaebee99.webp": "8e8ad4cfbaebee99c88798300e11b824be84013aeb319180304d765d0bcf3426",
+      "inputs/previews/bg_test_room_night-53da360312ceb175.webp": "53da360312ceb1752a928672f6ee69e20bf80c17f1000f7f6e45fa493596a0ff",
+      "inputs/previews/spr_test_a_casual_neutral-b7e7fc254c401e32.png": "b7e7fc254c401e32b087d8b7ea151a52243d44b23c0022fc8cb8a52342b6f713",
+      "inputs/previews/spr_test_a_casual_smile-02d18ff70236e74a.png": "02d18ff70236e74a02c91c45cb3238a3a4b32b2fd472f196883673b462e3acc9",
+      "inputs/previews/spr_test_b_casual_neutral-ad6845cdb8a93934.png": "ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331",
+      "inputs/previews/spr_test_b_casual_smile-3fff3f0deaf30b31.png": "3fff3f0deaf30b313172927282f7a828ac78df0baac8c9562f00d568b73b6a3f",
+      "inputs/previews/spr_test_b_casual_uneasy-59fec24150232c5f.png": "59fec24150232c5f17b219eeb1071b63b4e6dd2ef3309e9dd7bf1453db04816d",
+      "inputs/schema-README.md": "4db9d4bd8d6d33a1229c49aa7895fae656b168887eb204223032a336df430e6a",
+      "inputs/schema-capabilities.yaml": "fb11b98cac2d82d254ffb791f799502eba41251f15aead0a5552b35faf267945",
+      "inputs/shared-context.md": "a26dc8bd06c1a76b81382295a5fc0c6f2e0bec28b2bbc08f72688038d3ecb038",
+      "inputs/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9"
+    }
+  },
+  "skills": {
+    "upstream_renpy_storyboard": "9664c1af2d9e2920dcf1d00134e37417770984be",
+    "skill_files": {
+      ".agents/skills/renpy-storyboard/SKILL.md": "6405a6474bdb338a162f7cc5796e0b00d75930a0499a786dbb4ba57354862219",
+      ".agents/skills/renpy-storyboard/assets/storyboard-template.md": "4f84265d0c309ff7b2a4525b28dde1417b2ed177f04a875798f158988c2ecad6",
+      ".agents/skills/renpy-storyboard/references/full-inventory.md": "b51794fb74f9cd05793a48c7f0c429648d0557998594925744a720afb229a7b4",
+      ".agents/skills/renpy-storyboard/references/effects-catalog.md": "fa0badfc11d79d0ad26aa3bab696c59f1a20e1731ecf1746d67504ae16edb165",
+      ".agents/skills/renpy-storyboard/references/renpy-mapping.md": "560ab7218269e27c54f15e3acaddcdc9743795d4bf42b10429bbd18120c56311",
+      ".agents/skills/mygal-storyboard/SKILL.md": "8e8a18dc4f24a427a50160039f339135cb1e37b97c1a46d8e99daaef483661e7"
+    },
+    "loaded_per_stage": {
+      "design": [],
+      "review": [],
+      "revision": []
+    }
+  },
+  "prompts": {
+    "prompt-writer.md": "cb3c29127bbecbed36cb9e5adabb51a29c27881689cf04b1b25a487cf3b772e6",
+    "prompt-review.md": "6081eb8feb0e9430404cef96957e50abc0f9326d89cc4c13a5f4ecc1b2a7ee9d",
+    "prompt-revision.md": "a96df7f7356798a4f7d0f48dea25a0a1a6b6a032831bff8955cc74cad6149eb5"
+  },
+  "process": {
+    "independent_sessions": 3,
+    "review_rounds": 1,
+    "revision_rounds": 1,
+    "subagents_within_stage": 0,
+    "stages": [
+      {
+        "stage": "design",
+        "session_id": "8c84f274-44e3-4edc-9ad7-ca21dfc3da64",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [],
+        "tool_calls": {
+          "read": 10,
+          "bash": 6,
+          "read_image": 3,
+          "write": 1,
+          "load_workspace_dependencies": 1,
+          "edit": 2
+        },
+        "started_at": "2026-12-04T23:46:23+08:00",
+        "finished_at": "2026-12-04T23:49:00+08:00",
+        "duration_seconds": 156.5,
+        "tokens": {
+          "input": 22762,
+          "output": 35376,
+          "cache_read": 839040,
+          "cache_write": 0,
+          "reported_total": 897178
+        }
+      },
+      {
+        "stage": "review",
+        "session_id": "fc145f9c-94ba-45ef-9da0-36a9fc9e35eb",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [],
+        "tool_calls": {
+          "read": 10,
+          "bash": 10,
+          "read_image": 4,
+          "write": 1
+        },
+        "started_at": "2026-12-04T23:50:02+08:00",
+        "finished_at": "2026-12-04T23:55:39+08:00",
+        "duration_seconds": 337.7,
+        "tokens": {
+          "input": 49006,
+          "output": 68686,
+          "cache_read": 1189120,
+          "cache_write": 0,
+          "reported_total": 1306812
+        }
+      },
+      {
+        "stage": "revision",
+        "session_id": "08d9ef47-39e0-4163-b83c-7c5de667283f",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [],
+        "tool_calls": {
+          "read": 6,
+          "bash": 15,
+          "read_image": 2,
+          "write": 1,
+          "edit": 2
+        },
+        "started_at": "2026-12-04T23:55:42+08:00",
+        "finished_at": "2026-12-04T23:57:45+08:00",
+        "duration_seconds": 122.1,
+        "tokens": {
+          "input": 45301,
+          "output": 28254,
+          "cache_read": 1180160,
+          "cache_write": 0,
+          "reported_total": 1253715
+        }
+      }
+    ]
+  },
+  "conversion": {
+    "tool": "tools/convert_native_a.py + tools/render_scene.py",
+    "scene_yaml_sha256": "b7a30f0f9786d63743d959201d05ee523a328c526c1cb1816e397ff702321a47",
+    "structural_validation": "pass (validate_storyboard in frozen temp project)",
+    "losses": [
+      "1 个镜头级 animation（无 character_id）保留在 scene.yaml，共享 renderer 只实现角色级动画/转场，未进入 Ren'Py 实机。"
+    ]
+  },
+  "runtime": {
+    "applicable": false,
+    "note": "SC002/SC003 design and structuring only; no Ren'Py build this round"
+  },
+  "unknown": [
+    "cost/quota (not visible)",
+    "exact human edit minutes"
+  ]
+}

@@ -82,6 +82,11 @@ TESTS = '''testsuite r1:
 
     testcase stay:
         click id "start_game"
+        advance until "嗯。只听这么多。"
+        click id "quick_save"
+        click id "file_save_1"
+        assert eval renpy.can_load("1-1")
+        keysym "K_ESCAPE" until not screen "save"
         advance until screen "choice"
         assert eval _m20_ok()
         click id "route_option_0"
@@ -114,7 +119,7 @@ TESTS = '''testsuite r1:
         keysym "K_ESCAPE" until not screen "save"
         advance until screen "choice"
         click id "route_option_0"
-        advance until "是雨啊。"
+        advance until "好，你来按。"
         click id "quick_rollback"
         pause 0.3
         assert screen "choice"

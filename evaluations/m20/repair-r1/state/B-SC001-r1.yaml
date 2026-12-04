@@ -42,9 +42,6 @@ shots:
   segment: sc001_intro
   emotional_intent: 按 B 组上游模板镜头 03 的机械映射（不新增演出）
   events:
-  - type: position
-    character_id: CHR_TEST_B
-    position: center
   - type: dialogue
     line_id: SC001_L005
   - type: dialogue

@@ -281,9 +281,6 @@ shots:
   segment: sc001_end
   emotional_intent: 把灯关掉之前，先让另一个人通过。
   events:
-  - type: position
-    character_id: CHR_TEST_A
-    position: center
   - type: narration
     line_id: SC001_L045
   - type: dialogue

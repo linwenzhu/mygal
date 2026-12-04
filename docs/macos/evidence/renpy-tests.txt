@@ -1,0 +1,47 @@
+[SDK Launcher · default.new_project]
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Python:        3.12.8
+[rpytest] Ren'Py:        Ren'Py 8.6.2.26112614
+[rpytest] Test cases :    33 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |    32 skipped |     0 not run
+[rpytest] Test hooks :     4 |     4 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Time: 4.516 s
+[rpytest] Status: PASSED
+
+[Source project · lint and three native test processes]
+Ren’Py 8.6.2.26112614 lint report, generated at: Fri Dec  4 21:25:51 2026
+The game contains 48 dialogue blocks, containing 48 words and 828 characters,
+The game contains 1 menus, 7 images, and 11 screens.
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Test cases :     5 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     4 skipped |     0 not run
+[rpytest] Assertions :    11 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |
+[rpytest] Time: 2.727 s
+[rpytest] Status: PASSED
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Test cases :     5 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     4 skipped |     0 not run
+[rpytest] Assertions :     8 |     8 passed |     0 xfailed |     0 failed |     0 xpassed |
+[rpytest] Time: 1.959 s
+[rpytest] Status: PASSED
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Test cases :     5 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     2 skipped |     0 not run
+[rpytest] Assertions :    13 |    13 passed |     0 xfailed |     0 failed |     0 xpassed |
+[rpytest] Time: 1.167 s
+[rpytest] Status: PASSED
+
+[Extracted macOS app · save and quit, then relaunch and load]
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Test cases :     5 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     4 skipped |     0 not run
+[rpytest] Assertions :     8 |     8 passed |     0 xfailed |     0 failed |     0 xpassed |
+[rpytest] Time: 1.750 s
+[rpytest] Status: PASSED
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Test cases :     5 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     4 skipped |     0 not run
+[rpytest] Assertions :    11 |    11 passed |     0 xfailed |     0 failed |     0 xpassed |
+[rpytest] Time: 2.545 s
+[rpytest] Status: PASSED
+
+[Normal native launch · physical window checks]
+WINDOW QA: expected=(1280, 720) actual=(1280, 720)
+WINDOW QA: expected=(960, 540) actual=(960, 540)
+
+[Normal native launch · ten ATL transforms]
+ATL NATIVE: all ten transforms played with regular-time pauses; final state lin neutral / zhou hidden

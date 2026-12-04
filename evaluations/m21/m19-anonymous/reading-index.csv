@@ -1,0 +1,13 @@
+candidate_id,scene_id,han_total,han_prose,has_choice,format_tags
+M19-01,SC003,783,681,False,no
+M19-02,SC001,809,727,True,yes
+M19-03,SC002,770,698,False,no
+M19-04,SC003,781,701,False,no
+M19-05,SC001,817,741,True,yes
+M19-06,SC001,852,766,True,yes
+M19-07,SC002,781,693,False,no
+M19-08,SC003,800,722,False,no
+M19-09,SC002,716,632,False,no
+M19-10,SC001,810,728,True,yes
+M19-11,SC002,817,735,False,no
+M19-12,SC003,748,664,False,no

@@ -24,3 +24,7 @@ ID：SPR_TEST_A_CASUAL_NEUTRAL/SMILE/ANGRY、SPR_TEST_B_CASUAL_NEUTRAL、BG_TEST
 
 ## 验收
 docs/windows/W01_environment.md、docs/windows/S0_windows_acceptance.md（真实命令/版本、输出路径、日志、失败、资源用量、许可和人工待审）。提交独立分支并报告 commit。DeepSeek 不能解决的 CUDA/自定义节点问题整理最小复现、错误栈和尝试记录，由 ChatGPT 决定是否升级 Codex。不要等待其他端即可开展独立任务。
+
+## 最新追加指令（优先于前文不一致项）
+核心分支已提交 0feddb90eda3cd149d86b33578d531a56c8ce9f2，无需等 Codex。先读取该固定提交的 handoff/README.md、story/fixtures/characters.md、storyboard/asset_requests/SC001.yaml、assets/manifest.yaml、docs/macos/S0_macos_acceptance.md。可用 git fetch origin feature/s0-macos-core 并 git show 指定提交:路径，不覆盖本分支。
+第一优先完整替换《闭馆前》：A neutral/smile；B neutral/uneasy/smile；日夜同构图背景；BGM_TEST_DAILY 30–60秒（20–30秒仅初测）；SFX_TEST_TAPE 和 SFX_TEST_RAIN（具体时长、内容见需求）。立绘导出500×760、固定锚点、character_id 必填，日夜1920×1080。A angry、额外背景、双人CG为扩展实验，不阻塞。清单根键 assets/licenses，许可字段 status/terms/evidence；所有测试资产 test_only:true，先 generated/pending，作者审美与许可审核后再批准。生成后不能由 Agent 自行把质量标为 approved。Windows ZIP 不在远端 Git，联系作者传输报告所列内部包或用固定核心提交重建。实际运行并记录两条路径及读档。未完成任务如实报告。

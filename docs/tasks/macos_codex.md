@@ -15,3 +15,6 @@
 ## MC04 验证及交接
 执行真实 pytest、Ren'Py Lint/自动测试，记录命令及退出码。验证两条路径，选项前保存、退出重启、读档走另一支；检查中文、动画、音频、快进、回滚。尝试生成 macOS/Windows 包；Mac 真机结果与 Windows 待实机严格分开。批量重复测试/文档可交 DeepSeek。Windows 真实素材到位后按契约导入，未到不阻塞。
 交付 docs/macos/S0_core_acceptance.md，记录 commit、schema、代码、测试证据、阻塞、交接路径。代码与协议按模块提交独立分支；不要合并 main。遇到复杂 Bug 集中解决；普通执行交 DeepSeek，节省额度。不得伪造 Skill 调用/测试或作者批准。
+
+## 最新状态
+核心提交 0feddb90eda3cd149d86b33578d531a56c8ce9f2 已审阅，内部工程基本通过；暂时停止新增 Codex 任务。保留现有分支，不重做 Skill、模板、工程或测试。后续仅在 ChatGPT 明确升级复杂问题时介入。参见 ../reviews/2026-12-04-s0-macos-core.md。

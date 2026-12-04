@@ -1,0 +1,18 @@
+{
+  "fixed_content_commit": "1dfc5c4bd911ad814044c368b32173d004a36212",
+  "task_commit": "f7230947c2d5a2bd90ad3cc101231ed312aafb06",
+  "upstream_oh_story_pin": "545d022adfe00484d98d415747db7210c8a787aa",
+  "common_hashes_match_dsh_record": true,
+  "sha256": {
+    "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d",
+    "SC001.md": "2eb7aa3c6affc8afdd9dbf2ba743fbc0309ee071bc7fe7369f64d365b9c0ba1b",
+    "writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+    "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+    "SC002.md": "9f244ff9bd4c06ce2529855c8fd73fac3cda282512b963f9dfa104fc67361039",
+    "SC003.md": "b9cbe75da3598c776c82524cbac5d5ace2ad51dcae19399289d12c7ec5f72f99",
+    "mygal-avg/SKILL.md": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+    "story-short-write/SKILL.md": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34",
+    "story-review/SKILL.md": "b3fda6632dc399cf594442b667c3d2c92267d9c1fea521d591909de38426733d",
+    "story-deslop/SKILL.md": "fc65fb433538649de43c1299c717608850132e2337f2747eb0f87398ead76726"
+  }
+}

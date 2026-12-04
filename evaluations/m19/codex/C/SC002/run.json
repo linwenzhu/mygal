@@ -1,0 +1,180 @@
+{
+  "group": "C",
+  "scene_id": "SC002",
+  "source_commit": "1dfc5c4bd911ad814044c368b32173d004a36212",
+  "harness": "codex-cli 0.153.4",
+  "backend": "existing ChatGPT sign-in; default CLI model selection",
+  "cost": "unknown",
+  "fixed_skill_pin": "545d022adfe00484d98d415747db7210c8a787aa",
+  "chars": {
+    "draft": 627,
+    "final": 735,
+    "definition": "Han characters in body, excluding speaker labels, headings and route tags"
+  },
+  "deviations": [],
+  "stages": [
+    {
+      "stage": "writer",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 56.098,
+      "prompt_sha256": "cb43a24aa4d014a91ba6deaa2971e060d4405416356f6b31a96444d099ae483c",
+      "session_id": "01a241cb-124e-7d63-b85e-7dfef9612a30",
+      "model_id": "unknown",
+      "reasoning_effort": "CLI default; not exposed in event log",
+      "usage": {
+        "input_tokens": 81322,
+        "cached_input_tokens": 60416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1014,
+        "reasoning_output_tokens": 43
+      },
+      "tool_commands": [
+        {
+          "command": "/bin/zsh -lc 'cat characters.md SC002.md story/writing_style.md shared-context.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/mygal-avg/SKILL.md .agents/skills/story-short-write/SKILL.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'rg --files .agents/skills/story-short-write/references .agents/skills/mygal-avg'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/story-short-write/references/genre-styles/通用短篇.md'",
+          "exit": 0
+        }
+      ],
+      "allowed_skills": [
+        "mygal-avg",
+        "story-short-write"
+      ],
+      "input_sha256": {
+        "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+        "SC002.md": "9f244ff9bd4c06ce2529855c8fd73fac3cda282512b963f9dfa104fc67361039",
+        "story/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+        "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d"
+      },
+      "technical_notes": [],
+      "output_sha256": "7ba4e30969399710dae8a4152ae532e74047ee75b9001b260c34796be7fde0b9",
+      "body_han": 627
+    },
+    {
+      "stage": "review",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 57.18,
+      "prompt_sha256": "961edf9a6bea0ce99ac3f1e61418218965cb7fa401650cb3a52c024e7157b99f",
+      "session_id": "01a241cb-e2c5-7231-8314-88c17f223a1a",
+      "model_id": "unknown",
+      "reasoning_effort": "CLI default; not exposed in event log",
+      "usage": {
+        "input_tokens": 214132,
+        "cached_input_tokens": 176000,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1272,
+        "reasoning_output_tokens": 50
+      },
+      "tool_commands": [
+        {
+          "command": "/bin/zsh -lc 'cat characters.md SC002.md story/writing_style.md shared-context.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/story-review/SKILL.md .agents/skills/story-review/references/solo.md .agents/skills/story-deslop/SKILL.md .agents/skills/story-deslop/references/style-resolution.md .agents/skills/story-review/references/style-resolution.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'nl -ba draft.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/story-deslop/references/deslop-guide.md .agents/skills/story-deslop/references/short-deslop.md .agents/skills/story-review/references/quality-rubric.md .agents/skills/story-review/references/short-deslop.md .agents/skills/story-review/references/deslop-guide.md .agents/skills/story-review/references/banned-words.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'node .agents/skills/story-deslop/scripts/check-ai-patterns.js --mode=short draft.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"node -e 'const s=require(\\\"fs\\\").readFileSync(\\\"draft.md\\\",\\\"utf8\\\");const a=s.split(/\\\\n/).filter(x=>/\"'^(林遥|周宁|旁白|选项)：/.test(x)).map(x=>x.replace(/''^(林遥|周宁|旁白|选项)：/,\"\")); console.log(a.length, (a.join(\"\").match(/'\"\\\\p{Script=Han}/gu)||[]).length)'\"",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'cat .agents/skills/story-deslop/scripts/check-ai-patterns.js'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'node .agents/skills/story-review/scripts/normalize-punctuation.js --check --mode=short draft.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'node .agents/skills/story-review/scripts/check-ai-patterns.js --check --fail-on=review_required --mode=short draft.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'node .agents/skills/story-review/scripts/check-degeneration.js --check --fail-on=review_required draft.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc 'node .agents/skills/story-deslop/scripts/check-ai-patterns.js --mode=short --json draft.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"rg -n 'main\\\\(|require.main|process.exit|console.log|findings.length' .agents/skills/story-deslop/scripts/check-ai-patterns.js\"",
+          "exit": 0
+        }
+      ],
+      "allowed_skills": [
+        "story-review",
+        "story-deslop"
+      ],
+      "input_sha256": {
+        "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+        "SC002.md": "9f244ff9bd4c06ce2529855c8fd73fac3cda282512b963f9dfa104fc67361039",
+        "story/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+        "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d",
+        "draft.md": "7ba4e30969399710dae8a4152ae532e74047ee75b9001b260c34796be7fde0b9"
+      },
+      "technical_notes": [],
+      "output_sha256": "d666ee4bd8e94f584c9d4819c83c392a1bd25f2b556290395c69c32612590bec"
+    },
+    {
+      "stage": "revision",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 32.522,
+      "prompt_sha256": "eef2877541d80d55def84e1de958f380a87e3f47bce09b4a7d2107579f04a727",
+      "session_id": "01a241cc-c681-7841-9648-c19a5bff194f",
+      "model_id": "unknown",
+      "reasoning_effort": "CLI default; not exposed in event log",
+      "usage": {
+        "input_tokens": 29817,
+        "cached_input_tokens": 24960,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 991,
+        "reasoning_output_tokens": 43
+      },
+      "tool_commands": [
+        {
+          "command": "/bin/zsh -lc 'cat characters.md SC002.md story/writing_style.md shared-context.md draft.md review.md'",
+          "exit": 0
+        }
+      ],
+      "allowed_skills": [],
+      "input_sha256": {
+        "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+        "SC002.md": "9f244ff9bd4c06ce2529855c8fd73fac3cda282512b963f9dfa104fc67361039",
+        "story/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+        "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d",
+        "draft.md": "7ba4e30969399710dae8a4152ae532e74047ee75b9001b260c34796be7fde0b9",
+        "review.md": "d666ee4bd8e94f584c9d4819c83c392a1bd25f2b556290395c69c32612590bec"
+      },
+      "technical_notes": [],
+      "output_sha256": "245242567e1e8f79301dcfe8175cb65c00727590d263d32fc0bd64684d9deff2",
+      "body_han": 735
+    }
+  ]
+}

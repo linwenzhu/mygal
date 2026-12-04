@@ -44,3 +44,6 @@ M19十二篇完成，Mac DSH匿名整理；M20九份及SC001三组实机完成�
 
 ## 最新 Windows 调度（覆盖历史等待条款）
 W11 原生已技术完成 0319eb744c9f410ee5962738f8e735eef9fb4f13，不重复；W12完成。Windows 按 [自主执行规则](windows_autonomous_execution.md) 继续 [Windows任务](windows_deepseek.md) W13 最小服装/姿态验证，M20 Windows试玩在脚本可获取时自动构建，缺输入时不等待；作者审美与许可单独排队。Mac M19匿名汇总/M20补交、Codex暂停不变。
+
+## 最新调度：M20-R1
+作者实玩三个版本均严重演出异常，暂停M20盲评；Mac DSH执行 [M20-R1](m20_visual_repair.md) 共同演出层修复、素材隔离、逐句与实机视觉验收，保留原稿。M19匿名阅读独立继续，Codex暂停，Windows W13原任务继续。禁止将技术可运行视为演出通过。

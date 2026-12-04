@@ -118,13 +118,18 @@ SC002 候选在临时工程副本中：`Story scenes: 2 verified`、`Storyboard 
 
 ### 内部包构建与 Mac 实机（解压包）
 
-- 用 `build_entry --channel internal --out .local/build/internal-wins0 --sdk ... --packages mac,win`：门禁通过，staged 10 个索引媒体，排除 10 个旧占位/未索引媒体；实际 SDK distribute 输出 `All packages have been built`。构建证据见 [build-packages.txt](evidence/build-packages.txt)（含 ZIP SHA256、源码提交、素材清单、包内容核对）。
-- 解压 Mac 包后，用 `MyGal.app/Contents/MacOS/MyGal <autorun> test ...` 在独立存档目录跑 3 个进程：`s0.save_and_stay` 11 断言、重启进程 `s0.reload_and_return` 8 断言（跨进程读档走另一条路线）、`rollback/preferences/ATL` 13 断言，共 32 断言全部 PASSED。证据：[mac-package-tests.txt](evidence/mac-package-tests.txt)，截图：[mac-package/](evidence/mac-package/)。
-- Windows ZIP 已构建（见构建证据），待转交 Windows 端用同一版本实机验收；不在 Git 中保存二进制包。
+- 在固定提交 **`8abf492`** 的独立干净 worktree（`/tmp/mygal-clean-build`）用 `build_entry --channel internal --out .local/build/h5 --sdk ... --packages mac,win` 构建：门禁通过，staged 10 个索引媒体，排除 10 个旧占位/未索引媒体；实际 SDK distribute 输出 `All packages have been built`。源码提交、素材清单、包内容核对见 [build-packages.txt](evidence/build-packages.txt)。
+- 产物（不提交二进制，交付区 `.local/build/final/`）：
+  - `MyGal-S0-mac.zip` 48,457,681 bytes · SHA256 `56680c69157fd3343d66b9b791ff6d80c4d3f1512c5f15e2cf3bb5decd1185c7`
+  - `MyGal-S0-win.zip` 37,980,231 bytes · SHA256 `ac7868ce657600feea4745532a34ba100aa1249cf12bdd4e18b561e4d0c7f472`
+  - 两个包都只含 10 个导入素材、0 个旧占位，Windows 包含 `MyGal.exe`。
+- 解压 Mac 包后，用 `MyGal.app/Contents/MacOS/MyGal <autorun> test ...` 在全新独立存档目录跑 3 个进程：`s0.save_and_stay` 11 断言、重启进程 `s0.reload_and_return` 8 断言（跨进程读档走另一条路线）、`rollback/preferences/ATL` 13 断言，共 32 断言全部 PASSED。证据：[mac-package-tests.txt](evidence/mac-package-tests.txt)，截图：[mac-package/](evidence/mac-package/)。
+- Windows ZIP 已就绪，待转交 Windows 端用同一 Ren'Py 版本实机验收；不在 Git 中保存二进制包。
 
 ### 尚未闭环
 
-- Windows 真机对内部 ZIP 的两路线/读档/中文/音画/快进/回滚验证；公开发行许可仍 pending；夜景同机位与立绘局部一致性是否需重做由作者/后续决定；S0 整体不合并 main。
+- Windows 真机对内部 ZIP 的两路线/读档/中文/音画/快进/回滚验证：待把 `.local/build/final/MyGal-S0-win.zip`（SHA256 `ac7868ce657600feea4745532a34ba100aa1249cf12bdd4e18b561e4d0c7f472`）转交 Windows 端。
+- 公开发行许可仍 pending；夜景同机位与立绘局部一致性是否需重做由作者/后续决定；S0 整体不合并 main、不启动 S1。
 
 ## 权限与许可
 
@@ -160,6 +165,7 @@ SC002 候选在临时工程副本中：`Story scenes: 2 verified`、`Storyboard 
   - `bc003f3` fix: make build output safe and keep S0 imports isolated（22:33 残余修复：`--out` 安全、新 ID `test_only`、内部严格检查）
   - `9b2b68e` docs: refresh clean-regression evidence for build-output safety
   - `371df0e` content: bring Windows S0 handoff for pending review（只取 handoff/windows-s0 + docs/windows，原始 pending 快照保留）
-  - 随后：作者批准记录 + 导入 10 项真实素材 + 适配测试 + 内部包构建的证据提交（见下节与 [批准记录](S0_windows_handoff_approval.md)）。
+  - `8abf492` content: import approved Windows S0 assets and build internal packages（作者批准记录、10 项导入、测试适配、Mac/Windows 内部包）
+  - 随后一个证据提交：`8abf492` 干净 worktree 的最终构建与 Mac 解压包复测日志、包 SHA256 与本报告更新。
 - 复现：`uv sync --locked`（需 `UV_CACHE_DIR` 指向可写目录）、`bash tools/install_skills.sh`、`uv run --locked python -m pytest -q`，再按本报告“实际测试结果”逐条运行；Ren'Py 需把 `RENPY_SDK` 指到 8.6.2 SDK 后 `bash tools/test_renpy.sh`。
 - 证据目录：[evidence/](evidence/)（[干净复跑说明](evidence/clean-regression.txt)、[测试结果](evidence/test-results.txt)、[Ren'Py 日志](evidence/renpy-tests-dsh.txt)、[构建入口](evidence/build-entry.txt)、插件安装、headless、去味诊断、会话工具遥测、[素材预检/导入/暂存演练](evidence/handoff-dry-run.txt)）。

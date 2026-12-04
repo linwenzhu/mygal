@@ -1,11 +1,11 @@
-# Packaged macOS app · native test processes (extracted MyGal.app)
-# date: 2026-12-04T22:51:59+08:00
-# binary: /Users/Admin1/Projects/mygal/.local/pkgtest/mac/MyGal.app/Contents/MacOS/MyGal
-# base dir: /Users/Admin1/Projects/mygal/.local/pkgtest/mac/MyGal.app/Contents/Resources/autorun
-# RENPY_PATH_TO_SAVES: /Users/Admin1/Projects/mygal/.local/pkgtest/saves2
+# Packaged macOS app from clean build at commit 8abf492
+# zip: .local/build/h5/dist/MyGal-S0-mac.zip
+# date: 2026-12-04T22:53:19+08:00
+# binary: /private/tmp/mygal-clean-build/.local/pkgtest/mac/MyGal.app/Contents/MacOS/MyGal
+# base dir: /private/tmp/mygal-clean-build/.local/pkgtest/mac/MyGal.app/Contents/Resources/autorun
+# RENPY_PATH_TO_SAVES: /private/tmp/mygal-clean-build/.local/pkgtest/saves (fresh, cross-process)
 
 === process 1 · save and stay ===
-$ MyGal autorun test s0.save_and_stay
 
 [rpytest] Starting test run
 [rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
@@ -16,7 +16,7 @@ $ MyGal autorun test s0.save_and_stay
 [rpytest] [exc] + global
 [rpytest] [exc]   + s0
 [rpytest] [exc]     - save_and_stay
-[rpytest] [exc]     - save_and_stay (1.937 s)
+[rpytest] [exc]     - save_and_stay (1.944 s)
 
 [rpytest] Test outcomes (Summary)
 [rpytest] Test suites:     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
@@ -24,14 +24,13 @@ $ MyGal autorun test s0.save_and_stay
 [rpytest] Test hooks :     1 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
 [rpytest] Assertions :    11 |    11 passed |     0 xfailed |     0 failed |     0 xpassed | 
 
-[rpytest] Time: 2.484 s
+[rpytest] Time: 2.509 s
 [rpytest] Status: PASSED 
 
 
 exit=0
 
 === process 2 · relaunch, load save, choose return route ===
-$ MyGal autorun test s0.reload_and_return
 
 [rpytest] Starting test run
 [rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
@@ -42,7 +41,7 @@ $ MyGal autorun test s0.reload_and_return
 [rpytest] [exc] + global
 [rpytest] [exc]   + s0
 [rpytest] [exc]     - reload_and_return
-[rpytest] [exc]     - reload_and_return (1.434 s)
+[rpytest] [exc]     - reload_and_return (1.439 s)
 
 [rpytest] Test outcomes (Summary)
 [rpytest] Test suites:     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
@@ -50,14 +49,13 @@ $ MyGal autorun test s0.reload_and_return
 [rpytest] Test hooks :     1 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
 [rpytest] Assertions :     8 |     8 passed |     0 xfailed |     0 failed |     0 xpassed | 
 
-[rpytest] Time: 2.057 s
+[rpytest] Time: 2.035 s
 [rpytest] Status: PASSED 
 
 
 exit=0
 
 === process 3 · rollback / preferences / ATL ===
-$ MyGal autorun test s0.rollback_reselect s0.preferences_and_skip s0.atl_registry
 
 [rpytest] Starting test run
 [rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
@@ -68,11 +66,11 @@ $ MyGal autorun test s0.rollback_reselect s0.preferences_and_skip s0.atl_registr
 [rpytest] [exc] + global
 [rpytest] [exc]   + s0
 [rpytest] [exc]     - rollback_reselect
-[rpytest] [exc]     - rollback_reselect (0.255 s)
+[rpytest] [exc]     - rollback_reselect (0.256 s)
 [rpytest] [exc]     - preferences_and_skip
-[rpytest] [exc]     - preferences_and_skip (0.287 s)
+[rpytest] [exc]     - preferences_and_skip (0.302 s)
 [rpytest] [exc]     - atl_registry
-[rpytest] [exc]     - atl_registry (0.029 s)
+[rpytest] [exc]     - atl_registry (0.026 s)
 
 [rpytest] Test outcomes (Summary)
 [rpytest] Test suites:     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
@@ -80,7 +78,7 @@ $ MyGal autorun test s0.rollback_reselect s0.preferences_and_skip s0.atl_registr
 [rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
 [rpytest] Assertions :    13 |    13 passed |     0 xfailed |     0 failed |     0 xpassed | 
 
-[rpytest] Time: 1.137 s
+[rpytest] Time: 1.158 s
 [rpytest] Status: PASSED 
 
 

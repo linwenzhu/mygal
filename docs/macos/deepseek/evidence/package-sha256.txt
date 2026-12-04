@@ -1,0 +1,2 @@
+56680c69157fd3343d66b9b791ff6d80c4d3f1512c5f15e2cf3bb5decd1185c7  .local/build/final/MyGal-S0-mac.zip
+ac7868ce657600feea4745532a34ba100aa1249cf12bdd4e18b561e4d0c7f472  .local/build/final/MyGal-S0-win.zip

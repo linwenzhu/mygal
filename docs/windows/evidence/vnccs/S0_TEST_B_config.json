@@ -1,0 +1,46 @@
+{
+    "character_info": {
+        "name": "S0_TEST_B",
+        "background_color": "green",
+        "aesthetics": "masterpiece",
+        "nsfw": false,
+        "sex": "female",
+        "age": 18,
+        "race": "human",
+        "eyes": "blue eyes",
+        "hair": "black hair, waist-length hair",
+        "face": "freckles",
+        "body": "",
+        "skin_color": "",
+        "additional_details": "",
+        "seed": 0,
+        "lora_prompt": "",
+        "negative_prompt": "bad quality,worst quality,worst detail,sketch,censor, missing arm, missing leg, distorted body",
+        "breast_size": "medium breasts"
+    },
+    "costumes": {
+        "Casual": {
+            "face": "",
+            "head": "",
+            "top": "",
+            "bottom": "",
+            "shoes": "",
+            "negative_prompt": ""
+        }
+    },
+    "character_path": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B",
+    "folder_structure": {
+        "main_directories": [
+            "Sprites",
+            "Faces",
+            "Sheets"
+        ],
+        "emotions": [
+            "neutral"
+        ]
+    },
+    "config_version": "2.0",
+    "costume_ids": {
+        "Casual": "4bb1bcc6dcdd4df19057bb9edc9d80ea"
+    }
+}

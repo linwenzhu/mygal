@@ -1,0 +1,44 @@
+Fri Dec  4 21:00:57 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 561.09                 Driver Version: 561.09         CUDA Version: 12.6     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3060 ...  WDDM  |   00000000:01:00.0  On |                  N/A |
+| N/A   51C    P8             13W /   95W |    2053MiB /   6144MiB |     19%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A      3904    C+G   ..._x64__2p2nqsd0c76g0\app\ChatGPT.exe      N/A      |
+|    0   N/A  N/A      4500    C+G   ...5n1h2txyewy\ShellExperienceHost.exe      N/A      |
+|    0   N/A  N/A      4544    C+G   F:\steam\steam.exe                          N/A      |
+|    0   N/A  N/A      6472    C+G   ...ft\x64\codex-computer-use-swift.exe      N/A      |
+|    0   N/A  N/A      6676    C+G   ...siveControlPanel\SystemSettings.exe      N/A      |
+|    0   N/A  N/A      8380    C+G   C:\Windows\explorer.exe                     N/A      |
+|    0   N/A  N/A      8884    C+G   ...s\System32\ApplicationFrameHost.exe      N/A      |
+|    0   N/A  N/A     11436    C+G   ...crosoft\Edge\Application\msedge.exe      N/A      |
+|    0   N/A  N/A     11796    C+G   ...crosoft\Edge\Application\msedge.exe      N/A      |
+|    0   N/A  N/A     13384    C+G   ...on\wallpaper_engine\wallpaper64.exe      N/A      |
+|    0   N/A  N/A     14872    C+G   E:\ikuuu_vpn\app\iKuuuVPN.exe               N/A      |
+|    0   N/A  N/A     15280    C+G   ...cw5n1h2txyewy\CrossDeviceResume.exe      N/A      |
+|    0   N/A  N/A     17768    C+G   ..._x64__cw5n1h2txyewy\WidgetBoard.exe      N/A      |
+|    0   N/A  N/A     18244    C+G   ...nt.CBS_cw5n1h2txyewy\SearchHost.exe      N/A      |
+|    0   N/A  N/A     18252    C+G   ...2txyewy\StartMenuExperienceHost.exe      N/A      |
+|    0   N/A  N/A     20220    C+G   ...t.LockApp_cw5n1h2txyewy\LockApp.exe      N/A      |
+|    0   N/A  N/A     21696    C+G   ...on\158.0.4370.45\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A     22988    C+G   ...CBS_cw5n1h2txyewy\TextInputHost.exe      N/A      |
+|    0   N/A  N/A     24208    C+G   ....5688.0_x64__8j3eq9eme6ctt\IGCC.exe      N/A      |
+|    0   N/A  N/A     24472    C+G   ...64__cv1g1gvanyjgm\WhatsApp.Root.exe      N/A      |
+|    0   N/A  N/A     25944    C+G   ...in\cef\cef.win64\steamwebhelper.exe      N/A      |
+|    0   N/A  N/A     26692    C+G   ...on\158.0.4370.45\msedgewebview2.exe      N/A      |
+|    0   N/A  N/A     26888    C+G   C:\Windows\System32\ShellHost.exe           N/A      |
+|    0   N/A  N/A     27480    C+G   ...oogle\Chrome\Application\chrome.exe      N/A      |
+|    0   N/A  N/A     31488    C+G   ...on\158.0.4370.45\msedgewebview2.exe      N/A      |
++-----------------------------------------------------------------------------------------+

@@ -1,0 +1,27 @@
+{
+  "illustrious_xl_v0_1": {
+    "path": "F:\\MyGal-AI\\models\\Illustrious-XL-v0.1.safetensors",
+    "size": 6938040760,
+    "sha256": "3e15ba00387db678ab4a099f75771c4f5ac67fda9e7100a01d263eaf30145aa9"
+  },
+  "u2net_onnx": {
+    "path": "F:\\MyGal-AI\\models\\u2net.onnx",
+    "size": 175997641,
+    "sha256": "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491"
+  },
+  "acestep_v15_turbo": {
+    "path": "F:\\MyGal-AI\\ace-checkpoints\\acestep-v15-turbo\\model.safetensors",
+    "size": 4787825604,
+    "sha256": "3f6e0797fad420a39bd33979eb6e840e30989e34a3794e843d23b60ec6e422d7"
+  },
+  "acestep_vae": {
+    "path": "F:\\MyGal-AI\\ace-checkpoints\\vae\\diffusion_pytorch_model.safetensors",
+    "size": 337431388,
+    "sha256": "da17edb604c40deaf09e9b24974e590d1ca83a374070e5d0884cfa4bed9a99b0"
+  },
+  "qwen3_embedding_0_6b": {
+    "path": "F:\\MyGal-AI\\ace-checkpoints\\Qwen3-Embedding-0.6B\\model.safetensors",
+    "size": 1191586416,
+    "sha256": "0437e45c94563b09e13cb7a64478fc406947a93cb34a7e05870fc8dcd48e23fd"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "ui_status": 200,
+  "content_type": "text/html",
+  "vnccs_nodes": [
+    "VNCCS_PoseManager",
+    "VNCCS_CGCreator",
+    "EmotionGeneratorV2",
+    "VNCCS_ControlCenter",
+    "VNCCS_BackgroundGenerator",
+    "VNCCS_CharacterGenerator",
+    "VNCCS_AdditionalPosesGenerator",
+    "VNCCS_CharacterCloneGenerator",
+    "VNCCS_ClothesGenerator",
+    "VNCCS_EmotionsGenerator",
+    "CharacterCreatorV2",
+    "VNCCS_BackgroundCreator",
+    "VNCCSStylePreviewTest",
+    "VNCCS_AdditionalPoses",
+    "VNCCS_QWEN_Encoder",
+    "VNCCSChromaKey",
+    "VNCCS_MaskExtractor",
+    "VNCCSSamplerSchedulerPicker",
+    "VNCCS_Pipe",
+    "VNCCS_Flux_Klein_Encoder",
+    "VNCCS_WorldMirrorV2Loader",
+    "VNCCS_WorldMirrorV2Reconstruction"
+  ]
+}

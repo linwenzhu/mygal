@@ -47,3 +47,10 @@
 - 立绘为技术夹具，不确立正式人物设计；A angry、额外表情、双人 CG 属扩展，未做。
 - 夜景为日景配准的 img2img 派生，窗外已暗、室内灯暖；是否作为正式夜景待作者审美复核。
 - 全部素材 `test_only: true`、`quality_status: generated`、`license_status: pending`；未自行标记 approved。
+
+## 关联
+
+- 权重哈希与工具版本：`docs/windows/W06_weights_versions.md`、`logs/weights_sha256.json`。
+- 许可来源与内部/公开发行分级：`docs/windows/W07_rights_licenses.md`。
+- VNCCS 安装/调用证据与未完成说明：`docs/windows/VNCCS_verification.md`。
+- 复现脚本：`handoff/windows-s0/scripts/`。

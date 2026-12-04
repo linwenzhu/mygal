@@ -1,0 +1,58 @@
+Using CPython 3.12.13 interpreter at: C:\Users\86155\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\python.exe
+Creating virtual environment at: F:\MyGal-AI\ace-env
+Resolved 176 packages in 2m 28s
+   Building ace-step @ file:///C:/Users/86155/Documents/Codex/2026-12-04/files-pasted-by-the-user-mygal/work/ace-source
+   Building nano-vllm @ file:///C:/Users/86155/Documents/Codex/2026-12-04/files-pasted-by-the-user-mygal/work/ace-source/acestep/third_parts/nano-vllm
+Downloading pygments (1.2MiB)
+Downloading torchaudio (4.4MiB)
+Downloading networkx (2.0MiB)
+Downloading sympy (6.0MiB)
+Downloading torch (3.0GiB)
+Downloading transformers (11.4MiB)
+Downloading matplotlib (7.8MiB)
+Downloading numpy (12.2MiB)
+Downloading modelscope (5.8MiB)
+Downloading torchao (1.1MiB)
+Downloading fonttools (2.2MiB)
+Downloading scipy (34.6MiB)
+Downloading llvmlite (36.4MiB)
+Downloading gradio (21.9MiB)
+Downloading tensorboard (5.3MiB)
+Downloading torchcodec (2.1MiB)
+Downloading numba (2.6MiB)
+Downloading pydantic-core (1.9MiB)
+Downloading diffusers (4.8MiB)
+Downloading pywavelets (4.0MiB)
+Downloading tokenizers (2.6MiB)
+Downloading pandas (10.5MiB)
+Downloading grpcio (4.6MiB)
+Downloading setuptools (2.2MiB)
+Downloading pillow (6.7MiB)
+Downloading torchvision (7.3MiB)
+ Downloaded torchaudio
+ Downloaded torchvision
+ Downloaded torchao
+ Downloaded pygments
+ Downloaded pydantic-core
+ Downloaded networkx
+ Downloaded torchcodec
+ Downloaded fonttools
+ Downloaded setuptools
+      Built ace-step @ file:///C:/Users/86155/Documents/Codex/2026-12-04/files-pasted-by-the-user-mygal/work/ace-source
+ Downloaded numba
+ Downloaded tokenizers
+      Built nano-vllm @ file:///C:/Users/86155/Documents/Codex/2026-12-04/files-pasted-by-the-user-mygal/work/ace-source/acestep/third_parts/nano-vllm
+ Downloaded pywavelets
+ Downloaded grpcio
+ Downloaded diffusers
+ Downloaded tensorboard
+ Downloaded modelscope
+ Downloaded sympy
+ Downloaded pillow
+ Downloaded matplotlib
+ Downloaded pandas
+ Downloaded transformers
+ Downloaded numpy
+ Downloaded gradio
+ Downloaded scipy
+ Downloaded llvmlite

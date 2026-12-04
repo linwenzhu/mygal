@@ -156,6 +156,8 @@ MyGal.exe <pkg> test s0.rollback_reselect ...            exit 0
 | `MyGal-S0-win.zip`（Mac 端交叉构建，37,980,352 字节） | 同上 | `de4a8d2790316d2e6cc1c3e5d6b9d797aebbb4a77d88dc60baebca3d096dd112` |
 | `MyGal-S0-win.zip`（更早一轮验收文档） | `docs/macos/S0_macos_acceptance.md` | `5d5fd9d09fadd5b48cf31333b912d8bb9a664ec8e3ebf969f4764665c69911e9` |
 
+> 按最新审阅（2026-12-04-s0-w11-w12-m19）：正式 Mac 包证据以 `1dfc5c4` / `8abf492` 的记录为准 —— Mac 本机构建 `MyGal-S0-mac.zip` = `56680c69…`，Mac 端构建的 `MyGal-S0-win.zip` = `ac7868ce…`。上表列出的其它 Mac 侧哈希来自不同阶段或更早文档，仅作对照；本报告重建的 Windows 包与它们均不宣称字节同一，同源对照应比较包内 `game/` 素材哈希而非 ZIP 哈希。
+
 本机重建的 `MyGal-S0-win.zip` 为 **37,980,492 字节 / `9bf9027d…`**，与上述任何哈希都不同，与 Mac 端交叉构建的 Windows 包体积只差 140 字节：
 
 - **不宣称字节同一**。ZIP 的构建时间、条目顺序、压缩结果以及 `game/cache/` 内编译产物会随构建机与构建时刻变化；即使同一提交，两台机器独立重建也不会得到相同哈希。

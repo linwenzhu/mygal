@@ -24,13 +24,10 @@ uv run --locked python -m tools.validate_assets --probe-audio
 uv run --locked python -m tools.validate_story
 uv run --locked python -m tools.validate_storyboard
 uv run --locked python -m tools.check_dialogue
-"$RENPY_SDK/renpy.sh" "$PWD" lint --error-code
-"$RENPY_SDK/renpy.sh" "$PWD" test s0.save_and_stay
-"$RENPY_SDK/renpy.sh" "$PWD" test s0.reload_and_return
-"$RENPY_SDK/renpy.sh" "$PWD" test s0.preferences_and_skip s0.atl_registry
+bash tools/test_renpy.sh
 ```
 
-后两个剧情测试使用同一测试存档目录，先执行保存，再新起进程读档。准备新一轮验收时用新的 `RENPY_PATH_TO_SAVES`。`ffprobe` 用于核验素材音频。项目级 Skill 的固定版本由安装脚本拉取，打开新的 Codex 会话后显式调用。
+程序在临时工程与独立存档中启动三个进程，先保存，再重启并读档。`ffprobe` 用于核验素材音频。项目级 Skill 的固定版本由安装脚本拉取，打开新的 Codex 会话后显式调用。
 
 ## 制作文件
 

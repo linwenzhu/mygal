@@ -1,0 +1,123 @@
+scene_id: SC001
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC001.yaml
+shots:
+  - shot_id: SC001_SH01
+    segment: sc001_intro
+    emotional_intent: 平静建立整理工作，让模糊标签作为普通物件出现。
+    events:
+      - {type: background, asset_id: BG_TEST_ROOM_DAY, transition: fade}
+      - {type: show_character, character_id: CHR_TEST_A, asset_id: SPR_TEST_A_CASUAL_NEUTRAL, position: left}
+      - {type: music, asset_id: BGM_TEST_DAILY, fadein: 0.8}
+      - {type: narration, line_id: SC001_L001}
+
+  - shot_id: SC001_SH02
+    segment: sc001_intro
+    emotional_intent: 表达物件被误动时的戒备，承认失误而不升级冲突。
+    events:
+      - {type: show_character, character_id: CHR_TEST_B, asset_id: SPR_TEST_B_CASUAL_UNEASY, position: right, animation: fade_in}
+      - {type: dialogue, line_id: SC001_L002}
+      - {type: narration, line_id: SC001_L003}
+      - {type: dialogue, line_id: SC001_L004}
+      - {type: dialogue, line_id: SC001_L005}
+      - {type: dialogue, line_id: SC001_L006}
+
+  - shot_id: SC001_SH03
+    segment: sc001_intro
+    emotional_intent: 解除催促，让周宁自己提出可以听取的范围。
+    events:
+      - {type: expression, character_id: CHR_TEST_B, asset_id: SPR_TEST_B_CASUAL_NEUTRAL}
+      - {type: narration, line_id: SC001_L007}
+      - {type: dialogue, line_id: SC001_L008}
+      - {type: dialogue, line_id: SC001_L009}
+      - {type: narration, line_id: SC001_L010}
+      - {type: dialogue, line_id: SC001_L011}
+      - {type: narration, line_id: SC001_L012}
+      - {type: dialogue, line_id: SC001_L013}
+      - {type: dialogue, line_id: SC001_L014}
+      - {type: dialogue, line_id: SC001_L015}
+
+  - shot_id: SC001_SH04
+    segment: sc001_intro
+    emotional_intent: 平等呈现听取与归还两种回应，等待玩家决定。
+    events:
+      - {type: choice, line_id: SC001_L016}
+
+  - shot_id: SC001_SH05
+    segment: sc001_stay
+    emotional_intent: 将播放主动权交给周宁，以短暂雨声提示录音内容。
+    events:
+      - {type: stop_music, fadeout: 0.5}
+      - {type: dialogue, line_id: SC001_L017}
+      - {type: narration, line_id: SC001_L018}
+      - {type: sound, asset_id: SFX_TEST_TAPE}
+      - {type: pause, seconds: 0.3}
+      - {type: sound, asset_id: SFX_TEST_RAIN}
+      - {type: narration, line_id: SC001_L019}
+      - {type: dialogue, line_id: SC001_L020}
+      - {type: dialogue, line_id: SC001_L021}
+      - {type: narration, line_id: SC001_L022}
+
+  - shot_id: SC001_SH06
+    segment: sc001_stay
+    emotional_intent: 遵守停止的边界，以稳妥交还完成这次分享。
+    events:
+      - {type: sound, asset_id: SFX_TEST_TAPE}
+      - {type: pause, seconds: 0.3}
+      - {type: narration, line_id: SC001_L023}
+      - {type: dialogue, line_id: SC001_L024}
+      - {type: narration, line_id: SC001_L025}
+      - {type: dialogue, line_id: SC001_L026}
+      - {type: dialogue, line_id: SC001_L027}
+      - {type: jump, target: sc001_end}
+
+  - shot_id: SC001_SH07
+    segment: sc001_return
+    emotional_intent: 通过归还物件和留出补字空间建立信任，机器始终不响。
+    events:
+      - {type: narration, line_id: SC001_L028}
+      - {type: dialogue, line_id: SC001_L029}
+      - {type: narration, line_id: SC001_L030}
+      - {type: dialogue, line_id: SC001_L031}
+      - {type: narration, line_id: SC001_L032}
+      - {type: dialogue, line_id: SC001_L033}
+      - {type: dialogue, line_id: SC001_L034}
+      - {type: narration, line_id: SC001_L035}
+      - {type: narration, line_id: SC001_L036}
+      - {type: dialogue, line_id: SC001_L037}
+      - {type: dialogue, line_id: SC001_L038}
+      - {type: narration, line_id: SC001_L039}
+      - {type: jump, target: sc001_end}
+
+  - shot_id: SC001_SH08
+    segment: sc001_end
+    emotional_intent: 将两种回应收束到同一安静夜景，以互报姓名推进一点关系。
+    events:
+      - {type: stop_music, fadeout: 0.5}
+      - {type: background, asset_id: BG_TEST_ROOM_NIGHT}
+      - {type: show_character, character_id: CHR_TEST_A, asset_id: SPR_TEST_A_CASUAL_NEUTRAL, position: left}
+      - {type: show_character, character_id: CHR_TEST_B, asset_id: SPR_TEST_B_CASUAL_NEUTRAL, position: right}
+      - {type: transition, transition: dissolve}
+      - {type: narration, line_id: SC001_L040}
+      - {type: dialogue, line_id: SC001_L041}
+      - {type: dialogue, line_id: SC001_L042}
+      - {type: dialogue, line_id: SC001_L043}
+
+  - shot_id: SC001_SH09
+    segment: sc001_end
+    emotional_intent: 用克制笑意回应下次见面的邀请，保留初见分寸。
+    events:
+      - {type: expression, character_id: CHR_TEST_B, asset_id: SPR_TEST_B_CASUAL_SMILE}
+      - {type: dialogue, line_id: SC001_L044}
+      - {type: narration, line_id: SC001_L045}
+      - {type: dialogue, line_id: SC001_L046}
+
+  - shot_id: SC001_SH10
+    segment: sc001_end
+    emotional_intent: 以扶门和等待的日常照应结束场景。
+    events:
+      - {type: position, character_id: CHR_TEST_B, position: center, animation: move_center}
+      - {type: narration, line_id: SC001_L047}
+      - {type: hide_character, character_id: CHR_TEST_B}
+      - {type: hide_character, character_id: CHR_TEST_A}
+      - {type: transition, transition: dissolve}

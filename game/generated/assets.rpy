@@ -1,0 +1,11 @@
+# Asset paths generated from assets/manifest.yaml.
+define BGM_TEST_DAILY = "audio/s0/daily.opus"
+define BG_TEST_ROOM_DAY = "images/s0/room-day.webp"
+define BG_TEST_ROOM_NIGHT = "images/s0/room-night.webp"
+define SFX_TEST_RAIN = "audio/s0/rain.opus"
+define SFX_TEST_TAPE = "audio/s0/tape.wav"
+define SPR_TEST_A_CASUAL_NEUTRAL = "images/s0/lin-neutral.png"
+define SPR_TEST_A_CASUAL_SMILE = "images/s0/lin-smile.png"
+define SPR_TEST_B_CASUAL_NEUTRAL = "images/s0/zhou-neutral.png"
+define SPR_TEST_B_CASUAL_SMILE = "images/s0/zhou-smile.png"
+define SPR_TEST_B_CASUAL_UNEASY = "images/s0/zhou-uneasy.png"

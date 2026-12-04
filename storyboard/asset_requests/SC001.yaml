@@ -1,0 +1,237 @@
+scene_id: SC001
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC001.yaml
+request_status: draft
+use: internal_test
+target_resolution: [1920, 1080]
+production_branch: feature/s0-windows-assets
+delivery_root: handoff/windows-s0/
+request_kind: replace_existing_placeholders
+stable_id_policy: 保持 asset_id 与角色归属。审核后重算文件哈希并更新索引和游戏路径。
+current_execution: 当前执行数据继续使用已存在的占位文件，替换交付未完成不阻塞技术测试。
+author_scope: 仅测试夹具，不确立正式人物设计、题材或作品视觉风格。
+
+delivery_requirements:
+  - 原始生成结果、可编辑源文件与最终导出分别保留在交付目录。
+  - 每项记录来源、制作工具或模型版本、制作参数、实际规格与 SHA256。
+  - 视觉或听觉审核与授权审核分别记录，二者均通过后再复制导入。
+  - 背景日夜版本同机位；同角色表情版本保持身体、服装、尺寸和锚点一致。
+  - 不在任何背景或音频中加入源稿未说明的人物、对白、音乐动机或剧情线索。
+
+requests:
+  - asset_id: BG_TEST_ROOM_DAY
+    type: background
+    action: replace
+    current_placeholder_path: game/images/s0/room-day.webp
+    scenes: [SC001]
+    shots: [SC001_SH01, SC001_SH02, SC001_SH03, SC001_SH04, SC001_SH05, SC001_SH06, SC001_SH07]
+    related_characters: [CHR_TEST_A, CHR_TEST_B]
+    priority: P1
+    emotional_intent: 普通阅览室闭馆前的平静，为物件边界冲突保留生活感。
+    specification:
+      dimensions: [1920, 1080]
+      format: webp
+      composition: 两侧留人物站位，中央可见整理桌，窗户清晰可辨，下方预留对话框空间。
+      required_details: 录音机、磁带整理区域、登记本与笔；窗外尚亮、玻璃干燥。
+      constraints: 不绘人物，不写可辨识标签内容，不添加雨滴或雨景。
+    references:
+      - story/fixtures/scripts/SC001.yaml 的 sc001_intro、sc001_stay、sc001_return
+      - 当前 game/images/s0/room-day.webp 的画布和游戏布局
+      - renpy-storyboard/references/effects-catalog.md §1
+    review:
+      visual_status: pending
+      license_status: pending
+
+  - asset_id: BG_TEST_ROOM_NIGHT
+    type: background
+    action: replace
+    current_placeholder_path: game/images/s0/room-night.webp
+    scenes: [SC001]
+    shots: [SC001_SH08, SC001_SH09, SC001_SH10]
+    related_characters: [CHR_TEST_A, CHR_TEST_B]
+    priority: P1
+    emotional_intent: 工作结束后的安静，支持互报姓名的小幅度靠近。
+    specification:
+      dimensions: [1920, 1080]
+      format: webp
+      composition: 与日景严格同机位、同家具位置。
+      required_details: 窗外已黑，室内灯亮，玻璃反射室内亮处。
+      constraints: 不增加室外雨景；该资产表示关灯前状态，不烘焙人物或分支专属动作。
+    references:
+      - story/fixtures/scripts/SC001.yaml 的 SC001_L040
+      - BG_TEST_ROOM_DAY 的配对构图
+      - renpy-storyboard/references/effects-catalog.md §4
+    review:
+      visual_status: pending
+      license_status: pending
+
+  - asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    type: sprite
+    action: replace
+    character_id: CHR_TEST_A
+    current_placeholder_path: game/images/s0/lin-neutral.png
+    scenes: [SC001]
+    shots: [SC001_SH01, SC001_SH02, SC001_SH03, SC001_SH04, SC001_SH05, SC001_SH06, SC001_SH07, SC001_SH08, SC001_SH09, SC001_SH10]
+    priority: P1
+    emotional_intent: 务实、能承认失误，不以夸张表情制造喜剧或恋爱暗示。
+    specification:
+      dimensions: [500, 760]
+      format: png
+      alpha: true
+      outfit: 便服测试设计
+      expression: 自然中性，注意力朝向画面中央。
+      constraints: 保持现有站位锚点；不固定抱盒或持磁带动作，避免跨段道具状态冲突。
+    references:
+      - story/fixtures/characters.md 的 CHR_TEST_A
+      - 当前 game/images/s0/lin-neutral.png
+      - renpy-storyboard/references/effects-catalog.md §3
+    review:
+      visual_status: pending
+      license_status: pending
+
+  - asset_id: SPR_TEST_B_CASUAL_UNEASY
+    type: sprite
+    action: replace
+    character_id: CHR_TEST_B
+    current_placeholder_path: game/images/s0/zhou-uneasy.png
+    scenes: [SC001]
+    shots: [SC001_SH02]
+    priority: P1
+    emotional_intent: 自己的物件将被误收时的戒备，紧张但不愤怒。
+    specification:
+      dimensions: [500, 760]
+      format: png
+      alpha: true
+      outfit: 与周宁另外两张表情完全一致的便服测试设计
+      expression: 眉眼略紧、嘴部克制，不流泪、不脸红。
+      constraints: 三张周宁立绘共用身体、头部位置和透明边界；不绘正在按盒盖的固定动作。
+    references:
+      - story/fixtures/characters.md 的 CHR_TEST_B
+      - story/fixtures/scripts/SC001.yaml 的 SC001_L002 至 SC001_L006
+      - 当前 game/images/s0/zhou-uneasy.png
+    review:
+      visual_status: pending
+      license_status: pending
+
+  - asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    type: sprite
+    action: replace
+    character_id: CHR_TEST_B
+    current_placeholder_path: game/images/s0/zhou-neutral.png
+    scenes: [SC001]
+    shots: [SC001_SH03, SC001_SH04, SC001_SH05, SC001_SH06, SC001_SH07, SC001_SH08]
+    priority: P1
+    emotional_intent: 边界受到尊重后的平静，仍有保留。
+    specification:
+      dimensions: [500, 760]
+      format: png
+      alpha: true
+      outfit: 与 uneasy、smile 同一便服
+      expression: 自然中性，眼神朝画面中央。
+      constraints: 不烘焙握笔、持磁带或按键姿势；与其余表情保持完全一致的锚点。
+    references:
+      - story/fixtures/characters.md 的 CHR_TEST_B
+      - 当前 game/images/s0/zhou-neutral.png
+      - renpy-storyboard/references/effects-catalog.md §3
+    review:
+      visual_status: pending
+      license_status: pending
+
+  - asset_id: SPR_TEST_B_CASUAL_SMILE
+    type: sprite
+    action: replace
+    character_id: CHR_TEST_B
+    current_placeholder_path: game/images/s0/zhou-smile.png
+    scenes: [SC001]
+    shots: [SC001_SH09, SC001_SH10]
+    priority: P1
+    emotional_intent: 接受下次打招呼的轻微笑意。
+    specification:
+      dimensions: [500, 760]
+      format: png
+      alpha: true
+      outfit: 与 uneasy、neutral 同一便服
+      expression: 嘴角轻抬，保留初见距离，不脸红、不夸张露齿。
+      constraints: 与 neutral 直接替换时身体及轮廓不跳动。
+    references:
+      - story/fixtures/scripts/SC001.yaml 的 SC001_L044
+      - story/fixtures/characters.md 的初始关系限制
+      - 当前 game/images/s0/zhou-smile.png
+    review:
+      visual_status: pending
+      license_status: pending
+
+  - asset_id: BGM_TEST_DAILY
+    type: bgm
+    action: replace
+    current_placeholder_path: game/audio/s0/daily.opus
+    scenes: [SC001]
+    shots: [SC001_SH01, SC001_SH02, SC001_SH03, SC001_SH04, SC001_SH07]
+    related_characters: [CHR_TEST_A, CHR_TEST_B]
+    priority: P2
+    emotional_intent: 轻、平静、低存在感，支撑日常整理。
+    specification:
+      format: opus
+      channels: stereo
+      sample_rate_hz: 48000
+      duration_seconds: [30, 60]
+      loop_seam: 可供现有音乐通道自然循环
+      constraints: 无人声、无雨声、无录音机声、无钟声；无浪漫高潮，任意位置淡出均自然。
+    references:
+      - 当前 game/audio/s0/daily.opus
+      - renpy-storyboard/references/full-inventory.md A12
+      - SC001_SH01 至 SC001_SH04 及 SC001_SH07 的情绪说明
+    review:
+      auditory_status: pending
+      license_status: pending
+
+  - asset_id: SFX_TEST_TAPE
+    type: sfx
+    action: replace
+    current_placeholder_path: game/audio/s0/tape.wav
+    scenes: [SC001]
+    shots: [SC001_SH05, SC001_SH06]
+    related_characters: [CHR_TEST_B]
+    priority: P1
+    emotional_intent: 清晰但克制地标记周宁控制播放与停止。
+    specification:
+      format: wav
+      encoding: PCM_16
+      sample_rate_hz: 48000
+      channels: mono
+      max_duration_seconds: 0.25
+      content: 中性机械按键短响，可同时用于播放键与停止键。
+      constraints: 单次播放，无人声、无雨声、无长尾；0.3 秒软暂停内能够结束。
+    references:
+      - story/fixtures/scripts/SC001.yaml 的 SC001_L018、SC001_L023
+      - 当前 game/audio/s0/tape.wav
+      - renpy-storyboard/references/renpy-mapping.md §11
+    review:
+      auditory_status: pending
+      license_status: pending
+
+  - asset_id: SFX_TEST_RAIN
+    type: sfx
+    action: replace
+    current_placeholder_path: game/audio/s0/rain.opus
+    scenes: [SC001]
+    shots: [SC001_SH05]
+    related_characters: [CHR_TEST_A, CHR_TEST_B]
+    priority: P1
+    emotional_intent: 从短暂沙沙声辨认出录下的细雨，保持私人分享的尺度。
+    specification:
+      format: opus
+      sample_rate_hz: 48000
+      channels: mono
+      target_duration_seconds: 2.5
+      playback: 单次，不循环
+      content: 起始短促磁带沙沙底噪，随后细密雨声，强弱轻微变化。
+      constraints: 无雷声、无人声、无音乐、无按键声；预先混成低音量近距离小扬声器质感，不依赖运行时 volume 字段。
+      timing_note: 作为叙事雨声的短提示，不承担十秒计时；可被停止键音效在同一 sound 通道替换。
+    references:
+      - story/fixtures/scripts/SC001.yaml 的 SC001_L019 至 SC001_L023
+      - 当前 game/audio/s0/rain.opus
+      - renpy-storyboard/references/full-inventory.md A12
+    review:
+      auditory_status: pending
+      license_status: pending

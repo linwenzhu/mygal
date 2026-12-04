@@ -1,0 +1,41 @@
+licenses:
+- asset_id: BG_TEST_ROOM_DAY
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: BG_TEST_ROOM_NIGHT
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: SPR_TEST_A_CASUAL_SMILE
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: SPR_TEST_B_CASUAL_UNEASY
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: SPR_TEST_B_CASUAL_SMILE
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: BGM_TEST_DAILY
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: SFX_TEST_TAPE
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md
+- asset_id: SFX_TEST_RAIN
+  status: approved
+  terms: 自制占位素材，可随 MyGal S0 测试包分发
+  evidence: docs/macos/asset_provenance.md

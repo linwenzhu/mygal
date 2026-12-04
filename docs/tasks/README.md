@@ -21,3 +21,6 @@ macOS 内容端 dd53c85 独立验收基本通过，最新追加指令仅有限�
 
 ## 双端交付调度
 Mac 9b2b68e、Windows 6e76047 已交付；进入预检、作者质量/内部许可审核、实际导入与双机包验收。优先执行两端任务书末尾双端交付任务；未审批禁止 apply，不合并 main。Codex 暂停。详见 ../reviews/2026-12-04-s0-dual-handoff.md。
+
+## 最新调度 · 内部包与 W11
+Mac 已实际打包与实机验收；Windows 待同包验收及 [W11 表情差分专项](windows_vnccs_expression.md)（S0 必做）。原生 VNCCS 尚未出图，必须实际验证或经作者确认替代路线。实验隔离、不重做旧包、Codex 暂停。见 ../reviews/2026-12-04-s0-package-vnccs.md。

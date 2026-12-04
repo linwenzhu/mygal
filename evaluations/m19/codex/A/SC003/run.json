@@ -1,0 +1,122 @@
+{
+  "group": "A",
+  "scene_id": "SC003",
+  "source_commit": "1dfc5c4bd911ad814044c368b32173d004a36212",
+  "harness": "codex-cli 0.153.4",
+  "backend": "existing ChatGPT sign-in; default CLI model selection",
+  "cost": "unknown",
+  "fixed_skill_pin": null,
+  "chars": {
+    "draft": 640,
+    "final": 722,
+    "definition": "Han characters in body, excluding speaker labels, headings and route tags"
+  },
+  "deviations": [],
+  "stages": [
+    {
+      "stage": "writer",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 43.842,
+      "prompt_sha256": "ef0bc8dc4dbd7ecd8b8306239ec0f0d6f2c948ccfc9971f0f1a9e245ff3ae5e3",
+      "session_id": "01a241ce-46d8-7163-b885-a5750e606828",
+      "model_id": "unknown",
+      "reasoning_effort": "CLI default; not exposed in event log",
+      "usage": {
+        "input_tokens": 31022,
+        "cached_input_tokens": 22784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 851,
+        "reasoning_output_tokens": 27
+      },
+      "tool_commands": [
+        {
+          "command": "/bin/zsh -lc 'cat characters.md SC003.md story/writing_style.md shared-context.md'",
+          "exit": 0
+        }
+      ],
+      "allowed_skills": [],
+      "input_sha256": {
+        "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+        "SC003.md": "b9cbe75da3598c776c82524cbac5d5ace2ad51dcae19399289d12c7ec5f72f99",
+        "story/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+        "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d"
+      },
+      "technical_notes": [],
+      "output_sha256": "c87b4199d915622e1c5fd6e2187222a116eed88aa1ad71a5fe374a71b1243104",
+      "body_han": 640
+    },
+    {
+      "stage": "review",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 29.416,
+      "prompt_sha256": "c039bf8f39fec51ac9ecf5d37b89fb13ef22c9b39a362fd7597d7c1191c1eeb3",
+      "session_id": "01a241ce-ef1d-7372-8d46-9ee8c1a5d1ce",
+      "model_id": "unknown",
+      "reasoning_effort": "CLI default; not exposed in event log",
+      "usage": {
+        "input_tokens": 45965,
+        "cached_input_tokens": 40704,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 635,
+        "reasoning_output_tokens": 28
+      },
+      "tool_commands": [
+        {
+          "command": "/bin/zsh -lc 'cat characters.md SC003.md story/writing_style.md shared-context.md draft.md'",
+          "exit": 0
+        },
+        {
+          "command": "/bin/zsh -lc \"python3 -c 'import pathlib,re; s=pathlib.Path(\\\"draft.md\\\").read_text(); ps=[p for p in s.split(\\\"\\\\n\\\\n\\\") if p.strip()]; print(\\\"汉字计数\\\",sum(len(re.findall(\\\"[\\\\u4e00-\\\\u9fff]\\\",re.sub(\\\"\"'^(林遥|周宁|旁白|选项)：\",\"\",p))) for p in ps)); print(\"'\"\\\\n\\\".join(str(i)+\\\" \\\"+p for i,p in enumerate(ps,1)))'\"",
+          "exit": 0
+        }
+      ],
+      "allowed_skills": [],
+      "input_sha256": {
+        "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+        "SC003.md": "b9cbe75da3598c776c82524cbac5d5ace2ad51dcae19399289d12c7ec5f72f99",
+        "story/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+        "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d",
+        "draft.md": "c87b4199d915622e1c5fd6e2187222a116eed88aa1ad71a5fe374a71b1243104"
+      },
+      "technical_notes": [],
+      "output_sha256": "94131bdacdda9599d4f7530cdeadd716cbcc8b5186a7f1c641c5cd82ef140842"
+    },
+    {
+      "stage": "revision",
+      "status": "completed",
+      "exit_code": 0,
+      "seconds": 27.164,
+      "prompt_sha256": "8a0e98320c6e2a07661fe95bbf669c2e7f565966f72d56bd4c11b4faaf6e205f",
+      "session_id": "01a241cf-61fb-7400-8a57-2263f3620a45",
+      "model_id": "unknown",
+      "reasoning_effort": "CLI default; not exposed in event log",
+      "usage": {
+        "input_tokens": 29671,
+        "cached_input_tokens": 22784,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 978,
+        "reasoning_output_tokens": 67
+      },
+      "tool_commands": [
+        {
+          "command": "/bin/zsh -lc 'cat characters.md SC003.md story/writing_style.md shared-context.md draft.md review.md'",
+          "exit": 0
+        }
+      ],
+      "allowed_skills": [],
+      "input_sha256": {
+        "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+        "SC003.md": "b9cbe75da3598c776c82524cbac5d5ace2ad51dcae19399289d12c7ec5f72f99",
+        "story/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+        "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d",
+        "draft.md": "c87b4199d915622e1c5fd6e2187222a116eed88aa1ad71a5fe374a71b1243104",
+        "review.md": "94131bdacdda9599d4f7530cdeadd716cbcc8b5186a7f1c641c5cd82ef140842"
+      },
+      "technical_notes": [],
+      "output_sha256": "d981b5949f371b37e1f9040b0c6670ca15764e48b54333f0fde772f8fb1df100",
+      "body_han": 722
+    }
+  ]
+}

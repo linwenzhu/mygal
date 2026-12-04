@@ -60,3 +60,7 @@ Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP�
 
 ## 最新调度：作者批准 M20
 读取并执行 [M20 任务书](m20_storyboard_comparison.md)。M19已交付保持冻结，不等待Codex即可独立开展M20，不读M19盲评稿。新分支 feature/m20-dsh-storyboard，Flash High，三题×三分镜组，SC001三套实机匿名试玩；不重复S0、不调用Codex、不公开包、不改正式工程。完成后提交证据与本地匿名入口。
+
+## 最新任务：M19匿名汇总、M20复现补交
+M19两端已交：固定Codex 6dc0b85414a7cc0a0f65ece1b8ab639a5da2d251、DSH 0125f9b1676b72a60f611ad7f3892ce3b032ca28。自动检出两端final.md，每题四份共12份；保留正文原样（仅去来源/组别元数据，不改文字及选项），按场景随机匿名编号，生成可直接阅读的本地Markdown（可按题分三份或统一文件）和总分0–100/严重错误/可选备注表，映射gitignored独立保存，不公开，不让作者手动传文件；保存固定源文件哈希、核查全部12份、不提前揭盲。统一正文汉字口径，记录偏差但不重写。给出真实本地文件路径、打开命令。
+M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机，保留现有匿名入口。远端未见 evaluations/m20/tools/ 转换/渲染/构建脚本（build_blind.py 404）。在现有M20分支补交原始convert_native_a/b/c.py、render_scene.py、build_group.py、build_blind.py及实际依赖/命令，检查gitignore，补缺少的负例/实际演出与匿名入口复现证据（最小验证，明确未覆盖项）。严禁将真实映射、内部包、密钥、未授权上游全文提交。不要重写九份分镜或覆盖匿名映射；不重复S0、不读写正式游戏、不调用Codex、不合并main。M19匿名汇总与M20补交互不污染。

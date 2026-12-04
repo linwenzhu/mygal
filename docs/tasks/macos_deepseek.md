@@ -39,3 +39,7 @@ dd53c85 已审阅，独立任务基本通过，保留 SC001 与 SC002 候选，�
 - P0 build_entry.py 禁止 --out 覆盖任意现有目录（特别 story/assets/handoff/.git、外部目录和 symlink）；仅安全专用构建目录可复用且须验证项目构建标记，其他输出必须不存在。负例使用临时假目录，禁止测试删除真实工程。不要运行危险参数。
 - S0 新 ID 也强制 test_only:true 或拒绝不合规输入；最终内部集成入口使用 strict 校验或显式前置 strict。补负例，复测。
 - 真实素材到位再做实际 SDK distribute、ZIP 哈希及双机实机；本轮 staging 不冒充打包通过。无必要重复 Skill/剧本/架构工作。见 docs/reviews/2026-12-04-s0-macos-residual.md。
+
+## 双端交付后的最新任务（优先）
+9b2b68e 已接受有限修复。Windows 6e76047 已交付全部10项。获取最新 main 管理文档，保留独立分支；从固定 Windows 提交只取 handoff/windows-s0 与 docs/windows 证据，保留原始待审清单和来源 commit。用最新 import_assets dry-run 实际预检10项，核对哈希/媒体/ID，产出简短审核单（每项质量、内部使用权、公开发行权分别记录）。禁止自行批准或 apply。未批准时暂停，不重复写作/架构。
+作者明确批准质量和内部测试使用权后，记录批准对象/哈希/范围，更新用于导入的双清单（test_only 永远 true），执行 --apply、全套校验、strict、pytest、Lint与5原生测试。新 build_entry 用不存在且无 symlink 的独立输出目录，拒绝覆盖任意已有目录；实际 SDK distribute mac/win，记录 ZIP SHA256、源码提交与素材清单，测试 Mac 解压后的两条路径和跨进程读档，把 Windows ZIP 交给 Windows 端同版本验收。公开构建仍应拒绝。若许可/素材不合格暂停并通知作者，不绕过门禁。不要合并 main、调用 Codex 或提前启动 S1。详见最新双端交付审阅。

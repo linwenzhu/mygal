@@ -51,3 +51,12 @@ dd53c85 已审阅，独立任务基本通过，保留 SC001 与 SC002 候选，�
 作者要求所有跨端交付自动化。MyGal 当前 GitHub 仓库为 public，S0 内部测试包尚未获公开发行批准，禁止将 ZIP 上传 public Releases、公开网盘、Git LFS 或直接入 Git。既有文件不追加公开传播。无需改变仓库可见性、创建新仓库或配置额外账号。
 Windows 端直接从 GitHub 拉取已集成固定源码 commit 8abf49280db9fdff3378280174183cbe46b35faf（证据提交 1dfc5c4bd911ad814044c368b32173d004a36212），在单独 detached worktree 中重建 Windows 内部包；不得覆盖 Windows 素材分支。使用 Ren'Py 8.6.2.26112614、uv sync --locked、项目现有 build_entry --channel internal --sdk <SDK绝对路径> --packages win；默认使用该独立 worktree 中尚不存在的专用输出目录，不传入现有目录。先核对固定源码 commit、已集成10项清单 SHA256 和导入文件实际哈希，再运行 pytest、strict、Lint 和原生测试；实际构建、解压、运行 Windows ZIP，记录本地生成的 ZIP SHA256、两个分支、存读档/两路径/中文/音频/回滚/显示实机结果。若 Windows SDK CLI 参数不兼容，从本地 SDK 文档及实际 launcher 核实并使用安全等效命令，不绕过门禁。
 Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP（时间戳、构建环境等），禁止宣称是 Mac 原 ZIP 字节级同一包；本轮验收口径变更为同一固定源码、同一资产哈希、同一 SDK 版本下各自构建并真实运行，两端记录各自包哈希。Mac 已有包验收证据不重跑，保留本地旧 ZIP，仅需确保证据和源码可获取。若必须验证同一个二进制包，以后在用户明确批准私有访问受控渠道后由执行 Agent 自动上传下载；当前无需该条件，不要求作者手动传文件。W11 继续并行、不覆盖旧集成资产。不得公开发行、调用 Codex 或擅自合并 main。
+
+## 最新追加：M19 创作专项
+执行 [M19 任务书](m19_writing_model_comparison.md)，仅 D/B 组各三题，优先 D。与 Codex 隔离会话及分支；不调用 Codex、不读取其他组稿件，不重复 S0 工程，不改正式剧情。两端提交后按指挥安排汇总匿名阅读版。
+
+## 最新审阅调度：M19 DSH已交
+0125f9b六份及18阶段遥测已收到。保留原始字数偏差，不再重跑、不新写、不读取Codex组原稿。等待Codex交付后由指挥安排匿名汇总；统一正文汉字口径，保留原运行记录，映射本地隔离、不手传文件。S0双机核心运行已通过，不重复打包。M20尚未启动。
+
+## 最新调度：作者批准 M20
+读取并执行 [M20 任务书](m20_storyboard_comparison.md)。M19已交付保持冻结，不等待Codex即可独立开展M20，不读M19盲评稿。新分支 feature/m20-dsh-storyboard，Flash High，三题×三分镜组，SC001三套实机匿名试玩；不重复S0、不调用Codex、不公开包、不改正式工程。完成后提交证据与本地匿名入口。

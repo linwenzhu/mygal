@@ -18,3 +18,6 @@
 
 ## 最新状态
 核心提交 0feddb90eda3cd149d86b33578d531a56c8ce9f2 已审阅，内部工程基本通过；暂时停止新增 Codex 任务。保留现有分支，不重做 Skill、模板、工程或测试。后续仅在 ChatGPT 明确升级复杂问题时介入。参见 ../reviews/2026-12-04-s0-macos-core.md。
+
+## 最新追加：M19 创作专项（临时启用 Codex）
+执行 [M19 任务书](m19_writing_model_comparison.md)，仅 C/A 组各三题，优先 C 组，不做工程、不生成分镜、不改管理文档、不合并 main。额度不足则先完成三题 C 并提交。

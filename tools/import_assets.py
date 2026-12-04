@@ -35,8 +35,15 @@ def apply_handoff(root, directory, *, apply=False):
                f"{key}: import requires quality and rights approval")
         previous = current.get(key)
         if previous:
-            demand(previous["type"] == row["type"] and previous.get("character_id") == row.get("character_id"),
-                   f"{key}: cannot change the type or character of an existing ID")
+            demand(previous["type"] == row["type"], f"{key}: replacement cannot change type")
+            demand(previous.get("character_id") == row.get("character_id"),
+                   f"{key}: replacement cannot change character_id")
+            demand(previous.get("dimensions") == row.get("dimensions"),
+                   f"{key}: replacement dimensions must match the indexed placeholder")
+            demand(previous.get("anchor", "bottom_center") == row.get("anchor", "bottom_center"),
+                   f"{key}: replacement anchor must match the indexed placeholder")
+        elif row["type"] == "sprite":
+            demand(row.get("dimensions") == [500, 760], f"{key}: new sprite must use the 500x760 canvas")
         source = project_path(directory, row["relative_path"])
         area = "audio" if row["type"] in AUDIO_TYPES else "images"
         name = f"game/{area}/imported/{key.lower()}-{row['sha256'][:16]}{source.suffix.lower()}"

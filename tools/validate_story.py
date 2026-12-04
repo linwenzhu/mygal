@@ -5,6 +5,25 @@ from .project_data import cli, demand, index, read_registry, read_yaml
 STATUSES = {"draft", "reviewing", "revision_required", "approved"}
 
 
+def has_cycle(edges):
+    visiting = set()
+    finished = set()
+
+    def visit(label):
+        if label in visiting:
+            return True
+        if label in finished:
+            return False
+        visiting.add(label)
+        if any(visit(target) for target in edges[label]):
+            return True
+        visiting.discard(label)
+        finished.add(label)
+        return False
+
+    return any(visit(label) for label in edges)
+
+
 def load_stories(root):
     characters = read_registry(root)
     paths = list((root / "story/fixtures/scripts").glob("*.yaml"))
@@ -80,6 +99,7 @@ def load_stories(root):
             if len(can_end) == previous:
                 break
         demand(can_end == set(segments), f"{scene_id}: branch cannot reach ending")
+        demand(not has_cycle(edges), f"{scene_id}: control-flow cycle detected")
         scenes[scene_id] = (path, story)
     demand(bool(scenes), "no script files found")
     return scenes

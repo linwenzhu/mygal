@@ -4,6 +4,7 @@ import shutil
 
 import pytest
 import yaml
+from PIL import Image
 
 from tools.check_dialogue import check_dialogue
 from tools.import_assets import apply_handoff, runtime_map
@@ -17,6 +18,24 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def put_yaml(path, data):
     path.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+
+def make_handoff(project, tmp_path, asset, filename, *, test_only=False, **changes):
+    asset = deepcopy(asset)
+    template_id = asset["asset_id"]
+    directory = tmp_path / "delivery"
+    directory.mkdir()
+    source = directory / filename
+    shutil.copyfile(project / asset["relative_path"], source)
+    asset.update(relative_path=filename, quality_status="approved", test_only=test_only)
+    asset.update(changes)
+    asset["sha256"] = digest(source)
+    licenses = read_yaml(project / "assets/licenses.yaml")["licenses"]
+    terms = deepcopy(next(row for row in licenses if row["asset_id"] == template_id))
+    terms["asset_id"] = asset["asset_id"]
+    put_yaml(directory / "manifest.yaml", {"assets": [asset]})
+    put_yaml(directory / "licenses.yaml", {"licenses": [terms]})
+    return directory
 
 
 @pytest.fixture
@@ -172,3 +191,123 @@ def test_import_preserves_original_and_updates_runtime_paths(project, tmp_path):
     assert updated[asset["asset_id"]]["quality_status"] == "integrated"
     assert "images/imported/" in updated[asset["asset_id"]]["relative_path"]
     assert (project / "game/generated/assets.rpy").read_bytes() == runtime_map(updated)
+
+
+def test_check_dialogue_strict_rejects_missing_script(project):
+    script = project / "game/generated/SC001.rpy"
+    script.rename(project / "game/generated/SC001.rpy.bak")
+    with pytest.raises(DataError, match="missing Ren'Py script"):
+        check_dialogue(project, strict=True)
+
+
+def test_check_dialogue_strict_rejects_orphan_label(project):
+    path = project / "game/generated/SC001.rpy"
+    path.write_text(path.read_text(encoding="utf-8") + "\nlabel sc001_extra:\n    return\n",
+                    encoding="utf-8")
+    with pytest.raises(DataError, match="orphan"):
+        check_dialogue(project, strict=True)
+
+
+def test_check_dialogue_strict_rejects_orphan_scene_script(project):
+    (project / "game/generated/SC999.rpy").write_text("label sc999_intro:\n    return\n",
+                                                      encoding="utf-8")
+    with pytest.raises(DataError, match="orphan"):
+        check_dialogue(project, strict=True)
+
+
+def test_check_dialogue_strict_rejects_wrong_segment_jump(project):
+    path = project / "game/generated/SC001.rpy"
+    source = path.read_text(encoding="utf-8")
+    path.write_text(source.replace("jump sc001_end", "jump sc001_stay", 1), encoding="utf-8")
+    assert check_dialogue(project) == 48
+    with pytest.raises(DataError, match="direct jump"):
+        check_dialogue(project, strict=True)
+
+
+def test_check_dialogue_strict_rejects_missing_return(project):
+    path = project / "game/generated/SC001.rpy"
+    source = path.read_text(encoding="utf-8")
+    path.write_text(source.replace("    return\n", "    pass\n"), encoding="utf-8")
+    assert check_dialogue(project) == 48
+    with pytest.raises(DataError, match="return"):
+        check_dialogue(project, strict=True)
+
+
+def test_check_dialogue_strict_accepts_reference():
+    assert check_dialogue(ROOT, strict=True) == 48
+
+
+def test_rejects_control_flow_cycle(project):
+    path = project / "story/fixtures/scripts/SC001.yaml"
+    data = read_yaml(path)
+    next(segment for segment in data["segments"] if segment["label"] == "sc001_stay")["next"] = "sc001_intro"
+    put_yaml(path, data)
+    with pytest.raises(DataError, match="cycle"):
+        load_stories(project)
+
+
+def test_accepts_declared_sprite_anchor(project):
+    path = project / "assets/manifest.yaml"
+    data = read_yaml(path)
+    next(row for row in data["assets"] if row["type"] == "sprite")["anchor"] = "bottom_center"
+    put_yaml(path, data)
+    assert len(validate_assets(project / "assets")[0]) == 10
+
+
+def test_rejects_invalid_sprite_anchor(project):
+    path = project / "assets/manifest.yaml"
+    data = read_yaml(path)
+    next(row for row in data["assets"] if row["type"] == "sprite")["anchor"] = "center"
+    put_yaml(path, data)
+    with pytest.raises(DataError, match="anchor"):
+        validate_assets(project / "assets")
+
+
+def test_import_rejects_sprite_size_change(project, tmp_path):
+    template = deepcopy(next(row for row in read_yaml(project / "assets/manifest.yaml")["assets"]
+                             if row["type"] == "sprite"))
+    directory = make_handoff(project, tmp_path, template, "lin-neutral-large.png",
+                             dimensions=[512, 760])
+    with Image.open(directory / "lin-neutral-large.png") as image:
+        resized = image.resize((512, 760))
+    resized.save(directory / "lin-neutral-large.png")
+    asset = read_yaml(directory / "manifest.yaml")["assets"][0]
+    asset["sha256"] = digest(directory / "lin-neutral-large.png")
+    put_yaml(directory / "manifest.yaml", {"assets": [asset]})
+    with pytest.raises(DataError, match="dimensions"):
+        apply_handoff(project, directory)
+
+
+def test_import_rejects_anchor_change(project, tmp_path):
+    asset = deepcopy(next(row for row in read_yaml(project / "assets/manifest.yaml")["assets"]
+                          if row["type"] == "sprite"))
+    directory = make_handoff(project, tmp_path, asset, "lin-neutral.png", anchor="bottom_left")
+    with pytest.raises(DataError, match="anchor"):
+        apply_handoff(project, directory)
+
+
+def test_import_rejects_new_sprite_canvas(project, tmp_path):
+    template = deepcopy(next(row for row in read_yaml(project / "assets/manifest.yaml")["assets"]
+                             if row["type"] == "sprite"))
+    directory = make_handoff(project, tmp_path, template, "lin-angry.png",
+                             asset_id="SPR_TEST_A_CASUAL_ANGRY", dimensions=[512, 760])
+    with Image.open(directory / "lin-angry.png") as image:
+        resized = image.resize((512, 760))
+    resized.save(directory / "lin-angry.png")
+    asset = read_yaml(directory / "manifest.yaml")["assets"][0]
+    asset["sha256"] = digest(directory / "lin-angry.png")
+    put_yaml(directory / "manifest.yaml", {"assets": [asset]})
+    with pytest.raises(DataError, match="500x760"):
+        apply_handoff(project, directory)
+
+
+def test_import_preserves_test_only(project, tmp_path):
+    asset = deepcopy(next(row for row in read_yaml(project / "assets/manifest.yaml")["assets"]
+                          if row["type"] == "sprite"))
+    assert asset["test_only"] is True
+    directory = make_handoff(project, tmp_path, asset, "lin-neutral.png", test_only=True)
+    assert apply_handoff(project, directory, apply=True) == 1
+    updated, _ = validate_assets(project / "assets")
+    assert updated[asset["asset_id"]]["test_only"] is True
+    with pytest.raises(DataError, match="public release"):
+        validate_assets(project / "assets", release=True)

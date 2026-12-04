@@ -73,12 +73,15 @@ def read_registry(root):
     return index(read_yaml(root / "story/characters.yaml").get("characters"), "id", "characters")
 
 
-def cli(check, summary):
+def cli(check, summary, *, add_arguments=None):
     parser = argparse.ArgumentParser(description=summary)
     parser.add_argument("--root", type=Path, default=Path.cwd())
+    if add_arguments is not None:
+        add_arguments(parser)
     args = parser.parse_args()
+    options = {} if add_arguments is None else {key: value for key, value in vars(args).items() if key != "root"}
     try:
-        count = check(args.root.resolve())
+        count = check(args.root.resolve(), **options)
     except DataError as exc:
         parser.exit(1, f"{exc}\n")
     print(f"{summary}: {count} verified")

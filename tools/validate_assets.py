@@ -17,6 +17,7 @@ LICENSE_STATUSES = {"pending", "approved", "rejected"}
 IMAGE_TYPES = {"sprite", "background", "cg"}
 AUDIO_TYPES = {"bgm", "sfx"}
 AUDIO_SUFFIXES = {".ogg", ".opus", ".wav", ".flac", ".mp3"}
+SPRITE_ANCHORS = {"bottom_center", "bottom_left", "bottom_right"}
 
 
 def digest(path):
@@ -71,6 +72,8 @@ def validate_assets(directory, *, release=False, probe_audio=False, characters=N
             owner = asset.get("character_id")
             demand(isinstance(owner, str) and (characters is None or owner in characters),
                    f"{key}: unknown sprite character")
+            anchor = asset.get("anchor")
+            demand(anchor is None or anchor in SPRITE_ANCHORS, f"{key}: invalid sprite anchor {anchor!r}")
         path = project_path(files_root, asset.get("relative_path"))
         if directory.name == "assets":
             demand(path.relative_to(files_root).parts[0] == "game", f"{key}: game assets belong in game/")

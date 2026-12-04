@@ -32,3 +32,6 @@ Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP�
 
 ## 最新调度 · M19 剧本模型对照
 作者要求比较 Codex 与 DSH。临时启用 Codex 仅写作实验；Mac DSH 并行写作，执行 [M19](m19_writing_model_comparison.md)。先 C/D 三题，后 A/B 三题；W11 与 Windows 同源实机不变。M20 分镜后置，不新增工程任务。
+
+## 最新调度：W11/W12/M19
+Windows W12同源实机核心通过；W11 C技术可行、B原生依赖阻塞，等作者授权或替代决定，保留实验成果。DSH M19六篇已交，等Codex A/C后匿名汇总。无需手工传文件、重复工程或启动正式内容。见 ../reviews/2026-12-04-s0-w11-w12-m19.md。

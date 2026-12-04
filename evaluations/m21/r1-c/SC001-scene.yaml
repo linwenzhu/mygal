@@ -1,0 +1,304 @@
+scene_id: SC001
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC001.yaml
+shots:
+- shot_id: SC001_SH01
+  segment: sc001_intro
+  emotional_intent: 闭馆前的日常整理，窗外余光里带着一点看不清的悬置。
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_DAY
+    transition: fade
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: right
+  - type: music
+    asset_id: BGM_TEST_DAILY
+    fadein: 1.0
+  - type: narration
+    line_id: SC001_L001
+- shot_id: SC001_SH02
+  segment: sc001_intro
+  emotional_intent: 打断与防备；她先护住属于自己的东西。
+  events:
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+    position: right
+    animation: enter_right
+  - type: dialogue
+    line_id: SC001_L002
+- shot_id: SC001_SH03
+  segment: sc001_intro
+  emotional_intent: 克制地各退一步，歉意与防线都压在短句里。
+  events:
+  - type: narration
+    line_id: SC001_L003
+  - type: pause
+    seconds: 0.8
+  - type: dialogue
+    line_id: SC001_L004
+  - type: dialogue
+    line_id: SC001_L005
+  - type: dialogue
+    line_id: SC001_L006
+- shot_id: SC001_SH04
+  segment: sc001_intro
+  emotional_intent: 紧张缓下来，话头转向具体事实。
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  - type: narration
+    line_id: SC001_L007
+  - type: dialogue
+    line_id: SC001_L008
+- shot_id: SC001_SH05
+  segment: sc001_intro
+  emotional_intent: 主动给出一个不勉强的选择，随即退半步。
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L009
+  - type: narration
+    line_id: SC001_L010
+- shot_id: SC001_SH06
+  segment: sc001_intro
+  emotional_intent: 把选择权交还之后，一段不催促的静默。
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  - type: dialogue
+    line_id: SC001_L011
+  - type: narration
+    line_id: SC001_L012
+  - type: pause
+    seconds: 1.5
+- shot_id: SC001_SH07
+  segment: sc001_intro
+  emotional_intent: 有限度的让步，和一个需要回应的空隙。
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: dialogue
+    line_id: SC001_L013
+  - type: dialogue
+    line_id: SC001_L014
+  - type: dialogue
+    line_id: SC001_L015
+  - type: pause
+    seconds: 1.0
+  - type: choice
+    line_id: SC001_L016
+- shot_id: SC001_SH08
+  segment: sc001_stay
+  emotional_intent: 共同的十秒即将开始，所有动作都放轻。
+  events:
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: right
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L017
+  - type: narration
+    line_id: SC001_L018
+  - type: sound
+    asset_id: SFX_TEST_TAPE
+- shot_id: SC001_SH09
+  segment: sc001_stay
+  emotional_intent: 录音里的雨与窗外的干燥形成落差，谁都没有点破。
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  - type: sound
+    asset_id: SFX_TEST_RAIN
+  - type: narration
+    line_id: SC001_L019
+  - type: dialogue
+    line_id: SC001_L020
+  - type: dialogue
+    line_id: SC001_L021
+- shot_id: SC001_SH10
+  segment: sc001_stay
+  emotional_intent: 把好奇压下去陪她听完；停下之后房间更静。
+  events:
+  - type: narration
+    line_id: SC001_L022
+  - type: pause
+    seconds: 2.0
+  - type: narration
+    line_id: SC001_L023
+  - type: sound
+    asset_id: SFX_TEST_TAPE
+- shot_id: SC001_SH11
+  segment: sc001_stay
+  emotional_intent: 交还的动作很轻，信任只推进一小格。
+  events:
+  - type: dialogue
+    line_id: SC001_L024
+  - type: narration
+    line_id: SC001_L025
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L026
+- shot_id: SC001_SH12
+  segment: sc001_stay
+  emotional_intent: 一句“本来就是你的”，把归还说到底。
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L027
+  - type: jump
+    target: sc001_end
+- shot_id: SC001_SH13
+  segment: sc001_return
+  emotional_intent: 不急着处理，先把东西安稳收好。
+  events:
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: right
+  - type: narration
+    line_id: SC001_L028
+  - type: dialogue
+    line_id: SC001_L029
+- shot_id: SC001_SH14
+  segment: sc001_return
+  emotional_intent: 她介意那处看不清的地方，决定自己补上。
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+  - type: narration
+    line_id: SC001_L030
+  - type: pause
+    seconds: 1.0
+  - type: dialogue
+    line_id: SC001_L031
+  - type: narration
+    line_id: SC001_L032
+  - type: dialogue
+    line_id: SC001_L033
+- shot_id: SC001_SH15
+  segment: sc001_return
+  emotional_intent: 两个人各自安静做事，距离放低。
+  events:
+  - type: dialogue
+    line_id: SC001_L034
+  - type: narration
+    line_id: SC001_L035
+- shot_id: SC001_SH16
+  segment: sc001_return
+  emotional_intent: 标签补好带来的释然。
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: narration
+    line_id: SC001_L036
+  - type: dialogue
+    line_id: SC001_L037
+- shot_id: SC001_SH17
+  segment: sc001_return
+  emotional_intent: 一次小心的相互信任，落在“下次”上。
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L038
+  - type: narration
+    line_id: SC001_L039
+  - type: jump
+    target: sc001_end
+- shot_id: SC001_SH18
+  segment: sc001_end
+  emotional_intent: 一天收尾，房间从日光过渡到夜灯。
+  events:
+  - type: background
+    asset_id: BG_TEST_ROOM_NIGHT
+    transition: dissolve
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: right
+  - type: narration
+    line_id: SC001_L040
+  - type: pause
+    seconds: 1.5
+- shot_id: SC001_SH19
+  segment: sc001_end
+  emotional_intent: 把陌生人变成以后可以打招呼的人。
+  events:
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L041
+  - type: dialogue
+    line_id: SC001_L042
+- shot_id: SC001_SH20
+  segment: sc001_end
+  emotional_intent: 告别前的松快，信任在这里落定。
+  events:
+  - type: dialogue
+    line_id: SC001_L043
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+  - type: dialogue
+    line_id: SC001_L044
+- shot_id: SC001_SH21
+  segment: sc001_end
+  emotional_intent: 把灯关掉之前，先让另一个人通过。
+  events:
+  - type: narration
+    line_id: SC001_L045
+  - type: dialogue
+    line_id: SC001_L046
+  - type: narration
+    line_id: SC001_L047
+  - type: hide_character
+    character_id: CHR_TEST_B
+    transition: fade
+  - type: hide_character
+    character_id: CHR_TEST_A
+    transition: fade
+  - type: transition
+    transition: fade
+  - type: stop_music
+    fadeout: 2.0
+  - type: pause
+    seconds: 1.0
+r1_repair:
+  variant: SC001
+  rules: M20-R1 deterministic staging repair

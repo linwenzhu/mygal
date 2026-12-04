@@ -1,0 +1,45 @@
+{
+  "purpose": "M21-D 独立复核的上游固定版本与文件哈希（仅记录来源/哈希，不提交上游全文）",
+  "repos": {
+    "drama-skills": {
+      "url": "https://github.com/zenstory-ai/drama-skills",
+      "commit": "028d8698c5ce18d66dba4d6e975fa82fb294869e",
+      "license": "MIT (LICENSE sha256 840bdb5ba503ca4397f5a6049e6e8da182330f83bb70006d5656d7dd00674e9b)",
+      "files": {
+        "skills/short-drama-storyboard/SKILL.md": "dc075ff0e294be9b0ea6e0dc13106d10326eb9b7d751ff980fe4eaca62ac25e8",
+        "skills/short-drama-storyboard/references/blocking-playbooks.md": "6381bc79adda4b8a2a53f6c8766c4efebef92b065f679436fd1438ad29201f34",
+        "skills/short-drama-storyboard/references/shot-craft.md": "956f2c64e7eec123a20d52521ad4927b09616667ec0f601df3fd9eb34ae59014",
+        "skills/short-drama-storyboard/references/stage-contract.md": "affca08ec1555f6db73bb2312e0fd70f76535347a01107e9892f119597e03d05",
+        "skills/short-drama-storyboard/references/format-spec.md": "147f9cd8bf7c166e34818b6351d564a83b536b0d5b1089c2e642073a9a5f7efb",
+        "skills/short-drama-review/SKILL.md": "e6e19374e281fa191672e922ce343bcb094862b747e551056aa76da02f840c0d",
+        "skills/short-drama-review/references/rubric-visual-motion.md": "613a0a626d5fffdb32f716abd01aaaa03fcacb3387a6b0c45b2d235f4f86b250",
+        "skills/short-drama-review/references/stage-contract.md": "69f34e7f10efc9aac86149f11a1d79541249140816e4c406b8024b4e189c28a9",
+        "skills/short-drama-review/references/generated-media.md": "9b9b6970559e55df51aa666ebcffa05d5dbe75365a38e71dad6ad3d81bd26fcb",
+        "skills/short-drama-assets/references/continuity-and-locks.md": "16a01e544e9df9e2a843af130dd337362308b569a89839439b6d44d38bd308b8"
+      }
+    },
+    "galforge": {
+      "url": "https://github.com/lyra-planet/galforge",
+      "commit": "e80718864e6b0d6cfc95ee16cca72c2ebeb0872a",
+      "license": "MIT (LICENSE sha256 a27478fd9b3e03812cbf50a0b35bc48e8d9a36597be3fa44ead7b7559d88a34a)",
+      "files": {
+        "SKILL.md": "71c9a3d805fa2bcdbc0a4269605c2fb32bd38022d44d87c4aa125b92824add04",
+        "references/consistency-review.md": "ae4e55ee9f891cc0300dfd9bb4a72b590cac05a58b7b228e6258fd29f521f027",
+        "references/character-writing.md": "d2c2d0fd4bd31e05a60517aefaa4a33f7d76aada4b76e924802f42dfe5c8cd71",
+        "references/defaults-check.md": "e80c2318756652fde5ab724591f5e5b31c7922d27f2ebfc38f98ade86d3b5236",
+        "references/engine-notes.md": "7ea56532d4e8f6b2d4515b8959af3012aa0687d0c05582049f6e19b32ac8eb8f"
+      }
+    },
+    "renpy-storyboard": {
+      "commit": "9664c1af2d9e2920dcf1d00134e37417770984be",
+      "files": {
+        "SKILL.md": "local .agents/skills/renpy-storyboard/SKILL.md",
+        "assets/storyboard-template.md": "local .agents/skills/renpy-storyboard/assets/storyboard-template.md",
+        "references/full-inventory.md": "local .agents/skills/renpy-storyboard/references/full-inventory.md",
+        "references/effects-catalog.md": "local .agents/skills/renpy-storyboard/references/effects-catalog.md",
+        "references/renpy-mapping.md": "local .agents/skills/renpy-storyboard/references/renpy-mapping.md"
+      }
+    }
+  },
+  "note": "上游正文/媒体未提交到公共仓库；实际Skill源码与可执行工具由 Codex 分支交付，DSH 仅做独立使用与验收。"
+}

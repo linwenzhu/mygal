@@ -114,7 +114,7 @@
 3. alpha 差异 5.0–5.3k px 来自原生 matte 边界重键；如要求与底座 alpha 逐像素一致，需额外 matte 处理（会引入后处理）。
 4. A/C 与 B 底图/画幅不同：A/C 为 640×960 文本重绘/局部 inpaint，B 为原生 792×1408；指标各自对基准比较，**不是像素级同底图对照**。
 5. 许可：Impact-Pack GPL-3.0、Subpack/ultralytics AGPL-3.0 已进入本机生产链（未随游戏分发），合规判断待作者/法务；全部实验素材 `test_only: true`、`license_status: pending`。
-6. 原生 CharacterCreator 整图含内衣上装（模型真实输出），整图仍不入库、不追加公开传播（仅头部裁切 + 日志 + 头部对照）。
+6. **内容提示**：原生 CharacterCreator 与表情整图/立绘含内衣上装（VNCCS 模型真实输出，非本意服装）。为保留 W11 原生 6/6 的技术证据，`B_vnccs/raw792/`、`sprites_500x760/`、`previews/` 等整图已随实验目录入库；全部 `test_only: true`、仅内部测试、**不用于公开发行**。若作者要求公开仓库不保留整图，可删除整图、仅留头部裁切/脸部 crop/指标/日志（注意：历史提交仍含原文件，不改写历史无法彻底撤回）。
 7. 未做：其它角色批量、服装/姿态差分、BGM/背景、正式游戏接入。
 
 ## 7. 推荐路线（待作者）
@@ -129,7 +129,7 @@
 - [ ] 在 `blind_scores.csv` 填 A/C 与 A/B 两组的 0–100 分、严重缺陷、是否通过（24 行，分数栏现为空）
 - [ ] 判定原生 B 质量门禁：通过 / 需重跑调参（指明可接受的 fringe 程度）/ 接受 B+ 后处理 / 退回 C 方案
 - [ ] 许可复核：Illustrious、Impact-Pack GPL-3.0、Impact-Subpack AGPL-3.0、ultralytics AGPL-3.0、face_yolov8m apache-2.0；全部 `license_status: pending`
-- [ ] 原生 CharacterCreator 整图（含内衣上装）继续不入库/不公开传播的确认
+- [ ] 确认原生整图/立绘仅作 `test_only` 内部技术证据、不用于公开发行；如要求公开仓库不保留整图，另行指示移除（历史已含，需接受不改写历史）
 
 ## 9. 本轮产出（handoff/vnccs-s0-experiment/，233 个文件）
 

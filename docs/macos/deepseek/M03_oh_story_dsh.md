@@ -56,6 +56,7 @@ plugin_manager install_bundle target=@oh-story/dsh@0.1.30
 - `oh_story_bundled_reference` 的工具声明与 38 条固定参考路径在会话工具清单中可见；本轮未单独调用（审稿由角色直接完成），如实记录。
 - 插件技能与项目技能同名时的实际加载：`skill story-review` 返回的 base directory 是项目路径 `.agents/skills/story-review`，说明**项目级共享 Skill 优先于插件内置同名 Skill**；插件自己的工具与角色不受影响。
 - DSH 运行时 `oh_story_role` 子角色只有固定参考资料工具、没有工作区读写工具，插件文档也要求角色任务自包含。这不是失败，而是该插件的角色调用约定：调用方应把材料内联进 prompt。
+- 隔离 headless 验证需要模型凭据时，只在工作区 `.local/dsh-home/` 的 gitignore 目录内复制一份凭据并仅导出给子进程；未打印明文、未写入仓库，用后已删除。`oh_story_bundled_reference` 只确认了工具声明与固定参考路径可见，**本轮未单独调用**，验收总述以本条为准。
 
 ## 四、共享 Skill 与 hook / 状态兼容性
 

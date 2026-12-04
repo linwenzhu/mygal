@@ -7,7 +7,7 @@ import yaml
 from PIL import Image
 
 from tools.check_dialogue import check_dialogue
-from tools.import_assets import apply_handoff, runtime_map
+from tools.import_assets import apply_handoff, plan_handoff, runtime_map
 from tools.project_data import DataError, project_path, read_registry, read_yaml
 from tools.validate_assets import digest, validate_assets
 from tools.validate_story import load_stories
@@ -311,3 +311,77 @@ def test_import_preserves_test_only(project, tmp_path):
     assert updated[asset["asset_id"]]["test_only"] is True
     with pytest.raises(DataError, match="public release"):
         validate_assets(project / "assets", release=True)
+
+
+def test_check_dialogue_strict_rejects_early_jump(project):
+    path = project / "game/generated/SC001.rpy"
+    source = path.read_text(encoding="utf-8")
+    path.write_text(source.replace(
+        'label sc001_stay:\n    $ s0_route = "stay"\n',
+        'label sc001_stay:\n    $ s0_route = "stay"\n    jump sc001_return\n', 1),
+        encoding="utf-8")
+    assert check_dialogue(project) == 48
+    with pytest.raises(DataError, match="early jump or return"):
+        check_dialogue(project, strict=True)
+
+
+def test_check_dialogue_strict_rejects_early_return(project):
+    path = project / "game/generated/SC001.rpy"
+    source = path.read_text(encoding="utf-8")
+    path.write_text(source.replace("label sc001_end:\n", "label sc001_end:\n    return\n", 1),
+                    encoding="utf-8")
+    assert check_dialogue(project) == 48
+    with pytest.raises(DataError, match="early jump or return"):
+        check_dialogue(project, strict=True)
+
+
+def test_check_dialogue_strict_rejects_wrong_legal_target(project):
+    path = project / "game/generated/SC001.rpy"
+    source = path.read_text(encoding="utf-8")
+    # sc001_return is a defined label, so only the source-target check can catch it.
+    path.write_text(source.replace("jump sc001_end", "jump sc001_return", 1), encoding="utf-8")
+    assert check_dialogue(project) == 48
+    with pytest.raises(DataError, match="direct jump sc001_end"):
+        check_dialogue(project, strict=True)
+
+
+def test_import_dry_run_allows_unapproved_handoff(project, tmp_path):
+    asset = deepcopy(read_yaml(project / "assets/manifest.yaml")["assets"][0])
+    directory = make_handoff(project, tmp_path, asset, "room.webp")
+    manifest = read_yaml(directory / "manifest.yaml")
+    manifest["assets"][0]["quality_status"] = "generated"
+    manifest["assets"][0]["license_status"] = "pending"
+    put_yaml(directory / "manifest.yaml", manifest)
+    licenses = read_yaml(directory / "licenses.yaml")
+    licenses["licenses"][0]["status"] = "pending"
+    put_yaml(directory / "licenses.yaml", licenses)
+    # Structure-only dry run succeeds and reports the asset as pending approval.
+    plan, pending, _, _ = plan_handoff(project, directory)
+    assert plan == [] and [key for key, _ in pending] == [asset["asset_id"]]
+    # Import still fails closed and requires both approvals.
+    with pytest.raises(DataError, match="approval required"):
+        apply_handoff(project, directory, apply=True)
+
+
+def test_import_never_downgrades_test_only(project, tmp_path):
+    asset = deepcopy(next(row for row in read_yaml(project / "assets/manifest.yaml")["assets"]
+                          if row["type"] == "sprite"))
+    assert asset["test_only"] is True
+    directory = make_handoff(project, tmp_path, asset, "lin-neutral.png", test_only=False)
+    assert apply_handoff(project, directory, apply=True) == 1
+    updated, _ = validate_assets(project / "assets")
+    assert updated[asset["asset_id"]]["test_only"] is True
+    with pytest.raises(DataError, match="public release"):
+        validate_assets(project / "assets", release=True)
+
+
+def test_import_never_downgrades_test_only_when_omitted(project, tmp_path):
+    asset = deepcopy(next(row for row in read_yaml(project / "assets/manifest.yaml")["assets"]
+                          if row["type"] == "sprite"))
+    directory = make_handoff(project, tmp_path, asset, "lin-neutral.png", test_only=False)
+    manifest = read_yaml(directory / "manifest.yaml")
+    manifest["assets"][0].pop("test_only")
+    put_yaml(directory / "manifest.yaml", manifest)
+    assert apply_handoff(project, directory, apply=True) == 1
+    updated, _ = validate_assets(project / "assets")
+    assert updated[asset["asset_id"]]["test_only"] is True

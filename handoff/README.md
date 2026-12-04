@@ -28,4 +28,6 @@ licenses:
 
 替换已收录的立绘或背景时，清单中的 `dimensions` 必须与占位条目一致（立绘 500×760、背景 1920×1080），`type` 与 `character_id` 不得改变。`anchor` 可省略，默认语义为 `bottom_center`；一旦声明就必须与占位条目一致。`test_only: true` 的测试素材导入后仍保留该标记，作者批准前不会进入公开发布。
 
-先运行 `uv run python -m tools.import_assets` 预检。用 `--apply` 将通过质量和授权的条目复制到游戏目录并更新索引。待审条目只能在授权允许的内部测试路径单独处理。原始交付文件保留。导入后运行全体验证和 Ren’Py 测试。
+先运行 `uv run python -m tools.import_assets` 做**结构预检**：清单、许可记录、文件存在、SHA256、图像尺寸/透明度、音频时长与路径约束都会校验；尚未取得质量或授权批准的条目会列为 `Pending approval`，预检本身不因此失败，但**不能导入**。
+
+用 `--apply` 导入时，每一项都必须同时具备质量批准（`quality_status` 为 `approved`/`integrated`）和许可批准（`license_status`/许可记录为 `approved`），缺一不可；未审批素材只能停留在结构预检。内部测试允许 `test_only: true`（仅用于内部包，导入仍需双批准），且 `test_only` 不会随导入被清除或降级：替换既有 `test_only` 占位时，交接清单遗漏或写成 `false` 都会被强制保留为 `true`。正式转正与公开发行另需作者批准，不能由导入命令隐式完成。原始交付文件保留，不覆盖。导入后运行全体验证、`check_dialogue --strict` 与 Ren’Py 测试；公开包还必须通过 `tools.build_entry --channel public` 的门禁入口。

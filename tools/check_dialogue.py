@@ -62,11 +62,22 @@ def parse_scene(path):
 
 
 def check_flow(path, story, parsed, bodies, script_labels):
+    """Check the limited S0 label syntax, not a general Ren'Py control-flow parser.
+
+    S0 scenes are generated with one statement per line, four-space label bodies
+    and option jumps nested inside a ``menu`` block. Within that grammar we can
+    reject a terminal choice/jump in the middle of a segment body; arbitrary
+    conditional control flow is out of scope.
+    """
     for segment in story["segments"]:
         label = segment["label"]
         rows = statements(bodies[label])
         base = body_indent(bodies[label])
         has_choice = any(line["type"] == "choice" for line in segment["lines"])
+        base_rows = [row for row in rows if indent(row) == base]
+        for earlier in base_rows[:-1]:
+            demand(not JUMP.fullmatch(earlier) and not RETURN.fullmatch(earlier),
+                   f"{label}: early jump or return inside segment")
         terminal = rows[-1] if rows else None
         direct = terminal is not None and indent(terminal) == base
         if "next" in segment:

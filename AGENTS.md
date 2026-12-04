@@ -6,4 +6,4 @@
 - 分镜用 `$mygal-storyboard` 读取原版规则及演出知识库。对白、旁白和选项由源稿的稳定 ID 引用。素材先查 `assets/manifest.yaml`。缺项写入 `storyboard/asset_requests/`。
 - `game/` 是游戏包的内容，`story/`、`storyboard/`、`assets/` 属于制作端。素材的视觉/听觉审核与授权审核分别记录。原始交付物留在交付目录。
 - macOS 核心工程在 `feature/s0-macos-core`，内容端小型修复在 `feature/s0-macos-content`。Windows 的生成工作流和交付走 `feature/s0-windows-assets` 及 `handoff/windows-s0/`。先核验交付再复制导入。禁止强推、擅自合并 main 或提交密钥、模型、大型缓存。
-- 提交前运行 Python 工具、Ren’Py Lint 与剧情自动测试。集成后运行 `uv run --locked python -m tools.check_dialogue --strict`；公开/发行构建前必须运行 `uv run --locked python -m tools.release_gate`，当前 fixture 树必须被拦截。真机运行、发行包构建和跨平台实测各自记录。
+- 提交前运行 Python 工具、Ren’Py Lint 与剧情自动测试。集成后运行 `uv run --locked python -m tools.check_dialogue --strict`；公开/发行构建必须走 `uv run --locked python -m tools.build_entry --channel public`（先严格台词、素材、分镜与 release gate，失败即中止），内部包用 `--channel internal` 单独出。Launcher 或手动打包可绕过该入口，不能据此宣称已验收。当前 fixture 树必须被公开入口拦截。真机运行、发行包构建和跨平台实测各自记录。

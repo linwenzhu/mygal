@@ -1,4 +1,15 @@
-"""Preflight or import an approved Windows asset handoff without touching sources."""
+"""Preflight or import an approved Windows asset handoff without touching sources.
+
+Dry-run mode is a structural preflight: it validates the handoff package,
+media and S0 compatibility rules, then reports which assets are importable and
+which still wait for quality/license approval. Import (``--apply``) requires
+both approvals for every asset.
+
+S0 isolation: replacing an indexed ``test_only`` placeholder can never clear
+that flag. An omitted or ``false`` ``test_only`` in the handoff is forced back
+to ``True`` for the installed row, so internal test assets cannot be silently
+promoted toward a public release; promotion needs a separate author decision.
+"""
 
 import argparse
 import json
@@ -10,6 +21,8 @@ import yaml
 
 from .project_data import DataError, demand, project_path, read_registry
 from .validate_assets import AUDIO_TYPES, digest, validate_assets
+
+IMPORT_APPROVALS = {"approved", "integrated"}
 
 
 def runtime_map(records):
@@ -24,15 +37,22 @@ def serialize(key, entries):
     return yaml.safe_dump({key: list(entries.values())}, allow_unicode=True, sort_keys=False).encode()
 
 
-def apply_handoff(root, directory, *, apply=False):
+def plan_handoff(root, directory):
+    """Plan an import.
+
+    Returns ``(plan, pending, current, licenses)`` where ``plan`` lists importable
+    ``(source, target, sha256)`` tuples, ``pending`` lists
+    ``(asset_id, reason)`` pairs still waiting for approval, and ``current`` /
+    ``licenses`` are the would-be indexes after importing the ready rows.
+    Structural and S0 compatibility errors raise :class:`DataError` in both modes.
+    """
     characters = read_registry(root)
     incoming, terms = validate_assets(directory, probe_audio=True, characters=characters)
     current, licenses = validate_assets(root / "assets", characters=characters)
     demand(bool(incoming), "handoff has no assets")
     plan = []
+    pending = []
     for key, row in incoming.items():
-        demand(row["quality_status"] in {"approved", "integrated"} and row["license_status"] == "approved",
-               f"{key}: import requires quality and rights approval")
         previous = current.get(key)
         if previous:
             demand(previous["type"] == row["type"], f"{key}: replacement cannot change type")
@@ -45,13 +65,27 @@ def apply_handoff(root, directory, *, apply=False):
         elif row["type"] == "sprite":
             demand(row.get("dimensions") == [500, 760], f"{key}: new sprite must use the 500x760 canvas")
         source = project_path(directory, row["relative_path"])
+        if row["quality_status"] not in IMPORT_APPROVALS or row["license_status"] != "approved":
+            pending.append((key, "quality and license approval required before import"))
+            continue
         area = "audio" if row["type"] in AUDIO_TYPES else "images"
         name = f"game/{area}/imported/{key.lower()}-{row['sha256'][:16]}{source.suffix.lower()}"
         target = project_path(root, name, must_exist=False)
         installed = {**row, "relative_path": name, "quality_status": "integrated"}
+        if previous is not None and previous.get("test_only") is True:
+            # S0: an internal-test placeholder is never silently promoted.
+            installed["test_only"] = True
         plan.append((source, target, row["sha256"]))
         current[key] = installed
         licenses[key] = terms[key]
+    return plan, pending, current, licenses
+
+
+def apply_handoff(root, directory, *, apply=False):
+    plan, pending, current, licenses = plan_handoff(root, directory)
+    if pending:
+        demand(not apply,
+               "; ".join(f"{key}: {reason}" for key, reason in pending))
     if apply:
         updates = {
             root / "assets/manifest.yaml": serialize("assets", current),
@@ -118,11 +152,18 @@ def main():
                 count = apply_handoff(root, directory, apply=True)
             finally:
                 lock.rmdir()
+            print(f"Handoff: {count} assets imported")
         else:
-            count = apply_handoff(root, directory)
+            plan, pending, _, _ = plan_handoff(root, directory)
+            print(f"Handoff: {len(plan) + len(pending)} assets structurally verified (dry run)")
+            if pending:
+                print(f"Pending approval (not importable yet): {len(pending)}")
+                for key, reason in pending:
+                    print(f"  - {key}: {reason}")
+            else:
+                print("All assets have quality and license approval; ready to import with --apply")
     except (OSError, DataError) as exc:
         parser.exit(1, f"{exc}\n")
-    print(f"Handoff: {count} assets {'imported' if args.apply else 'verified (dry run)'}")
 
 
 if __name__ == "__main__":

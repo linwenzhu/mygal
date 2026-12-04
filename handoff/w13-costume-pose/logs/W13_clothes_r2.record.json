@@ -1,0 +1,23 @@
+{
+  "step": "fallback_clothes_round2",
+  "native": false,
+  "method": "masked inpaint on neutral-plate base (VAEEncodeForInpaint denoise 1.0), fixed-base composite, base alpha kept",
+  "workflow": "F:\\MyGal-AI\\work\\w13-experiment\\workflows\\W13_clothes_r2.api.json",
+  "log": "F:\\MyGal-AI\\work\\w13-experiment\\logs\\W13_clothes_r2.log.json",
+  "mask_rect_ltrb": [
+    140,
+    470,
+    700,
+    1408
+  ],
+  "feather": 26,
+  "positive_prompt": "masterpiece, best quality, anime coloring, visual novel sprite, 1girl, solo, adult woman, short dark blue hair, green eyes, wearing white long-sleeve button-up blouse and navy pleated skirt, fully clothed, standing, arms at sides, looking at viewer, plain light gray background",
+  "negative_prompt": "green, teal, nude, bra, underwear, cleavage, bare shoulders, jeans, trench coat, bad quality, worst quality, watermark, text, extra fingers, bad hands, multiple views, child",
+  "raw_comfy": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_clothes_r2_comfy.png",
+  "rgba_792": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_clothes_r2_792x1408_rgba.png",
+  "sprite_500x760": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_clothes_r2_500x760.png",
+  "elapsed_seconds": 30.408,
+  "gpu_peak_sampled_mib": 5564,
+  "ram_peak_sampled_mib": 14435,
+  "total_wall_seconds": 30.711
+}

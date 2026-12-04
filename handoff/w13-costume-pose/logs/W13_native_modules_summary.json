@@ -1,0 +1,108 @@
+{
+  "clothes": {
+    "label": "W13_native_clothes_illustrious",
+    "workflow": "F:\\MyGal-AI\\work\\w13-experiment\\workflows\\W13_native_clothes_illustrious.api.json",
+    "log": "F:\\MyGal-AI\\work\\w13-experiment\\logs\\W13_native_clothes_illustrious.log.json",
+    "status": "failed",
+    "error": "RuntimeError('W13_native_clothes_illustrious: error ')",
+    "server_status": "error",
+    "execution_errors": [
+      {
+        "prompt_id": "c45a960e-e3ee-4405-9242-f8a91c27e531",
+        "node_id": "3",
+        "node_type": "ClothesDesigner",
+        "executed": [
+          "2",
+          "1",
+          "4"
+        ],
+        "exception_message": "VNCCS Clothes Designer requires VNCCS Clothes Core LoRA from Control Center pipe.\n",
+        "exception_type": "ValueError",
+        "traceback": [
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\execution.py\", line 568, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\vnccs\\operation_logger.py\", line 104, in perform\n    result = callback(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\vnccs\\nodes\\generator_context.py\", line 75, in run\n    return process(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\vnccs\\nodes\\clothes_designer.py\", line 544, in process\n    clothes_core_lora = _resolve_pipe_clothes_core_lora(pipe)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\vnccs\\nodes\\clothes_designer.py\", line 296, in _resolve_pipe_clothes_core_lora\n    raise ValueError(\"VNCCS Clothes Designer requires VNCCS Clothes Core LoRA from Control Center pipe.\")\n"
+        ],
+        "current_inputs": {
+          "pipe": [
+            "<F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\vnccs.nodes.vnccs_pipe.VNCCS_Pipe object at 0x0000027159F1A990>"
+          ],
+          "widget_data": [
+            "{\"character\": \"S0_TEST_B\", \"costume\": \"Casual\", \"activeTab\": \"generate\", \"costume_info\": {\"top\": \"white long-sleeve blouse\", \"bottom\": \"navy pleated skirt\", \"shoes\": \"brown loafers\", \"head\": \"\", \"face\": \"\"}, \"gen_settings\": {\"background_color\": \"Green\", \"target_size\": 1024, \"seed\": 77002}}"
+          ],
+          "unique_id": [
+            "3"
+          ]
+        },
+        "current_outputs": [
+          "3",
+          "5",
+          "1",
+          "2",
+          "4"
+        ],
+        "timestamp": 1796401284947
+      }
+    ],
+    "first_error_message": "VNCCS Clothes Designer requires VNCCS Clothes Core LoRA from Control Center pipe.\n",
+    "first_error_type": "ValueError",
+    "error_node": "ClothesDesigner",
+    "total_wall_seconds": 1.05
+  },
+  "additional_poses": {
+    "label": "W13_native_additional_poses_illustrious",
+    "workflow": "F:\\MyGal-AI\\work\\w13-experiment\\workflows\\W13_native_additional_poses_illustrious.api.json",
+    "log": "F:\\MyGal-AI\\work\\w13-experiment\\logs\\W13_native_additional_poses_illustrious.log.json",
+    "status": "failed",
+    "error": "RuntimeError('W13_native_additional_poses_illustrious: error ')",
+    "server_status": "error",
+    "execution_errors": [
+      {
+        "prompt_id": "e071b252-aa2b-4080-908d-ddb25d5f271e",
+        "node_id": "4",
+        "node_type": "VNCCS_PoseManager",
+        "executed": [
+          "3"
+        ],
+        "exception_message": "VNCCS Pose Manager requires VNCCS-Utils Pose Studio. Install or enable VNCCS-Utils.\n",
+        "exception_type": "RuntimeError",
+        "traceback": [
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\execution.py\", line 568, in execute\n    output_data, output_ui, has_subgraph, has_pending_tasks = await get_output_data(prompt_id, unique_id, obj, input_data_all, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\execution.py\", line 353, in get_output_data\n    return_values = await _async_map_node_over_list(prompt_id, unique_id, obj, input_data_all, obj.FUNCTION, allow_interrupt=True, execution_block_cb=execution_block_cb, pre_execute_cb=pre_execute_cb, v3_data=v3_data)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\execution.py\", line 327, in _async_map_node_over_list\n    await process_inputs(input_dict, i)\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\execution.py\", line 315, in process_inputs\n    result = f(**inputs)\n             ^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\vnccs\\nodes\\pose_manager.py\", line 42, in generate\n    studio = studio_node()()\n             ^^^^^^^^^^^^^\n",
+          "  File \"F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\vnccs\\nodes\\pose_manager.py\", line 9, in studio_node\n    raise RuntimeError(\"VNCCS Pose Manager requires VNCCS-Utils Pose Studio. Install or enable VNCCS-Utils.\")\n"
+        ],
+        "current_inputs": {
+          "pose_data": [
+            "{\"schema_version\": 3, \"active_character_id\": \"character-1\", \"characters\": [{\"id\": \"character-1\", \"slot\": 0, \"name\": \"Main Character\", \"color\": \"#ffffff\"}]}"
+          ],
+          "pose_image": [
+            "tensor([[[[0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          ...,\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.]],\n\n         [[0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          ...,\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.]],\n\n         [[0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          ...,\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.]],\n\n         ...,\n\n         [[0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          ...,\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.]],\n\n         [[0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          ...,\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.]],\n\n         [[0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          ...,\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.],\n          [0., 0., 0., 0.]]]])"
+          ],
+          "unique_id": [
+            "4"
+          ]
+        },
+        "current_outputs": [
+          "3",
+          "5",
+          "1",
+          "2",
+          "4"
+        ],
+        "timestamp": 1796401285386
+      }
+    ],
+    "first_error_message": "VNCCS Pose Manager requires VNCCS-Utils Pose Studio. Install or enable VNCCS-Utils.\n",
+    "first_error_type": "RuntimeError",
+    "error_node": "VNCCS_PoseManager",
+    "total_wall_seconds": 1.022
+  }
+}

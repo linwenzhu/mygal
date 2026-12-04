@@ -1,0 +1,100 @@
+{
+  "routes": [
+    {
+      "changed_pixels_total": 481545,
+      "alpha_diff_pixels": 0,
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "bbox_xyxy": [
+        108,
+        76,
+        685,
+        1407
+      ],
+      "mask_coverage": 0.621413,
+      "changed_ratio_outside_mask_pct": 0.0,
+      "mae_outside_mask": 0.0,
+      "changed_ratio_inside_mask_pct": 99.4344,
+      "route": "fallback_clothes",
+      "native": false,
+      "method": "masked inpaint on neutral plate + fixed-base feather composite, base alpha kept"
+    },
+    {
+      "changed_pixels_total": 1115038,
+      "alpha_diff_pixels": 59731,
+      "bbox_offset_xyxy": [
+        -2,
+        -10,
+        5,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 1.5,
+      "bbox_xyxy": [
+        106,
+        66,
+        690,
+        1407
+      ],
+      "route": "fallback_pose",
+      "native": false,
+      "method": "img2img (denoise 0.6) from clothed fallback + u2net alpha recomputed"
+    },
+    {
+      "changed_pixels_total": 1115134,
+      "alpha_diff_pixels": 194379,
+      "bbox_offset_xyxy": [
+        8,
+        9,
+        2,
+        -43
+      ],
+      "bottom_anchor_offset_px": -43,
+      "horizontal_center_offset_px": 5.0,
+      "bbox_xyxy": [
+        116,
+        85,
+        687,
+        1364
+      ],
+      "route": "native_charactercreator_clothed",
+      "native": true,
+      "method": "VNCCS CharacterCreator full redraw with daily clothes prompt (Illustrious)"
+    },
+    {
+      "changed_pixels_total": 1115135,
+      "alpha_diff_pixels": 227280,
+      "bbox_offset_xyxy": [
+        -71,
+        -65,
+        42,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": -14.5,
+      "bbox_xyxy": [
+        37,
+        11,
+        727,
+        1407
+      ],
+      "route": "native_charactercreator_posed",
+      "native": true,
+      "method": "VNCCS CharacterCreator full redraw with pose prompt (Illustrious)"
+    }
+  ],
+  "local_only_previews": {
+    "fallback_clothes_rgba": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_clothes_r2_792x1408_rgba.png",
+    "fallback_pose_rgba": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_pose_img2img06_792x1408_rgba.png",
+    "fallback_clothes_500x760": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_clothes_r2_500x760.png",
+    "fallback_pose_500x760": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_pose_img2img06_500x760.png",
+    "native_creator_clothed": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_native_creator_clothed.png",
+    "native_creator_posed": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_native_creator_posed.png"
+  }
+}

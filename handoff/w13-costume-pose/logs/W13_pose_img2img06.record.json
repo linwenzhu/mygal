@@ -1,0 +1,17 @@
+{
+  "step": "fallback_pose_img2img",
+  "native": false,
+  "method": "ordinary ComfyUI img2img (denoise 0.6) from the clothed fallback, u2net alpha recomputed",
+  "workflow": "F:\\MyGal-AI\\work\\w13-experiment\\workflows\\W13_pose_img2img06.api.json",
+  "log": "F:\\MyGal-AI\\work\\w13-experiment\\logs\\W13_pose_img2img06.log.json",
+  "positive_prompt": "masterpiece, best quality, anime coloring, visual novel sprite, 1girl, solo, adult woman, short dark blue hair, green eyes, white long-sleeve button-up blouse, navy pleated skirt, fully clothed, standing with left hand on hip, body turned slightly to her left, right arm relaxed, one leg slightly forward, dynamic relaxed pose, looking at viewer, plain light gray background",
+  "negative_prompt": "green, teal, nude, bra, underwear, cleavage, bare shoulders, jeans, trench coat, bad quality, worst quality, watermark, text, extra fingers, bad hands, multiple views, child",
+  "denoise": 0.6,
+  "raw_comfy": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_pose_img2img06_comfy.png",
+  "rgba_792": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_pose_img2img06_792x1408_rgba.png",
+  "sprite_500x760": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_pose_img2img06_500x760.png",
+  "elapsed_seconds": 31.215,
+  "gpu_peak_sampled_mib": 5403,
+  "ram_peak_sampled_mib": 14123,
+  "total_wall_seconds": 32.849
+}

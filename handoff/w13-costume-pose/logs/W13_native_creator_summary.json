@@ -1,0 +1,18 @@
+{
+  "clothed": {
+    "label": "W13_native_creator_clothed",
+    "request": "F:\\MyGal-AI\\work\\w13-experiment\\requests\\W13_native_creator_clothed.request.json",
+    "status": "success",
+    "output": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_native_creator_clothed.png",
+    "image_bytes": 853004,
+    "elapsed_seconds": 35.715
+  },
+  "posed": {
+    "label": "W13_native_creator_posed",
+    "request": "F:\\MyGal-AI\\work\\w13-experiment\\requests\\W13_native_creator_posed.request.json",
+    "status": "success",
+    "output": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_native_creator_posed.png",
+    "image_bytes": 921547,
+    "elapsed_seconds": 29.684
+  }
+}

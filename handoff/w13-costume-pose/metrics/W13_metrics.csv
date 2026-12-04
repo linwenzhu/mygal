@@ -1,0 +1,5 @@
+route,native,method,changed_pixels_total,alpha_diff_pixels,bbox_offset_xyxy,bottom_anchor_offset_px,horizontal_center_offset_px,bbox_xyxy,mask_coverage,changed_ratio_outside_mask_pct,mae_outside_mask,changed_ratio_inside_mask_pct
+fallback_clothes,False,"masked inpaint on neutral plate + fixed-base feather composite, base alpha kept",481545,0,"[0, 0, 0, 0]",0,0.0,"[108, 76, 685, 1407]",0.621413,0.0,0.0,99.4344
+fallback_pose,False,img2img (denoise 0.6) from clothed fallback + u2net alpha recomputed,1115038,59731,"[-2, -10, 5, 0]",0,1.5,"[106, 66, 690, 1407]",,,,
+native_charactercreator_clothed,True,VNCCS CharacterCreator full redraw with daily clothes prompt (Illustrious),1115134,194379,"[8, 9, 2, -43]",-43,5.0,"[116, 85, 687, 1364]",,,,
+native_charactercreator_posed,True,VNCCS CharacterCreator full redraw with pose prompt (Illustrious),1115135,227280,"[-71, -65, 42, 0]",0,-14.5,"[37, 11, 727, 1407]",,,,

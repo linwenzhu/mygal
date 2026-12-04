@@ -1,0 +1,195 @@
+{
+  "label": "W13-pose-img2img06",
+  "status": "success",
+  "submission": {
+    "prompt_id": "cd8064e7-0e96-491e-af89-75b325d230fb",
+    "number": 7,
+    "node_errors": {}
+  },
+  "history": {
+    "prompt": [
+      7,
+      "cd8064e7-0e96-491e-af89-75b325d230fb",
+      {
+        "1": {
+          "class_type": "CheckpointLoaderSimple",
+          "inputs": {
+            "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+          }
+        },
+        "2": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "masterpiece, best quality, anime coloring, visual novel sprite, 1girl, solo, adult woman, short dark blue hair, green eyes, white long-sleeve button-up blouse, navy pleated skirt, fully clothed, standing with left hand on hip, body turned slightly to her left, right arm relaxed, one leg slightly forward, dynamic relaxed pose, looking at viewer, plain light gray background"
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "green, teal, nude, bra, underwear, cleavage, bare shoulders, jeans, trench coat, bad quality, worst quality, watermark, text, extra fingers, bad hands, multiple views, child"
+          }
+        },
+        "4": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "W13_pose_img2img06_init.png"
+          }
+        },
+        "5": {
+          "class_type": "VAEEncode",
+          "inputs": {
+            "pixels": [
+              "4",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ]
+          }
+        },
+        "6": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "1",
+              0
+            ],
+            "positive": [
+              "2",
+              0
+            ],
+            "negative": [
+              "3",
+              0
+            ],
+            "latent_image": [
+              "5",
+              0
+            ],
+            "seed": 77003,
+            "steps": 26,
+            "cfg": 5.5,
+            "sampler_name": "euler_ancestral",
+            "scheduler": "normal",
+            "denoise": 0.6
+          }
+        },
+        "7": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "6",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ]
+          }
+        },
+        "8": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "7",
+              0
+            ],
+            "filename_prefix": "W13/pose_img2img06"
+          }
+        }
+      },
+      {
+        "client_id": "mygal-w11",
+        "create_time": 1796401503319
+      },
+      [
+        "8"
+      ]
+    ],
+    "outputs": {
+      "8": {
+        "images": [
+          {
+            "filename": "pose_img2img06_00001_.png",
+            "subfolder": "W13",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 792,
+              "height": 1408
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "cd8064e7-0e96-491e-af89-75b325d230fb",
+            "timestamp": 1796401503321
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1",
+              "3"
+            ],
+            "prompt_id": "cd8064e7-0e96-491e-af89-75b325d230fb",
+            "timestamp": 1796401503332
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "cd8064e7-0e96-491e-af89-75b325d230fb",
+            "timestamp": 1796401534153
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "8": {
+        "node_id": "8",
+        "display_node": "8",
+        "parent_node": null,
+        "real_node_id": "8"
+      }
+    }
+  },
+  "server_status": "success",
+  "completed": true,
+  "images": [
+    {
+      "filename": "pose_img2img06_00001_.png",
+      "subfolder": "W13",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 792,
+        "height": 1408
+      }
+    }
+  ],
+  "image_bytes": 724523,
+  "elapsed_seconds": 31.215,
+  "gpu_peak_sampled_mib": 5403,
+  "ram_peak_sampled_mib": 14123,
+  "gpu_idle_before_mib": 2353,
+  "gpu_measurement": "0.5s nvidia-smi whole-device sampling; includes desktop/other apps",
+  "ram_measurement": "0.5s GlobalMemoryStatusEx whole-system sampling"
+}

@@ -2,3 +2,4 @@
 # committed bytes; without this rule Windows autocrlf=true would rewrite text files
 # on checkout and every text-file checksum would appear to mismatch.
 handoff/vnccs-s0-experiment/** -text
+handoff/w13-costume-pose/** -text

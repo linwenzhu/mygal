@@ -1,0 +1,215 @@
+{
+  "label": "W13-clothes-r2",
+  "status": "success",
+  "submission": {
+    "prompt_id": "3dab755e-f940-4f4f-9c6f-d0c39a0f0772",
+    "number": 6,
+    "node_errors": {}
+  },
+  "history": {
+    "prompt": [
+      6,
+      "3dab755e-f940-4f4f-9c6f-d0c39a0f0772",
+      {
+        "1": {
+          "class_type": "CheckpointLoaderSimple",
+          "inputs": {
+            "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+          }
+        },
+        "2": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "masterpiece, best quality, anime coloring, visual novel sprite, 1girl, solo, adult woman, short dark blue hair, green eyes, wearing white long-sleeve button-up blouse and navy pleated skirt, fully clothed, standing, arms at sides, looking at viewer, plain light gray background"
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "green, teal, nude, bra, underwear, cleavage, bare shoulders, jeans, trench coat, bad quality, worst quality, watermark, text, extra fingers, bad hands, multiple views, child"
+          }
+        },
+        "4": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "w13_base_plate.png"
+          }
+        },
+        "5": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "w13_clothes_mask_r2.png"
+          }
+        },
+        "6": {
+          "class_type": "ImageToMask",
+          "inputs": {
+            "image": [
+              "5",
+              0
+            ],
+            "channel": "red"
+          }
+        },
+        "7": {
+          "class_type": "VAEEncodeForInpaint",
+          "inputs": {
+            "pixels": [
+              "4",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ],
+            "mask": [
+              "6",
+              0
+            ],
+            "grow_mask_by": 10
+          }
+        },
+        "8": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "1",
+              0
+            ],
+            "positive": [
+              "2",
+              0
+            ],
+            "negative": [
+              "3",
+              0
+            ],
+            "latent_image": [
+              "7",
+              0
+            ],
+            "seed": 77002,
+            "steps": 26,
+            "cfg": 5.5,
+            "sampler_name": "euler_ancestral",
+            "scheduler": "normal",
+            "denoise": 1.0
+          }
+        },
+        "9": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "8",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ]
+          }
+        },
+        "10": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "9",
+              0
+            ],
+            "filename_prefix": "W13/clothes_r2"
+          }
+        }
+      },
+      {
+        "client_id": "mygal-w11",
+        "create_time": 1796401472648
+      },
+      [
+        "10"
+      ]
+    ],
+    "outputs": {
+      "10": {
+        "images": [
+          {
+            "filename": "clothes_r2_00001_.png",
+            "subfolder": "W13",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 792,
+              "height": 1408
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "3dab755e-f940-4f4f-9c6f-d0c39a0f0772",
+            "timestamp": 1796401472649
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1"
+            ],
+            "prompt_id": "3dab755e-f940-4f4f-9c6f-d0c39a0f0772",
+            "timestamp": 1796401472670
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "3dab755e-f940-4f4f-9c6f-d0c39a0f0772",
+            "timestamp": 1796401502496
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "10": {
+        "node_id": "10",
+        "display_node": "10",
+        "parent_node": null,
+        "real_node_id": "10"
+      }
+    }
+  },
+  "server_status": "success",
+  "completed": true,
+  "images": [
+    {
+      "filename": "clothes_r2_00001_.png",
+      "subfolder": "W13",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 792,
+        "height": 1408
+      }
+    }
+  ],
+  "image_bytes": 655376,
+  "elapsed_seconds": 30.408,
+  "gpu_peak_sampled_mib": 5564,
+  "ram_peak_sampled_mib": 14435,
+  "gpu_idle_before_mib": 2346,
+  "gpu_measurement": "0.5s nvidia-smi whole-device sampling; includes desktop/other apps",
+  "ram_measurement": "0.5s GlobalMemoryStatusEx whole-system sampling"
+}

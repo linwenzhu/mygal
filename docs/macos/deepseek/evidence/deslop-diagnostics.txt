@@ -1,0 +1,15 @@
+# story-review / story-deslop deterministic diagnostics on the DSH SC002 draft (revised)
+# date: 2026-12-04T22:21:29+08:00
+# file: evaluations/dsh/SC002/DSH-SC002-draft.md
+
+$ node .agents/skills/story-review/scripts/normalize-punctuation.js --check --mode=short <draft>
+exit=0
+
+$ node .agents/skills/story-review/scripts/check-ai-patterns.js --check --fail-on=review_required --mode=short <draft>
+exit=0
+
+$ node .agents/skills/story-review/scripts/check-degeneration.js --check --fail-on=review_required <draft>
+exit=0
+
+$ node .agents/skills/story-deslop/scripts/check-ai-patterns.js --mode=short --check --fail-on=review_required <draft>
+exit=0

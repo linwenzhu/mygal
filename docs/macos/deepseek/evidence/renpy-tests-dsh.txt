@@ -1,0 +1,80 @@
+﻿Ren'Py 8.6.2.26112614 lint report, generated at: Fri Dec  4 22:20:48 2026
+
+
+Statistics:
+
+The game contains 48 dialogue blocks, containing 48 words and 828 characters,
+for an average of 1.0 words and 17 characters per block.
+
+The game contains 1 menus, 7 images, and 11 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.
+
+[rpytest] Starting test run
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Python:        3.12.8
+[rpytest] Ren'Py:        Ren'Py 8.6.2.26112614
+[rpytest] Game Version:  0.1.0-s0
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + s0
+[rpytest] [exc]     - save_and_stay
+[rpytest] [exc]     - save_and_stay (1.966 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Test cases :     5 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     4 skipped |     0 not run
+[rpytest] Test hooks :     1 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    11 |    11 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 2.683 s
+[rpytest] Status: PASSED 
+
+
+[rpytest] Starting test run
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Python:        3.12.8
+[rpytest] Ren'Py:        Ren'Py 8.6.2.26112614
+[rpytest] Game Version:  0.1.0-s0
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + s0
+[rpytest] [exc]     - reload_and_return
+[rpytest] [exc]     - reload_and_return (1.235 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Test cases :     5 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     4 skipped |     0 not run
+[rpytest] Test hooks :     1 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     8 |     8 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 2.015 s
+[rpytest] Status: PASSED 
+
+
+[rpytest] Starting test run
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Python:        3.12.8
+[rpytest] Ren'Py:        Ren'Py 8.6.2.26112614
+[rpytest] Game Version:  0.1.0-s0
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + s0
+[rpytest] [exc]     - rollback_reselect
+[rpytest] [exc]     - rollback_reselect (0.333 s)
+[rpytest] [exc]     - preferences_and_skip
+[rpytest] [exc]     - preferences_and_skip (0.282 s)
+[rpytest] [exc]     - atl_registry
+[rpytest] [exc]     - atl_registry (0.029 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Test cases :     5 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     2 skipped |     0 not run
+[rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    13 |    13 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 1.342 s
+[rpytest] Status: PASSED 
+

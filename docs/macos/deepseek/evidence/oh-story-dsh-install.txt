@@ -1,0 +1,50 @@
+# oh-story-dsh installation evidence
+# date: 2026-12-04T22:21:38+08:00
+# DSH: 0.2.2-rc.5 (CFBundleShortVersionString; dsh CLI --version 0.2.2-rc.5)
+# plugin: @oh-story/dsh 0.1.30 (npm), upstream repo commit 45d3ee0 'release: prepare v0.1.30 (Oh Story 0.13.1, Drama Skills 0.14.0)'
+
+## 1) isolated headless profile (workspace-local DSH_HOME)
+$ DSH_HOME=.local/dsh-home dsh --profile ohstory --from-default-profile headless --dump-config
+created .local/dsh-home/profiles/ohstory (bundles: dsh-base, dsh-headless)
+$ DSH_HOME=.local/dsh-home dsh plugin --profile ohstory add @oh-story/dsh@0.1.30
+pnpm: + @oh-story/dsh 0.1.30  (exit 0)
+$ DSH_HOME=.local/dsh-home dsh --profile ohstory --dump-config | grep -A1 oh-story
+# == @oh-story/dsh
+- id: oh-story
+
+## 2) live desktop profile install via plugin_manager (applied)
+plugin_manager install_bundle target=@oh-story/dsh@0.1.30
+result: {"stage":"enable","target":"@oh-story/dsh","enabled":true,"changed":true,"application":"applied","packageResult":{"exitCode":0},"bundle":"@oh-story/dsh","version":"0.1.30","warnings":[]}
+
+## 3) desktop profile filesystem state
+{
+  "name": "dsh-profile-desktop",
+  "private": true,
+  "dependencies": {
+    "@oh-story/dsh": "0.1.30"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "@deepseek-ai/dsh-experimental-plugin-market-bundle",
+        "@deepseek-ai/dsh-experimental-auto-review",
+        "@deepseek-ai/dsh-experimental-forge-bundle",
+        "@deepseek-ai/dsh-experimental-inspector-profile",
+        "@deepseek-ai/dsh-personalized-recommendations",
+        "@deepseek-ai/dsh-cua-bundle",
+        "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+        "@deepseek-ai/dsh-experimental-session-titles-bundle",
+        "@oh-story/dsh"
+      ]
+    }
+  }
+}
+
+## 4) installed package
+drwxr-xr-x@ 7 Admin1  staff  224 Dec  4 22:14 /Users/Admin1/.dsh/profiles/desktop/node_modules/@oh-story/dsh
+package version: 0.1.30
+
+## 5) live session effect
+After application:applied the session tool catalog gained oh_story_role, oh_story_production, oh_story_bundled_reference; the shared skill catalog gained the plugin skill packages (story-*, short-drama-*, novel-to-game, video-recap, browser-cdp).

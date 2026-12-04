@@ -1,0 +1,8 @@
+# DSH session tool-call telemetry (this session, before final commit)
+# session: session-3a04bf9b-e97c-40a0-81f1-184e048f187b
+
+tool calls: {'bash': 113, 'read': 13, 'skill': 7, 'write': 6, 'edit': 5, 'job_output': 2, 'plugin_manager': 2, 'oh_story_role': 2, 'todo_write': 1, 'subagent': 1, 'job_list': 1, 'list_agents': 1}
+
+skill tool loads (in order): ['dsh-doc', 'story-review', 'mygal-avg', 'story-short-write', 'mygal-storyboard', 'renpy-storyboard', 'story-deslop']
+oh_story_role invocations: ['consistency-checker', 'consistency-checker']
+plugin_manager actions: ['list_plugins', 'install_bundle']

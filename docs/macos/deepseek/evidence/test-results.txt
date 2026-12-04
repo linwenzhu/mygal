@@ -1,0 +1,34 @@
+# MyGal content branch verification
+# date: 2026-12-04T22:20:45+08:00
+# branch: feature/s0-macos-content
+# commit: 54faab6
+
+$ uv run --locked python -m pytest -q
+.........................................                                [100%]
+41 passed in 1.67s
+
+$ uv run --locked python -m tools.validate_assets --probe-audio
+Assets: 10 verified
+
+$ uv run --locked python -m tools.validate_story
+Story scenes: 1 verified
+
+$ uv run --locked python -m tools.validate_storyboard
+Storyboard scenes: 1 verified
+
+$ uv run --locked python -m tools.check_dialogue
+Ren'Py dialogue and options: 48 verified
+
+$ uv run --locked python -m tools.check_dialogue --strict
+Ren'Py dialogue and options: 48 verified
+exit=0
+
+$ uv run --locked python -m tools.release_gate
+Release gate: blocked
+- assets: BG_TEST_ROOM_DAY: asset is not allowed in a public release
+- SC001: integrated scene needs a story/approved/ source with status approved and approved_by (found story/fixtures/scripts/SC001.yaml)
+exit=1
+
+$ uv run --locked python -m tools.import_assets (no handoff yet)
+/Users/Admin1/Projects/mygal/handoff/windows-s0/manifest.yaml: [Errno 2] No such file or directory: '/Users/Admin1/Projects/mygal/handoff/windows-s0/manifest.yaml'
+exit=1

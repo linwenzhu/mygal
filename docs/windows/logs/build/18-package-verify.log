@@ -1,0 +1,76 @@
+# MyGal Windows internal package verification (W12)
+# generated: 2026-12-04T23:11:42+08:00
+# machine: Microsoft Windows 11 家庭版 中文版 10.0.26200
+# cpu/gpu: 11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz / OrayIddDriver Device; NVIDIA GeForce RTX 3060 Laptop GPU; MuMu Virtual Display Adapter
+
+## git
+HEAD = 8abf49280db9fdff3378280174183cbe46b35faf
+branch/describe = 8abf492 2026-12-04 22:52:44 +0800 content: import approved Windows S0 assets and build internal packages
+worktree_status:
+
+## tool versions
+uv = uv 0.12.3 (507230998 2026-08-07 x86_64-pc-windows-msvc)
+uv python = Python 3.12.13
+renpy.exe = (RenPy 8.6.2.26112614)
+sdk python = Python 3.12.7
+ffprobe = ffprobe version N-129501-g48f73e9288-20261204 Copyright (c) 2007-2026 the FFmpeg developers
+
+## build
+command = uv run --locked python -m tools.build_entry --channel internal --sdk F:\MyGal-AI\RenPy\renpy-8.6.2-sdk --packages win --out F:\MyGal-AI\work\integrated-build\.local\build\deliver-win-20261204
+staging = F:\MyGal-AI\work\integrated-build\.local\build\deliver-win-20261204 (new directory, no symlink)
+BUILD_CHANNEL.txt:
+  MyGal clean build staging
+  channel: internal
+  source commit: 8abf492
+  staged at: 2026-12-04T23:04:43+08:00
+
+## ZIP
+path = F:\MyGal-AI\work\integrated-build\.local\build\deliver-win-20261204\dist\MyGal-S0-win.zip
+size = 37980492 bytes
+sha256 = 9bf9027df07612a21ff9ef559c350bf3d99acfe72c61e15b92dff466fdff3a7c
+lastWrite = 2026-12-04 23:05:07
+entries_total = 1509 (files=1378, dirs=131)
+top_level = MyGal-S0-win
+imported_images = 7
+imported_audio = 3
+old_s0_placeholders = 0
+saves_entries = 0
+rpy_entries = 59
+rpyc_entries = 72
+exe_entry = MyGal-S0-win/MyGal.exe (107520 bytes)
+
+## extracted package inventory (F:\MyGal-AI\work\integrated-build\.local\build\qa-pkg-20261204-230524\MyGal-S0-win)
+files_total = 1400
+top = game, lib, renpy, log.txt, MyGal.exe, MyGal.py, traceback.txt
+MyGal.exe = 107520 bytes, machine=0x8664 (0x8664 = x86-64), subsystem=2 (2 = Windows GUI)
+media files:
+  game\audio\imported\bgm_test_daily-899d148c7fd2ae52.opus  762310  899d148c7fd2ae5274302375bd559cae580ba257278091c464fe11c341853d81
+  game\audio\imported\sfx_test_rain-f675c335c56b60ba.opus  20108  f675c335c56b60baa0b304dc18c89d8f061158100ea6c96ee523131c1a000019
+  game\audio\imported\sfx_test_tape-edba7085c57f7fdd.wav  21164  edba7085c57f7fdde3a1163a52398e4961890ece20e1854e0a4d645aa2e809e5
+  game\images\imported\bg_test_room_day-8e8ad4cfbaebee99.webp  187716  8e8ad4cfbaebee99c88798300e11b824be84013aeb319180304d765d0bcf3426
+  game\images\imported\bg_test_room_night-53da360312ceb175.webp  97998  53da360312ceb1752a928672f6ee69e20bf80c17f1000f7f6e45fa493596a0ff
+  game\images\imported\spr_test_a_casual_neutral-b7e7fc254c401e32.png  401859  b7e7fc254c401e32b087d8b7ea151a52243d44b23c0022fc8cb8a52342b6f713
+  game\images\imported\spr_test_a_casual_smile-02d18ff70236e74a.png  370507  02d18ff70236e74a02c91c45cb3238a3a4b32b2fd472f196883673b462e3acc9
+  game\images\imported\spr_test_b_casual_neutral-ad6845cdb8a93934.png  351122  ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331
+  game\images\imported\spr_test_b_casual_smile-3fff3f0deaf30b31.png  328216  3fff3f0deaf30b313172927282f7a828ac78df0baac8c9562f00d568b73b6a3f
+  game\images\imported\spr_test_b_casual_uneasy-59fec24150232c5f.png  364409  59fec24150232c5f17b219eeb1071b63b4e6dd2ef3309e9dd7bf1453db04816d
+
+## extracted media hash check vs assets/manifest.yaml
+OK       BG_TEST_ROOM_DAY 8e8ad4cfbaebee99c88798300e11b824be84013aeb319180304d765d0bcf3426
+OK       BG_TEST_ROOM_NIGHT 53da360312ceb1752a928672f6ee69e20bf80c17f1000f7f6e45fa493596a0ff
+OK       SPR_TEST_A_CASUAL_NEUTRAL b7e7fc254c401e32b087d8b7ea151a52243d44b23c0022fc8cb8a52342b6f713
+OK       SPR_TEST_A_CASUAL_SMILE 02d18ff70236e74a02c91c45cb3238a3a4b32b2fd472f196883673b462e3acc9
+OK       SPR_TEST_B_CASUAL_NEUTRAL ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331
+OK       SPR_TEST_B_CASUAL_UNEASY 59fec24150232c5f17b219eeb1071b63b4e6dd2ef3309e9dd7bf1453db04816d
+OK       SPR_TEST_B_CASUAL_SMILE 3fff3f0deaf30b313172927282f7a828ac78df0baac8c9562f00d568b73b6a3f
+OK       BGM_TEST_DAILY 899d148c7fd2ae5274302375bd559cae580ba257278091c464fe11c341853d81
+OK       SFX_TEST_TAPE edba7085c57f7fdde3a1163a52398e4961890ece20e1854e0a4d645aa2e809e5
+OK       SFX_TEST_RAIN f675c335c56b60baa0b304dc18c89d8f061158100ea6c96ee523131c1a000019
+RESULT 10/10
+
+## Mac-side documented hashes (docs/macos/deepseek/evidence/build-packages.txt)
+Mac ZIP (built on Mac)     = 5a5688b97262d24a6003e36fd887371ce5d2c3228b25792d21283665b822bbe1
+Win ZIP (cross-built Mac)  = de4a8d2790316d2e6cc1c3e5d6b9d797aebbb4a77d88dc60baebca3d096dd112
+Win ZIP (S0_macos_acceptance, older) = 5d5fd9d09fadd5b48cf31333b912d8bb9a664ec8e3ebf969f4764665c69911e9
+Task-provided Mac ZIP ac7868ce657600feea4745532a34ba100aa1249cf12bdd4e18b561e4d0c7f472: NOT FOUND in this checkout/docs/disk
+

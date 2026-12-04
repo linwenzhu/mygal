@@ -1,0 +1,185 @@
+{
+  "label": "A:surprised",
+  "status": "success",
+  "submission": {
+    "prompt_id": "7a7eebe3-52d5-40c9-ad21-b33071c92354",
+    "number": 6,
+    "node_errors": {}
+  },
+  "history": {
+    "prompt": [
+      6,
+      "7a7eebe3-52d5-40c9-ad21-b33071c92354",
+      {
+        "1": {
+          "class_type": "CheckpointLoaderSimple",
+          "inputs": {
+            "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+          }
+        },
+        "2": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "masterpiece, best quality, amazing quality, anime coloring, visual novel sprite, 1girl, solo, adult woman, short dark blue hair, green eyes, khaki trench coat, black turtleneck, blue jeans, standing, arms at sides, looking at viewer, upper body, centered, simple light gray background, surprised, wide eyes, open mouth, gasping"
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "worst quality, low quality, watermark, text, signature, logo, multiple views, extra fingers, bad hands, cropped head, child"
+          }
+        },
+        "4": {
+          "class_type": "EmptyLatentImage",
+          "inputs": {
+            "width": 640,
+            "height": 960,
+            "batch_size": 1
+          }
+        },
+        "5": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "1",
+              0
+            ],
+            "positive": [
+              "2",
+              0
+            ],
+            "negative": [
+              "3",
+              0
+            ],
+            "latent_image": [
+              "4",
+              0
+            ],
+            "seed": 77002,
+            "steps": 26,
+            "cfg": 5.5,
+            "sampler_name": "euler_ancestral",
+            "scheduler": "normal",
+            "denoise": 1.0
+          }
+        },
+        "6": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "5",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ]
+          }
+        },
+        "7": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "6",
+              0
+            ],
+            "filename_prefix": "W11/A_surprised"
+          }
+        }
+      },
+      {
+        "client_id": "mygal-w11",
+        "create_time": 1796397079498
+      },
+      [
+        "7"
+      ]
+    ],
+    "outputs": {
+      "7": {
+        "images": [
+          {
+            "filename": "A_surprised_00001_.png",
+            "subfolder": "W11",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 640,
+              "height": 960
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "7a7eebe3-52d5-40c9-ad21-b33071c92354",
+            "timestamp": 1796397079499
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1",
+              "3",
+              "4"
+            ],
+            "prompt_id": "7a7eebe3-52d5-40c9-ad21-b33071c92354",
+            "timestamp": 1796397079500
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "7a7eebe3-52d5-40c9-ad21-b33071c92354",
+            "timestamp": 1796397100213
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "7": {
+        "node_id": "7",
+        "display_node": "7",
+        "parent_node": null,
+        "real_node_id": "7"
+      }
+    }
+  },
+  "server_status": "success",
+  "completed": true,
+  "images": [
+    {
+      "filename": "A_surprised_00001_.png",
+      "subfolder": "W11",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 640,
+        "height": 960
+      }
+    }
+  ],
+  "image_bytes": 583839,
+  "elapsed_seconds": 21.116,
+  "gpu_peak_sampled_mib": 5596,
+  "ram_peak_sampled_mib": 13882,
+  "gpu_idle_before_mib": 4303,
+  "gpu_measurement": "0.5s nvidia-smi whole-device sampling; includes desktop/other apps",
+  "ram_measurement": "0.5s GlobalMemoryStatusEx whole-system sampling"
+}

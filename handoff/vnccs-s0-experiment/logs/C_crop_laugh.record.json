@@ -1,0 +1,40 @@
+{
+  "route": "C",
+  "variant": "fixed face-crop masked inpaint (SetLatentNoiseMask) + fixed-base composite",
+  "emotion": "laugh",
+  "run_tag": "",
+  "workflow": "F:\\MyGal-AI\\work\\w11-experiment\\workflows\\C_crop_laugh.api.json",
+  "model": "Illustrious-XL-v0.1.safetensors",
+  "seed": 77002,
+  "steps": 26,
+  "cfg": 5.5,
+  "sampler": "euler_ancestral",
+  "scheduler": "normal",
+  "denoise": 0.78,
+  "crop_ltrb": [
+    200,
+    80,
+    456,
+    336
+  ],
+  "crop_scale": 3,
+  "positive_prompt": "masterpiece, best quality, amazing quality, anime coloring, visual novel sprite, 1girl, solo, adult woman, short dark blue hair, green eyes, khaki trench coat, black turtleneck, blue jeans, standing, arms at sides, looking at viewer, upper body, centered, simple light gray background, laughing, open mouth, big happy smile, joyful expression, closed eyes",
+  "negative_prompt": "worst quality, low quality, watermark, text, signature, logo, multiple views, extra fingers, bad hands, cropped head, child",
+  "resolution": [
+    640,
+    960
+  ],
+  "sampling_resolution": [
+    768,
+    768
+  ],
+  "raw_output": "F:\\MyGal-AI\\work\\w11-experiment\\raw\\C_laugh_crop.png",
+  "elapsed_seconds": 17.1,
+  "gpu_peak_sampled_mib": 5480,
+  "ram_peak_sampled_mib": 13922,
+  "gpu_idle_before_mib": 4101,
+  "server_status": "success",
+  "log": "F:\\MyGal-AI\\work\\w11-experiment\\logs\\C_crop_laugh.log.json",
+  "total_wall_seconds": 17.106,
+  "note": "Plain ComfyUI inpaint; not a VNCCS native emotion result."
+}

@@ -1,0 +1,1119 @@
+{
+  "comfyui": {
+    "system": {
+      "os": "win32",
+      "ram_total": 17023950848,
+      "ram_free": 2520944640,
+      "comfyui_version": "0.47.0",
+      "required_frontend_version": "1.59.15",
+      "installed_templates_version": "0.11.123",
+      "required_templates_version": "0.11.123",
+      "comfy_package_versions": [
+        {
+          "name": "comfyui-frontend-package",
+          "installed": "1.59.15",
+          "required": "1.59.15"
+        },
+        {
+          "name": "comfyui-workflow-templates",
+          "installed": "0.11.123",
+          "required": "0.11.123"
+        },
+        {
+          "name": "comfyui-embedded-docs",
+          "installed": "0.5.18",
+          "required": "0.5.18"
+        },
+        {
+          "name": "comfy-aimdo",
+          "installed": "0.6.0",
+          "required": "0.6.0"
+        },
+        {
+          "name": "comfy-kitchen",
+          "installed": "0.2.42",
+          "required": "0.2.42"
+        }
+      ],
+      "python_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+      "pytorch_version": "2.14.1+cu126",
+      "embedded_python": true,
+      "deploy_environment": "local-portable",
+      "argv": [
+        "ComfyUI\\main.py",
+        "--windows-standalone-build",
+        "--port",
+        "8188",
+        "--listen",
+        "127.0.0.1",
+        "--disable-assets"
+      ]
+    },
+    "devices": [
+      {
+        "name": "cuda:0 NVIDIA GeForce RTX 3060 Laptop GPU : cudaMallocAsync",
+        "type": "cuda",
+        "index": 0,
+        "vram_total": 6441926656,
+        "vram_free": 5283198452,
+        "torch_vram_total": 33554432,
+        "torch_vram_free": 13055476
+      }
+    ],
+    "argv": [
+      "ComfyUI\\main.py",
+      "--windows-standalone-build",
+      "--port",
+      "8188",
+      "--listen",
+      "127.0.0.1",
+      "--disable-assets"
+    ]
+  },
+  "vnccs": {
+    "version": "3.4.4",
+    "head": "425ecd901deb4e87de067077ce8b0b24ac4a36e0",
+    "head_date": "2026-12-02 23:57:14 +0500",
+    "head_subject": "Merge pull request #169 from AHEKOT/licenses",
+    "dirty": "",
+    "remote": "C:/Users/86155/Documents/Codex/2026-12-04/files-pasted-by-the-user-mygal/work/vnccs-source",
+    "install_path": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\vnccs",
+    "license": "MIT (VNCCS source; third-party model licences listed in MODEL_LICENSES.md)"
+  },
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 561.09, 6144 MiB, 1825 MiB",
+  "cpu": "",
+  "ram": {
+    "total_bytes": 17023950848,
+    "free_bytes_at_collection": 2520944640
+  },
+  "registered_nodes": {
+    "EmotionGeneratorV2": {
+      "display_name": "VNCCS Emotion Studio",
+      "category": "VNCCS",
+      "output_node": false,
+      "output": [
+        "images",
+        "pipe",
+        "emotion_data"
+      ],
+      "required_inputs": [
+        "generation_model",
+        "generation_settings",
+        "prompt_style",
+        "character",
+        "costumes_data",
+        "emotions_data"
+      ]
+    },
+    "VNCCSChromaKey": {
+      "display_name": "VNCCS Chroma Key",
+      "category": "VNCCS",
+      "output_node": false,
+      "output": [
+        "image",
+        "matte",
+        "edge_debug"
+      ],
+      "required_inputs": [
+        "image",
+        "tolerance",
+        "softness",
+        "despill_strength",
+        "edge_width",
+        "matte_cleanup",
+        "foreground_recover",
+        "edge_decontaminate",
+        "edge_choke",
+        "matte_method",
+        "screen_mode",
+        "output_mode",
+        "use_sam3_recovery_mask"
+      ]
+    },
+    "VNCCSSamplerSchedulerPicker": {
+      "display_name": "VNCCS Sampler Scheduler Picker",
+      "category": "VNCCS",
+      "output_node": false,
+      "output": [
+        "sampler_name",
+        "scheduler"
+      ],
+      "required_inputs": [
+        "sampler_name",
+        "scheduler"
+      ]
+    },
+    "VNCCSStylePreviewTest": {
+      "display_name": "VNCCS Style Preview Test",
+      "category": "VNCCS/Testing",
+      "output_node": true,
+      "output": [
+        "image",
+        "prompt"
+      ],
+      "required_inputs": [
+        "model",
+        "scale_mp",
+        "background_color"
+      ]
+    },
+    "VNCCS_AdditionalPoses": {
+      "display_name": "VNCCS Additional Poses",
+      "category": "VNCCS",
+      "output_node": false,
+      "output": [
+        "character",
+        "sheets_path",
+        "background"
+      ],
+      "required_inputs": [
+        "widget_data"
+      ]
+    },
+    "VNCCS_AdditionalPosesGenerator": {
+      "display_name": "VNCCS Additional Poses Generator",
+      "category": "VNCCS",
+      "output_node": true,
+      "output": [
+        "sheet",
+        "faces",
+        "pose_generation",
+        "upscaled"
+      ],
+      "required_inputs": [
+        "poses",
+        "character",
+        "pipe",
+        "prompt",
+        "background",
+        "widget_data",
+        "sheets_path"
+      ]
+    },
+    "VNCCS_BackgroundCreator": {
+      "display_name": "VNCCS Background Creator",
+      "category": "VNCCS",
+      "output_node": true,
+      "output": [
+        "image",
+        "Prompt"
+      ],
+      "required_inputs": [
+        "seed",
+        "background_data"
+      ]
+    },
+    "VNCCS_BackgroundGenerator": {
+      "display_name": "VNCCS Background Generator",
+      "category": "VNCCS",
+      "output_node": true,
+      "output": [
+        "backgrounds",
+        "source_upscaled",
+        "variations"
+      ],
+      "required_inputs": [
+        "pipe",
+        "background",
+        "prompt",
+        "widget_data"
+      ]
+    },
+    "VNCCS_CGCreator": {
+      "display_name": "VNCCS CG Creator",
+      "category": "VNCCS/3D",
+      "output_node": true,
+      "output": [
+        "image"
+      ],
+      "required_inputs": [
+        "cg_data"
+      ]
+    },
+    "VNCCS_CharacterCloneGenerator": {
+      "display_name": "VNCCS Character Clone Generator",
+      "category": "VNCCS",
+      "output_node": true,
+      "output": [
+        "original_sprites",
+        "faces",
+        "naked_sprites",
+        "original_pose_generation",
+        "original_upscaled",
+        "remove_clothes",
+        "naked_pose_generation"
+      ],
+      "required_inputs": [
+        "poses",
+        "character",
+        "pipe",
+        "prompt",
+        "background",
+        "widget_data"
+      ]
+    },
+    "VNCCS_CharacterGenerator": {
+      "display_name": "VNCCS Character Generator",
+      "category": "VNCCS",
+      "output_node": true,
+      "output": [
+        "sheet",
+        "faces",
+        "pose_generation",
+        "upscaled"
+      ],
+      "required_inputs": [
+        "poses",
+        "character",
+        "pipe",
+        "prompt",
+        "background",
+        "widget_data"
+      ]
+    },
+    "VNCCS_ClothesGenerator": {
+      "display_name": "VNCCS Clothes Generator",
+      "category": "VNCCS",
+      "output_node": true,
+      "output": [
+        "sprites",
+        "faces",
+        "source_upscaled",
+        "pose_generation",
+        "upscaled"
+      ],
+      "required_inputs": [
+        "poses",
+        "character",
+        "pipe",
+        "prompt",
+        "background",
+        "widget_data"
+      ]
+    },
+    "VNCCS_ControlCenter": {
+      "display_name": "VNCCS Control Center",
+      "category": "VNCCS/manager",
+      "output_node": false,
+      "output": [
+        "pipe"
+      ],
+      "required_inputs": [
+        "repo_id",
+        "node_state"
+      ]
+    },
+    "VNCCS_EmotionsGenerator": {
+      "display_name": "VNCCS Emotions Generator",
+      "category": "VNCCS",
+      "output_node": true,
+      "output": [
+        "sprites",
+        "faces"
+      ],
+      "required_inputs": [
+        "images",
+        "pipe",
+        "emotion_data",
+        "widget_data"
+      ]
+    },
+    "VNCCS_Flux_Klein_Encoder": {
+      "display_name": "VNCCS Flux Klein Encoder",
+      "category": "VNCCS/encoding",
+      "output_node": false,
+      "output": [
+        "positive",
+        "negative",
+        "latent"
+      ],
+      "required_inputs": [
+        "clip",
+        "prompt",
+        "vae"
+      ]
+    },
+    "VNCCS_MaskExtractor": {
+      "display_name": "VNCCS Mask Extractor",
+      "category": "VNCCS",
+      "output_node": false,
+      "output": [
+        "IMAGE"
+      ],
+      "required_inputs": [
+        "image"
+      ]
+    },
+    "VNCCS_Pipe": {
+      "display_name": "VNCCS Pipe",
+      "category": "VNCCS",
+      "output_node": false,
+      "output": [
+        "model",
+        "clip",
+        "vae",
+        "pos",
+        "neg",
+        "seed_int",
+        "steps",
+        "cfg",
+        "denoise",
+        "pipe",
+        "sampler_name",
+        "scheduler"
+      ],
+      "required_inputs": []
+    },
+    "VNCCS_PoseManager": {
+      "display_name": "VNCCS Pose Manager",
+      "category": "VNCCS/pose",
+      "output_node": false,
+      "output": [
+        "images",
+        "lighting_prompt"
+      ],
+      "required_inputs": [
+        "pose_data"
+      ]
+    },
+    "VNCCS_QWEN_Encoder": {
+      "display_name": "VNCCS QWEN Encoder",
+      "category": "VNCCS/encoding",
+      "output_node": false,
+      "output": [
+        "positive",
+        "negative",
+        "latent"
+      ],
+      "required_inputs": [
+        "clip",
+        "prompt",
+        "vae"
+      ]
+    },
+    "VNCCS_WorldMirrorV2Loader": {
+      "display_name": "VNCCS WorldMirror V2 Model Loader",
+      "category": "VNCCS/3D",
+      "output_node": false,
+      "output": [
+        "model"
+      ],
+      "required_inputs": []
+    },
+    "VNCCS_WorldMirrorV2Reconstruction": {
+      "display_name": "VNCCS WorldMirror V2 3D Reconstruction",
+      "category": "VNCCS/3D",
+      "output_node": false,
+      "output": [
+        "ply_data",
+        "depth_maps",
+        "normal_maps",
+        "camera_poses",
+        "camera_intrinsics",
+        "raw_splats",
+        "filter_mask",
+        "gs_filter_mask"
+      ],
+      "required_inputs": [
+        "model",
+        "images"
+      ]
+    }
+  },
+  "required_workflow_nodes_present": {
+    "UltralyticsDetectorProvider": false,
+    "FaceDetailer": false,
+    "SAMLoader": false
+  },
+  "emotions_catalog": {
+    "Anger 😠": [
+      {
+        "key": "angry 😠",
+        "safe_name": "angry"
+      },
+      {
+        "key": "rage 😡",
+        "safe_name": "rage"
+      },
+      {
+        "key": "annoyed 😒",
+        "safe_name": "annoyed"
+      },
+      {
+        "key": "frustrated 😤",
+        "safe_name": "frustrated"
+      },
+      {
+        "key": "scowl 😠",
+        "safe_name": "scowl"
+      },
+      {
+        "key": "boiling rage 🔥",
+        "safe_name": "boiling-rage"
+      },
+      {
+        "key": "cold anger ❄️",
+        "safe_name": "cold-anger"
+      },
+      {
+        "key": "disdain 😤",
+        "safe_name": "disdain"
+      },
+      {
+        "key": "gritted teeth 😬",
+        "safe_name": "gritted-teeth"
+      },
+      {
+        "key": "furious snarl 😡",
+        "safe_name": "furious-snarl"
+      },
+      {
+        "key": "seething 😠",
+        "safe_name": "seething"
+      },
+      {
+        "key": "explosive fury 💥",
+        "safe_name": "explosive-fury"
+      },
+      {
+        "key": "glare of judgment 👁️",
+        "safe_name": "glare-of-judgment"
+      },
+      {
+        "key": "trembling rage 😤",
+        "safe_name": "trembling-rage"
+      },
+      {
+        "key": "angry pout 😠",
+        "safe_name": "angry-pout-2"
+      },
+      {
+        "key": "veins pop 💥",
+        "safe_name": "veins-pop"
+      },
+      {
+        "key": "scream of fury 🤬",
+        "safe_name": "scream-of-fury"
+      },
+      {
+        "key": "evil cackle 😈",
+        "safe_name": "evil-cackle"
+      }
+    ],
+    "Smile 😊": [
+      {
+        "key": "smile 🙂",
+        "safe_name": "smile"
+      },
+      {
+        "key": "grin 😁",
+        "safe_name": "grin"
+      },
+      {
+        "key": "laughing 😄",
+        "safe_name": "laughing"
+      },
+      {
+        "key": "light smile 🌤️",
+        "safe_name": "light-smile"
+      },
+      {
+        "key": "radiant smile 😄",
+        "safe_name": "radiant-smile"
+      },
+      {
+        "key": "shy smile 😊",
+        "safe_name": "shy-smile"
+      },
+      {
+        "key": "mischievous grin 😜",
+        "safe_name": "mischievous-grin"
+      },
+      {
+        "key": "content smile 😌",
+        "safe_name": "content-smile"
+      },
+      {
+        "key": "smile with dimples 🙂",
+        "safe_name": "smile-dimples"
+      },
+      {
+        "key": "gentle grin 😁",
+        "safe_name": "gentle-grin"
+      },
+      {
+        "key": "sweet smile 😇",
+        "safe_name": "sweet-smile"
+      },
+      {
+        "key": "cat smile (nyan) 😼",
+        "safe_name": "cat-smile-nyan"
+      }
+    ],
+    "Smug 😏": [
+      {
+        "key": "smirk 😏",
+        "safe_name": "smirk"
+      },
+      {
+        "key": "smug 😼",
+        "safe_name": "smug"
+      },
+      {
+        "key": "troll face 😈",
+        "safe_name": "troll-face"
+      },
+      {
+        "key": "doyagao 🧠",
+        "safe_name": "doyagao"
+      },
+      {
+        "key": "victorious smirk 😏",
+        "safe_name": "victorious-smirk"
+      },
+      {
+        "key": "mocking smile 😈",
+        "safe_name": "mocking-smile"
+      },
+      {
+        "key": "knowing grin 😏",
+        "safe_name": "knowing-grin"
+      },
+      {
+        "key": "sly smile 😼",
+        "safe_name": "sly-smile"
+      },
+      {
+        "key": "condescending smirk 😒",
+        "safe_name": "condescending-smirk"
+      },
+      {
+        "key": "tsundere pout",
+        "safe_name": "tsundere-pout"
+      },
+      {
+        "key": "yandere smile 🔪",
+        "safe_name": "yandere-smile"
+      },
+      {
+        "key": "wry smile 😕",
+        "safe_name": "wry-smile"
+      }
+    ],
+    "Surprise 😲": [
+      {
+        "key": "surprised 😲",
+        "safe_name": "surprised"
+      },
+      {
+        "key": "shocked 😱",
+        "safe_name": "shocked"
+      },
+      {
+        "key": "traumatized 😨",
+        "safe_name": "traumatized"
+      },
+      {
+        "key": "turn pale 🫣",
+        "safe_name": "turn-pale"
+      },
+      {
+        "key": "delighted surprise 😲",
+        "safe_name": "delighted-surprise"
+      },
+      {
+        "key": "shocked silence 😶",
+        "safe_name": "shocked-silence"
+      },
+      {
+        "key": "sudden realization 😮",
+        "safe_name": "sudden-realization"
+      },
+      {
+        "key": "startled blink 😳",
+        "safe_name": "startled-blink"
+      },
+      {
+        "key": "jaw drop 😮",
+        "safe_name": "jaw-drop"
+      },
+      {
+        "key": "sudden shock ⚡",
+        "safe_name": "sudden-shock"
+      },
+      {
+        "key": "awe 😮‍💨",
+        "safe_name": "awe-reverence"
+      }
+    ],
+    "Emotional 😢": [
+      {
+        "key": "sad 😢",
+        "safe_name": "sad"
+      },
+      {
+        "key": "crying 😭",
+        "safe_name": "crying"
+      },
+      {
+        "key": "depressed 😞",
+        "safe_name": "depressed"
+      },
+      {
+        "key": "despair 😩",
+        "safe_name": "despair"
+      },
+      {
+        "key": "sobbing 😭",
+        "safe_name": "sobbing"
+      },
+      {
+        "key": "nostalgic sadness 😢",
+        "safe_name": "nostalgic-sadness"
+      },
+      {
+        "key": "bittersweet 😔",
+        "safe_name": "bittersweet"
+      },
+      {
+        "key": "emotional vulnerability 😢",
+        "safe_name": "emotional-vulnerability"
+      },
+      {
+        "key": "silent tears 😭",
+        "safe_name": "silent-tears"
+      },
+      {
+        "key": "aching heart 💔",
+        "safe_name": "aching-heart"
+      },
+      {
+        "key": "silent scream 😥",
+        "safe_name": "silent-scream-anguish"
+      },
+      {
+        "key": "downtrodden 😞",
+        "safe_name": "downtrodden"
+      },
+      {
+        "key": "exhausted sigh 😮‍💨",
+        "safe_name": "exhausted-sigh"
+      }
+    ],
+    "Sexual 🔥": [
+      {
+        "key": "seductive smile 😏",
+        "safe_name": "seductive-smile"
+      },
+      {
+        "key": "aroused 🥵",
+        "safe_name": "aroused"
+      },
+      {
+        "key": "in heat 🔥",
+        "safe_name": "in-heat"
+      },
+      {
+        "key": "afterglow ✨",
+        "safe_name": "afterglow"
+      },
+      {
+        "key": "torogao 🫦",
+        "safe_name": "torogao"
+      },
+      {
+        "key": "naughty face 😈",
+        "safe_name": "naughty-face"
+      },
+      {
+        "key": "ohhoai 🫦",
+        "safe_name": "ohhoai"
+      },
+      {
+        "key": "ahegao face 😵‍💫",
+        "safe_name": "ahegao"
+      },
+      {
+        "key": "teasing glance 😏",
+        "safe_name": "teasing-glance"
+      },
+      {
+        "key": "dominant allure 😈",
+        "safe_name": "dominant-allure"
+      },
+      {
+        "key": "submissive blush 🥺",
+        "safe_name": "submissive-blush"
+      },
+      {
+        "key": "sensual tension 🔥",
+        "safe_name": "sensual-tension"
+      },
+      {
+        "key": "bedroom eyes 😍",
+        "safe_name": "bedroom-eyes"
+      },
+      {
+        "key": "soft moan 🫦",
+        "safe_name": "soft-moan"
+      },
+      {
+        "key": "biting lip 😏",
+        "safe_name": "biting-lip"
+      },
+      {
+        "key": "tongue tease 😛",
+        "safe_name": "tongue-tease"
+      },
+      {
+        "key": "flushed desire 🥵",
+        "safe_name": "flushed-desire"
+      },
+      {
+        "key": "sultry pout 😘",
+        "safe_name": "sultry-pout"
+      },
+      {
+        "key": "erotic daze 😵",
+        "safe_name": "erotic-daze"
+      },
+      {
+        "key": "tongue out 🫦",
+        "safe_name": "tongue-out-sexual"
+      },
+      {
+        "key": "moaning face 🤤",
+        "safe_name": "moaning-face"
+      },
+      {
+        "key": "glazed eyes 😵‍💫",
+        "safe_name": "glazed-eyes-sexual"
+      },
+      {
+        "key": "choking face 😵",
+        "safe_name": "choking-face-strain"
+      },
+      {
+        "key": "kissing face 😗",
+        "safe_name": "kissing-face"
+      }
+    ],
+    "Focus/Thought 🤔": [
+      {
+        "key": "concentration 🧐",
+        "safe_name": "concentration"
+      },
+      {
+        "key": "meditation 🧘",
+        "safe_name": "meditation"
+      },
+      {
+        "key": "deep thought 🤔",
+        "safe_name": "deep-thought"
+      },
+      {
+        "key": "unimpressed 😒",
+        "safe_name": "unimpressed"
+      },
+      {
+        "key": "deadpan 😐",
+        "safe_name": "deadpan-face"
+      },
+      {
+        "key": "bored 🥱",
+        "safe_name": "bored"
+      },
+      {
+        "key": "skeptical 🤨",
+        "safe_name": "skeptical"
+      },
+      {
+        "key": "cynical 🙄",
+        "safe_name": "cynical-face"
+      },
+      {
+        "key": "side eye 👀",
+        "safe_name": "side-eye"
+      },
+      {
+        "key": "puzzled 🤔",
+        "safe_name": "puzzled"
+      },
+      {
+        "key": "amusement/disbelief 😂",
+        "safe_name": "amusement-disbelief"
+      }
+    ],
+    "Pain/Ailment 🤕": [
+      {
+        "key": "physical pain 😫",
+        "safe_name": "physical-pain"
+      },
+      {
+        "key": "headache 🤕",
+        "safe_name": "headache"
+      },
+      {
+        "key": "wincing 😖",
+        "safe_name": "wincing"
+      },
+      {
+        "key": "biting lower lip 😬",
+        "safe_name": "biting-lower-lip"
+      },
+      {
+        "key": "confused perplexity 🤯",
+        "safe_name": "confused-perplexity"
+      }
+    ],
+    "Emotes 🤪": [
+      {
+        "key": ";) (wink) 😉",
+        "safe_name": "wink"
+      },
+      {
+        "key": ";D (cheeky grin) 😜",
+        "safe_name": "cheeky-grin"
+      },
+      {
+        "key": "XD (laughing) 😆",
+        "safe_name": "laughing-face"
+      },
+      {
+        "key": "D: (shock) 😧",
+        "safe_name": "shock-face"
+      },
+      {
+        "key": ":3 (cat smile) 🐱",
+        "safe_name": "cat-smile"
+      },
+      {
+        "key": ";3 (flirty cat) 😽",
+        "safe_name": "flirty-cat"
+      },
+      {
+        "key": "x3 (anime grin) 😸",
+        "safe_name": "anime-grin"
+      },
+      {
+        "key": "3: (pout) 😠",
+        "safe_name": "pout-face"
+      },
+      {
+        "key": "0w0 (excited anime) 🤩",
+        "safe_name": "excited-anime"
+      },
+      {
+        "key": "uwu (bashful) 🥺",
+        "safe_name": "uwu"
+      },
+      {
+        "key": ":p (tongue out) 😛",
+        "safe_name": "tongue-out"
+      },
+      {
+        "key": ";p (wink tongue) 😜",
+        "safe_name": "wink-tongue"
+      },
+      {
+        "key": ":q (quirky) 🤪",
+        "safe_name": "quirky-face"
+      },
+      {
+        "key": ";q (flirty pucker) 😚",
+        "safe_name": "flirty-pucker"
+      },
+      {
+        "key": ">:)",
+        "safe_name": "evil-grin"
+      },
+      {
+        "key": ">:(",
+        "safe_name": "angry-emote"
+      },
+      {
+        "key": ":t (awkward) 😬",
+        "safe_name": "awkward-face"
+      },
+      {
+        "key": ":i (indifferent) 😐",
+        "safe_name": "indifferent"
+      },
+      {
+        "key": ":/ (uncertain) 😕",
+        "safe_name": "uncertain"
+      },
+      {
+        "key": ":| (neutral) 😐",
+        "safe_name": "neutral-emote"
+      },
+      {
+        "key": "x mouth (silent) 🤐",
+        "safe_name": "x-mouth"
+      },
+      {
+        "key": ":c (sad) 😢",
+        "safe_name": "sad-emote"
+      },
+      {
+        "key": "c: (hopeful) 😊",
+        "safe_name": "hopeful-smile"
+      },
+      {
+        "key": ":< (disappointed) 😞",
+        "safe_name": "disappointed"
+      },
+      {
+        "key": ";< (winking frown) 😔",
+        "safe_name": "winking-frown"
+      },
+      {
+        "key": "diamond mouth (stylized) 🔷",
+        "safe_name": "diamond-mouth"
+      },
+      {
+        "key": ":> (smug) 😏",
+        "safe_name": "smug-smile"
+      },
+      {
+        "key": ":>= (awkward grin) 😬",
+        "safe_name": "awkward-grin"
+      },
+      {
+        "key": ":o (surprised) 😮",
+        "safe_name": "surprised-emote"
+      },
+      {
+        "key": ";o (winking surprise) 😲",
+        "safe_name": "winking-surprise"
+      },
+      {
+        "key": "o3o (anime pout) 😗",
+        "safe_name": "anime-pout"
+      },
+      {
+        "key": ">3< (scrunched pout) 😣",
+        "safe_name": "scrunched-pout"
+      },
+      {
+        "key": "o_o (blank stare) 😐",
+        "safe_name": "blank-stare"
+      },
+      {
+        "key": "0_0 (anime shock) 😳",
+        "safe_name": "anime-shock"
+      },
+      {
+        "key": "|_| (expressionless) 😶",
+        "safe_name": "expressionless"
+      },
+      {
+        "key": "._. (tired) 😩",
+        "safe_name": "tired-face"
+      },
+      {
+        "key": "solid circle eyes (stylized) ⚫⚫",
+        "safe_name": "circle-eyes"
+      },
+      {
+        "key": "heart-shaped eyes (adoring) 😍",
+        "safe_name": "heart-eyes"
+      },
+      {
+        "key": "^_^ (happy) 😊",
+        "safe_name": "happy-emote"
+      },
+      {
+        "key": "\\(^o^)/ (cheering) 🎉",
+        "safe_name": "cheering"
+      },
+      {
+        "key": "^q^ (playful pucker) 😚",
+        "safe_name": "playful-pucker"
+      },
+      {
+        "key": ">_< (frustrated) 😣",
+        "safe_name": "frustrated-emote"
+      },
+      {
+        "key": ">o< (angry pout) 😠",
+        "safe_name": "angry-pout"
+      },
+      {
+        "key": "@_@ (dizzy) 😵",
+        "safe_name": "dizzy"
+      },
+      {
+        "key": ">_@ (suspicious) 🧐",
+        "safe_name": "suspicious"
+      },
+      {
+        "key": "+_+ (exhausted) 😫",
+        "safe_name": "exhausted"
+      },
+      {
+        "key": "+_- (sarcastic) 😒",
+        "safe_name": "sarcastic"
+      },
+      {
+        "key": "=_= (deadpan) 😑",
+        "safe_name": "deadpan"
+      },
+      {
+        "key": "t_t (crying) 😭",
+        "safe_name": "crying-emote"
+      },
+      {
+        "key": "<o>_<o> (anime glare) 😠",
+        "safe_name": "anime-glare"
+      },
+      {
+        "key": "<|>_<|> (focused glare) 👁️",
+        "safe_name": "focused-glare"
+      }
+    ]
+  },
+  "model_center": {
+    "name": "VNCCS Core Models",
+    "counts": {
+      "models": 9,
+      "clip": 4,
+      "vae": 5,
+      "lora": 13,
+      "other": 0
+    },
+    "illustrious_checkpoints": [
+      "ILFlatMix",
+      "Newgrounds Mix v2.0",
+      "WAI Illustrious SDXL v1.70"
+    ],
+    "unet_components": [
+      "Flux Klein 9B FP8",
+      "MiniMax H3 Ref2VA Pruned FP8 Scaled",
+      "MiniMax H3 Ref2VA Pruned INT8 ConvRot",
+      "Qwen Image 2.1 INT8 ConvRot",
+      "Qwen Image 2.1 Turbo INT8 ConvRot",
+      "Anima Base v1.0"
+    ],
+    "local_installed": {
+      "Illustrious-XL-v0.1.safetensors": true
+    }
+  },
+  "weights_installed": {
+    "checkpoint_Illustrious-XL-v0.1.safetensors": {
+      "path": "F:\\MyGal-AI\\models\\Illustrious-XL-v0.1.safetensors",
+      "bytes": 6938040760,
+      "sha256": "3e15ba00387db678ab4a099f75771c4f5ac67fda9e7100a01d263eaf30145aa9"
+    },
+    "background_removal_u2net.onnx": {
+      "path": "F:\\MyGal-AI\\models\\u2net.onnx",
+      "bytes": 175997641,
+      "sha256": "8d10d2f3bb75ae3b6d527c77944fc5e7dcd94b29809d47a739a7a728a912b491"
+    }
+  },
+  "face_detector_available": {
+    "models_ultralytics_files": [
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\models\\ultralytics\\bbox\\face_yolov8m.pt"
+    ]
+  }
+}

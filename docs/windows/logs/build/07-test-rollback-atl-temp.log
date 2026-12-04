@@ -1,0 +1,25 @@
+
+[rpytest] Starting test run
+[rpytest] Platform:      Windows-11-10.0.26200-SP0
+[rpytest] Python:        3.12.7
+[rpytest] Ren'Py:        Ren'Py 8.6.2.26112614
+[rpytest] Game Version:  0.1.0-s0
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + s0
+[rpytest] [exc]     - rollback_reselect
+[rpytest] [exc]     - rollback_reselect (0.431 s)
+[rpytest] [exc]     - preferences_and_skip
+[rpytest] [exc]     - preferences_and_skip (0.378 s)
+[rpytest] [exc]     - atl_registry
+[rpytest] [exc]     - atl_registry (0.048 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Test cases :     5 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     2 skipped |     0 not run
+[rpytest] Test hooks :     3 |     3 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :    13 |    13 passed |     0 xfailed |     0 failed |     0 xpassed | 
+
+[rpytest] Time: 1.994 s
+[rpytest] Status: PASSED 
+

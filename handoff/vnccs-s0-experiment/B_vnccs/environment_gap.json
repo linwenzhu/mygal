@@ -1,0 +1,45 @@
+{
+  "vnccs_version": "3.4.4",
+  "vnccs_commit": "425ecd901deb4e87de067077ce8b0b24ac4a36e0",
+  "required_node_classes": [
+    "UltralyticsDetectorProvider",
+    "FaceDetailer",
+    "SAMLoader (only when use_sam=true)"
+  ],
+  "required_node_classes_present": {
+    "UltralyticsDetectorProvider": false,
+    "FaceDetailer": false,
+    "SAMLoader": false
+  },
+  "provider": {
+    "project": "ComfyUI-Impact-Pack",
+    "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Pack",
+    "license": "GPL-3.0",
+    "repo_size_kib_per_github_api": 182851,
+    "note": "Not declared in VNCCS requirements.txt; VNCCS 3.4.4 calls the node classes by name at runtime."
+  },
+  "face_detector": {
+    "name": "bbox/face_yolov8m.pt",
+    "repo": "Bingsu/adetailer",
+    "revision": "53cc19de382014514d9d4038601d261a7faa9b7b",
+    "license": "apache-2.0 (Hugging Face model card)",
+    "bytes": 52026019,
+    "sha256_local_download": "717923c19b3f4bbf5250b728f1fa6b2cb72a33aed1d236ea9caf0e21ad943e5f",
+    "note": "Auto-downloaded by VNCCS ensure_runtime_model during the native attempt."
+  },
+  "python_package": {
+    "name": "ultralytics",
+    "license": "AGPL-3.0",
+    "installed": false
+  },
+  "sam_model_optional": {
+    "name": "sam_vit_b_01ec64.pth",
+    "repo": "andzhang01/segment_anything",
+    "license": "Apache-2.0 (Meta SAM weights)",
+    "note": "Only needed when emotion_generation.use_sam is true (default false)."
+  },
+  "raw_error": "RuntimeError: Required node 'UltralyticsDetectorProvider' is not available",
+  "estimate": "Install needs a ComfyUI restart plus ~200 KiB repo checkout and the Python packages; VRAM cost is the Illustration checkpoint plus the Ultralytics detector at inference, roughly +0.3-0.8 GiB on top of the ~5.3 GiB sampled peak.",
+  "installed": false,
+  "reason_not_installed": "W11 task book requires reporting size/licence/VRAM of new dependencies and obtaining author permission before installing; the author was not available inside this run."
+}

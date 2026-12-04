@@ -1,0 +1,31 @@
+# W12 verification results summary (raw)
+# generated: 2026-12-04T23:11:55+08:00
+
+[gates]
+pytest (worktree checkout, CRLF)      : exit 1  -> 60 passed, 4 failed (3x symlink privilege env, 1x CRLF assets.rpy)
+pytest (LF checkout copy)             : exit 1  -> 61 passed, 3 failed (only symlink privilege env)
+validate_assets --probe-audio         : exit 0  -> Assets: 10 verified
+check_dialogue --strict               : exit 0  -> 48 verified
+
+[RenPy native tests, temp project copy of worktree game/]
+lint --error-code                     : exit 0
+s0.save_and_stay                      : exit 0  PASSED  11 assertions
+s0.reload_and_return                  : exit 0  PASSED   8 assertions (cross-process load of 1-1 save)
+s0.rollback_reselect + preferences_and_skip + atl_registry : exit 0 PASSED 13 assertions
+
+[extracted package MyGal-S0-win, via SDK python renpy.py <pkg>]
+lint --error-code                     : exit 0
+s0.save_and_stay                      : exit 0  PASSED  11 assertions
+s0.reload_and_return                  : exit 0  PASSED   8 assertions (cross-process load of 1-1 save)
+s0.rollback_reselect + preferences_and_skip + atl_registry : exit 0 PASSED 13 assertions
+
+[packaged MyGal.exe, real binary, extract dir, fresh RENPY_PATH_TO_SAVES]
+s0.save_and_stay                      : exit 0  PASSED  11 assertions
+s0.reload_and_return                  : exit 0  PASSED   8 assertions (cross-process load of 1-1 save)
+s0.rollback_reselect + preferences_and_skip + atl_registry : exit 0 PASSED 13 assertions
+note: an earlier exe sequence reused the extract tree with stale game/saves from SDK runs and one reload_and_return exited 1;
+      after isolating game/saves and using a brand-new saves dir, the full 3-process sequence passed as recorded above.
+
+[build]
+build_entry --channel internal --packages win : exit 0, 25.8 s
+ZIP : MyGal-S0-win.zip  37980492 bytes  sha256=9bf9027df07612a21ff9ef559c350bf3d99acfe72c61e15b92dff466fdff3a7c

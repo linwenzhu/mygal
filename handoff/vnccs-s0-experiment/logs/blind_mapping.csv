@@ -1,0 +1,13 @@
+emotion,side,route,file,source_sprite
+natural,S1,A,previews/blind/pair_natural.png,A_same_seed/A_natural.png
+natural,S2,C,previews/blind/pair_natural.png,C_inpaint/C_natural.png
+smile,S1,C,previews/blind/pair_smile.png,C_inpaint/C_smile.png
+smile,S2,A,previews/blind/pair_smile.png,A_same_seed/A_smile.png
+laugh,S1,A,previews/blind/pair_laugh.png,A_same_seed/A_laugh.png
+laugh,S2,C,previews/blind/pair_laugh.png,C_inpaint/C_laugh.png
+angry,S1,C,previews/blind/pair_angry.png,C_inpaint/C_angry.png
+angry,S2,A,previews/blind/pair_angry.png,A_same_seed/A_angry.png
+sad,S1,C,previews/blind/pair_sad.png,C_inpaint/C_sad.png
+sad,S2,A,previews/blind/pair_sad.png,A_same_seed/A_sad.png
+surprised,S1,C,previews/blind/pair_surprised.png,C_inpaint/C_surprised.png
+surprised,S2,A,previews/blind/pair_surprised.png,A_same_seed/A_surprised.png

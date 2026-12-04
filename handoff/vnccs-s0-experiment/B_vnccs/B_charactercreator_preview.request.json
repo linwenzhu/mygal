@@ -1,0 +1,33 @@
+{
+  "character": "S0_TEST_B",
+  "character_info": {
+    "name": "S0_TEST_B",
+    "sex": "female",
+    "age": 22,
+    "race": "human",
+    "hair": "short dark blue hair",
+    "eyes": "green eyes",
+    "face": "",
+    "body": "slender",
+    "background_color": "green",
+    "nsfw": false,
+    "image_type": "Portrait",
+    "aesthetics": "masterpiece, best quality, anime coloring, visual novel sprite",
+    "additional_details": "fully clothed, khaki trench coat over black turtleneck, blue jeans, standing, arms at sides, looking at viewer",
+    "negative_prompt": "bad quality, worst quality, watermark, text, nude, bra, underwear, child, multiple views"
+  },
+  "gen_settings": {
+    "generation_mode": "illustrious",
+    "target_size": 614,
+    "ckpt_name": "Illustrious-XL-v0.1.safetensors",
+    "sampler": "euler_ancestral",
+    "scheduler": "normal",
+    "steps": 26,
+    "cfg": 5.5,
+    "seed": 12042026,
+    "seed_mode": "fixed",
+    "dmd_lora_name": "",
+    "age_lora_name": "",
+    "lora_stack": []
+  }
+}

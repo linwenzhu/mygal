@@ -1,0 +1,361 @@
+experiment: W11_vnccs_same_character_expression_differential
+test_only: true
+license_status: pending
+character:
+  character_id: CHR_TEST_B (S0_TEST_B profile)
+  canvas: 500x760 RGBA bottom-center anchor; raw 640x960 retained
+  shared_alpha: one u2net matte of the fixed neutral base reused for every A and C sprite
+verdict:
+  native_vnccs_expressions: blocked
+  native_blocker: 'RuntimeError: Required node ''UltralyticsDetectorProvider'' is not available (ComfyUI-Impact-Pack not installed)'
+  c_route_feasibility: technically verified on local hardware; NOT a VNCCS native pass
+  author_quality_review: pending
+assets:
+- asset_id: W11_BASE_NEUTRAL_500x760
+  type: sprite
+  relative_path: base/B_neutral_500x760.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: fixed neutral base exported 640x960 -> LANCZOS 500x760 RGBA with shared u2net alpha
+  source: work/s0-assets/raw/B_neutral_final.png (same-seed txt2img seed 77002)
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331
+  role: reference base for A and C
+- asset_id: W11_A_NATURAL
+  type: sprite
+  relative_path: A_same_seed/A_natural.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: same-seed txt2img full redraw + u2net shared alpha + LANCZOS 500x760
+  source: raw640/A_natural_640x960.png (A route)
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331
+  route: A_same_seed
+  note: not a local edit; body drift expected
+- asset_id: W11_C_NATURAL
+  type: sprite
+  relative_path: C_inpaint/C_natural.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: fixed base + pre-defined face mask + ComfyUI masked inpaint (2x/3x face crop, SetLatentNoiseMask) + fixed-base composite
+    + shared alpha + LANCZOS 500x760
+  source: raw640/C_natural_640x960_rgba.png; raw_comfy_crop/C_natural_crop256.png
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331
+  route: C_inpaint
+  note: ordinary ComfyUI inpaint; NOT native VNCCS
+- asset_id: W11_A_SMILE
+  type: sprite
+  relative_path: A_same_seed/A_smile.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: same-seed txt2img full redraw + u2net shared alpha + LANCZOS 500x760
+  source: raw640/A_smile_640x960.png (A route)
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: 3fff3f0deaf30b313172927282f7a828ac78df0baac8c9562f00d568b73b6a3f
+  route: A_same_seed
+  note: not a local edit; body drift expected
+- asset_id: W11_C_SMILE
+  type: sprite
+  relative_path: C_inpaint/C_smile.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: fixed base + pre-defined face mask + ComfyUI masked inpaint (2x/3x face crop, SetLatentNoiseMask) + fixed-base composite
+    + shared alpha + LANCZOS 500x760
+  source: raw640/C_smile_640x960_rgba.png; raw_comfy_crop/C_smile_crop256.png
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: 6abf54d6286ae071f7fc26cd8efbb120d678cdc1d2d3926ff8fe6d8a7bdb109c
+  route: C_inpaint
+  note: ordinary ComfyUI inpaint; NOT native VNCCS
+- asset_id: W11_A_LAUGH
+  type: sprite
+  relative_path: A_same_seed/A_laugh.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: same-seed txt2img full redraw + u2net shared alpha + LANCZOS 500x760
+  source: raw640/A_laugh_640x960.png (A route)
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: 4d2339e2a41edc840f5189789b074cfb4cc461308fa896c1a45b8f43b515869f
+  route: A_same_seed
+  note: not a local edit; body drift expected
+- asset_id: W11_C_LAUGH
+  type: sprite
+  relative_path: C_inpaint/C_laugh.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: fixed base + pre-defined face mask + ComfyUI masked inpaint (2x/3x face crop, SetLatentNoiseMask) + fixed-base composite
+    + shared alpha + LANCZOS 500x760
+  source: raw640/C_laugh_640x960_rgba.png; raw_comfy_crop/C_laugh_crop256.png
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: 67b605af706106cb3ebd811b1365e8526ef814c9562d4bacd6cb736c32b95d12
+  route: C_inpaint
+  note: ordinary ComfyUI inpaint; NOT native VNCCS
+- asset_id: W11_A_ANGRY
+  type: sprite
+  relative_path: A_same_seed/A_angry.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: same-seed txt2img full redraw + u2net shared alpha + LANCZOS 500x760
+  source: raw640/A_angry_640x960.png (A route)
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: f1bcf73501e69a6b70068f0d69ca672c6001e048b5d0847a988ccd6fa6324a0b
+  route: A_same_seed
+  note: not a local edit; body drift expected
+- asset_id: W11_C_ANGRY
+  type: sprite
+  relative_path: C_inpaint/C_angry.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: fixed base + pre-defined face mask + ComfyUI masked inpaint (2x/3x face crop, SetLatentNoiseMask) + fixed-base composite
+    + shared alpha + LANCZOS 500x760
+  source: raw640/C_angry_640x960_rgba.png; raw_comfy_crop/C_angry_crop256.png
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: c025c8f29184f60c7d9347ed98abeb1a1b732bae6e6b9856957894a87bc5cf99
+  route: C_inpaint
+  note: ordinary ComfyUI inpaint; NOT native VNCCS
+- asset_id: W11_A_SAD
+  type: sprite
+  relative_path: A_same_seed/A_sad.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: same-seed txt2img full redraw + u2net shared alpha + LANCZOS 500x760
+  source: raw640/A_sad_640x960.png (A route)
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: f082b53ff70170a1450af1b8cb58c86a09539b5bc6dde3c8e52ea48b3de6cf9c
+  route: A_same_seed
+  note: not a local edit; body drift expected
+- asset_id: W11_C_SAD
+  type: sprite
+  relative_path: C_inpaint/C_sad.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: fixed base + pre-defined face mask + ComfyUI masked inpaint (2x/3x face crop, SetLatentNoiseMask) + fixed-base composite
+    + shared alpha + LANCZOS 500x760
+  source: raw640/C_sad_640x960_rgba.png; raw_comfy_crop/C_sad_crop256.png
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: 62f771343ddb3b9f420c8fc38014775b80223e5d494e27842851bacb88e7b2f1
+  route: C_inpaint
+  note: ordinary ComfyUI inpaint; NOT native VNCCS
+- asset_id: W11_A_SURPRISED
+  type: sprite
+  relative_path: A_same_seed/A_surprised.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: same-seed txt2img full redraw + u2net shared alpha + LANCZOS 500x760
+  source: raw640/A_surprised_640x960.png (A route)
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: 72d87d162abc5fd628f2ada854f6b942b591630d872585e5b5db8ea206a1e24d
+  route: A_same_seed
+  note: not a local edit; body drift expected
+- asset_id: W11_C_SURPRISED
+  type: sprite
+  relative_path: C_inpaint/C_surprised.png
+  dimensions:
+  - 500
+  - 760
+  mode: RGBA
+  method: fixed base + pre-defined face mask + ComfyUI masked inpaint (2x/3x face crop, SetLatentNoiseMask) + fixed-base composite
+    + shared alpha + LANCZOS 500x760
+  source: raw640/C_surprised_640x960_rgba.png; raw_comfy_crop/C_surprised_crop256.png
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  seed: 77002
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: bcd5cfb42fd5d238a3c1bee08f84e68810f0ec4f62693d3baabb0b36fa3fa9c0
+  route: C_inpaint
+  note: ordinary ComfyUI inpaint; NOT native VNCCS
+- asset_id: W11_MASK_RAW_FACE_REGION
+  type: mask
+  relative_path: masks/face_mask_raw.png
+  dimensions:
+  - 640
+  - 960
+  mode: L
+  method: pre-defined before generation; see masks/mask_definition.json
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: ef4b9efc8ad97c71e9db6cb9a685458d49d8d0a89d5a181622bd127f73410cea
+- asset_id: W11_MASK_DILATED_EDIT_REGION
+  type: mask
+  relative_path: masks/face_mask_dilated.png
+  dimensions:
+  - 640
+  - 960
+  mode: L
+  method: pre-defined before generation; see masks/mask_definition.json
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: edb98d17425b3764a8978ce0c3f2b603ce060c3443ba08cdb86900a4c323fd56
+- asset_id: W11_MASK_FEATHERED_BLEND_REGION
+  type: mask
+  relative_path: masks/face_mask_feather.png
+  dimensions:
+  - 640
+  - 960
+  mode: L
+  method: pre-defined before generation; see masks/mask_definition.json
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: f58fc66be5cb4a6e09e1175e8fe3bb8bfe89fea15ad8e3483a6bda7fd230153f
+- asset_id: W11_MASK_COMFY_LOAD_MASK
+  type: mask
+  relative_path: masks/face_mask_comfy.png
+  dimensions:
+  - 640
+  - 960
+  mode: RGB
+  method: pre-defined before generation; see masks/mask_definition.json
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: c4d8b6b5d8cd1879f23cef74c5b8b8d5ee2cc28130278dfabb4bd0d5583c722a
+- asset_id: W11_MASK_OVERLAY_VISUALIZATION
+  type: mask
+  relative_path: masks/face_mask_overlay.png
+  dimensions:
+  - 640
+  - 960
+  mode: RGB
+  method: pre-defined before generation; see masks/mask_definition.json
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  sha256: 1ac3e15660b0a4cae5754691aec17eb16f0985207c98542f487d4174a11b9f32
+- asset_id: W11_B_NATIVE_CHARACTERCREATOR_RUN1
+  type: native_reference
+  relative_path: B_vnccs/B_charactercreator_neutral_run1_792x1408.png
+  dimensions:
+  - 792
+  - 1408
+  mode: RGB
+  method: VNCCS 3.4.4 /vnccs/preview_generate (CharacterCreator)
+  model_version: Illustrious-XL-v0.1.safetensors via VNCCS 3.4.4 @425ecd9
+  seed: 12042026
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  note: real native /vnccs/preview_generate output, 34.8-38.7 s; not an expression variant; contains underwear in the full
+    frame - review before any public push
+  sha256: 484d017e71b441eaade73bb0f35a55e0f87a7f4a2a0a56534479efc1ce3c17c2
+- asset_id: W11_B_NATIVE_CHARACTERCREATOR_RUN2
+  type: native_reference
+  relative_path: B_vnccs/B_charactercreator_neutral_run2_792x1408.png
+  dimensions:
+  - 792
+  - 1408
+  mode: RGB
+  method: VNCCS 3.4.4 /vnccs/preview_generate (CharacterCreator)
+  model_version: Illustrious-XL-v0.1.safetensors via VNCCS 3.4.4 @425ecd9
+  seed: 12042026
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  note: second native /vnccs/preview_generate run; same request/seed, not pixel identical (mean abs diff 1.39); contains underwear
+    in the full frame - review before any public push
+  sha256: 69ac19ff53181d35e0b21c5664d998aee121a0bb7f330a994d9cd44b9032debe
+- asset_id: W11_B_NATIVE_HEAD_CROP
+  type: native_reference
+  relative_path: B_vnccs/B_charactercreator_neutral_headcrop.png
+  dimensions:
+  - 500
+  - 500
+  mode: RGB
+  method: VNCCS 3.4.4 /vnccs/preview_generate (CharacterCreator)
+  model_version: Illustrious-XL-v0.1.safetensors via VNCCS 3.4.4 @425ecd9
+  seed: 12042026
+  test_only: true
+  quality_status: generated
+  license_status: pending
+  note: head crop of the native preview for quick review; contains underwear in the full frame - review before any public
+    push
+  sha256: fb3a00843ee0872f86b94fbe4709125e340365a7ad7ce430f641b04f5484c2d8
+evidence:
+  metrics: metrics.csv
+  blind_review: blind_scores.csv
+  checksums: checksums.sha256
+  native_attempt_log: logs/native_emotions_attempt1.log.json
+  environment_evidence: logs/w11_1_environment_evidence.json
+  renpy_switch_analysis: logs/renpy_switch_analysis.json
+  renpy_screenshots: renpy_test/screenshots/
+excluded: model weights, ComfyUI caches, full-resolution intermediate renders outside this folder, API keys
+known_limits:
+- C sprites change 6.20-6.30% of visible pixels outside the raw semantic face rectangle because the pre-defined edit mask
+  includes a 12 px dilation ring; outside the feathered edit mask the change is 0.0000%.
+- C blends only within the fixed feathered mask; a faint boundary can be visible where skin tone differs.
+- The native VNCCS CharacterCreator preview contains underwear in the full frame (model output); test-only, licence pending.

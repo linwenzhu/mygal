@@ -1,0 +1,754 @@
+{
+  "base_anchor_640": {
+    "alpha_bbox_xyxy": [
+      103,
+      0,
+      535,
+      959
+    ],
+    "bbox_bottom": 959,
+    "bbox_horizontal_center": 319.0,
+    "bbox_width": 433,
+    "bbox_height": 960
+  },
+  "base_anchor_500": {
+    "alpha_bbox_xyxy": [
+      80,
+      0,
+      418,
+      759
+    ],
+    "bbox_bottom": 759,
+    "bbox_horizontal_center": 249.0,
+    "bbox_width": 339,
+    "bbox_height": 760
+  },
+  "base_export_bbox": [
+    80,
+    0,
+    419,
+    760
+  ],
+  "rows": [
+    {
+      "route": "A_same_seed",
+      "emotion": "natural",
+      "file": "A_same_seed/A_natural.png",
+      "resolution": "500x760",
+      "source_raw": "reused existing neutral render (B_neutral_final.png)",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 0,
+      "rgb_change_ratio_outside_raw_mask_pct": 0.0,
+      "mae_outside_raw_mask": 0.0,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 0.0,
+      "mae_inside_raw_mask": 0.0,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "C_inpaint",
+      "emotion": "natural",
+      "file": "C_inpaint/C_natural.png",
+      "resolution": "500x760",
+      "source_raw": "fixed base (no generation)",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 0,
+      "rgb_change_ratio_outside_raw_mask_pct": 0.0,
+      "mae_outside_raw_mask": 0.0,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 0.0,
+      "mae_inside_raw_mask": 0.0,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "A_same_seed",
+      "emotion": "smile",
+      "file": "A_same_seed/A_smile.png",
+      "resolution": "500x760",
+      "source_raw": "reused existing smile render (B_smile_final.png)",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 595363,
+      "rgb_change_ratio_outside_raw_mask_pct": 99.9887,
+      "mae_outside_raw_mask": 30.383,
+      "changed_px_outside_feathered_mask": 570699,
+      "rgb_change_ratio_outside_feathered_mask_pct": 99.9891,
+      "mae_outside_feathered_mask": 31.4094,
+      "changed_ratio_inside_raw_mask_pct": 100.0,
+      "mae_inside_raw_mask": 18.53,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "C_inpaint",
+      "emotion": "smile",
+      "file": "C_inpaint/C_smile.png",
+      "resolution": "500x760",
+      "source_raw": "C crop inpaint raw F:\\MyGal-AI\\work\\w11-experiment\\raw\\C_smile_crop.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 18639,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.2012,
+      "mae_outside_raw_mask": 0.5856,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 99.8421,
+      "mae_inside_raw_mask": 21.4236,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "A_same_seed",
+      "emotion": "laugh",
+      "file": "A_same_seed/A_laugh.png",
+      "resolution": "500x760",
+      "source_raw": "F:\\MyGal-AI\\work\\w11-experiment\\raw\\A_laugh_final.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 593724,
+      "rgb_change_ratio_outside_raw_mask_pct": 99.9913,
+      "mae_outside_raw_mask": 33.302,
+      "changed_px_outside_feathered_mask": 569058,
+      "rgb_change_ratio_outside_feathered_mask_pct": 99.9913,
+      "mae_outside_feathered_mask": 33.1625,
+      "changed_ratio_inside_raw_mask_pct": 99.9842,
+      "mae_inside_raw_mask": 51.4189,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "C_inpaint",
+      "emotion": "laugh",
+      "file": "C_inpaint/C_laugh.png",
+      "resolution": "500x760",
+      "source_raw": "C crop inpaint raw F:\\MyGal-AI\\work\\w11-experiment\\raw\\C_laugh_crop.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 18800,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.2548,
+      "mae_outside_raw_mask": 0.7057,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 99.9579,
+      "mae_inside_raw_mask": 27.6962,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "A_same_seed",
+      "emotion": "angry",
+      "file": "A_same_seed/A_angry.png",
+      "resolution": "500x760",
+      "source_raw": "F:\\MyGal-AI\\work\\w11-experiment\\raw\\A_angry_final.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 595387,
+      "rgb_change_ratio_outside_raw_mask_pct": 99.9967,
+      "mae_outside_raw_mask": 20.1571,
+      "changed_px_outside_feathered_mask": 570721,
+      "rgb_change_ratio_outside_feathered_mask_pct": 99.9971,
+      "mae_outside_feathered_mask": 19.6505,
+      "changed_ratio_inside_raw_mask_pct": 99.9895,
+      "mae_inside_raw_mask": 29.0883,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "C_inpaint",
+      "emotion": "angry",
+      "file": "C_inpaint/C_angry.png",
+      "resolution": "500x760",
+      "source_raw": "C crop inpaint raw F:\\MyGal-AI\\work\\w11-experiment\\raw\\C_angry_crop.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 18825,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.2631,
+      "mae_outside_raw_mask": 0.6691,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 99.7895,
+      "mae_inside_raw_mask": 26.0593,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "A_same_seed",
+      "emotion": "sad",
+      "file": "A_same_seed/A_sad.png",
+      "resolution": "500x760",
+      "source_raw": "F:\\MyGal-AI\\work\\w11-experiment\\raw\\A_sad_final.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 595377,
+      "rgb_change_ratio_outside_raw_mask_pct": 99.9933,
+      "mae_outside_raw_mask": 18.7996,
+      "changed_px_outside_feathered_mask": 570712,
+      "rgb_change_ratio_outside_feathered_mask_pct": 99.9938,
+      "mae_outside_feathered_mask": 18.661,
+      "changed_ratio_inside_raw_mask_pct": 99.9895,
+      "mae_inside_raw_mask": 27.0095,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "C_inpaint",
+      "emotion": "sad",
+      "file": "C_inpaint/C_sad.png",
+      "resolution": "500x760",
+      "source_raw": "C crop inpaint raw F:\\MyGal-AI\\work\\w11-experiment\\raw\\C_sad_crop.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 18929,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.2977,
+      "mae_outside_raw_mask": 0.6644,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 99.879,
+      "mae_inside_raw_mask": 24.8954,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "A_same_seed",
+      "emotion": "surprised",
+      "file": "A_same_seed/A_surprised.png",
+      "resolution": "500x760",
+      "source_raw": "F:\\MyGal-AI\\work\\w11-experiment\\raw\\A_surprised_final.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 595371,
+      "rgb_change_ratio_outside_raw_mask_pct": 99.9923,
+      "mae_outside_raw_mask": 24.3178,
+      "changed_px_outside_feathered_mask": 570703,
+      "rgb_change_ratio_outside_feathered_mask_pct": 99.9917,
+      "mae_outside_feathered_mask": 22.9965,
+      "changed_ratio_inside_raw_mask_pct": 99.9947,
+      "mae_inside_raw_mask": 57.0286,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    },
+    {
+      "route": "C_inpaint",
+      "emotion": "surprised",
+      "file": "C_inpaint/C_surprised.png",
+      "resolution": "500x760",
+      "source_raw": "C crop inpaint raw F:\\MyGal-AI\\work\\w11-experiment\\raw\\C_surprised_crop.png",
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 18496,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.1536,
+      "mae_outside_raw_mask": 0.6626,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 99.9737,
+      "mae_inside_raw_mask": 26.2789,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "export_bbox_xyxy": [
+        80,
+        0,
+        418,
+        759
+      ],
+      "export_bottom_anchor_offset_px": 0,
+      "export_horizontal_center_offset_px": 0.0,
+      "export_alpha_diff_pixels_vs_base": 0
+    }
+  ]
+}

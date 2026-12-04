@@ -1,0 +1,13 @@
+﻿Ren'Py 8.6.2.26112614 lint report, generated at: Fri Dec  4 23:05:39 2026
+
+
+Statistics:
+
+The game contains 48 dialogue blocks, containing 48 words and 828 characters,
+for an average of 1.0 words and 17 characters per block.
+
+The game contains 1 menus, 7 images, and 11 screens.
+
+
+Lint is not a substitute for thorough testing. Remember to update Ren'Py
+before releasing. New releases fix bugs and improve compatibility.

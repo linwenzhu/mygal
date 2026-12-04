@@ -1,0 +1,14 @@
+Build gate: passed (internal)
+Staging plan (internal): F:\MyGal-AI\work\integrated-build\.local\build\deliver-win-20261204
+Copied media: 10
+Excluded media: 10
+- game/audio/s0/daily.opus
+- game/audio/s0/rain.opus
+- game/audio/s0/tape.wav
+- game/images/s0/lin-neutral.png
+- game/images/s0/lin-smile.png
+- game/images/s0/room-day.webp
+- game/images/s0/room-night.webp
+- game/images/s0/zhou-neutral.png
+- game/images/s0/zhou-smile.png
+- game/images/s0/zhou-uneasy.png

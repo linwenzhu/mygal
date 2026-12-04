@@ -1,0 +1,13 @@
+item_id,emotion,side,image,score_0_100,severe_defects,pass_fail,reviewer_notes
+W11-natural-S1,natural,S1,previews/blind/pair_natural.png,,,,
+W11-natural-S2,natural,S2,previews/blind/pair_natural.png,,,,
+W11-smile-S1,smile,S1,previews/blind/pair_smile.png,,,,
+W11-smile-S2,smile,S2,previews/blind/pair_smile.png,,,,
+W11-laugh-S1,laugh,S1,previews/blind/pair_laugh.png,,,,
+W11-laugh-S2,laugh,S2,previews/blind/pair_laugh.png,,,,
+W11-angry-S1,angry,S1,previews/blind/pair_angry.png,,,,
+W11-angry-S2,angry,S2,previews/blind/pair_angry.png,,,,
+W11-sad-S1,sad,S1,previews/blind/pair_sad.png,,,,
+W11-sad-S2,sad,S2,previews/blind/pair_sad.png,,,,
+W11-surprised-S1,surprised,S1,previews/blind/pair_surprised.png,,,,
+W11-surprised-S2,surprised,S2,previews/blind/pair_surprised.png,,,,

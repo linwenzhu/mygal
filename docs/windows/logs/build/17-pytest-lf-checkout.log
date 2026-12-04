@@ -1,0 +1,92 @@
+.........F....F........F........................................         [100%]
+================================== FAILURES ===================================
+________________________ test_refuses_symlinked_output ________________________
+
+project = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_refuses_symlinked_output0')
+tmp_path = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_refuses_symlinked_output0')
+
+    def test_refuses_symlinked_output(project, tmp_path):
+        target = tmp_path / "target"
+        target.mkdir()
+        link = tmp_path / "link"
+>       link.symlink_to(target, target_is_directory=True)
+
+tests\test_build_entry.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_refuses_symlinked_output0/link')
+target = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_refuses_symlinked_output0/target')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+        if not hasattr(os, "symlink"):
+            raise NotImplementedError("os.symlink() not available on this system")
+>       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] �ͻ���û���������Ȩ��: 'C:\\Users\\86155\\AppData\\Local\\Temp\\pytest-of-86155\\pytest-2\\test_refuses_symlinked_output0\\target' -> 'C:\\Users\\86155\\AppData\\Local\\Temp\\pytest-of-86155\\pytest-2\\test_refuses_symlinked_output0\\link'
+
+C:\Users\86155\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1386: OSError
+______________________ test_cli_refuses_symlinked_output ______________________
+
+tmp_path = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_cli_refuses_symlinked_out0')
+
+    def test_cli_refuses_symlinked_output(tmp_path):
+        target = tmp_path / "cli-target"
+        target.mkdir()
+        link = tmp_path / "cli-link"
+>       link.symlink_to(target, target_is_directory=True)
+
+tests\test_build_entry.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_cli_refuses_symlinked_out0/cli-link')
+target = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_cli_refuses_symlinked_out0/cli-target')
+target_is_directory = True
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+        if not hasattr(os, "symlink"):
+            raise NotImplementedError("os.symlink() not available on this system")
+>       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] �ͻ���û���������Ȩ��: 'C:\\Users\\86155\\AppData\\Local\\Temp\\pytest-of-86155\\pytest-2\\test_cli_refuses_symlinked_out0\\cli-target' -> 'C:\\Users\\86155\\AppData\\Local\\Temp\\pytest-of-86155\\pytest-2\\test_cli_refuses_symlinked_out0\\cli-link'
+
+C:\Users\86155\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1386: OSError
+_________________________ test_rejects_symlink_escape _________________________
+
+tmp_path = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_rejects_symlink_escape0')
+
+    def test_rejects_symlink_escape(tmp_path):
+        root = tmp_path / "project"
+        root.mkdir()
+        (tmp_path / "outside").write_text("outside")
+>       (root / "file").symlink_to(tmp_path / "outside")
+
+tests\test_validation.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_rejects_symlink_escape0/project/file')
+target = WindowsPath('C:/Users/86155/AppData/Local/Temp/pytest-of-86155/pytest-2/test_rejects_symlink_escape0/outside')
+target_is_directory = False
+
+    def symlink_to(self, target, target_is_directory=False):
+        """
+        Make this path a symlink pointing to the target path.
+        Note the order of arguments (link, target) is the reverse of os.symlink.
+        """
+        if not hasattr(os, "symlink"):
+            raise NotImplementedError("os.symlink() not available on this system")
+>       os.symlink(target, self, target_is_directory)
+E       OSError: [WinError 1314] �ͻ���û���������Ȩ��: 'C:\\Users\\86155\\AppData\\Local\\Temp\\pytest-of-86155\\pytest-2\\test_rejects_symlink_escape0\\outside' -> 'C:\\Users\\86155\\AppData\\Local\\Temp\\pytest-of-86155\\pytest-2\\test_rejects_symlink_escape0\\project\\file'
+
+C:\Users\86155\AppData\Roaming\uv\python\cpython-3.12-windows-x86_64-none\Lib\pathlib.py:1386: OSError
+=========================== short test summary info ===========================
+FAILED tests/test_build_entry.py::test_refuses_symlinked_output - OSError: [W...
+FAILED tests/test_build_entry.py::test_cli_refuses_symlinked_output - OSError...
+FAILED tests/test_validation.py::test_rejects_symlink_escape - OSError: [WinE...
+3 failed, 61 passed in 23.96s

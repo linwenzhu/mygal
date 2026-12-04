@@ -1,0 +1,18 @@
+Using CPython 3.12.13
+Creating virtual environment at: .venv
+Resolved 9 packages in 2ms
+Downloading pillow (6.9MiB)
+ Downloaded pillow
+Prepared 4 packages in 1.77s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 8 packages in 1.07s
+ + colorama==0.4.6
+ + iniconfig==2.3.1
+ + packaging==26.4
+ + pillow==12.3.0
+ + pluggy==1.7.0
+ + pygments==2.21.0
+ + pytest==9.2.0
+ + pyyaml==6.0.4

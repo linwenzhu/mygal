@@ -1,0 +1,186 @@
+{
+  "screenshot_count": 16,
+  "c_route_expression_bbox_set": [
+    [
+      529,
+      93,
+      1068,
+      899
+    ]
+  ],
+  "c_route_expression_bbox_stable": true,
+  "a_route_expression_bbox_set": [
+    [
+      529,
+      93,
+      1068,
+      899
+    ]
+  ],
+  "a_route_expression_bbox_stable": true,
+  "c_loop_natural_pixel_identical": true,
+  "dialogue_chinese_rendered": true,
+  "note": "Screenshots taken by the scripted temporary project; 1280x720 game, sprite at zoom 0.85 bottom-center.",
+  "frames": [
+    {
+      "frame": "a_01_natural",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\a_01_natural.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "a_02_smile",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\a_02_smile.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "a_03_laugh",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\a_03_laugh.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "a_04_angry",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\a_04_angry.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "a_05_sad",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\a_05_sad.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "a_06_surprised",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\a_06_surprised.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "a_07_dialogue_zh",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\a_07_dialogue_zh.png",
+      "non_black_bbox_xyxy": [
+        307,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "c_01_natural",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_01_natural.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "c_02_smile",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_02_smile.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "c_03_laugh",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_03_laugh.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "c_04_angry",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_04_angry.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "c_05_sad",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_05_sad.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "c_06_surprised",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_06_surprised.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "c_07_dialogue_zh",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_07_dialogue_zh.png",
+      "non_black_bbox_xyxy": [
+        307,
+        93,
+        1223,
+        899
+      ]
+    },
+    {
+      "frame": "c_08_loop_natural",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_08_loop_natural.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    },
+    {
+      "frame": "c_09_loop_surprised",
+      "file": "F:\\MyGal-AI\\work\\w11-experiment\\renpy\\w11_sprite_test\\screenshots\\c_09_loop_surprised.png",
+      "non_black_bbox_xyxy": [
+        529,
+        93,
+        1068,
+        899
+      ]
+    }
+  ]
+}

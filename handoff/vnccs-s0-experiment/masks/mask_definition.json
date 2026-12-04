@@ -1,0 +1,24 @@
+{
+  "base_image": "F:\\MyGal-AI\\work\\s0-assets\\raw\\B_neutral_final.png",
+  "base_size": [
+    640,
+    960
+  ],
+  "coordinate_system": "fixed 640x960 neutral base pixels, origin top-left",
+  "face_rect_ltrb": [
+    258,
+    134,
+    388,
+    286
+  ],
+  "corner_radius": 34,
+  "dilate_px": 12,
+  "feather_sigma_px": 10,
+  "raw_mask_pixels": 19003,
+  "raw_mask_coverage": 0.030929,
+  "dilated_mask_pixels": 26395,
+  "dilated_mask_coverage": 0.042961,
+  "feathered_mask_pixels": 43671,
+  "feathered_mask_coverage": 0.071079,
+  "note": "Mask fixed before generation; not expanded after outputs to hide drift."
+}

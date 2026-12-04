@@ -1,0 +1,183 @@
+{
+  "experiment": "M19",
+  "group": "D",
+  "scene": "SC003",
+  "design": "DeepSeek Harness (Flash High) + 固定 Oh Story 0.13.1 + mygal-avg",
+  "branch": "feature/m19-dsh-writing",
+  "model": {
+    "requested": "deepseek-official/deepseek-flash",
+    "reasoning_effort": "high",
+    "actual": "deepseek-official/deepseek-flash (observed in each stage session log; reasoning effort high)"
+  },
+  "harness": {
+    "name": "DeepSeek Harness",
+    "version": "0.2.2-rc.5",
+    "execution": "one isolated DSH session per stage at 650-850 Han target"
+  },
+  "skills": {
+    "mygal-avg_sha256": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+    "oh_story_version": "0.13.1",
+    "oh_story_commit": "545d022adfe00484d98d415747db7210c8a787aa",
+    "story-short-write_sha256": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34",
+    "review": "story-review solo + story-deslop diagnostics (D group)"
+  },
+  "inputs": {
+    "files": {
+      "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+      "SC003.md": "b9cbe75da3598c776c82524cbac5d5ace2ad51dcae19399289d12c7ec5f72f99",
+      "writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+      "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d"
+    },
+    "prompt_hashes": {
+      "prompt-writer.md": "052a13479c8b4403b27fe175a5131563a54f0c69b4a63be9ac2faf6762193f1e",
+      "prompt-review.md": "4f5da3dd6b7b41f998142cea885c19157db8aefff781cdd5228a681e68bb7d70",
+      "prompt-revision.md": "8fbe3cbd2e89cfeb553995362a36a3152e4e81fa57a35323b2075bd37e0b31dc"
+    }
+  },
+  "process": {
+    "independent_sessions": 3,
+    "draft_sessions": 1,
+    "review_sessions": 1,
+    "revision_sessions": 1,
+    "review_rounds": 1,
+    "revision_rounds": 1,
+    "subagents_within_stage": 0,
+    "stages": {
+      "draft": {
+        "han": 805,
+        "chars": 1014,
+        "file": "draft.md",
+        "completed_at": "2026-12-04T23:11:29+08:00",
+        "sha256": "e78aad6a89c4f9f03a0768a22cfd54018a55410437c7d7a0bc671f2950e82218"
+      },
+      "review": {
+        "han": 2242,
+        "chars": 3662,
+        "file": "review.md",
+        "completed_at": "2026-12-04T23:17:04+08:00",
+        "sha256": "66d460ce8d44534087a729487351df80e0084b35df2364ee787333c3d23e4a62"
+      },
+      "final": {
+        "han": 783,
+        "chars": 990,
+        "file": "final.md",
+        "completed_at": "2026-12-04T23:18:10+08:00",
+        "sha256": "38cf2f34a6c69d7e202cbe16abb814dea03302ea50a87d09d60bc271ba5435ec"
+      }
+    }
+  },
+  "word_count": {
+    "target": "650-850 CJK characters",
+    "method_primary": "CJK characters including speaker prefixes (the method every DSH writer/reviser self-reported during the run)",
+    "method_secondary": "CJK characters excluding speaker prefixes and structural markers (prose + dialogue + option text)",
+    "actual_characters": "total characters in the file including punctuation and structure",
+    "draft": {
+      "cjk_incl_speaker_prefixes": 805,
+      "cjk_prose_only": 701,
+      "total_characters": 1014
+    },
+    "final": {
+      "cjk_incl_speaker_prefixes": 783,
+      "cjk_prose_only": 681,
+      "total_characters": 990
+    },
+    "in_range_primary": true,
+    "in_range_secondary": true
+  },
+  "deviations": [
+    "修订会话回复中的文件路径/计数与实际落盘不一致（回复写作 Windows 风格路径、计数 681）；已按实际文件核对为最终汉字数，未重跑。",
+    "审稿要求压低的暖度未完全采纳：保留「明天我再来」，仅把回应改为「嗯，明天见」。"
+  ],
+  "unknown": [
+    "cost/quota (not visible in DSH)",
+    "exact per-call wall time beyond stage session logs"
+  ],
+  "telemetry": {
+    "source": "DSH session logs for the isolated stage sessions",
+    "stages": [
+      {
+        "stage": "draft",
+        "session_id": "bbc7cfd8-8aed-480c-a846-facb0ed16660",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [
+          "mygal-avg",
+          "story-short-write"
+        ],
+        "tool_calls": {
+          "read": 5,
+          "skill": 2,
+          "bash": 4
+        },
+        "started_at": "2026-12-04T23:10:26+08:00",
+        "finished_at": "2026-12-04T23:11:31+08:00",
+        "duration_seconds": 65.1,
+        "tokens": {
+          "input": 15703,
+          "output": 10790,
+          "cache_read": 201856,
+          "cache_write": 0,
+          "reported_total": 228349
+        }
+      },
+      {
+        "stage": "review",
+        "session_id": "bea2bd49-bfe9-4b94-aab6-05d5d3f522af",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [
+          "story-review",
+          "story-deslop"
+        ],
+        "tool_calls": {
+          "read": 13,
+          "skill": 2,
+          "bash": 10,
+          "write": 1
+        },
+        "started_at": "2026-12-04T23:11:40+08:00",
+        "finished_at": "2026-12-04T23:17:16+08:00",
+        "duration_seconds": 336.7,
+        "tokens": {
+          "input": 31122,
+          "output": 55957,
+          "cache_read": 674688,
+          "cache_write": 0,
+          "reported_total": 761767
+        }
+      },
+      {
+        "stage": "final",
+        "session_id": "3765f7e5-3b42-47ae-a689-974954fc4502",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [],
+        "tool_calls": {
+          "read": 8,
+          "write": 1,
+          "bash": 6
+        },
+        "started_at": "2026-12-04T23:17:20+08:00",
+        "finished_at": "2026-12-04T23:18:11+08:00",
+        "duration_seconds": 51.2,
+        "tokens": {
+          "input": 12999,
+          "output": 8507,
+          "cache_read": 287360,
+          "cache_write": 0,
+          "reported_total": 308866
+        }
+      }
+    ],
+    "total_reported_tokens": 1298982
+  }
+}

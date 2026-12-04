@@ -1,0 +1,182 @@
+{
+  "experiment": "M19",
+  "group": "D",
+  "scene": "SC001",
+  "design": "DeepSeek Harness (Flash High) + 固定 Oh Story 0.13.1 + mygal-avg",
+  "branch": "feature/m19-dsh-writing",
+  "model": {
+    "requested": "deepseek-official/deepseek-flash",
+    "reasoning_effort": "high",
+    "actual": "deepseek-official/deepseek-flash (observed in each stage session log; reasoning effort high)"
+  },
+  "harness": {
+    "name": "DeepSeek Harness",
+    "version": "0.2.2-rc.5",
+    "execution": "one isolated DSH session per stage at 650-850 Han target"
+  },
+  "skills": {
+    "mygal-avg_sha256": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+    "oh_story_version": "0.13.1",
+    "oh_story_commit": "545d022adfe00484d98d415747db7210c8a787aa",
+    "story-short-write_sha256": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34",
+    "review": "story-review solo + story-deslop diagnostics (D group)"
+  },
+  "inputs": {
+    "files": {
+      "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+      "SC001.md": "2eb7aa3c6affc8afdd9dbf2ba743fbc0309ee071bc7fe7369f64d365b9c0ba1b",
+      "writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9"
+    },
+    "prompt_hashes": {
+      "prompt-writer.md": "6b907604f97136c48cb96140c32864537376a5d8a5d763fd578a2ee025b15d5a",
+      "prompt-review.md": "e73e5f27379b7e20e389e6ea6b99cb7e23f915d66d4f1d598800cf94c7bcfcd7",
+      "prompt-revision.md": "baea73c40b06345cd81a04c4681310fdc3319299c90c3483d911b5cff65e3561"
+    }
+  },
+  "process": {
+    "independent_sessions": 3,
+    "draft_sessions": 1,
+    "review_sessions": 1,
+    "revision_sessions": 1,
+    "review_rounds": 1,
+    "revision_rounds": 1,
+    "subagents_within_stage": 0,
+    "stages": {
+      "draft": {
+        "han": 793,
+        "chars": 1036,
+        "file": "draft.md",
+        "completed_at": "2026-12-04T23:11:28+08:00",
+        "sha256": "5a12abd3d62a1363f2671402c4dc936ee022bb29bb87fe1132970b8ff76c7d72"
+      },
+      "review": {
+        "han": 2865,
+        "chars": 4726,
+        "file": "review.md",
+        "completed_at": "2026-12-04T23:14:20+08:00",
+        "sha256": "284c1a61947f0b2594751c805c15933ce41767f2a81dbd2dda0d75ecad272b41"
+      },
+      "final": {
+        "han": 810,
+        "chars": 1096,
+        "file": "final.md",
+        "completed_at": "2026-12-04T23:18:59+08:00",
+        "sha256": "080509fcc8d375d46d36bf06b81db20a8504396886068e4e4ea59a5f31691436"
+      }
+    }
+  },
+  "word_count": {
+    "target": "650-850 CJK characters",
+    "method_primary": "CJK characters including speaker prefixes (the method every DSH writer/reviser self-reported during the run)",
+    "method_secondary": "CJK characters excluding speaker prefixes and structural markers (prose + dialogue + option text)",
+    "actual_characters": "total characters in the file including punctuation and structure",
+    "draft": {
+      "cjk_incl_speaker_prefixes": 793,
+      "cjk_prose_only": 691,
+      "total_characters": 1036
+    },
+    "final": {
+      "cjk_incl_speaker_prefixes": 810,
+      "cjk_prose_only": 710,
+      "total_characters": 1096
+    },
+    "in_range_primary": true,
+    "in_range_secondary": true
+  },
+  "deviations": [
+    "初稿把两条支路写成同一条线；审稿指出后，修订稿用 → sc001_stay / → sc001_return / → sc001_end 标记分支并修正耳机归属。"
+  ],
+  "unknown": [
+    "cost/quota (not visible in DSH)",
+    "exact per-call wall time beyond stage session logs"
+  ],
+  "telemetry": {
+    "source": "DSH session logs for the isolated stage sessions",
+    "stages": [
+      {
+        "stage": "draft",
+        "session_id": "f8a789d1-5cbb-4330-9606-ee011926cb8f",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [
+          "mygal-avg",
+          "story-short-write"
+        ],
+        "tool_calls": {
+          "read": 6,
+          "skill": 2,
+          "bash": 4,
+          "write": 1
+        },
+        "started_at": "2026-12-04T23:10:26+08:00",
+        "finished_at": "2026-12-04T23:11:34+08:00",
+        "duration_seconds": 68.0,
+        "tokens": {
+          "input": 14662,
+          "output": 11508,
+          "cache_read": 304896,
+          "cache_write": 0,
+          "reported_total": 331066
+        }
+      },
+      {
+        "stage": "review",
+        "session_id": "fd6aba99-82a8-47ba-a917-3d57878ae3e0",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [
+          "story-review",
+          "story-deslop"
+        ],
+        "tool_calls": {
+          "read": 9,
+          "skill": 2,
+          "bash": 7,
+          "write": 1
+        },
+        "started_at": "2026-12-04T23:11:40+08:00",
+        "finished_at": "2026-12-04T23:14:23+08:00",
+        "duration_seconds": 163.1,
+        "tokens": {
+          "input": 23668,
+          "output": 27549,
+          "cache_read": 325760,
+          "cache_write": 0,
+          "reported_total": 376977
+        }
+      },
+      {
+        "stage": "final",
+        "session_id": "1313c1aa-bc90-4177-926a-e9de8687f222",
+        "model_observed": {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        },
+        "reasoning_effort": "high",
+        "skills_loaded": [],
+        "tool_calls": {
+          "read": 7,
+          "bash": 6,
+          "edit": 2
+        },
+        "started_at": "2026-12-04T23:17:20+08:00",
+        "finished_at": "2026-12-04T23:19:05+08:00",
+        "duration_seconds": 105.8,
+        "tokens": {
+          "input": 13587,
+          "output": 20000,
+          "cache_read": 343552,
+          "cache_write": 0,
+          "reported_total": 377139
+        }
+      }
+    ],
+    "total_reported_tokens": 1085182
+  }
+}

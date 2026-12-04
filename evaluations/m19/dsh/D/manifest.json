@@ -1,0 +1,45 @@
+{
+  "experiment": "M19",
+  "group": "D",
+  "branch": "feature/m19-dsh-writing",
+  "management_baseline": "origin/main 635d510",
+  "fixed_content_commit": "1dfc5c4bd911ad814044c368b32173d004a36212",
+  "inputs": {
+    "characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+    "SC001.md": "2eb7aa3c6affc8afdd9dbf2ba743fbc0309ee071bc7fe7369f64d365b9c0ba1b",
+    "SC002.md": "9f244ff9bd4c06ce2529855c8fd73fac3cda282512b963f9dfa104fc67361039",
+    "SC003.md": "b9cbe75da3598c776c82524cbac5d5ace2ad51dcae19399289d12c7ec5f72f99",
+    "writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+    "shared-context.md": "129dd9995042e345c3e3c4fd6717e175db4092d1664d89f8075a0b32e5e4e90d"
+  },
+  "skills": {
+    "mygal-avg/SKILL.md": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+    "story-short-write/SKILL.md": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34"
+  },
+  "scenes": {
+    "SC001": {
+      "final_han": 810,
+      "final_chars": 1096,
+      "draft_han": 793,
+      "review": "review.md",
+      "final": "final.md",
+      "run": "run.json"
+    },
+    "SC002": {
+      "final_han": 781,
+      "final_chars": 1034,
+      "draft_han": 798,
+      "review": "review.md",
+      "final": "final.md",
+      "run": "run.json"
+    },
+    "SC003": {
+      "final_han": 783,
+      "final_chars": 990,
+      "draft_han": 805,
+      "review": "review.md",
+      "final": "final.md",
+      "run": "run.json"
+    }
+  }
+}

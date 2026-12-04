@@ -1,12 +1,12 @@
 # MyGal clean-environment regression (core Python gates)
-# commit: 8c0687ec7d9cf749dd455230e111c4deddf8f84a
-# worktree: /tmp/mygal-clean-regression (detached worktree of feature/s0-macos-content)
-# date: 2026-12-04T22:33:09+08:00
+# commit: bc003f3e057bcc5d5bbc70c2936d0abebd3ead7b
+# worktree: /tmp/mygal-clean-regression3 (detached worktree of feature/s0-macos-content)
+# date: 2026-12-04T22:40:55+08:00
 # environment: macOS 26.6.2 arm64 | uv 0.12.7 | Python 3.12.14 | Ren'Py 8.6.2.26112614
 
 $ uv run --locked python -m pytest -q
-....................................................                     [100%]
-52 passed in 2.42s
+................................................................         [100%]
+64 passed in 5.06s
 
 $ uv run --locked python -m tools.validate_assets --probe-audio
 Assets: 10 verified
@@ -36,7 +36,7 @@ exit=1
 
 $ uv run --locked python -m tools.build_entry --channel internal --dry-run
 Build gate: passed (internal)
-Staging plan (internal): /private/tmp/mygal-clean-regression/.local/build/internal
+Staging plan (internal): /private/tmp/mygal-clean-regression3/.local/build/internal
 Copied media: 10
 Excluded media: 0
 exit=0
@@ -59,5 +59,5 @@ Public build gate: blocked
 exit=1
 
 $ uv run --locked python -m tools.import_assets (no handoff delivery in the clean tree)
-/private/tmp/mygal-clean-regression/handoff/windows-s0/manifest.yaml: [Errno 2] No such file or directory: '/private/tmp/mygal-clean-regression/handoff/windows-s0/manifest.yaml'
+/private/tmp/mygal-clean-regression3/handoff/windows-s0/manifest.yaml: [Errno 2] No such file or directory: '/private/tmp/mygal-clean-regression3/handoff/windows-s0/manifest.yaml'
 exit=1

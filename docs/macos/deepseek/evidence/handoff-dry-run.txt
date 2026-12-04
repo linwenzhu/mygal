@@ -1,39 +1,29 @@
-# Handoff preflight/import behavior at commit 8c0687e (throwaway copy .local/handoff-evidence)
-# date: 2026-12-04T22:32:59+08:00
+# Handoff preflight/import behavior at commit bc003f3 (throwaway copy .local/handoff-evidence2)
+# date: 2026-12-04T22:41:24+08:00
 
-# synthetic package: BG_TEST_ROOM_DAY unapproved (generated/pending, test_only true),
-#                    SPR_TEST_A_CASUAL_NEUTRAL approved but test_only=false against a test_only placeholder
+# synthetic package:
+#  BG_TEST_ROOM_DAY unapproved (generated/pending, test_only true)
+#  SPR_TEST_A_CASUAL_NEUTRAL approved replacement, test_only=false
+#  BG_TEST_ROOM_DUSK approved brand-new ID, test_only=false
 
-$ uv run --locked python -m tools.import_assets --root .local/handoff-evidence
-Handoff: 2 assets structurally verified (dry run)
+$ uv run --locked python -m tools.import_assets --root .local/handoff-evidence2
+Handoff: 3 assets structurally verified (dry run)
 Pending approval (not importable yet): 1
   - BG_TEST_ROOM_DAY: quality and license approval required before import
 exit=0
 
-$ uv run --locked python -m tools.import_assets --root .local/handoff-evidence --apply
+$ uv run --locked python -m tools.import_assets --root .local/handoff-evidence2 --apply
 BG_TEST_ROOM_DAY: quality and license approval required before import
-exit=1 (expected 1: unapproved item blocks --apply)
+exit=1 (expected 1: unapproved row blocks --apply)
 
-# after removing the unapproved background row, apply the approved sprite:
-Handoff: 1 assets imported
+# drop the unapproved row and apply the two approved rows:
+Handoff: 2 assets imported
 exit=0
 
-# imported manifest row for the sprite (test_only forced true):
+# imported manifest rows (replacement and new ID both forced test_only=true):
 {'asset_id': 'SPR_TEST_A_CASUAL_NEUTRAL', 'quality_status': 'integrated', 'relative_path': 'game/images/imported/spr_test_a_casual_neutral-9c19e2c319c9aa30.png', 'test_only': True}
+{'asset_id': 'BG_TEST_ROOM_DUSK', 'quality_status': 'integrated', 'relative_path': 'game/images/imported/bg_test_room_dusk-417fd9787a49197e.webp', 'test_only': True}
 
-$ uv run --locked python -m tools.validate_assets --root .local/handoff-evidence --release
+$ uv run --locked python -m tools.validate_assets --root .local/handoff-evidence2 --release
+exit=1 (expected 1: imported S0 assets stay test_only)
 BG_TEST_ROOM_DAY: asset is not allowed in a public release
-exit=1 (test_only still blocks release)
-
-# clean staging excludes unindexed stale media (game/images/s0/stale-old-import.png)
-Build gate: passed (internal)
-Staged (internal): /Users/Admin1/Projects/mygal/.local/handoff-evidence-stage
-Copied media: 10
-Excluded media: 2
-- game/images/s0/lin-neutral.png
-- game/images/s0/stale-old-import.png
-exit=0
-
-# stale file present in source but absent from staging:
-source: present
-staging: absent (excluded)

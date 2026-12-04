@@ -1,21 +1,21 @@
 # Clean-environment regression at the fixed commit
 
-- Commit: 8c0687ec7d9cf749dd455230e111c4deddf8f84a (`fix: finish S0 residual gates and add fail-closed build entry`)
+- Commit: bc003f3e057bcc5d5bbc70c2936d0abebd3ead7b (`fix: make build output safe and keep S0 imports isolated`)
 - Branch: feature/s0-macos-content (the worktree was a detached checkout of that commit)
-- Worktree: /tmp/mygal-clean-regression, created with
-  `git worktree add --detach /tmp/mygal-clean-regression 8c0687e`
+- Worktree: /tmp/mygal-clean-regression3, created with
+  `git worktree add --detach /tmp/mygal-clean-regression3 bc003f3`
   (removed after evidence capture; recreate with the same command to reproduce)
-- Date: 2026-12-04 22:32 (Asia/Shanghai)
+- Date: 2026-12-04 22:41 (Asia/Shanghai)
 - Environment: macOS 26.6.2 arm64, Apple M3 16 GiB; uv 0.12.7; Python 3.12.14;
   Ren'Py SDK 8.6.2.26112614 at `.local/sdks/renpy-8.6.2-sdk` in the main worktree;
-  `UV_CACHE_DIR` pointed at the main worktree cache. No project state was copied
-  from the dirty working tree; the checkout is the fixed commit only.
+  `UV_CACHE_DIR` pointed at the main worktree cache. The checkout is the fixed
+  commit only; no dirty-tree state was copied.
 
 ## Procedure
 
 ```sh
-git worktree add --detach /tmp/mygal-clean-regression 8c0687e
-cd /tmp/mygal-clean-regression
+git worktree add --detach /tmp/mygal-clean-regression3 bc003f3
+cd /tmp/mygal-clean-regression3
 export UV_CACHE_DIR=/Users/Admin1/Projects/mygal/.local/uv-cache
 uv sync --locked
 # then the commands recorded in test-results.txt, build-entry.txt and renpy-tests-dsh.txt
@@ -25,22 +25,26 @@ uv sync --locked
 
 | Check | Result | Full log |
 | --- | --- | --- |
-| pytest | 52 passed | [test-results.txt](test-results.txt) |
+| pytest | 64 passed | [test-results.txt](test-results.txt) |
 | validate_assets --probe-audio | Assets: 10 verified | [test-results.txt](test-results.txt) |
 | validate_story / validate_storyboard | 1 / 1 verified | [test-results.txt](test-results.txt) |
 | check_dialogue / --strict | 48 / 48 verified | [test-results.txt](test-results.txt) |
 | release_gate | exit 1, fixture tree blocked as expected | [test-results.txt](test-results.txt) |
 | build_entry internal / public dry-run | exit 0 / exit 1 (public blocked as expected) | [build-entry.txt](build-entry.txt) |
+| `--out` safety | existing external dir, symlink and protected `story/` refused with exit 2; sentinel/`story/` intact | [build-entry.txt](build-entry.txt) |
+| internal staging | brand-new output dir staged, 10 indexed media copied | [build-entry.txt](build-entry.txt) |
 | Ren'Py lint + native tests | Lint exit 0; Test cases 1/1/3 passed; Assertions 11/8/13 passed | [renpy-tests-dsh.txt](renpy-tests-dsh.txt) |
+| handoff isolation | dry-run pending listing, `--apply` refused on unapproved row, replacement and brand-new ID both forced `test_only: true` | [handoff-dry-run.txt](handoff-dry-run.txt) |
 
 The worktree was clean (`git status --short` empty) before the run. No test wrote
 back into the main working tree; the main tree was used only for the SDK and the
-uv cache.
+uv cache. This run does **not** execute the real SDK `distribute`: it validates
+gates and clean staging only. ZIP hashes, real packaging and dual-machine tests
+wait for the Windows delivery.
 
 ## Why this rerun exists
 
-The earlier in-progress evidence in `test-results.txt` was captured before the
-final commits (HEAD `54faab6` at that time). The review asked for a rerun on a
-fixed commit in a clean tree, with the logs kept. This file and the refreshed
-`test-results.txt`, `build-entry.txt`, `renpy-tests-dsh.txt` are that rerun at
-`8c0687e`.
+The 22:33 residual review asked for the build-output safety fix, S0 new-ID
+isolation and strict internal checks to be re-tested on a fixed commit. This
+file and the refreshed `test-results.txt`, `build-entry.txt`,
+`renpy-tests-dsh.txt` and `handoff-dry-run.txt` are that rerun at `bc003f3`.

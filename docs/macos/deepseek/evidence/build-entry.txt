@@ -1,9 +1,9 @@
-# Build entry behavior in the clean worktree at commit 8c0687e
-# date: 2026-12-04T22:32:48+08:00
+# Build entry behavior and --out safety in the clean worktree at commit bc003f3
+# date: 2026-12-04T22:41:02+08:00
 
 $ uv run --locked python -m tools.build_entry --channel internal --dry-run
 Build gate: passed (internal)
-Staging plan (internal): /private/tmp/mygal-clean-regression/.local/build/internal
+Staging plan (internal): /private/tmp/mygal-clean-regression3/.local/build/internal
 Copied media: 10
 Excluded media: 0
 exit=0
@@ -25,18 +25,33 @@ $ uv run --locked python -m tools.build_entry --channel public --dry-run
 Public build gate: blocked
 exit=1
 
-# actual internal staging (not dry run) into a scratch dir
+# safety negative: existing external directory refused and left intact
 Build gate: passed (internal)
-Staged (internal): /private/tmp/mygal-clean-stage
+Staging failed: refusing to reuse existing output directory outside /private/tmp/mygal-clean-regression3/.local/build: /private/tmp/fake-existing-output
+exit=2
+sentinel after refusal: keep me
+
+# safety negative: symlinked output refused
+Build gate: passed (internal)
+Staging failed: refusing symlinked build output: /tmp/fake-symlink-out
+exit=2
+symlink target entries: 0
+
+# safety negative: protected source directory refused
+Build gate: passed (internal)
+Staging failed: refusing build output inside protected project directory: /private/tmp/mygal-clean-regression3/story
+exit=2
+story/ still present: yes
+
+# actual internal staging to a brand-new directory
+Build gate: passed (internal)
+Staged (internal): /private/tmp/mygal-clean-stage3
 Copied media: 10
 Excluded media: 0
 exit=0
 
-# staged files:
-BUILD_CHANNEL.txt
-game
-# BUILD_CHANNEL.txt:
+# staged BUILD_CHANNEL.txt:
 MyGal clean build staging
 channel: internal
-source commit: 8c0687e
-staged at: 2026-12-04T22:32:49+08:00
+source commit: bc003f3
+staged at: 2026-12-04T22:41:03+08:00

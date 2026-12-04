@@ -28,7 +28,7 @@ Codex 核心工程（`0feddb9`）的工程、契约、SC001 基准稿、A/B/C �
 | MD03 分镜 | 通过 | 原版与适配版各读 SKILL/模板/三个 references；同一 SC002 输入产出 7 镜原版 Markdown 与 8 镜适配 Markdown+YAML；`validate_storyboard` 通过、负例被拒、35/35 line_id 一致；未改 SC001 与 A/B/C。 [M07](M07_storyboard_dsh.md) · [校验记录](../../../evaluations/dsh/SC002/SC002-validation.md) |
 | MD04 创作与审稿 | 通过（技术） | 加载 `$mygal-avg`、`$story-short-write`、`$story-review`、`$story-deslop`；主审+独立角色复审，2 处必须改+3 处建议改已处理；686 汉字，状态 reviewing/internal_test，未入库。 [M04](M04_creation_flow.md) · [审稿记录](../../../evaluations/dsh/SC002/DSH-SC002-review.md) |
 | 工程问题修复 | 通过 | 见下节“审阅问题修复”；代码与负例测试在本分支。 |
-| 自动化测试 | 通过 | pytest 63 passed；四个校验器 + `--strict` 通过；`release_gate` 按预期 exit 1；构建入口 internal 通过（严格台词）、public 按预期阻断，`--out` 危险路径被拒；Ren'Py lint exit 0，原生用例 5 项 32 断言通过。 [测试证据](evidence/test-results.txt) · [Ren'Py](evidence/renpy-tests-dsh.txt) |
+| 自动化测试 | 通过 | pytest 64 passed；四个校验器 + `--strict` 通过；`release_gate` 按预期 exit 1；构建入口 internal 通过（严格台词）、public 按预期阻断，`--out` 危险路径被拒；Ren'Py lint exit 0，原生用例 5 项 32 断言通过。 [测试证据](evidence/test-results.txt) · [Ren'Py](evidence/renpy-tests-dsh.txt) |
 | 双机素材 | 阻塞 | 远端无 `feature/s0-windows-assets`，无 `handoff/windows-s0/`，无真实素材与作者批准；已用合成/未批准包演练结构预检、双批准导入失败、干净暂存与负例，并写好到位后流程。 [预检准备](windows_handoff_preflight.md) · [演练证据](evidence/handoff-dry-run.txt) |
 | 交付物 | 通过 | 本报告、M01/M03/M04/M07、SC002 全部产物、证据文件、代码与测试。 |
 
@@ -74,10 +74,10 @@ Codex 核心工程（`0feddb9`）的工程、契约、SC001 基准稿、A/B/C �
 
 ## 实际测试结果
 
-固定提交 **`8c0687e`** 后，在 `/tmp/mygal-clean-regression` 的独立 detached worktree（干净 `git status`、`uv sync --locked`）复跑；`test-results.txt`、`build-entry.txt`、`renpy-tests-dsh.txt` 均已刷新为该次干净复跑日志，过程与命令见 [evidence/clean-regression.txt](evidence/clean-regression.txt)。结果：
+固定提交 **`bc003f3`** 后，在 `/tmp/mygal-clean-regression3` 的独立 detached worktree（干净 `git status`、`uv sync --locked`）复跑；`test-results.txt`、`build-entry.txt`、`renpy-tests-dsh.txt` 均已刷新为该次干净复跑日志，过程与命令见 [evidence/clean-regression.txt](evidence/clean-regression.txt)。结果：
 
 ```text
-uv run --locked python -m pytest -q                63 passed
+uv run --locked python -m pytest -q                64 passed
 uv run --locked python -m tools.validate_assets --probe-audio   Assets: 10 verified
 uv run --locked python -m tools.validate_story                  Story scenes: 1 verified
 uv run --locked python -m tools.validate_storyboard             Storyboard scenes: 1 verified
@@ -88,6 +88,8 @@ uv run --locked python -m tools.build_entry --channel internal --dry-run   exit 
 uv run --locked python -m tools.build_entry --channel public --dry-run     exit 1（预期阻断）
 uv run --locked python -m tools.build_entry --channel internal --out story --dry-run
                                                               exit 2（拒绝受保护目录，未删除）
+# clean tree safety negatives: existing external dir / symlink / protected story
+#   all exit 2; sentinel file and story/ intact; see evidence/build-entry.txt
 RENPY_SDK=.local/sdks/renpy-8.6.2-sdk bash tools/test_renpy.sh
   Lint exit 0；Test cases 1/1/3 passed；Assertions 11/8/13 passed
 ```
@@ -124,7 +126,8 @@ SC002 候选在临时工程副本中：`Story scenes: 2 verified`、`Storyboard 
   - `1998ea0` content: add DSH SC002 candidate with review and storyboards
   - `dd53c85` docs: record DSH content acceptance, evidence and Windows preflight
   - `8c0687e` fix: finish S0 residual gates and add fail-closed build entry（22:24 残余修复）
-  - `46de258` docs: record clean-commit regression evidence for S0 content（8c0687e 的干净复跑证据）
-  - 22:33 残余修复：`build_entry` 输出目录安全、新 ID `test_only`、内部严格检查；随后一个固定提交的干净复跑与报告更新提交（见下）。
+  - `46de258` docs: record clean-commit regression evidence for S0 content
+  - `bc003f3` fix: make build output safe and keep S0 imports isolated（22:33 残余修复：`--out` 安全、新 ID `test_only`、内部严格检查）
+  - 随后一个证据提交：固定提交 `bc003f3` 的干净工作树复跑日志与本报告更新。
 - 复现：`uv sync --locked`（需 `UV_CACHE_DIR` 指向可写目录）、`bash tools/install_skills.sh`、`uv run --locked python -m pytest -q`，再按本报告“实际测试结果”逐条运行；Ren'Py 需把 `RENPY_SDK` 指到 8.6.2 SDK 后 `bash tools/test_renpy.sh`。
 - 证据目录：[evidence/](evidence/)（[干净复跑说明](evidence/clean-regression.txt)、[测试结果](evidence/test-results.txt)、[Ren'Py 日志](evidence/renpy-tests-dsh.txt)、[构建入口](evidence/build-entry.txt)、插件安装、headless、去味诊断、会话工具遥测、[素材预检/导入/暂存演练](evidence/handoff-dry-run.txt)）。

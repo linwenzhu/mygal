@@ -42,6 +42,13 @@ def release_ready(project):
     story.pop("use", None)
     put_yaml(approved / "SC001.yaml", story)
     (project / "story/fixtures/scripts/SC001.yaml").unlink()
+    # A release-ready tree must not keep media that is no longer indexed
+    # (for example the pre-import placeholders still present under game/).
+    indexed = {row["relative_path"] for row in read_yaml(manifest)["assets"]}
+    for media_dir in ("game/images", "game/audio"):
+        for path in (project / media_dir).rglob("*"):
+            if path.is_file() and path.relative_to(project).as_posix() not in indexed:
+                path.unlink()
 
 
 def test_release_gate_blocks_current_fixture_tree():

@@ -4,7 +4,7 @@
 
 ## 结论
 
-**本轮可独立完成的部分通过；按 22:24 调度完成残余小修与干净环境回归后暂停，双机素材集成仍阻塞于 Windows 无真实交付。**
+**Windows S0 素材已交付且获作者批准，已完成结构预检、导入、全量校验与 Mac/Windows 内部包构建；Mac 解压包两条路径与跨进程读档通过，Windows 包待 Windows 真机验收。S0 整体仍未通过（许可/公开发行未批准、双机未闭环）。**
 
 - DeepSeek Harness 与 `oh-story-dsh` 已真实安装、插件在运行会话中生效；`oh_story_role` 实际调用两次（首轮缺材料、第二轮内联后成功），`oh_story_bundled_reference` 仅在工具清单可见、**未单独调用**；共享 `.agents/skills` 被 DSH 识别。headless 隔离 profile 无法承载该 Web 工作台插件（如实记录为限制）。
 - 原版 `renpy-storyboard` 与 MyGal 适配版在同一输入上各产出一份分镜，schema 校验通过，负例可被拦截；未覆盖 SC001 基准稿与既有 A/B/C 对照。
@@ -29,7 +29,7 @@ Codex 核心工程（`0feddb9`）的工程、契约、SC001 基准稿、A/B/C �
 | MD04 创作与审稿 | 通过（技术） | 加载 `$mygal-avg`、`$story-short-write`、`$story-review`、`$story-deslop`；主审+独立角色复审，2 处必须改+3 处建议改已处理；686 汉字，状态 reviewing/internal_test，未入库。 [M04](M04_creation_flow.md) · [审稿记录](../../../evaluations/dsh/SC002/DSH-SC002-review.md) |
 | 工程问题修复 | 通过 | 见下节“审阅问题修复”；代码与负例测试在本分支。 |
 | 自动化测试 | 通过 | pytest 64 passed；四个校验器 + `--strict` 通过；`release_gate` 按预期 exit 1；构建入口 internal 通过（严格台词）、public 按预期阻断，`--out` 危险路径被拒；Ren'Py lint exit 0，原生用例 5 项 32 断言通过。 [测试证据](evidence/test-results.txt) · [Ren'Py](evidence/renpy-tests-dsh.txt) |
-| 双机素材 | 阻塞 | 远端无 `feature/s0-windows-assets`，无 `handoff/windows-s0/`，无真实素材与作者批准；已用合成/未批准包演练结构预检、双批准导入失败、干净暂存与负例，并写好到位后流程。 [预检准备](windows_handoff_preflight.md) · [演练证据](evidence/handoff-dry-run.txt) |
+| 双机素材 | 已交付并集成（Windows 真机待验收） | Windows `6e76047` 交付 10 项素材；Mac 最新导入器预检 10/10 通过；作者批准质量+S0 内部测试使用后导入；Mac/Windows 内部包已构建，Mac 解压包 32 断言与跨进程读档通过，Windows 包待同版本真机验收。公开发行权仍 pending。 [审核单](S0_windows_handoff_review.md) · [批准记录](S0_windows_handoff_approval.md) · [预检证据](evidence/windows-preflight.txt) · [构建证据](evidence/build-packages.txt) |
 | 交付物 | 通过 | 本报告、M01/M03/M04/M07、SC002 全部产物、证据文件、代码与测试。 |
 
 ## 审阅问题修复（P0/P1 + 22:24 残余）
@@ -96,6 +96,36 @@ RENPY_SDK=.local/sdks/renpy-8.6.2-sdk bash tools/test_renpy.sh
 
 SC002 候选在临时工程副本中：`Story scenes: 2 verified`、`Storyboard scenes: 2 verified`、`Assets: 10 verified`、`check_dialogue` 48（非严格跳过未集成候选）；`--strict` 正确拒绝未集成候选；负例（不存在 line_id）被拒。详见 [SC002 校验记录](../../../evaluations/dsh/SC002/SC002-validation.md)。
 
+## 双端交付集成（作者批准后执行）
+
+### 取回与预检
+
+- 来源：`origin/feature/s0-windows-assets` 固定提交 `6e76047`；只取 `handoff/windows-s0/`（21 MB，10 项素材 + RAW WAV + workflows + previews）与 `docs/windows/` 证据；原始 pending 清单快照在 [evidence/windows-original/](evidence/windows-original/)，未修改 Windows 原始记录。
+- 最新 Mac `import_assets` 结构预检：`10 assets structurally verified (dry run)`，10 项 pending；`validate_assets(handoff, probe_audio=True)` 通过 SHA256/尺寸/透明度/音频时长/ID/替换规格校验。详见 [审核单](S0_windows_handoff_review.md) 与 [预检证据](evidence/windows-preflight.txt)。
+- 视觉复核记录了客观差异：夜景与日景构图不完全一致；立绘表情为同种子 txt2img + 共用 alpha，非冻结身体局部重绘。许可：7 项 Illustrious 输出、ACE-Step BGM、2 项自制 SFX 均为 pending。
+
+### 作者批准
+
+- 作者在会话中明确选择：**批准全部 10 项（质量 + 仅 S0 内部测试使用），按现状导入并构建内部包**。
+- 记录在 [S0_windows_handoff_approval.md](S0_windows_handoff_approval.md)：10 项 asset_id + SHA256、来源 commit、批准范围（内部使用；**公开发行未批准**）、已知接受项（夜景构图差异、同种子表情）。
+- 未自我批准：批准记录明确写的是作者决定；`test_only` 在导入后仍为 true。
+
+### 导入与校验
+
+- 更新导入用的 `handoff/windows-s0/manifest.yaml`（quality approved）与 `licenses.yaml`（仅内部测试使用 approved，terms/evidence 写明范围与批准记录）；apply 导入 10 项到 `game/images/imported/`、`game/audio/imported/`，旧占位保留但不进包。
+- `pytest` 64 passed（导入后适配了 3 个依赖旧占位路径的测试）；`validate_assets --probe-audio` 10 verified；`validate_story` / `validate_storyboard` 1/1；`check_dialogue` / `--strict` 48/48；`release_gate` 与 public 构建入口仍按预期阻断（test_only、fixture 剧本、旧未索引媒体）。见 [证据](evidence/integration-post-import.txt)。
+- Ren'Py Lint exit 0；源工程 5 项原生用例 32 断言通过。见 [证据](evidence/renpy-source-real-assets.txt)。
+
+### 内部包构建与 Mac 实机（解压包）
+
+- 用 `build_entry --channel internal --out .local/build/internal-wins0 --sdk ... --packages mac,win`：门禁通过，staged 10 个索引媒体，排除 10 个旧占位/未索引媒体；实际 SDK distribute 输出 `All packages have been built`。构建证据见 [build-packages.txt](evidence/build-packages.txt)（含 ZIP SHA256、源码提交、素材清单、包内容核对）。
+- 解压 Mac 包后，用 `MyGal.app/Contents/MacOS/MyGal <autorun> test ...` 在独立存档目录跑 3 个进程：`s0.save_and_stay` 11 断言、重启进程 `s0.reload_and_return` 8 断言（跨进程读档走另一条路线）、`rollback/preferences/ATL` 13 断言，共 32 断言全部 PASSED。证据：[mac-package-tests.txt](evidence/mac-package-tests.txt)，截图：[mac-package/](evidence/mac-package/)。
+- Windows ZIP 已构建（见构建证据），待转交 Windows 端用同一版本实机验收；不在 Git 中保存二进制包。
+
+### 尚未闭环
+
+- Windows 真机对内部 ZIP 的两路线/读档/中文/音画/快进/回滚验证；公开发行许可仍 pending；夜景同机位与立绘局部一致性是否需重做由作者/后续决定；S0 整体不合并 main。
+
 ## 权限与许可
 
 - `renpy-storyboard`：作者已确认复用/适配授权，范围限 MyGal 内 Skill、模板与知识库，不扩展完整 renpy-agent（UNLICENSED）；未公开分发上游原文。
@@ -128,6 +158,8 @@ SC002 候选在临时工程副本中：`Story scenes: 2 verified`、`Storyboard 
   - `8c0687e` fix: finish S0 residual gates and add fail-closed build entry（22:24 残余修复）
   - `46de258` docs: record clean-commit regression evidence for S0 content
   - `bc003f3` fix: make build output safe and keep S0 imports isolated（22:33 残余修复：`--out` 安全、新 ID `test_only`、内部严格检查）
-  - 随后一个证据提交：固定提交 `bc003f3` 的干净工作树复跑日志与本报告更新。
+  - `9b2b68e` docs: refresh clean-regression evidence for build-output safety
+  - `371df0e` content: bring Windows S0 handoff for pending review（只取 handoff/windows-s0 + docs/windows，原始 pending 快照保留）
+  - 随后：作者批准记录 + 导入 10 项真实素材 + 适配测试 + 内部包构建的证据提交（见下节与 [批准记录](S0_windows_handoff_approval.md)）。
 - 复现：`uv sync --locked`（需 `UV_CACHE_DIR` 指向可写目录）、`bash tools/install_skills.sh`、`uv run --locked python -m pytest -q`，再按本报告“实际测试结果”逐条运行；Ren'Py 需把 `RENPY_SDK` 指到 8.6.2 SDK 后 `bash tools/test_renpy.sh`。
 - 证据目录：[evidence/](evidence/)（[干净复跑说明](evidence/clean-regression.txt)、[测试结果](evidence/test-results.txt)、[Ren'Py 日志](evidence/renpy-tests-dsh.txt)、[构建入口](evidence/build-entry.txt)、插件安装、headless、去味诊断、会话工具遥测、[素材预检/导入/暂存演练](evidence/handoff-dry-run.txt)）。

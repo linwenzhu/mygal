@@ -1,0 +1,57 @@
+# Internal Mac/Windows packages built from imported Windows S0 assets
+# date: 2026-12-04T22:52:12+08:00
+# Ren'Py SDK: .local/sdks/renpy-8.6.2-sdk (8.6.2.26112614)
+# build output: .local/build/internal-wins0 (new directory, no symlink; not committed)
+
+## build entry command
+uv run --locked python -m tools.build_entry --channel internal --out .local/build/internal-wins0 --sdk .local/sdks/renpy-8.6.2-sdk --packages mac,win
+
+## staged build marker
+MyGal clean build staging
+channel: internal
+source commit: 371df0e
+staged at: 2026-12-04T22:50:47+08:00
+
+## build log (key lines)
+Scanning Ren'Py files...
+All packages have been built.
+Build gate: passed (internal)
+Staged (internal): /Users/Admin1/Projects/mygal/.local/build/internal-wins0
+Copied media: 10
+Excluded media: 10
+Distribute command: /Users/Admin1/Projects/mygal/.local/sdks/renpy-8.6.2-sdk/renpy.sh launcher distribute /Users/Admin1/Projects/mygal/.local/build/internal-wins0 --destination /Users/Admin1/Projects/mygal/.local/build/internal-wins0/dist --no-update --package mac --package win
+
+## excluded media (old unindexed placeholders, not in package)
+- game/audio/s0/daily.opus
+- game/audio/s0/rain.opus
+- game/audio/s0/tape.wav
+- game/images/s0/lin-neutral.png
+- game/images/s0/lin-smile.png
+- game/images/s0/room-day.webp
+- game/images/s0/room-night.webp
+- game/images/s0/zhou-neutral.png
+- game/images/s0/zhou-smile.png
+- game/images/s0/zhou-uneasy.png
+
+## packages
+total 171184
+-rw-r--r--@ 1 Admin1  staff  48457802 Dec  4 22:50 MyGal-S0-mac.zip
+-rw-r--r--@ 1 Admin1  staff  37980352 Dec  4 22:50 MyGal-S0-win.zip
+
+## SHA256
+5a5688b97262d24a6003e36fd887371ce5d2c3228b25792d21283665b822bbe1  .local/build/internal-wins0/dist/MyGal-S0-mac.zip
+de4a8d2790316d2e6cc1c3e5d6b9d797aebbb4a77d88dc60baebca3d096dd112  .local/build/internal-wins0/dist/MyGal-S0-win.zip
+
+## package content checks
+-- mac imported media count --
+10
+-- mac old placeholders (expect 0) --
+0
+-- win imported media count --
+10
+-- win exe --
+   107520  11-27-2026 01:41   MyGal-S0-win/MyGal.exe
+
+## notes
+- Public channel remains blocked (test_only assets, fixture story, old unindexed media).
+- Windows ZIP is an internal package; it must be transferred to the Windows machine for real-machine acceptance (not committed to Git).

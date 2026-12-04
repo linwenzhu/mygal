@@ -4,7 +4,9 @@
 
 ## 状态
 
-**已取回并完成结构预检，尚未批准、尚未导入、尚未 apply。** 所有 10 项在交付中仍是 `quality_status: generated` / `license_status: pending` / `test_only: true`；按下文“作者决定”完成质量与内部测试使用权确认后才进入导入与构建。
+**2026-12-04 更新：作者已明确批准全部 10 项（质量 + 仅 S0 内部测试使用），本审核单对应的待审状态已结束。** 批准记录见 [S0_windows_handoff_approval.md](S0_windows_handoff_approval.md)；10 项已用 `--apply` 导入（`test_only` 保持 true），内部 Mac/Windows 包已构建，Mac 解压包 32 断言通过，Windows 包待真机验收。公开发行权仍未批准。
+
+以下是预检当时的原始审核单，保留以备复核。交付时 10 项为 `quality_status: generated` / `license_status: pending` / `test_only: true`。
 
 ## 取回范围与保留
 

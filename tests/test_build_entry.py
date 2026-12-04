@@ -45,16 +45,19 @@ def test_internal_gate_passes_fixture_tree():
     assert collect_internal_violations(ROOT) == []
 
 
-def test_stage_internal_includes_placeholder_and_excludes_unindexed(project, tmp_path):
-    indexed = project / "game/images/s0/room-day.webp"
+def test_stage_internal_includes_indexed_and_excludes_unindexed(project, tmp_path):
+    indexed_row = next(row for row in read_yaml(project / "assets/manifest.yaml")["assets"]
+                       if row["type"] == "background")
+    indexed = project / indexed_row["relative_path"]
     before = sha256(indexed)
     stale = project / "game/images/s0/stale.webp"
     shutil.copyfile(indexed, stale)
     out = tmp_path / "out"
     excluded = stage_build(project, out, "internal")
-    assert (out / "game/images/s0/room-day.webp").is_file()
+    assert (out / indexed_row["relative_path"]).is_file()
     assert not (out / "game/images/s0/stale.webp").exists()
     assert "game/images/s0/stale.webp" in excluded
+    assert indexed_row["relative_path"] not in excluded
     assert (out / "BUILD_CHANNEL.txt").read_text(encoding="utf-8").startswith(
         "MyGal clean build staging\nchannel: internal\n")
     assert stale.is_file()
@@ -64,10 +67,8 @@ def test_stage_internal_includes_placeholder_and_excludes_unindexed(project, tmp
 def test_stage_public_drops_test_only_defense_in_depth(project, tmp_path):
     manifest = project / "assets/manifest.yaml"
     data = read_yaml(manifest)
-    dropped = next(row for row in data["assets"]
-                   if row["relative_path"] == "game/images/s0/room-day.webp")
-    kept = next(row for row in data["assets"]
-                if row["relative_path"] == "game/images/s0/room-night.webp")
+    backgrounds = [row for row in data["assets"] if row["type"] == "background"]
+    dropped, kept = backgrounds[0], backgrounds[1]
     dropped["quality_status"] = "approved"
     dropped["test_only"] = True
     kept["quality_status"] = "approved"

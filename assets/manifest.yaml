@@ -1,120 +1,128 @@
 assets:
 - asset_id: BG_TEST_ROOM_DAY
   type: background
-  relative_path: game/images/s0/room-day.webp
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/images/imported/bg_test_room_day-8e8ad4cfbaebee99.webp
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (seed 12042028), LANCZOS upscale to
+    1920x1080, webp q92
+  model_version: Illustrious-XL-v0.1.safetensors
+  quality_status: integrated
   license_status: approved
-  sha256: 164fe7300f539ac469402190b6b44661baa92cde1001b1b4930f7706136475fa
   test_only: true
+  sha256: 8e8ad4cfbaebee99c88798300e11b824be84013aeb319180304d765d0bcf3426
   dimensions:
   - 1920
   - 1080
 - asset_id: BG_TEST_ROOM_NIGHT
   type: background
-  relative_path: game/images/s0/room-night.webp
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/images/imported/bg_test_room_night-53da360312ceb175.webp
+  source: room-day img2img night conversion (seed 12042032, denoise 0.82) + deterministic
+    night grade, 1920x1080 webp
+  model_version: Illustrious-XL-v0.1.safetensors
+  quality_status: integrated
   license_status: approved
-  sha256: 417fd9787a49197e7a624883d6606ebe933391785fbd6c0bb42277fc54ef7c5d
   test_only: true
+  sha256: 53da360312ceb1752a928672f6ee69e20bf80c17f1000f7f6e45fa493596a0ff
   dimensions:
   - 1920
   - 1080
 - asset_id: SPR_TEST_A_CASUAL_NEUTRAL
   type: sprite
-  relative_path: game/images/s0/lin-neutral.png
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/images/imported/spr_test_a_casual_neutral-b7e7fc254c401e32.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77001), u2net background
+    removal, LANCZOS resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: integrated
   license_status: approved
-  sha256: 9c19e2c319c9aa309aa4f553b83be920bc899d81713fcdd25c28af29e3c0508d
   test_only: true
+  sha256: b7e7fc254c401e32b087d8b7ea151a52243d44b23c0022fc8cb8a52342b6f713
   dimensions:
   - 500
   - 760
   character_id: CHR_TEST_A
 - asset_id: SPR_TEST_A_CASUAL_SMILE
   type: sprite
-  relative_path: game/images/s0/lin-smile.png
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/images/imported/spr_test_a_casual_smile-02d18ff70236e74a.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77001, expression tag),
+    shared neutral alpha, resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: integrated
   license_status: approved
-  sha256: c5dbb95bfdf88ca446684e34f143da23bf27a96e58974f051241a0bcc24ea414
   test_only: true
+  sha256: 02d18ff70236e74a02c91c45cb3238a3a4b32b2fd472f196883673b462e3acc9
   dimensions:
   - 500
   - 760
   character_id: CHR_TEST_A
 - asset_id: SPR_TEST_B_CASUAL_NEUTRAL
   type: sprite
-  relative_path: game/images/s0/zhou-neutral.png
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/images/imported/spr_test_b_casual_neutral-ad6845cdb8a93934.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77002), u2net background
+    removal, resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: integrated
   license_status: approved
-  sha256: 2fa2a00a22220ab1877dc5ce46f2e0a93df191c5202930f23f89031797c5a162
   test_only: true
+  sha256: ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331
   dimensions:
   - 500
   - 760
   character_id: CHR_TEST_B
 - asset_id: SPR_TEST_B_CASUAL_UNEASY
   type: sprite
-  relative_path: game/images/s0/zhou-uneasy.png
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/images/imported/spr_test_b_casual_uneasy-59fec24150232c5f.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77002, uneasy tag), shared
+    neutral alpha, resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: integrated
   license_status: approved
-  sha256: 5c235c2f2ed1f572b3c0d91dafb3613af9f5b5c0255ddf5181a7446129f83910
   test_only: true
+  sha256: 59fec24150232c5f17b219eeb1071b63b4e6dd2ef3309e9dd7bf1453db04816d
   dimensions:
   - 500
   - 760
   character_id: CHR_TEST_B
 - asset_id: SPR_TEST_B_CASUAL_SMILE
   type: sprite
-  relative_path: game/images/s0/zhou-smile.png
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/images/imported/spr_test_b_casual_smile-3fff3f0deaf30b31.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77002, smile tag), shared
+    neutral alpha, resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: integrated
   license_status: approved
-  sha256: dcf7cae72a6d5819d6114e86404ad8aca2758b533b229592d56206aab2df2af3
   test_only: true
+  sha256: 3fff3f0deaf30b313172927282f7a828ac78df0baac8c9562f00d568b73b6a3f
   dimensions:
   - 500
   - 760
   character_id: CHR_TEST_B
 - asset_id: BGM_TEST_DAILY
   type: bgm
-  relative_path: game/audio/s0/daily.opus
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/audio/imported/bgm_test_daily-899d148c7fd2ae52.opus
+  source: ACE-Step 1.5 DiT turbo text2music (instrumental, seed 12042026), 48 kHz
+    stereo, opus
+  model_version: ACE-Step 1.5 acestep-v15-turbo (int8 weight-only)
+  quality_status: integrated
   license_status: approved
-  sha256: ab2c3924fd69beff24eb110f8eeba2f7d601501090814d1039c3dec1e9fd4995
   test_only: true
-  duration: 12.8065
+  sha256: 899d148c7fd2ae5274302375bd559cae580ba257278091c464fe11c341853d81
+  duration: 44.25
 - asset_id: SFX_TEST_TAPE
   type: sfx
-  relative_path: game/audio/s0/tape.wav
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/audio/imported/sfx_test_tape-edba7085c57f7fdd.wav
+  source: Deterministic numpy synthesis (mechanical button click), 48 kHz mono PCM16
+  model_version: manual (numpy synthesis)
+  quality_status: integrated
   license_status: approved
-  sha256: 2545a53bd4e172869e349d02ae94085c3cf03c4cf45e9e44d30a47049b9b316a
   test_only: true
-  duration: 0.25
+  sha256: edba7085c57f7fdde3a1163a52398e4961890ece20e1854e0a4d645aa2e809e5
+  duration: 0.22
 - asset_id: SFX_TEST_RAIN
   type: sfx
-  relative_path: game/audio/s0/rain.opus
-  source: MyGal S0 original placeholder
-  model_version: manual
-  quality_status: generated
+  relative_path: game/audio/imported/sfx_test_rain-f675c335c56b60ba.opus
+  source: Deterministic numpy synthesis (tape hiss + fine rain), 48 kHz mono opus
+  model_version: manual (numpy synthesis)
+  quality_status: integrated
   license_status: approved
-  sha256: 21f5031a099f9871b63df3b3b47bd392674900008afd56ebe0f1acc0e8994cb8
   test_only: true
-  duration: 2.5065
+  sha256: f675c335c56b60baa0b304dc18c89d8f061158100ea6c96ee523131c1a000019
+  duration: 2.5

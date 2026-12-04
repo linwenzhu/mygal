@@ -2,16 +2,18 @@
 
 2026-12-04 · 分支 `feature/s0-macos-content`
 
-## 当前状态：阻塞（无真实交付）
+## 当前状态：已交付、已批准、已导入（Windows 真机待验收）
 
 | 检查 | 结果 |
 | --- | --- |
-| `origin/feature/s0-windows-assets` | **不存在**（2026-12-04 执行 `git fetch origin --prune` 后远端仅 `main`、`feature/s0-macos-core`） |
-| `handoff/windows-s0/` | 不存在（仓库只有 `handoff/README.md` 约定） |
-| Windows 真实素材 | 未交付；核心端报告里的 `MyGal-S0-win.zip` 不在 Git 树，且只是构建产物，不是素材交付 |
-| 作者视觉/许可批准 | 无记录，按规则不能由 Agent 自行标为 approved |
+| `origin/feature/s0-windows-assets` | 已出现，固定提交 `6e76047`；只取 `handoff/windows-s0/` 与 `docs/windows/` |
+| `handoff/windows-s0/` | 10 项素材 + RAW WAV + workflows + previews，21 MB；原始 pending 快照在 `docs/macos/deepseek/evidence/windows-original/` |
+| Mac 结构预检 | 最新 `import_assets` dry-run 10/10 通过，10 项 pending |
+| 作者批准 | 质量 + 仅 S0 内部测试使用，已记录在 `S0_windows_handoff_approval.md`；公开发行未批准 |
+| 导入 | `--apply` 导入 10 项，`test_only` 保持 true，旧占位不进包 |
+| 构建 | 内部 Mac/Windows 包已构建；Mac 解压包 32 断言 + 跨进程读档通过；Windows 包待真机验收 |
 
-因此本轮**只做预检能力和流程准备，不导入任何真实素材**。真实图像/音乐必须以 Windows 端交付目录与作者审核为准；在交付到位前不虚构下载地址、不把内部占位包当正式发布。
+下文保留交付前的完整预检/导入流程说明，作为复核与后续公开发行前的检查表。
 
 ## 已完成的准备
 

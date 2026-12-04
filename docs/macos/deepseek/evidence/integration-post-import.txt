@@ -1,0 +1,71 @@
+# Integration after author approval and Windows import
+# date: 2026-12-04T22:51:54+08:00
+# branch: feature/s0-macos-content
+# pre-import commit: 371df0e (pending handoff review)
+
+$ uv run --locked python -m pytest -q
+................................................................         [100%]
+64 passed in 4.57s
+
+$ uv run --locked python -m tools.validate_assets --probe-audio
+Assets: 10 verified
+exit=0
+
+$ uv run --locked python -m tools.validate_story
+Story scenes: 1 verified
+exit=0
+
+$ uv run --locked python -m tools.validate_storyboard
+Storyboard scenes: 1 verified
+exit=0
+
+$ uv run --locked python -m tools.check_dialogue
+Ren'Py dialogue and options: 48 verified
+exit=0
+
+$ uv run --locked python -m tools.check_dialogue --strict
+Ren'Py dialogue and options: 48 verified
+exit=0
+
+$ uv run --locked python -m tools.release_gate
+Release gate: blocked
+- assets: BG_TEST_ROOM_DAY: asset is not allowed in a public release
+- SC001: integrated scene needs a story/approved/ source with status approved and approved_by (found story/fixtures/scripts/SC001.yaml)
+- game/images/s0/lin-neutral.png: media file is not indexed in assets/manifest.yaml
+- game/images/s0/lin-smile.png: media file is not indexed in assets/manifest.yaml
+- game/images/s0/room-day.webp: media file is not indexed in assets/manifest.yaml
+- game/images/s0/room-night.webp: media file is not indexed in assets/manifest.yaml
+- game/images/s0/zhou-neutral.png: media file is not indexed in assets/manifest.yaml
+- game/images/s0/zhou-smile.png: media file is not indexed in assets/manifest.yaml
+- game/images/s0/zhou-uneasy.png: media file is not indexed in assets/manifest.yaml
+- game/audio/s0/daily.opus: media file is not indexed in assets/manifest.yaml
+- game/audio/s0/rain.opus: media file is not indexed in assets/manifest.yaml
+- game/audio/s0/tape.wav: media file is not indexed in assets/manifest.yaml
+exit=1
+
+$ uv run --locked python -m tools.build_entry --channel public --dry-run
+- validate_assets: BG_TEST_ROOM_DAY: asset is not allowed in a public release
+- validate_assets: BG_TEST_ROOM_DAY: test_only asset is not allowed in a public build
+- validate_assets: BG_TEST_ROOM_NIGHT: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_A_CASUAL_NEUTRAL: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_A_CASUAL_SMILE: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_B_CASUAL_NEUTRAL: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_B_CASUAL_UNEASY: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_B_CASUAL_SMILE: test_only asset is not allowed in a public build
+- validate_assets: BGM_TEST_DAILY: test_only asset is not allowed in a public build
+- validate_assets: SFX_TEST_TAPE: test_only asset is not allowed in a public build
+- validate_assets: SFX_TEST_RAIN: test_only asset is not allowed in a public build
+- assets: BG_TEST_ROOM_DAY: asset is not allowed in a public release
+- SC001: integrated scene needs a story/approved/ source with status approved and approved_by (found story/fixtures/scripts/SC001.yaml)
+- game/images/s0/lin-neutral.png: media file is not indexed in assets/manifest.yaml
+- game/images/s0/lin-smile.png: media file is not indexed in assets/manifest.yaml
+- game/images/s0/room-day.webp: media file is not indexed in assets/manifest.yaml
+- game/images/s0/room-night.webp: media file is not indexed in assets/manifest.yaml
+- game/images/s0/zhou-neutral.png: media file is not indexed in assets/manifest.yaml
+- game/images/s0/zhou-smile.png: media file is not indexed in assets/manifest.yaml
+- game/images/s0/zhou-uneasy.png: media file is not indexed in assets/manifest.yaml
+- game/audio/s0/daily.opus: media file is not indexed in assets/manifest.yaml
+- game/audio/s0/rain.opus: media file is not indexed in assets/manifest.yaml
+- game/audio/s0/tape.wav: media file is not indexed in assets/manifest.yaml
+Public build gate: blocked
+exit=1

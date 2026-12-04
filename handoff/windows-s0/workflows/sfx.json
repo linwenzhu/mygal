@@ -1,0 +1,17 @@
+{
+  "SFX_TEST_TAPE": {
+    "path": "F:\\MyGal-AI\\work\\s0-assets\\final\\audio\\tape.wav",
+    "duration": 0.22,
+    "peak": 0.8600000143051147,
+    "format": "wav PCM_16",
+    "channels": 1
+  },
+  "SFX_TEST_RAIN": {
+    "path": "F:\\MyGal-AI\\work\\s0-assets\\final\\audio\\rain.opus",
+    "duration": 2.5,
+    "peak": 0.2800000011920929,
+    "format": "opus (ogg container)",
+    "channels": 1,
+    "sample_rate": 48000
+  }
+}

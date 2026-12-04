@@ -1,0 +1,42 @@
+licenses:
+- asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  status: pending
+  terms: Illustrious-XL-v0.1 输出；模型许可 Fair AI Public License 1.0-SD，输出权利/发行条件待作者与许可复核
+    (pending_commercial_review)
+  evidence: docs/windows/licenses/Illustrious-TERM_OF_USE.txt
+- asset_id: SPR_TEST_A_CASUAL_SMILE
+  status: pending
+  terms: Illustrious-XL-v0.1 输出，许可条件同上待复核 (pending_commercial_review)
+  evidence: docs/windows/licenses/Illustrious-TERM_OF_USE.txt
+- asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  status: pending
+  terms: Illustrious-XL-v0.1 输出，许可条件待复核 (pending_commercial_review)
+  evidence: docs/windows/licenses/Illustrious-TERM_OF_USE.txt
+- asset_id: SPR_TEST_B_CASUAL_UNEASY
+  status: pending
+  terms: Illustrious-XL-v0.1 输出，许可条件待复核 (pending_commercial_review)
+  evidence: docs/windows/licenses/Illustrious-TERM_OF_USE.txt
+- asset_id: SPR_TEST_B_CASUAL_SMILE
+  status: pending
+  terms: Illustrious-XL-v0.1 输出，许可条件待复核 (pending_commercial_review)
+  evidence: docs/windows/licenses/Illustrious-TERM_OF_USE.txt
+- asset_id: BG_TEST_ROOM_DAY
+  status: pending
+  terms: Illustrious-XL-v0.1 输出，许可条件待复核 (pending_commercial_review)
+  evidence: docs/windows/licenses/Illustrious-TERM_OF_USE.txt
+- asset_id: BG_TEST_ROOM_NIGHT
+  status: pending
+  terms: Illustrious-XL-v0.1 输出，许可条件待复核 (pending_commercial_review)
+  evidence: docs/windows/licenses/Illustrious-TERM_OF_USE.txt
+- asset_id: BGM_TEST_DAILY
+  status: pending
+  terms: ACE-Step 1.5 生成（MIT），输出可商用但待作者复核 (pending_author_review)
+  evidence: docs/windows/licenses/ACE-Step-MIT.txt
+- asset_id: SFX_TEST_TAPE
+  status: pending
+  terms: 自制合成音效，无第三方样本，可随 S0 内部测试包分发
+  evidence: docs/windows/W05_W06_asset_log.md
+- asset_id: SFX_TEST_RAIN
+  status: pending
+  terms: 自制合成音效，无第三方样本，可随 S0 内部测试包分发
+  evidence: docs/windows/W05_W06_asset_log.md

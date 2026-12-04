@@ -1,0 +1,13 @@
+{
+  "source": "F:\\MyGal-AI\\work\\s0-assets\\raw\\bgm\\494443ab-4ea5-2ecd-c6be-543e793b5424.wav",
+  "source_duration": 45.0,
+  "channels": 2,
+  "crossfade_seconds": 0.75,
+  "loop_duration": 44.25,
+  "loop_seam_step": 8.073015311360886e-05,
+  "peak_after_norm": 0.7943282347242815,
+  "opus_path": "F:\\MyGal-AI\\work\\s0-assets\\final\\audio\\daily.opus",
+  "three_loop_decoded_duration": 132.75,
+  "three_loop_peak": 0.7897917032241821,
+  "audition_status": "pending_author_review"
+}

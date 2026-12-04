@@ -1,0 +1,371 @@
+{
+  "workflow": "F:\\MyGal-AI\\work\\s0-assets\\workflows\\A_smile.api.json",
+  "status": "success",
+  "submission": {
+    "prompt_id": "e2ef7569-0b03-453c-b468-b89388abf85a",
+    "number": 6,
+    "node_errors": {}
+  },
+  "history": {
+    "prompt": [
+      6,
+      "e2ef7569-0b03-453c-b468-b89388abf85a",
+      {
+        "1": {
+          "class_type": "CheckpointLoaderSimple",
+          "inputs": {
+            "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+          }
+        },
+        "2": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "same character, gentle smile, closed mouth, happy warm expression, looking at viewer, anime face"
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "worst quality, low quality, watermark, text, signature, logo, multiple views, extra fingers, bad hands, cropped head, child"
+          }
+        },
+        "4": {
+          "class_type": "VAEEncodeForInpaint",
+          "inputs": {
+            "pixels": [
+              "8",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ],
+            "mask": [
+              "10",
+              0
+            ],
+            "grow_mask_by": 6
+          }
+        },
+        "5": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "1",
+              0
+            ],
+            "positive": [
+              "2",
+              0
+            ],
+            "negative": [
+              "3",
+              0
+            ],
+            "latent_image": [
+              "4",
+              0
+            ],
+            "seed": 12042040,
+            "steps": 26,
+            "cfg": 5.5,
+            "sampler_name": "euler_ancestral",
+            "scheduler": "normal",
+            "denoise": 0.62
+          }
+        },
+        "6": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "5",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ]
+          }
+        },
+        "7": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "11",
+              0
+            ],
+            "filename_prefix": "S0/A_smile"
+          }
+        },
+        "8": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "A_neutral.png"
+          }
+        },
+        "9": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "A_face_mask.png"
+          }
+        },
+        "10": {
+          "class_type": "ImageToMask",
+          "inputs": {
+            "image": [
+              "9",
+              0
+            ],
+            "channel": "red"
+          }
+        },
+        "11": {
+          "class_type": "ImageCompositeMasked",
+          "inputs": {
+            "destination": [
+              "8",
+              0
+            ],
+            "source": [
+              "6",
+              0
+            ],
+            "mask": [
+              "10",
+              0
+            ],
+            "x": 0,
+            "y": 0,
+            "resize_source": false
+          }
+        }
+      },
+      {
+        "client_id": "mygal-windows-s0",
+        "create_time": 1796393100490
+      },
+      [
+        "7"
+      ]
+    ],
+    "outputs": {
+      "7": {
+        "images": [
+          {
+            "filename": "A_smile_00001_.png",
+            "subfolder": "S0",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 640,
+              "height": 960
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "e2ef7569-0b03-453c-b468-b89388abf85a",
+            "timestamp": 1796393100492
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1"
+            ],
+            "prompt_id": "e2ef7569-0b03-453c-b468-b89388abf85a",
+            "timestamp": 1796393100510
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "e2ef7569-0b03-453c-b468-b89388abf85a",
+            "timestamp": 1796393124204
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "7": {
+        "node_id": "7",
+        "display_node": "7",
+        "parent_node": null,
+        "real_node_id": "7"
+      }
+    }
+  },
+  "elapsed_seconds": 24.267,
+  "gpu_peak_sampled_total_mib": 5438,
+  "gpu_measurement": "0.5s sampling, whole-device allocation including other apps; not torch peak",
+  "gpu_samples": [
+    {
+      "elapsed": 0.142,
+      "total_gpu_mib": 3677
+    },
+    {
+      "elapsed": 0.814,
+      "total_gpu_mib": 3709
+    },
+    {
+      "elapsed": 1.483,
+      "total_gpu_mib": 4824
+    },
+    {
+      "elapsed": 2.15,
+      "total_gpu_mib": 5320
+    },
+    {
+      "elapsed": 2.821,
+      "total_gpu_mib": 4824
+    },
+    {
+      "elapsed": 3.47,
+      "total_gpu_mib": 4985
+    },
+    {
+      "elapsed": 4.125,
+      "total_gpu_mib": 5048
+    },
+    {
+      "elapsed": 4.771,
+      "total_gpu_mib": 5438
+    },
+    {
+      "elapsed": 5.417,
+      "total_gpu_mib": 5373
+    },
+    {
+      "elapsed": 6.089,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 6.74,
+      "total_gpu_mib": 5437
+    },
+    {
+      "elapsed": 7.392,
+      "total_gpu_mib": 5437
+    },
+    {
+      "elapsed": 8.05,
+      "total_gpu_mib": 5437
+    },
+    {
+      "elapsed": 8.687,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 9.336,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 9.979,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 10.627,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 11.264,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 11.923,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 12.574,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 13.241,
+      "total_gpu_mib": 5351
+    },
+    {
+      "elapsed": 13.908,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 14.571,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 15.257,
+      "total_gpu_mib": 5340
+    },
+    {
+      "elapsed": 15.954,
+      "total_gpu_mib": 5333
+    },
+    {
+      "elapsed": 16.588,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 17.226,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 17.882,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 18.517,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 19.155,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 19.788,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 20.427,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 21.063,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 21.689,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 22.318,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 22.958,
+      "total_gpu_mib": 5341
+    },
+    {
+      "elapsed": 23.612,
+      "total_gpu_mib": 5309
+    },
+    {
+      "elapsed": 24.267,
+      "total_gpu_mib": 3901
+    }
+  ]
+}

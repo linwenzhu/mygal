@@ -1,0 +1,97 @@
+{
+  "3": {
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "worst quality, low quality, watermark, text, signature, logo, humans, person, people, rain, text box, speech bubble, border, letters, blurry, daytime, sunlight"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "5": {
+    "inputs": {
+      "denoise": 0.82,
+      "sampler_name": "euler_ancestral",
+      "seed": 12042032,
+      "model": [
+        "1",
+        0
+      ],
+      "latent_image": [
+        "4",
+        0
+      ],
+      "positive": [
+        "2",
+        0
+      ],
+      "cfg": 7.0,
+      "negative": [
+        "3",
+        0
+      ],
+      "steps": 30,
+      "scheduler": "normal"
+    },
+    "class_type": "KSampler"
+  },
+  "2": {
+    "inputs": {
+      "clip": [
+        "1",
+        1
+      ],
+      "text": "night scene, dark blue night sky outside the large window, indoor lamps illuminate the library reading room, warm cozy interior lighting, dark wooden bookshelves on both sides, wooden floor reflecting lamplight, same reading room, no humans, anime visual novel background"
+    },
+    "class_type": "CLIPTextEncode"
+  },
+  "1": {
+    "inputs": {
+      "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+    },
+    "class_type": "CheckpointLoaderSimple"
+  },
+  "6": {
+    "inputs": {
+      "vae": [
+        "1",
+        2
+      ],
+      "samples": [
+        "5",
+        0
+      ]
+    },
+    "class_type": "VAEDecode"
+  },
+  "8": {
+    "inputs": {
+      "image": "room_day_init.png"
+    },
+    "class_type": "LoadImage"
+  },
+  "4": {
+    "inputs": {
+      "vae": [
+        "1",
+        2
+      ],
+      "pixels": [
+        "8",
+        0
+      ]
+    },
+    "class_type": "VAEEncode"
+  },
+  "7": {
+    "inputs": {
+      "images": [
+        "6",
+        0
+      ],
+      "filename_prefix": "S0/room_night_v4"
+    },
+    "class_type": "SaveImage"
+  }
+}

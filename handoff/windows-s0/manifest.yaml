@@ -1,0 +1,128 @@
+assets:
+- asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+  type: sprite
+  relative_path: characters/lin-neutral.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77001), u2net background
+    removal, LANCZOS resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: b7e7fc254c401e32b087d8b7ea151a52243d44b23c0022fc8cb8a52342b6f713
+  dimensions:
+  - 500
+  - 760
+  character_id: CHR_TEST_A
+- asset_id: SPR_TEST_A_CASUAL_SMILE
+  type: sprite
+  relative_path: characters/lin-smile.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77001, expression tag),
+    shared neutral alpha, resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: 02d18ff70236e74a02c91c45cb3238a3a4b32b2fd472f196883673b462e3acc9
+  dimensions:
+  - 500
+  - 760
+  character_id: CHR_TEST_A
+- asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+  type: sprite
+  relative_path: characters/zhou-neutral.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77002), u2net background
+    removal, resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331
+  dimensions:
+  - 500
+  - 760
+  character_id: CHR_TEST_B
+- asset_id: SPR_TEST_B_CASUAL_UNEASY
+  type: sprite
+  relative_path: characters/zhou-uneasy.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77002, uneasy tag), shared
+    neutral alpha, resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: 59fec24150232c5f17b219eeb1071b63b4e6dd2ef3309e9dd7bf1453db04816d
+  dimensions:
+  - 500
+  - 760
+  character_id: CHR_TEST_B
+- asset_id: SPR_TEST_B_CASUAL_SMILE
+  type: sprite
+  relative_path: characters/zhou-smile.png
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (same seed 77002, smile tag), shared
+    neutral alpha, resize
+  model_version: Illustrious-XL-v0.1.safetensors; u2net.onnx
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: 3fff3f0deaf30b313172927282f7a828ac78df0baac8c9562f00d568b73b6a3f
+  dimensions:
+  - 500
+  - 760
+  character_id: CHR_TEST_B
+- asset_id: BG_TEST_ROOM_DAY
+  type: background
+  relative_path: backgrounds/room-day.webp
+  source: ComfyUI + Illustrious-XL-v0.1 txt2img (seed 12042028), LANCZOS upscale to
+    1920x1080, webp q92
+  model_version: Illustrious-XL-v0.1.safetensors
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: 8e8ad4cfbaebee99c88798300e11b824be84013aeb319180304d765d0bcf3426
+  dimensions:
+  - 1920
+  - 1080
+- asset_id: BG_TEST_ROOM_NIGHT
+  type: background
+  relative_path: backgrounds/room-night.webp
+  source: room-day img2img night conversion (seed 12042032, denoise 0.82) + deterministic
+    night grade, 1920x1080 webp
+  model_version: Illustrious-XL-v0.1.safetensors
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: 53da360312ceb1752a928672f6ee69e20bf80c17f1000f7f6e45fa493596a0ff
+  dimensions:
+  - 1920
+  - 1080
+- asset_id: BGM_TEST_DAILY
+  type: bgm
+  relative_path: audio/daily.opus
+  source: ACE-Step 1.5 DiT turbo text2music (instrumental, seed 12042026), 48 kHz
+    stereo, opus
+  model_version: ACE-Step 1.5 acestep-v15-turbo (int8 weight-only)
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: 899d148c7fd2ae5274302375bd559cae580ba257278091c464fe11c341853d81
+  duration: 44.25
+- asset_id: SFX_TEST_TAPE
+  type: sfx
+  relative_path: audio/tape.wav
+  source: Deterministic numpy synthesis (mechanical button click), 48 kHz mono PCM16
+  model_version: manual (numpy synthesis)
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: edba7085c57f7fdde3a1163a52398e4961890ece20e1854e0a4d645aa2e809e5
+  duration: 0.22
+- asset_id: SFX_TEST_RAIN
+  type: sfx
+  relative_path: audio/rain.opus
+  source: Deterministic numpy synthesis (tape hiss + fine rain), 48 kHz mono opus
+  model_version: manual (numpy synthesis)
+  quality_status: generated
+  license_status: pending
+  test_only: true
+  sha256: f675c335c56b60baa0b304dc18c89d8f061158100ea6c96ee523131c1a000019
+  duration: 2.5

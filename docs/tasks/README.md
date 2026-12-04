@@ -35,3 +35,6 @@ Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP�
 
 ## 最新调度：W11/W12/M19
 Windows W12同源实机核心通过；W11 C技术可行、B原生依赖阻塞，等作者授权或替代决定，保留实验成果。DSH M19六篇已交，等Codex A/C后匿名汇总。无需手工传文件、重复工程或启动正式内容。见 ../reviews/2026-12-04-s0-w11-w12-m19.md。
+
+## 最新调度：M20 已获作者同意
+Mac DSH立即执行 [M20分镜对照](m20_storyboard_comparison.md)；M19独立保留，Codex仍只做M19，Windows W11依赖安装仍待独立授权。先完成SC001三组设计与实机，再补SC002/003分镜；不手动传文件、不公开包。

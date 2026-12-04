@@ -1,0 +1,4 @@
+lint:
+exit=0
+strict: Ren'Py dialogue and options: 48 verified
+storyboard: 

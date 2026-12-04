@@ -84,12 +84,8 @@ def main():
             "sha256": sha256(path),
         })
     for name, relative, note in (
-        ("W11_B_NATIVE_CHARACTERCREATOR_RUN1", "B_vnccs/B_charactercreator_neutral_run1_792x1408.png",
-         "real native /vnccs/preview_generate output, 34.8-38.7 s; not an expression variant"),
-        ("W11_B_NATIVE_CHARACTERCREATOR_RUN2", "B_vnccs/B_charactercreator_neutral_run2_792x1408.png",
-         "second native /vnccs/preview_generate run; same request/seed, not pixel identical (mean abs diff 1.39)"),
         ("W11_B_NATIVE_HEAD_CROP", "B_vnccs/B_charactercreator_neutral_headcrop.png",
-         "head crop of the native preview for quick review"),
+         "head crop only (no chest area) of the real native /vnccs/preview_generate output; full-body previews intentionally not committed per review"),
     ):
         path = REPO / relative
         image = Image.open(path)
@@ -105,7 +101,7 @@ def main():
             "test_only": True,
             "quality_status": "generated",
             "license_status": "pending",
-            "note": note + "; contains underwear in the full frame - review before any public push",
+            "note": note + "; test-only, licence pending, no further public propagation",
             "sha256": sha256(path),
         })
 
@@ -119,10 +115,17 @@ def main():
             "shared_alpha": "one u2net matte of the fixed neutral base reused for every A and C sprite",
         },
         "verdict": {
-            "native_vnccs_expressions": "blocked",
-            "native_blocker": "RuntimeError: Required node 'UltralyticsDetectorProvider' is not available (ComfyUI-Impact-Pack not installed)",
+            "native_vnccs_expressions": "blocked_pending_author_authorization",
+            "native_blocker": "RuntimeError: Required node 'UltralyticsDetectorProvider' is not available (ComfyUI-Impact-Subpack not installed; FaceDetailer from ComfyUI-Impact-Pack also missing)",
             "c_route_feasibility": "technically verified on local hardware; NOT a VNCCS native pass",
             "author_quality_review": "pending",
+            "authorization_required": True,
+        },
+        "dependency_status": {
+            "state": "researched_not_installed",
+            "plan": "docs/windows/W11_native_dependency_plan.md",
+            "summary": "ComfyUI-Impact-Pack 9.4 @7185cc86a2552fbc2b50f5d1161c8396055474e6 (GPL-3.0) + ComfyUI-Impact-Subpack 1.3.6 @b4bf952cde06df01eb3deff27d6dc6a9fc9d464a (AGPL-3.0) + ultralytics 8.4.226 (AGPL-3.0); 23 pip packages, 76.4 MiB download / 229.1 MiB installed + 5.9 MiB node packs; no torch replacement; SAM 375 MB not needed; 6 GiB VRAM requires guide_size/max_size <= 1024 (start 768).",
+            "authorization": "pending",
         },
         "assets": assets,
         "evidence": {
@@ -130,15 +133,19 @@ def main():
             "blind_review": "blind_scores.csv",
             "checksums": "checksums.sha256",
             "native_attempt_log": "logs/native_emotions_attempt1.log.json",
+            "native_dependency_research": "logs/native_dependency_research.json",
             "environment_evidence": "logs/w11_1_environment_evidence.json",
             "renpy_switch_analysis": "logs/renpy_switch_analysis.json",
             "renpy_screenshots": "renpy_test/screenshots/",
+            "native_head_crop_comparison": "previews/native_headcrop_run1_vs_run2.png",
+            "checksums_note": "sha256 values are over LF bytes; root .gitattributes marks this folder -text so Windows checkouts stay byte identical",
         },
-        "excluded": "model weights, ComfyUI caches, full-resolution intermediate renders outside this folder, API keys",
+        "excluded": "model weights, pip wheels, ComfyUI caches, full-body native previews (per review), API keys",
         "known_limits": [
             "C sprites change 6.20-6.30% of visible pixels outside the raw semantic face rectangle because the pre-defined edit mask includes a 12 px dilation ring; outside the feathered edit mask the change is 0.0000%.",
             "C blends only within the fixed feathered mask; a faint boundary can be visible where skin tone differs.",
-            "The native VNCCS CharacterCreator preview contains underwear in the full frame (model output); test-only, licence pending.",
+            "Native VNCCS expressions are blocked pending author authorization for two node packs (GPL-3.0/AGPL-3.0); B is paused and A/C were not regenerated.",
+            "Only a head crop of the native CharacterCreator preview is committed; full-body previews were removed per review (content sensitivity).",
         ],
     }
     (REPO / "manifest.yaml").write_text(

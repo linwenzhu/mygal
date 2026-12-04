@@ -1,6 +1,18 @@
 # W11 · VNCCS 同一角色表情差分专项验收（S0 Windows）
 
-2026-12-04（Asia/Shanghai）。执行端：Windows DeepSeek Harness（Flash High）。任务书：`docs/tasks/windows_vnccs_expression.md`（origin/main）。本轮基线分支 `feature/s0-windows-assets` @ `e5259e7`，**未 commit/push、未合并 main、未调用 Codex、未上传任何公开渠道、未覆盖 `handoff/windows-s0/` 与既存 `docs/windows/W01–W07`、W12**。
+2026-12-04（Asia/Shanghai）。执行端：Windows DeepSeek Harness（Flash High）。任务书：`docs/tasks/windows_vnccs_expression.md`（origin/main）。本轮基线分支 `feature/s0-windows-assets` @ `e5259e7`；首版实验已由主 agent 集成提交为 `f35ada0`（合并 main 为 `2c3355b`），并收到 origin/main `56eea48` 的阶段审阅。第二轮按最新调度完成原生依赖只读调研与交付清单一致性修订（见 §0），**未合并 main、未调用 Codex、未上传公开渠道、未覆盖 `handoff/windows-s0/` 与既存 `docs/windows/W01–W07`、W12**。
+
+## 0. 最新审阅回应（origin/main `56eea48` 之后，2026-12-04）
+
+依据 `docs/reviews/2026-12-04-s0-w11-w12-m19.md` 与 `docs/tasks/windows_deepseek.md`「最新审阅调度：W11/W12」执行：
+
+- **B 暂停，等安装授权**：未获作者授权不安装；未重跑 A/C；W12 不重建/重跑（本轮未触碰）。
+- **依赖已核清（只读调研，未安装）**：见 `docs/windows/W11_native_dependency_plan.md` 与 `handoff/vnccs-s0-experiment/logs/native_dependency_research.json`。
+  - 需要**两个**节点包：`FaceDetailer` ← ComfyUI-Impact-Pack `9.4` @`7185cc86a2552fbc2b50f5d1161c8396055474e6`（GPL-3.0）；`UltralyticsDetectorProvider` ← ComfyUI-Impact-Subpack `1.3.6` @`b4bf952cde06df01eb3deff27d6dc6a9fc9d464a`（AGPL-3.0）；`ultralytics 8.4.226`（AGPL-3.0）；`face_yolov8m.pt`（apache-2.0，已在本地）。
+  - 实测体积：23 个 pip 包 **76.4 MiB 下载 / 229.1 MiB 安装** + 节点包 **5.9 MiB**；**不替换 torch/torchvision**；**不装 SAM 375 MB**（需建 `custom_nodes/skip_download_model`）。
+  - 6 GiB 风险：原生默认 `guide_size/max_size=1536` 可能 OOM，授权后首测须降 **768**（失败再 1024/640），先只跑微笑。
+- **内容与清单修订**：按审阅「原生全身预览不入库，仅头部裁切；不追加公开传播」，已用收紧的头部裁切替换，并把含整图的对比预览替换为仅头部对照；`manifest.yaml` 删除不存在条目、`checksums.sha256` 重新生成（新增 `.gitattributes` 固定字节，Windows checkout 可校验）。
+- **结论不变**：原生 VNCCS 表情仍未通过（依赖阻塞、授权待批）；C 路线技术可行但非原生；专项未结项，等待作者二选一（批准安装后仅复测 B / 明确接受 C 替代）。
 
 ## 结论先行（按任务书验收分级）
 
@@ -42,10 +54,10 @@
 
 | 运行 | 输出 | 尺寸 | 耗时 | 说明 |
 |---|---|---|---|---|
-| run1 | `B_vnccs/B_charactercreator_neutral_run1_792x1408.png` | 792×1408 | 38.721 s | 真实绿背景立绘，非配置探针 |
-| run2（复跑） | `B_vnccs/B_charactercreator_neutral_run2_792x1408.png` | 792×1408 | 34.842 s | 同请求同 seed：构图/角色一致，**非逐像素相同**（全图 mean abs diff 1.3854，max 197） |
+| run1 | 本地工作区（整图未入库） | 792×1408 | 38.721 s | 真实绿背景立绘，非配置探针 |
+| run2（复跑） | 本地工作区（整图未入库） | 792×1408 | 34.842 s | 同请求同 seed：构图/角色一致，**非逐像素相同**（全图 mean abs diff 1.3854，max 197） |
 
-说明：CharacterCreator 出图是**整张新画**，不是表情差分；本专项把它作为「VNCCS 原生能真实出图」的证据与 B 组底图来源，**没有把它当作 6 表情结果**。
+说明：CharacterCreator 出图是**整张新画**，不是表情差分；本专项把它作为「VNCCS 原生能真实出图」的证据与 B 组底图来源，**没有把它当作 6 表情结果**。按最新审阅「原生全身预览不入库，仅头部裁切；不追加公开传播」，两次整图的模型输出**未入库**，handoff 仅保留收紧后的头部裁切 `B_vnccs/B_charactercreator_neutral_headcrop.png`、请求体、日志与仅头部的两次输出对照 `previews/native_headcrop_run1_vs_run2.png`。
 
 ### 1.4 原生 Step 3 情绪流程：真实提交与原始错误
 
@@ -55,18 +67,19 @@
 node 405 VNCCS_EmotionsGenerator: RuntimeError: Required node 'UltralyticsDetectorProvider' is not available
 ```
 
-完整 history/traceback：`logs/native_emotions_attempt1.log.json`。原因是 VNCCS 3.4.4 的 `VNCCS_EmotionsGenerator._run_emotion_generation_one()` 通过 `_call_comfy_node("UltralyticsDetectorProvider"/"FaceDetailer")` 调用 **ComfyUI-Impact-Pack** 节点，而本机只装了 VNCCS（`custom_nodes/` 下仅 `vnccs`），`/object_info` 中 `UltralyticsDetectorProvider`、`FaceDetailer`、`SAMLoader` **均不存在**。VNCCS 的 `requirements.txt` 未声明这一节点依赖。
+完整 history/traceback：`logs/native_emotions_attempt1.log.json`。原因是 VNCCS 3.4.4 的 `VNCCS_EmotionsGenerator._run_emotion_generation_one()` 通过 `_call_comfy_node("UltralyticsDetectorProvider"/"FaceDetailer")` 调用两个上游节点包：`FaceDetailer` 来自 **ComfyUI-Impact-Pack**，`UltralyticsDetectorProvider` 来自 **ComfyUI-Impact-Subpack**（上游 README 明确要求分开安装，不是只装 Impact Pack）。本机只装了 VNCCS（`custom_nodes/` 下仅 `vnccs`），`/object_info` 中 `UltralyticsDetectorProvider`、`FaceDetailer`、`SAMLoader` **均不存在**。VNCCS 的 `requirements.txt` 未声明这一节点依赖。第二轮已按最新审阅把依赖版本/许可/体积/安装与终止条件核清（见 §0 与 `docs/windows/W11_native_dependency_plan.md`）。
 
-**依赖报告（未安装，等作者许可）**：
+**依赖报告（只读调研完成，未安装，等作者许可）**：
 
-| 依赖 | 用途 | 许可 | 体积 | 备注 |
+| 依赖 | 用途 | 固定版本/commit | 许可 | 体积（实测） |
 |---|---|---|---|---|
-| ComfyUI-Impact-Pack | `UltralyticsDetectorProvider`、`FaceDetailer`（`use_sam=true` 另需 `SAMLoader`） | GPL-3.0 | GitHub 仓库约 179 MiB + pip 依赖 | 需重启 ComfyUI |
-| ultralytics | 检测器推理 | AGPL-3.0 | pip 包 | 未安装 |
-| face_yolov8m.pt | 固定人眼检测器 | apache-2.0 | 52,026,019 B | VNCCS 已自动下载到本地，未入库 |
-| sam_vit_b_01ec64.pth | 仅 `use_sam=true` | Apache-2.0 | 未下载 | 默认关闭，可不装 |
+| ComfyUI-Impact-Pack | `FaceDetailer`、可选 `SAMLoader` | `9.4` @`7185cc86a2552fbc2b50f5d1161c8396055474e6` | GPL-3.0 | 文件 checkout 5.8 MiB（GitHub API 178.6 MiB 为含历史对象） |
+| ComfyUI-Impact-Subpack | `UltralyticsDetectorProvider` | `1.3.6` @`b4bf952cde06df01eb3deff27d6dc6a9fc9d464a` | AGPL-3.0 | ≈0.1 MiB |
+| ultralytics（及 22 个传递依赖） | 检测器推理 | `8.4.226`（满足 Subpack `>=8.3.162`） | AGPL-3.0 | 23 包合计 76.4 MiB 下载 / 229.1 MiB 安装 |
+| face_yolov8m.pt | 固定人脸检测器 | revision `53cc19de…` | apache-2.0 | 52,026,019 B，**已在本地**，无需重下 |
+| sam_vit_b_01ec64.pth | 仅 `use_sam=true` | — | Apache-2.0 | **375 MB，不装**（需 `custom_nodes/skip_download_model` 阻止安装脚本自动下载） |
 
-显存：本专项实测 Illustrious 采样峰值整卡 5.43–5.60 GiB；装检测器预计再增约 0.3–0.8 GiB，6 GiB 卡需实测。按 W11 任务书「若必需新依赖/权重，先报告体积、许可、显存要求并请求作者许可」，**本轮未安装**，故 B 组原生 6 表情结果为「阻塞」，不是「失败于算法」。
+显存：本专项实测 Illustrious 采样峰值整卡 5.43–5.60 GiB；FaceDetailer 默认 `guide_size/max_size=1536` 会把脸 crop 放大到最高 1536×1536（≈2.36 MP），6 GiB 下很可能 OOM，**授权后首测必须降到 768（失败再 1024/640）、batch 1、先只跑微笑**。按 W11 任务书「若必需新依赖/权重，先报告体积、许可、显存要求并请求作者许可」与最新审阅「未获授权暂停 B」，**本轮未安装、未改环境、未重跑 A/C**，故 B 组原生 6 表情结果为「阻塞」，不是「失败于算法」。
 
 ## 2. W11.2 对照实验设置
 
@@ -75,7 +88,7 @@ node 405 VNCCS_EmotionsGenerator: RuntimeError: Required node 'UltralyticsDetect
 | 组 | 实际做法 | 状态 |
 |---|---|---|
 | A | 同种子 txt2img 全重绘，仅改表情词。natural/smile 复用既有 raw（`B_neutral_final.png`/`B_smile_final.png`），新生成 laugh/angry/sad/surprised | **6/6 完成** |
-| B | 原生 VNCCS Step 3（CharacterCreator→EmotionsGenerator） | **阻塞**：缺 Impact-Pack，未产出；没有用普通工作流冒充 |
+| B | 原生 VNCCS Step 3（CharacterCreator→EmotionsGenerator） | **阻塞/暂停**：缺 Impact-Pack + Subpack 两个节点包，未产出；没有用普通工作流冒充；按最新审阅等安装授权 |
 | C | 仅因 B 不可用而做：固定中性底图 + 预定义脸 mask + 普通 ComfyUI masked inpaint + 固定底图合成 | **6/6 完成**（自然=底图，其余 5 种真实 inpaint） |
 
 ### A 组
@@ -134,29 +147,32 @@ node 405 VNCCS_EmotionsGenerator: RuntimeError: Required node 'UltralyticsDetect
 
 ## 5. 失败、限制与待决策
 
-1. **原生 VNCCS 表情未通过**：缺 ComfyUI-Impact-Pack（及 ultralytics），需作者批准后安装再跑；license 注意 Impact-Pack 为 GPL-3.0、ultralytics 为 AGPL-3.0，是否可接受需作者/法务判断。
+1. **原生 VNCCS 表情未通过，B 已暂停待授权**：缺 ComfyUI-Impact-Pack（`FaceDetailer`，GPL-3.0）+ ComfyUI-Impact-Subpack（`UltralyticsDetectorProvider`，AGPL-3.0）+ `ultralytics 8.4.226`（AGPL-3.0）。已核清版本/来源/许可/实际依赖/体积：约 76.4 MiB 下载、229.1 MiB 安装磁盘、5.9 MiB 节点包；不替换 torch/torchvision；不装 SAM。安装与终止条件见 `docs/windows/W11_native_dependency_plan.md` §6，**授权前不安装**。
 2. C 是**普通 ComfyUI 局部 inpaint + 后处理**，不是 VNCCS；若采用只能作为 S0 临时替代，不能标成「VNCCS 通过」。
 3. C 的编辑边界与原始脸 mask 之间有预定膨胀带；若作者要求“严格原始 mask 外 0 变化”，可把编辑 mask 直接声明为原始矩形（但会牺牲边缘融合），本实验按预先保存的羽化边界统计为 0.0000%。
-4. 原生 CharacterCreator 整图含内衣上装（模型真实输出）；`test_only`、许可未定，**公开仓库/公开发行前需作者确认**（handoff 中同时给了头部裁切版）。
-5. 未做：其它角色批量、服饰/姿态差分、BGM/背景、正式游戏接入；均不在本专项范围。
+4. 原生 CharacterCreator 整图含内衣上装（模型真实输出）；按最新审阅「原生全身预览不入库，仅头部裁切；不追加公开传播」，整图与整图对比预览均未提交，仅保留头部裁切与头部对照，`test_only`、许可待定。
+5. 6 GiB 显存的未验证风险：FaceDetailer 默认 `guide_size/max_size=1536`（≈2.36 MP 采样）；即使授权安装，原生 B 也可能因显存不足失败，需按 §0 降低采样尺寸复测（最多 2 轮配置调整，仍阻塞则报告原始错误）。
+6. 未做：其它角色批量、服饰/姿态差分、BGM/背景、正式游戏接入；均不在本专项范围。
 
 ## 6. 推荐路线（待作者决策）
 
-- **优先**：作者批准安装 Impact-Pack + ultralytics 后，用同一 S0_TEST_B 底图重跑原生 Step 3 六表情，本实验的 mask/指标/盲评/RenPy 工程可直接复用做原生对照。
-- **备选**：若短期不接受新依赖，可把 C 路线作为 S0「一致性表情差分」的临时技术方案交作者审；必须继续标注「非 VNCCS 原生」。
-- 不建议：继续用 A 组同种子重绘充当表情差分（身体漂移 99.99% 可见像素，指标不合格）。
+- **方案 A（优先，需授权）**：作者批准安装 `ComfyUI-Impact-Pack 9.4 @7185cc8` + `ComfyUI-Impact-Subpack 1.3.6 @b4bf952` + `ultralytics 8.4.226` 等 23 包（≈76 MiB 下载 / ≈235 MiB 磁盘，GPL-3.0 + AGPL-3.0）；创建 `custom_nodes/skip_download_model` 避免 SAM 375 MB；重启后**只复测 B**：先微笑 1 张（`guide_size/max_size=768`），成功再补 6 表情，复用现有 mask/指标/盲评/RenPy 工程。失败最多 2 轮配置调整（1024/640），仍失败则报告原始错误。
+- **方案 B（无需新依赖）**：作者明确接受 C 路线作为 S0「一致性表情差分」替代；必须继续标注「非 VNCCS 原生」，并按 `blind_scores.csv` 完成作者审核后才能结项。
+- **不建议**：继续用 A 组同种子重绘充当表情差分（身体漂移 99.99% 可见像素，指标不合格）。
+- 未获作者回复前：B 保持暂停，不安装、不重跑 A/C。
 
 ## 7. 人工审核待填（Agent 未代评）
 
 - [ ] 作者审 `previews/fullbody_A_vs_C.png`、`face_zoom_A_vs_C.png`、`previews/blind/pair_*.png`
 - [ ] 在 `handoff/vnccs-s0-experiment/blind_scores.csv` 填 0–100 分、严重缺陷、是否通过
-- [ ] 决定：安装 Impact-Pack 跑原生 / 接受 C 作为替代 / 专项阻塞
-- [ ] 许可复核：Illustrious 条款、Impact-Pack GPL-3.0、ultralytics AGPL-3.0、face_yolov8m apache-2.0；全部 `license_status: pending`
-- [ ] 决定原生 CharacterCreator 预览（含内衣上装）是否允许进入公开仓库/发行
+- [ ] **依赖授权决定（阻塞项）**：批准安装 Impact-Pack 9.4 @7185cc8 + Subpack 1.3.6 @b4bf952 + ultralytics 8.4.226（GPL-3.0 + AGPL-3.0，≈76 MiB 下载 / ≈235 MiB 磁盘）并只复测 B；或明确接受 C 作为 S0 替代；见 `docs/windows/W11_native_dependency_plan.md` §7
+- [ ] 许可复核：Illustrious 条款、Impact-Pack GPL-3.0、Impact-Subpack AGPL-3.0、ultralytics AGPL-3.0、face_yolov8m apache-2.0；全部 `license_status: pending`
+- [ ] 原生全身预览（含内衣上装）确认继续不入库；如需查看由本地工作区按受控方式提供
 
 ## 8. 本轮产出
 
 - 本报告：`docs/windows/W11_vnccs_expression_acceptance.md`
+- 依赖方案（本轮新增）：`docs/windows/W11_native_dependency_plan.md`；结构化调研：`handoff/vnccs-s0-experiment/logs/native_dependency_research.json`
 - 实验交付：`handoff/vnccs-s0-experiment/`（README、`base/`、`A_same_seed/`、`B_vnccs/`、`C_inpaint/`、`masks/`、`workflows/`、`logs/`、`previews/`、`renpy_test/`、`scripts/`、`metrics.csv`、`blind_scores.csv`、`manifest.yaml`、`checksums.sha256`）
-- 全部条目 `test_only: true`、`quality_status: generated`、`license_status: pending`；权重/缓存/密钥未入库；文件 SHA256 见 `checksums.sha256`（150 个文件，约 32.8 MB）。
-- 未修改/覆盖 `handoff/windows-s0/`、`docs/windows/W01–W07`、W12；未 commit/push；等待主 agent 集成与作者审核。
+- 全部条目 `test_only: true`、`quality_status: generated`、`license_status: pending`；权重/pip wheel/缓存/密钥未入库；文件 SHA256 见 `checksums.sha256`（148 个文件，LF 字节口径；根 `.gitattributes` 固定该目录换行）。
+- 未修改/覆盖 `handoff/windows-s0/`、`docs/windows/W01–W07`、W12；未合并 main；依赖调研与清单修订提交到 `feature/s0-windows-assets`，等待作者审核与主 agent 决定是否推送/集成。

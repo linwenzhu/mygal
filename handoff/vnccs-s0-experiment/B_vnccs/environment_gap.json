@@ -1,45 +1,151 @@
 {
+  "status": "blocked_pending_author_authorization",
+  "updated": "2026-12-04",
+  "trigger": "docs/reviews/2026-12-04-s0-w11-w12-m19.md + docs/tasks/windows_deepseek.md latest scheduling: B paused until author installation authorization; clarify versions/sources/licenses/dependencies/install size first",
+  "installed": false,
+  "environment_modified": false,
+  "sam_weights_downloaded": false,
+  "a_c_regenerated": false,
   "vnccs_version": "3.4.4",
   "vnccs_commit": "425ecd901deb4e87de067077ce8b0b24ac4a36e0",
-  "required_node_classes": [
-    "UltralyticsDetectorProvider",
-    "FaceDetailer",
-    "SAMLoader (only when use_sam=true)"
-  ],
-  "required_node_classes_present": {
-    "UltralyticsDetectorProvider": false,
-    "FaceDetailer": false,
-    "SAMLoader": false
-  },
-  "provider": {
-    "project": "ComfyUI-Impact-Pack",
-    "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Pack",
-    "license": "GPL-3.0",
-    "repo_size_kib_per_github_api": 182851,
-    "note": "Not declared in VNCCS requirements.txt; VNCCS 3.4.4 calls the node classes by name at runtime."
-  },
-  "face_detector": {
-    "name": "bbox/face_yolov8m.pt",
-    "repo": "Bingsu/adetailer",
-    "revision": "53cc19de382014514d9d4038601d261a7faa9b7b",
-    "license": "apache-2.0 (Hugging Face model card)",
-    "bytes": 52026019,
-    "sha256_local_download": "717923c19b3f4bbf5250b728f1fa6b2cb72a33aed1d236ea9caf0e21ad943e5f",
-    "note": "Auto-downloaded by VNCCS ensure_runtime_model during the native attempt."
-  },
-  "python_package": {
-    "name": "ultralytics",
-    "license": "AGPL-3.0",
-    "installed": false
-  },
-  "sam_model_optional": {
-    "name": "sam_vit_b_01ec64.pth",
-    "repo": "andzhang01/segment_anything",
-    "license": "Apache-2.0 (Meta SAM weights)",
-    "note": "Only needed when emotion_generation.use_sam is true (default false)."
-  },
   "raw_error": "RuntimeError: Required node 'UltralyticsDetectorProvider' is not available",
-  "estimate": "Install needs a ComfyUI restart plus ~200 KiB repo checkout and the Python packages; VRAM cost is the Illustration checkpoint plus the Ultralytics detector at inference, roughly +0.3-0.8 GiB on top of the ~5.3 GiB sampled peak.",
-  "installed": false,
-  "reason_not_installed": "W11 task book requires reporting size/licence/VRAM of new dependencies and obtaining author permission before installing; the author was not available inside this run."
+  "raw_error_log": "../logs/native_emotions_attempt1.log.json",
+  "node_providers": {
+    "UltralyticsDetectorProvider": {
+      "pack": "ComfyUI-Impact-Subpack",
+      "why_separate": "Impact Pack README: 'The UltralyticsDetectorProvider node is not part of the ComfyUI-Impact-Pack... install the ComfyUI-Impact-Subpack separately.'",
+      "pin_commit": "b4bf952cde06df01eb3deff27d6dc6a9fc9d464a",
+      "version": "1.3.6",
+      "license": "AGPL-3.0",
+      "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Subpack"
+    },
+    "FaceDetailer": {
+      "pack": "ComfyUI-Impact-Pack",
+      "pin_commit": "7185cc86a2552fbc2b50f5d1161c8396055474e6",
+      "version": "9.4",
+      "license": "GPL-3.0",
+      "repo": "https://github.com/ltdrdata/ComfyUI-Impact-Pack"
+    },
+    "SAMLoader": {
+      "pack": "ComfyUI-Impact-Pack",
+      "needed": false,
+      "reason": "VNCCS emotion_generation.use_sam defaults to false; SAM weights are not installed"
+    }
+  },
+  "python_dependency_plan": {
+    "impact_pack_requirements": ["segment-anything", "scikit-image", "piexif", "transformers", "opencv-python-headless", "scipy", "numpy", "dill", "matplotlib"],
+    "subpack_requirements": ["matplotlib", "ultralytics>=8.3.162", "numpy", "opencv-python-headless", "dill"],
+    "ultralytics_pin": {
+      "version": "8.4.226",
+      "license": "AGPL-3.0",
+      "source": "PyPI",
+      "why": "satisfies ComfyUI-Impact-Subpack >=8.3.162"
+    },
+    "already_satisfied_by_portable_env": {
+      "torch": "2.14.1+cu126",
+      "torchvision": "0.29.1+cu126",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1",
+      "pillow": "13.0.0",
+      "psutil": "7.2.2",
+      "PyYAML": "6.0.3",
+      "requests": "2.34.2",
+      "tqdm": "4.70.1",
+      "transformers": "5.21.0",
+      "opencv-python": "5.1.0.95 (provides cv2)"
+    },
+    "would_install_count": 23,
+    "would_install": [
+      "segment-anything==1.0",
+      "scikit-image==0.26.0",
+      "piexif==1.1.3",
+      "dill==0.4.1",
+      "matplotlib==3.11.2",
+      "ultralytics==8.4.226",
+      "contourpy==1.4.0",
+      "cycler==0.12.1",
+      "fonttools==4.69.1",
+      "ImageIO==2.38.2",
+      "kiwisolver==1.5.1",
+      "lazy-loader==0.6",
+      "nvidia-ml-py==13.615.71",
+      "polars==2.2.0",
+      "polars-runtime-32==2.2.0",
+      "pyparsing==3.3.3",
+      "python-dateutil==4.0.0",
+      "tifffile==2026.11.26",
+      "ultralytics-platform==0.1.132",
+      "httpx==0.29.0",
+      "httpcore==1.0.9",
+      "ultralytics-thop==2.2.5",
+      "tzdata==2026.6"
+    ],
+    "skipped": {
+      "opencv-python-headless": "5.1.0.95 win_amd64 wheel 47,789,463 B; would duplicate the installed opencv-python 5.1.0.95 (both provide cv2)"
+    },
+    "measured": {
+      "download_mib": 76.4,
+      "installed_mib": 229.1,
+      "largest_item": "polars-runtime-32 2.2.0 (48.9 MiB download / 156.3 MiB installed)",
+      "torch_torchvision_replaced": false
+    }
+  },
+  "node_pack_checkout_size": {
+    "impact_pack_files_mib": 5.8,
+    "impact_pack_file_count": 246,
+    "github_api_repo_size_kib": 182851,
+    "note": "GitHub API size counts git history metadata; actual file checkout is 5.8 MiB",
+    "subpack_mib": 0.1
+  },
+  "model_weights": {
+    "face_yolov8m.pt": {
+      "name": "bbox/face_yolov8m.pt",
+      "repo": "Bingsu/adetailer",
+      "revision": "53cc19de382014514d9d4038601d261a7faa9b7b",
+      "license": "apache-2.0",
+      "bytes": 52026019,
+      "sha256_local": "717923c19b3f4bbf5250b728f1fa6b2cb72a33aed1d236ea9caf0e21ad943e5f",
+      "already_on_disk": true,
+      "new_download_required": false
+    },
+    "sam_vit_b_01ec64.pth": {
+      "needed": false,
+      "size_mib": 375,
+      "note": "Only for use_sam=true. Impact Pack install.py would download it unless an empty file custom_nodes/skip_download_model exists."
+    }
+  },
+  "install_disk_estimate_mib": 235,
+  "vram": {
+    "measured_comfy_peak_whole_card_mib": [5434, 5596],
+    "face_detailer_default_sampling": "guide_size_for=bbox, bbox_crop_factor=3.0, guide_size=1536, max_size=1536 -> up to 1536x1536 (~2.36 MP) face crop",
+    "risk": "likely OOM / very slow on 6 GiB; first authorized run must set emotion_generation.guide_size=max_size=768 (fallback 1024 then 640), batch 1",
+    "estimated_detector_overhead_mib": "300-500 (unverified)"
+  },
+  "compatibility_static_check": {
+    "comfyui": "0.47.0, python 3.12.10, torch 2.14.1+cu126",
+    "impact_pack_min_comfyui": "0.3.63 (stated for V8.24); no upper bound",
+    "vnccs_face_detailer_kwargs_covered": true,
+    "detector_return_types_match": true,
+    "runtime_verified": false
+  },
+  "proposed_install_plan": [
+    "create empty ComfyUI/custom_nodes/skip_download_model",
+    "install ComfyUI-Impact-Pack @7185cc86a2552fbc2b50f5d1161c8396055474e6",
+    "install ComfyUI-Impact-Subpack @b4bf952cde06df01eb3deff27d6dc6a9fc9d464a",
+    "pip install segment-anything==1.0 scikit-image==0.26.0 piexif==1.1.3 dill==0.4.1 matplotlib==3.11.2 ultralytics==8.4.226",
+    "restart ComfyUI, verify node registration and torch unchanged",
+    "re-test native B: smile first at guide_size=max_size=768, then the other 5 expressions only if smile succeeds"
+  ],
+  "abort_conditions": [
+    "pip wants to replace torch/torchvision",
+    "ComfyUI fails to start or VNCCS registration breaks",
+    "FaceDetailer OOM at guide_size 640"
+  ],
+  "authorization": {
+    "state": "pending",
+    "question": "Approve installing the two node packs + 6 pip dependencies (about 76 MiB download / 235 MiB disk, GPL-3.0 + AGPL-3.0) and re-testing only native B? If not, accept C as the S0 alternative route?",
+    "a_c_untouched": true,
+    "main_not_merged": true
+  },
+  "research_log": "../logs/native_dependency_research.json"
 }

@@ -1,11 +1,12 @@
 # M21 · MyGal 分镜 Skill V2 重构与验证
-2026-12-05 · macOS DeepSeek Harness · Flash High · 个人兴趣非商业项目
+2026-12-05 · Codex 工具研发 + macOS DeepSeek Harness 独立生产验收 · 个人兴趣非商业项目
 ## 目标
 作者试玩 M20 三个版本均发现严重重叠、表情不合理及人物乱动。目标是通过复用成熟导演/审查规则、修复确定性演出层，让实际传统2D AVG体验自然稳定。不是增加特效数量或另造引擎。以用户实际体验为最终依据。
-## 0. 调度及边界
+## 0. 调度及边界（最新责任分配优先）
+Codex 负责本任务§1–3的上游复用、两个Skill设计、共同演出层、编译器、校验器及测试，执行 [M21-C](m21_codex_toolchain.md)；Mac DSH负责旧工具交接、素材控制、§4–6的真实Skill使用、创作审稿与独立实机验收，执行 [M21-D](m21_dsh_validation.md)。分别使用 feature/m21-codex-toolchain 和 feature/m21-storyboard-v2，禁止两端同时修改同一工具/Skill。原有禁止调用Codex、由DSH独立开发全部内容等冲突条款失效；DSH仍不自行调用Codex插件。
 - 先读取最新origin/main与M20-R1任务书。在M20分支已有未提交修复时先保全；完成R1共同渲染/状态/素材控制样例和旧工具补交，不必等待作者对旧三组重新评分即可进入M21。若R1在局部素材或技术问题阻塞，先做M21上游复用与Skill设计、M19匿名整理等独立任务；但不在错误渲染器上宣称新Skill实机通过。避免重复修同一问题。原M20 7eb7eb5736dec34bfe41a88369221b48e010afea 及其匿名入口、映射、九份原始产物不得覆盖。
-- M21独立分支 feature/m21-storyboard-v2，从实际R1固定提交创建/保留独立worktree（若未完成则先基于上述M20提交作隔离设计，待R1固定后只移植必要实验成果）；记录管理、R1、内容输入、运行时各commit。原始S0、M19、正式剧情、素材清单、核心协议不得直接改动。仅在实验工作区实现可审阅的适配Skill及轻量验证器/编译器补丁。若需schema变更，兼容旧格式并记录版本/迁移，不并行创建第二套正式schema。
-- 不调用Codex，不引入全新引擎、MCP平台、在线视频、云生图、配音、Live2D/3D、Shader等扩展，不启动正式故事、不大量重写分镜。当前目标是可玩且自然的静态2D视觉小说。
+- M21分别使用 feature/m21-codex-toolchain（Codex）与 feature/m21-storyboard-v2（DSH固定工具交付后），从实际R1固定提交创建/保留独立worktree（若未完成则先基于上述M20提交作隔离设计，待R1固定后只移植必要实验成果）；记录管理、R1、内容输入、运行时各commit。原始S0、M19、正式剧情、素材清单、核心协议不得直接改动。仅在实验工作区实现可审阅的适配Skill及轻量验证器/编译器补丁。若需schema变更，兼容旧格式并记录版本/迁移，不并行创建第二套正式schema。
+- Codex直接执行研发，DSH不自行调用Codex；不引入全新引擎、MCP平台、在线视频、云生图、配音、Live2D/3D、Shader等扩展，不启动正式故事、不大量重写分镜。当前目标是可玩且自然的静态2D视觉小说。
 ## 1. 优先复用上游（固定版本）
 1. zenstory-ai/drama-skills @ 028d8698c5ce18d66dba4d6e975fa82fb294869e
    - skills/short-drama-storyboard/SKILL.md；references/{blocking-playbooks.md,shot-craft.md,stage-contract.md,format-spec.md}。真实阅读/加载分镜Skill（采用轻量单场模式的适配，不强制全套短剧项目目录/首尾帧生成）。
@@ -44,4 +45,4 @@
 - 零未解决Blocker/Major、关键几何/逻辑断言通过、明确所有未实现效果与资产限制，才交作者试玩；主观自然度由作者最终裁决。保留静态日常的优点，不追求特效密度。给真实本机启动命令（匿名2版本，映射gitignored独立，不公开），必要时单独SC002入口。新版本不覆盖原M20入口/存档，不要求手传。公共仓库只存可共享代码和脱敏证据。
 ## 6. 成果与验收报告
 evaluations/m21/{README.md,upstream-lock.json,source-reuse.md,skills/,inputs/,SC001/{baseline,v2}/,SC002/v2/,tools/,tests/,evidence/,metrics.csv,blind_scores.csv}；每候选含原生设计、情绪节拍、初稿/审查单/修订/复审、scene.yaml、asset_requests.yaml、state_trace、生成rpy、run.json及提示/输入hash、真实Skill加载/阅读、模型、耗时、token、测试/画面日志。source-reuse.md逐项记录上游文件→复用规则→AVG改造→未采用内容，避免只写“参考了”无证据；不要求庞大调研报告。报告 docs/macos/deepseek/M21_storyboard_v2_acceptance.md。
-最终汇报：固定commit、实际采用Skill、R1复用情况、能直接体验的版本与本地路径、视觉覆盖、已解决/残留缺陷、是否满足技术验收、作者待评。完成可执行部分直接提交独立分支；不因单个依赖、缺素材或等待作者评分停止全部工作，不调用Codex、不合并main。正式替换Skill待作者体验及指挥审阅；无公开发行。
+最终汇报：固定commit、实际采用Skill、R1复用情况、能直接体验的版本与本地路径、视觉覆盖、已解决/残留缺陷、是否满足技术验收、作者待评。完成可执行部分直接提交独立分支；不因单个依赖、缺素材或等待作者评分停止全部工作，DSH不自行调用Codex，Codex按授权负责研发；不合并main。正式替换Skill待作者体验及指挥审阅；无公开发行。

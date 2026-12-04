@@ -5,7 +5,7 @@
 作者设定/细纲 → Oh Story（优先 DSH 插件，AVG 适配）→ 人工审稿确认 → renpy-storyboard（上游知识库 + MyGal 适配）→ Markdown 分镜 / YAML 演出及缺失素材 → Windows 生成素材 → macOS 导入 → Ren'Py → 自动校验、试玩、发布。
 
 ## 分工
-ChatGPT 负责管理文档、技术决策、任务与验收审查；作者转发任务、审美和正式批准。Windows DeepSeek Harness 负责本地 ComfyUI/VNCCS/ACE-Step、素材后处理和实机；macOS DeepSeek Harness 负责安装、创作、Skill、分镜、常规测试与记录；macOS Codex 负责数据契约、核心 Ren'Py 工程、校验器和复杂问题。没有自动远程调度。
+ChatGPT 负责管理文档、技术决策、任务与验收审查；作者转发任务、审美和正式批准。Windows DeepSeek Harness 负责本地 ComfyUI/VNCCS/ACE-Step、素材后处理和实机；macOS DeepSeek Harness 负责Skill实际使用、内容创作、独立审稿、分镜生产、常规集成与实机验收；macOS Codex 负责可复用Skill设计/重构、数据契约、核心Ren'Py工程、编译器/校验器、关键回归和复杂问题。Codex不默认长期暂停；按实际高价值任务分配，DSH不通过插件自行调用。没有自动远程调度。
 
 ## 权威文件与接口（待 Codex 冻结）
 - story/：人设、细纲、草稿、批准稿、分路线连续性；优先适配 Oh Story 原有结构，避免双份记忆。

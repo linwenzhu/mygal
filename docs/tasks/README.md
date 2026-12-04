@@ -50,3 +50,6 @@ W11 原生已技术完成 0319eb744c9f410ee5962738f8e735eef9fb4f13，不重复�
 
 ## 最新调度：M21
 Mac DSH优先完成R1共用演出修复并开展 [M21 分镜Skill V2](m21_storyboard_skill_v2.md)，复用Drama Skills、GalForge与既有renpy-storyboard，独立创作/审查，SC001小规模实机对照及SC002复用验证。非商业本地试验不以商业许可调研阻塞；不公开内部素材/包。M19匿名整理独立继续；Windows既有任务不变，Codex暂停。
+
+## 最新调度：Codex重新启用，长期研发分工
+作者明确要求主动给Codex安排高价值工作。[M21-C](m21_codex_toolchain.md) 由Codex负责R1共同演出层、V2创作/审查Skill、编译器、校验器及核心回归；[M21-D](m21_dsh_validation.md) 由Mac DSH负责交接、M19匿名整理、固定素材控制及真实Skill使用/内容生产/独立视觉验收。两端独立分支、不得同时修改同一工具，固定commit自动交接。Windows既有任务继续。以上覆盖所有历史暂停Codex/DSH包办M21的调度；以后按D013主动分配Codex高价值工作。

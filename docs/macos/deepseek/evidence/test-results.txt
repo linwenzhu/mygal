@@ -1,23 +1,28 @@
-# MyGal content branch verification
-# date: 2026-12-04T22:20:45+08:00
-# branch: feature/s0-macos-content
-# commit: 54faab6
+# MyGal clean-environment regression (core Python gates)
+# commit: 8c0687ec7d9cf749dd455230e111c4deddf8f84a
+# worktree: /tmp/mygal-clean-regression (detached worktree of feature/s0-macos-content)
+# date: 2026-12-04T22:33:09+08:00
+# environment: macOS 26.6.2 arm64 | uv 0.12.7 | Python 3.12.14 | Ren'Py 8.6.2.26112614
 
 $ uv run --locked python -m pytest -q
-.........................................                                [100%]
-41 passed in 1.67s
+....................................................                     [100%]
+52 passed in 2.42s
 
 $ uv run --locked python -m tools.validate_assets --probe-audio
 Assets: 10 verified
+exit=0
 
 $ uv run --locked python -m tools.validate_story
 Story scenes: 1 verified
+exit=0
 
 $ uv run --locked python -m tools.validate_storyboard
 Storyboard scenes: 1 verified
+exit=0
 
 $ uv run --locked python -m tools.check_dialogue
 Ren'Py dialogue and options: 48 verified
+exit=0
 
 $ uv run --locked python -m tools.check_dialogue --strict
 Ren'Py dialogue and options: 48 verified
@@ -29,6 +34,30 @@ Release gate: blocked
 - SC001: integrated scene needs a story/approved/ source with status approved and approved_by (found story/fixtures/scripts/SC001.yaml)
 exit=1
 
-$ uv run --locked python -m tools.import_assets (no handoff yet)
-/Users/Admin1/Projects/mygal/handoff/windows-s0/manifest.yaml: [Errno 2] No such file or directory: '/Users/Admin1/Projects/mygal/handoff/windows-s0/manifest.yaml'
+$ uv run --locked python -m tools.build_entry --channel internal --dry-run
+Build gate: passed (internal)
+Staging plan (internal): /private/tmp/mygal-clean-regression/.local/build/internal
+Copied media: 10
+Excluded media: 0
+exit=0
+
+$ uv run --locked python -m tools.build_entry --channel public --dry-run
+- validate_assets: BG_TEST_ROOM_DAY: asset is not allowed in a public release
+- validate_assets: BG_TEST_ROOM_DAY: test_only asset is not allowed in a public build
+- validate_assets: BG_TEST_ROOM_NIGHT: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_A_CASUAL_NEUTRAL: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_A_CASUAL_SMILE: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_B_CASUAL_NEUTRAL: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_B_CASUAL_UNEASY: test_only asset is not allowed in a public build
+- validate_assets: SPR_TEST_B_CASUAL_SMILE: test_only asset is not allowed in a public build
+- validate_assets: BGM_TEST_DAILY: test_only asset is not allowed in a public build
+- validate_assets: SFX_TEST_TAPE: test_only asset is not allowed in a public build
+- validate_assets: SFX_TEST_RAIN: test_only asset is not allowed in a public build
+- assets: BG_TEST_ROOM_DAY: asset is not allowed in a public release
+- SC001: integrated scene needs a story/approved/ source with status approved and approved_by (found story/fixtures/scripts/SC001.yaml)
+Public build gate: blocked
+exit=1
+
+$ uv run --locked python -m tools.import_assets (no handoff delivery in the clean tree)
+/private/tmp/mygal-clean-regression/handoff/windows-s0/manifest.yaml: [Errno 2] No such file or directory: '/private/tmp/mygal-clean-regression/handoff/windows-s0/manifest.yaml'
 exit=1

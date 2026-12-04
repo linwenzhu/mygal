@@ -64,7 +64,7 @@ Codex 核心工程（`0feddb9`）的工程、契约、SC001 基准稿、A/B/C �
 
 ## 实际测试结果
 
-本工作树（提交前）与固定提交后的干净工作树结果一致，干净复跑记录见 [evidence/clean-regression.txt](evidence/clean-regression.txt)：
+固定提交 **`8c0687e`** 后，在 `/tmp/mygal-clean-regression` 的独立 detached worktree（干净 `git status`、`uv sync --locked`）复跑；`test-results.txt`、`build-entry.txt`、`renpy-tests-dsh.txt` 均已刷新为该次干净复跑日志，过程与命令见 [evidence/clean-regression.txt](evidence/clean-regression.txt)。结果：
 
 ```text
 uv run --locked python -m pytest -q                52 passed
@@ -111,6 +111,7 @@ SC002 候选在临时工程副本中：`Story scenes: 2 verified`、`Storyboard 
   - `ecd2386` fix: harden dialogue, story and asset gates for S0 integration
   - `1998ea0` content: add DSH SC002 candidate with review and storyboards
   - `dd53c85` docs: record DSH content acceptance, evidence and Windows preflight
-  - 22:24 残余修复：`import_assets`/`check_dialogue`/`build_entry`、负例、构建入口文档；随后一个干净复跑证据提交。
+  - `8c0687e` fix: finish S0 residual gates and add fail-closed build entry（22:24 残余修复）
+  - 随后一个证据提交：固定提交 `8c0687e` 的干净工作树复跑日志（clean-regression/test-results/build-entry/renpy-tests/handoff）与本报告更新。
 - 复现：`uv sync --locked`（需 `UV_CACHE_DIR` 指向可写目录）、`bash tools/install_skills.sh`、`uv run --locked python -m pytest -q`，再按本报告“实际测试结果”逐条运行；Ren'Py 需把 `RENPY_SDK` 指到 8.6.2 SDK 后 `bash tools/test_renpy.sh`。
-- 证据目录：[evidence/](evidence/)（测试结果、干净复跑、Ren'Py 日志、插件安装、headless、去味诊断、会话工具遥测、素材预检/构建入口演练）。
+- 证据目录：[evidence/](evidence/)（[干净复跑说明](evidence/clean-regression.txt)、[测试结果](evidence/test-results.txt)、[Ren'Py 日志](evidence/renpy-tests-dsh.txt)、[构建入口](evidence/build-entry.txt)、插件安装、headless、去味诊断、会话工具遥测、[素材预检/导入/暂存演练](evidence/handoff-dry-run.txt)）。

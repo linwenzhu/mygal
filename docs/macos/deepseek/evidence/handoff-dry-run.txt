@@ -1,36 +1,39 @@
-# Synthetic Windows handoff preflight on a throwaway copy (.local/handoff-test)
-# date: 2026-12-04T22:22:33+08:00
-# No real Windows delivery exists yet; this exercises the documented pipeline with an approved synthetic package.
+# Handoff preflight/import behavior at commit 8c0687e (throwaway copy .local/handoff-evidence)
+# date: 2026-12-04T22:32:59+08:00
 
-$ uv run --locked python -m tools.import_assets --root .local/handoff-test
-Handoff: 2 assets verified (dry run)
+# synthetic package: BG_TEST_ROOM_DAY unapproved (generated/pending, test_only true),
+#                    SPR_TEST_A_CASUAL_NEUTRAL approved but test_only=false against a test_only placeholder
+
+$ uv run --locked python -m tools.import_assets --root .local/handoff-evidence
+Handoff: 2 assets structurally verified (dry run)
+Pending approval (not importable yet): 1
+  - BG_TEST_ROOM_DAY: quality and license approval required before import
 exit=0
 
-$ uv run --locked python -m tools.import_assets --root .local/handoff-test --apply
-Handoff: 2 assets imported
+$ uv run --locked python -m tools.import_assets --root .local/handoff-evidence --apply
+BG_TEST_ROOM_DAY: quality and license approval required before import
+exit=1 (expected 1: unapproved item blocks --apply)
+
+# after removing the unapproved background row, apply the approved sprite:
+Handoff: 1 assets imported
 exit=0
 
-$ uv run --locked python -m tools.validate_assets --root .local/handoff-test --probe-audio
-Assets: 10 verified
+# imported manifest row for the sprite (test_only forced true):
+{'asset_id': 'SPR_TEST_A_CASUAL_NEUTRAL', 'quality_status': 'integrated', 'relative_path': 'game/images/imported/spr_test_a_casual_neutral-9c19e2c319c9aa30.png', 'test_only': True}
+
+$ uv run --locked python -m tools.validate_assets --root .local/handoff-evidence --release
+BG_TEST_ROOM_DAY: asset is not allowed in a public release
+exit=1 (test_only still blocks release)
+
+# clean staging excludes unindexed stale media (game/images/s0/stale-old-import.png)
+Build gate: passed (internal)
+Staged (internal): /Users/Admin1/Projects/mygal/.local/handoff-evidence-stage
+Copied media: 10
+Excluded media: 2
+- game/images/s0/lin-neutral.png
+- game/images/s0/stale-old-import.png
 exit=0
 
-imported manifest entries:
-- asset_id: BG_TEST_ROOM_DAY
-  type: background
-  relative_path: game/images/imported/bg_test_room_day-164fe7300f539ac4.webp
-  dimensions:
-  - 1920
-  - 1080
-  source: synthetic dry-run fixture
-- asset_id: SPR_TEST_A_CASUAL_NEUTRAL
-  type: sprite
-  relative_path: game/images/imported/spr_test_a_casual_neutral-9c19e2c319c9aa30.png
-  dimensions:
-  - 500
-  - 760
-  anchor: bottom_center
-  character_id: CHR_TEST_A
-
-# negative: sprite replacement with 512x760 must be rejected
-SPR_TEST_A_CASUAL_NEUTRAL: dimensions mismatch
-exit=1
+# stale file present in source but absent from staging:
+source: present
+staging: absent (excluded)

@@ -1,0 +1,90 @@
+scene_id: SC002
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC002.yaml
+shots:
+  - shot_id: SC002_SH01
+    segment: sc002_intro
+    emotional_intent: 用下午的光和卡片的灰建立日常整理现场，让人物从动作进入而不是从说明进入。
+    events:
+      - {type: background, asset_id: BG_TEST_ROOM_DAY, transition: fade}
+      - {type: show_character, character_id: CHR_TEST_A, asset_id: SPR_TEST_A_CASUAL_NEUTRAL, position: left}
+      - {type: music, asset_id: BGM_TEST_DAILY, fadein: 0.8}
+      - {type: narration, line_id: SC002_L001}
+
+  - shot_id: SC002_SH02
+    segment: sc002_intro
+    emotional_intent: 周宁接手卡片，用居中字迹和慢动作表达她做事的分寸，不增加亲近暗示。
+    events:
+      - {type: show_character, character_id: CHR_TEST_B, asset_id: SPR_TEST_B_CASUAL_NEUTRAL, position: right, animation: fade_in}
+      - {type: dialogue, line_id: SC002_L002}
+      - {type: narration, line_id: SC002_L003}
+      - {type: narration, line_id: SC002_L004}
+
+  - shot_id: SC002_SH03
+    segment: sc002_intro
+    emotional_intent: 错填的日期被具体指出，林遥先承认，冲突停在事实层面。
+    events:
+      - {type: dialogue, line_id: SC002_L005}
+      - {type: dialogue, line_id: SC002_L006}
+      - {type: narration, line_id: SC002_L007}
+      - {type: dialogue, line_id: SC002_L008}
+      - {type: narration, line_id: SC002_L009}
+      - {type: dialogue, line_id: SC002_L010}
+
+  - shot_id: SC002_SH04
+    segment: sc002_intro
+    emotional_intent: 橡皮的借用与归还成为第一次配合，边界由动作而不是台词确认。
+    events:
+      - {type: narration, line_id: SC002_L011}
+      - {type: dialogue, line_id: SC002_L012}
+      - {type: dialogue, line_id: SC002_L013}
+      - {type: dialogue, line_id: SC002_L014}
+      - {type: narration, line_id: SC002_L015}
+      - {type: dialogue, line_id: SC002_L016}
+
+  - shot_id: SC002_SH05
+    segment: sc002_intro
+    emotional_intent: 两人交换写字习惯，比较中带一点配合，不把日常误读成调情。
+    events:
+      - {type: narration, line_id: SC002_L017}
+      - {type: narration, line_id: SC002_L018}
+      - {type: dialogue, line_id: SC002_L019}
+      - {type: dialogue, line_id: SC002_L020}
+      - {type: narration, line_id: SC002_L021}
+      - {type: dialogue, line_id: SC002_L022}
+
+  - shot_id: SC002_SH06
+    segment: sc002_intro
+    emotional_intent: 一句玩笑后周宁留下继续，窗边空卡被留出位置，为后续场景保留空间。
+    events:
+      - {type: dialogue, line_id: SC002_L023}
+      - {type: dialogue, line_id: SC002_L024}
+      - {type: narration, line_id: SC002_L025}
+      - {type: narration, line_id: SC002_L026}
+      - {type: jump, target: sc002_end}
+
+  - shot_id: SC002_SH07
+    segment: sc002_end
+    emotional_intent: 天色从下午转入傍晚，整理收束为分摞，关系只推进到约定下一次。
+    events:
+      - {type: stop_music, fadeout: 0.5}
+      - {type: background, asset_id: BG_TEST_ROOM_NIGHT}
+      - {type: show_character, character_id: CHR_TEST_A, asset_id: SPR_TEST_A_CASUAL_NEUTRAL, position: left}
+      - {type: show_character, character_id: CHR_TEST_B, asset_id: SPR_TEST_B_CASUAL_NEUTRAL, position: right}
+      - {type: transition, transition: dissolve}
+      - {type: narration, line_id: SC002_L027}
+      - {type: dialogue, line_id: SC002_L028}
+      - {type: dialogue, line_id: SC002_L029}
+      - {type: narration, line_id: SC002_L030}
+
+  - shot_id: SC002_SH08
+    segment: sc002_end
+    emotional_intent: 留出明天的约定和那张空卡，以安静的离开收尾，不追加告别演出。
+    events:
+      - {type: dialogue, line_id: SC002_L031}
+      - {type: dialogue, line_id: SC002_L032}
+      - {type: dialogue, line_id: SC002_L033}
+      - {type: dialogue, line_id: SC002_L034}
+      - {type: narration, line_id: SC002_L035}
+      - {type: hide_character, character_id: CHR_TEST_A, transition: dissolve}
+      - {type: hide_character, character_id: CHR_TEST_B, transition: dissolve}

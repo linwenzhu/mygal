@@ -28,3 +28,6 @@ docs/windows/W01_environment.md、docs/windows/S0_windows_acceptance.md（真实
 ## 最新追加指令（优先于前文不一致项）
 核心分支已提交 0feddb90eda3cd149d86b33578d531a56c8ce9f2，无需等 Codex。先读取该固定提交的 handoff/README.md、story/fixtures/characters.md、storyboard/asset_requests/SC001.yaml、assets/manifest.yaml、docs/macos/S0_macos_acceptance.md。可用 git fetch origin feature/s0-macos-core 并 git show 指定提交:路径，不覆盖本分支。
 第一优先完整替换《闭馆前》：A neutral/smile；B neutral/uneasy/smile；日夜同构图背景；BGM_TEST_DAILY 30–60秒（20–30秒仅初测）；SFX_TEST_TAPE 和 SFX_TEST_RAIN（具体时长、内容见需求）。立绘导出500×760、固定锚点、character_id 必填，日夜1920×1080。A angry、额外背景、双人CG为扩展实验，不阻塞。清单根键 assets/licenses，许可字段 status/terms/evidence；所有测试资产 test_only:true，先 generated/pending，作者审美与许可审核后再批准。生成后不能由 Agent 自行把质量标为 approved。Windows ZIP 不在远端 Git，联系作者传输报告所列内部包或用固定核心提交重建。实际运行并记录两条路径及读档。未完成任务如实报告。
+
+## 2026-12-04 22:24 最新调度
+macOS 内容端 dd53c85 已通过独立验证；当前主要阻塞为 Windows 真实素材。原 10 项需求不变，以 SC001 固定需求为准，先交可审预览、实际生成工作流、清单/许可证据、GPU 与日志；可以分批先交已完成素材，不必等待额外实验。生成失败须记录阻塞，不能用占位冒充真实产物。全部测试素材明确 test_only:true，作者审核前不标 approved。集成使用内容端最新导入器；Windows 实机需使用实际内部测试包（源包未在仓库，向作者取或按固定代码重建）。Mac 端等待交付，不必等待额外 Codex 开发。

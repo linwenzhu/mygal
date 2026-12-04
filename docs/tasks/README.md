@@ -1,0 +1,11 @@
+# 当前任务入口 · S0
+ChatGPT 统一维护，执行端只读本目录。任务书为本轮有效版本，取代此前聊天中的旧版分工。启动前读取管理文档及依赖调研报告；从最新 main 创建对应分支，若已有分支或未提交成果先检查并保留。
+
+| 执行端 | 任务 | 分支 |
+|---|---|---|
+| Windows DeepSeek Harness | [windows_deepseek.md](windows_deepseek.md) | feature/s0-windows-assets |
+| macOS DeepSeek Harness | [macos_deepseek.md](macos_deepseek.md) | feature/s0-macos-content |
+| macOS Codex | [macos_codex.md](macos_codex.md) | feature/s0-macos-core |
+
+## 协作门禁
+Windows 和核心端可立即并行。内容端可立即进行隔离 Skill 安装、测试创作和原版分镜；依赖正式 schema 的产物等核心端契约经审查后再适配。不得自行合并 main、强推、覆盖其他端、修改管理任务文档。已有旧版 macOS 单人任务如未提交，应先保存并报告文件归属，禁止重复实施或丢弃。每端输出实际报告、commit、分支、证据路径；不确定事项可记录阻塞并继续独立工作。作者转发任务，ChatGPT 审核后安排集成。

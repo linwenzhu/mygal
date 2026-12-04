@@ -1,0 +1,26 @@
+# S0-W · Windows DeepSeek Harness
+目标：RTX 3060 上实际验证 AI 美术和音乐生产，交付可复现素材，而不是只调研。读取 ../management/ 与 ../dependency_research.md。分支 feature/s0-windows-assets；拥有 docs/windows/、handoff/windows-s0/，不改游戏核心/公共契约。
+
+## W01–W04 环境与工具
+- 实测 nvidia-smi（型号、专用显存、驱动）、CPU/RAM/磁盘、Git/Python/uv/Node/FFmpeg、代理及现有环境。按 6/8/12GB 实际情况选最小工作流。
+- ComfyUI NVIDIA 便携版优先；实际验证 CUDA、启动、最小图像输出。候选 v0.47.0。
+- VNCCS 候选 3.4.4 / 3.3.0，节点与工作流同一兼容快照；先验证 Character Creator、Emotion Studio、局部重绘、透明背景。
+- 调查 Anima/Illustrious 等具体权重，只下载第一轮必要模型；记录 checkpoint/VAE/编码器/LoRA 的来源、版本、许可、大小和校验值。确认大下载/付费前先报告，不盲装全部。
+
+## W05–W06 实际素材
+- 临时角色 A：参考图、自然/微笑/生气三种立绘；同底图局部修改表情，固定身份、姿势、服装、画布、站位；透明 PNG。角色 B：基础立绘，角色明显可区分。制作对照预览。
+- BG_TEST_ROOM_DAY、BG_TEST_ROOM_NIGHT（或黄昏，记录实际时段）及第二地点背景，1920×1080，空间结构一致。双人 CG 为非阻塞扩展。
+- 记录工作流 JSON、节点版本、种子、提示词、采样、参考和遮罩、显存峰值、耗时、尝试次数、失败及人工修图。不要用独立随机人物冒充差分。
+
+## W07–W08 音乐与后处理
+- ACE-Step 1.5（候选 v0.1.8）独立 Python 3.11/3.12 环境，按显存验证 2B Turbo 或低显存路径。图像和音频任务分别运行。
+- 实际生成 20–30 秒轻柔无歌词纯音乐 BGM_TEST_DAILY；温馨/悲伤扩展不阻塞。保留 WAV，FFmpeg 转 Ren'Py 可用 Opus/OGG；检查时长、采样率、削波、三次循环接缝。普通测试音不得冒充 AI 生成。
+- 图像检查透明度、尺寸和对齐；保留原始文件。
+
+## W09–W10 交付及实机
+handoff/windows-s0/{manifest.yaml,licenses.yaml,characters/,backgrounds/,cg/,audio/,workflows/,previews/}。
+ID：SPR_TEST_A_CASUAL_NEUTRAL/SMILE/ANGRY、SPR_TEST_B_CASUAL_NEUTRAL、BG_TEST_ROOM_DAY、BG_TEST_ROOM_NIGHT、BGM_TEST_DAILY。manifest 每项 asset_id/type/relative_path（相对交付根）/dimensions 或 duration/source/model_version/quality_status/license_status/sha256；授权独立记录。临时质量待审核，不冒充作者批准。允许共享的小型测试成品可提交，其他提供明确交接方法及清单。禁止权重、密钥入库。
+收到 macOS 测试包后验证 Windows 启动、中文、图像、音频、选择、存读档。未收到标记阻塞，不伪造。
+
+## 验收
+docs/windows/W01_environment.md、docs/windows/S0_windows_acceptance.md（真实命令/版本、输出路径、日志、失败、资源用量、许可和人工待审）。提交独立分支并报告 commit。DeepSeek 不能解决的 CUDA/自定义节点问题整理最小复现、错误栈和尝试记录，由 ChatGPT 决定是否升级 Codex。不要等待其他端即可开展独立任务。

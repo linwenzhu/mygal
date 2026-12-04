@@ -15,3 +15,6 @@ Windows 和核心端可立即并行。内容端可立即进行隔离 Skill 安�
 
 ## 22:24 调度
 macOS 内容端 dd53c85 独立验收基本通过，最新追加指令仅有限修复/干净复验后暂停，等待 Windows。Windows 真实素材是主路径，优先交可审核的 SC001 素材。Codex 不新增任务。参见 ../reviews/2026-12-04-s0-macos-content.md。
+
+## 第二轮修复调度
+46de258 通过主要回归；Mac 仅修构建输出目录安全、S0 新 ID 隔离和内部严格检查后暂停。Windows 原任务不变，真实素材仍是关键路径。Codex 暂停。详见 ../reviews/2026-12-04-s0-macos-residual.md。

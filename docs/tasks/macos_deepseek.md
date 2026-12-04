@@ -33,3 +33,9 @@ dd53c85 已审阅，独立任务基本通过，保留 SC001 与 SC002 候选，�
 - 更正验收总述 oh_story_bundled_reference 未单独调用，保留 headless/hook/UI 限制；隔离凭据不入库、不打印。提交后在干净工作树固定 commit 复跑并记录证据。
 - 完成即暂停独立开发，不循环检查 Windows；等作者通知真实交付并审核后，按预检/导入流程完成集成，重建 Mac/Windows 内部包、双路径及存档测试，记录实际 SHA256。禁止自行批准素材、正式剧本或合并 main。SC002 不必接入游戏。本轮不提前启动 S1。
 详细审阅见 docs/reviews/2026-12-04-s0-macos-content.md。
+
+## 22:33 后审阅追加（优先）
+46de258 已审阅，52项测试通过证据接受。仅修以下问题后暂停：
+- P0 build_entry.py 禁止 --out 覆盖任意现有目录（特别 story/assets/handoff/.git、外部目录和 symlink）；仅安全专用构建目录可复用且须验证项目构建标记，其他输出必须不存在。负例使用临时假目录，禁止测试删除真实工程。不要运行危险参数。
+- S0 新 ID 也强制 test_only:true 或拒绝不合规输入；最终内部集成入口使用 strict 校验或显式前置 strict。补负例，复测。
+- 真实素材到位再做实际 SDK distribute、ZIP 哈希及双机实机；本轮 staging 不冒充打包通过。无必要重复 Skill/剧本/架构工作。见 docs/reviews/2026-12-04-s0-macos-residual.md。

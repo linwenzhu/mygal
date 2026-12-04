@@ -1,0 +1,257 @@
+{
+  "source": "DSH session logs under ~/.dsh/sessions for the isolated B-group stage sessions",
+  "model_observed": "deepseek-official/deepseek-flash",
+  "reasoning_effort": "high",
+  "sessions": [
+    {
+      "group": "B",
+      "scene": "SC001",
+      "stage": "writer",
+      "session_id": "f9dbfd63-21a9-4f86-9bc9-ece4c9a16ac2",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 4,
+        "bash": 3
+      },
+      "usage": {
+        "inputTokens": 7684,
+        "outputTokens": 8090,
+        "cacheReadTokens": 115712,
+        "cacheWriteTokens": 0,
+        "totalTokens": 131486
+      },
+      "started_at": "2026-12-04T23:19:40+08:00",
+      "finished_at": "2026-12-04T23:20:28+08:00",
+      "duration_seconds": 47.6
+    },
+    {
+      "group": "B",
+      "scene": "SC001",
+      "stage": "review",
+      "session_id": "3e16cd4c-12bc-4d28-aa29-d2537f92c16c",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 6,
+        "bash": 4,
+        "write": 1
+      },
+      "usage": {
+        "inputTokens": 11134,
+        "outputTokens": 34822,
+        "cacheReadTokens": 308480,
+        "cacheWriteTokens": 0,
+        "totalTokens": 354436
+      },
+      "started_at": "2026-12-04T23:20:13+08:00",
+      "finished_at": "2026-12-04T23:23:38+08:00",
+      "duration_seconds": 204.4
+    },
+    {
+      "group": "B",
+      "scene": "SC001",
+      "stage": "revision",
+      "session_id": "61dd8d78-ae3d-41ba-ae5f-0a91778f4464",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 6,
+        "bash": 3,
+        "write": 1
+      },
+      "usage": {
+        "inputTokens": 9312,
+        "outputTokens": 4532,
+        "cacheReadTokens": 138240,
+        "cacheWriteTokens": 0,
+        "totalTokens": 152084
+      },
+      "started_at": "2026-12-04T23:23:43+08:00",
+      "finished_at": "2026-12-04T23:24:08+08:00",
+      "duration_seconds": 25.5
+    },
+    {
+      "group": "B",
+      "scene": "SC002",
+      "stage": "writer",
+      "session_id": "f083999f-34b8-4c2f-b376-12b8045f871f",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 6,
+        "bash": 3
+      },
+      "usage": {
+        "inputTokens": 8543,
+        "outputTokens": 3795,
+        "cacheReadTokens": 128128,
+        "cacheWriteTokens": 0,
+        "totalTokens": 140466
+      },
+      "started_at": "2026-12-04T23:19:40+08:00",
+      "finished_at": "2026-12-04T23:20:06+08:00",
+      "duration_seconds": 25.7
+    },
+    {
+      "group": "B",
+      "scene": "SC002",
+      "stage": "review",
+      "session_id": "e84bd429-0ff3-4e39-a9da-9dd470f6bfee",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 6,
+        "bash": 1,
+        "write": 1
+      },
+      "usage": {
+        "inputTokens": 8443,
+        "outputTokens": 10692,
+        "cacheReadTokens": 128000,
+        "cacheWriteTokens": 0,
+        "totalTokens": 147135
+      },
+      "started_at": "2026-12-04T23:20:13+08:00",
+      "finished_at": "2026-12-04T23:21:22+08:00",
+      "duration_seconds": 68.4
+    },
+    {
+      "group": "B",
+      "scene": "SC002",
+      "stage": "revision",
+      "session_id": "013bb645-954f-43c3-a23f-ab594aaa412f",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 7,
+        "write": 1,
+        "bash": 2
+      },
+      "usage": {
+        "inputTokens": 9595,
+        "outputTokens": 5001,
+        "cacheReadTokens": 118144,
+        "cacheWriteTokens": 0,
+        "totalTokens": 132740
+      },
+      "started_at": "2026-12-04T23:23:43+08:00",
+      "finished_at": "2026-12-04T23:24:09+08:00",
+      "duration_seconds": 26.5
+    },
+    {
+      "group": "B",
+      "scene": "SC003",
+      "stage": "writer",
+      "session_id": "aebbf238-2a7d-4508-8d45-e55980bf1a27",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 5,
+        "bash": 4
+      },
+      "usage": {
+        "inputTokens": 7212,
+        "outputTokens": 4109,
+        "cacheReadTokens": 127360,
+        "cacheWriteTokens": 0,
+        "totalTokens": 138681
+      },
+      "started_at": "2026-12-04T23:19:40+08:00",
+      "finished_at": "2026-12-04T23:20:07+08:00",
+      "duration_seconds": 26.1
+    },
+    {
+      "group": "B",
+      "scene": "SC003",
+      "stage": "review",
+      "session_id": "66c26804-4f62-44bf-bd8e-24d898590654",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 6,
+        "bash": 1,
+        "write": 1
+      },
+      "usage": {
+        "inputTokens": 8643,
+        "outputTokens": 6936,
+        "cacheReadTokens": 87680,
+        "cacheWriteTokens": 0,
+        "totalTokens": 103259
+      },
+      "started_at": "2026-12-04T23:20:13+08:00",
+      "finished_at": "2026-12-04T23:20:58+08:00",
+      "duration_seconds": 44.5
+    },
+    {
+      "group": "B",
+      "scene": "SC003",
+      "stage": "revision",
+      "session_id": "a3f4d16a-28c8-40d1-83ff-fc78b4f9025b",
+      "model_observed": [
+        {
+          "provider": "deepseek-official",
+          "model": "deepseek-flash"
+        }
+      ],
+      "skills_loaded": [],
+      "tool_calls": {
+        "read": 7,
+        "bash": 7,
+        "write": 1
+      },
+      "usage": {
+        "inputTokens": 10206,
+        "outputTokens": 14602,
+        "cacheReadTokens": 284672,
+        "cacheWriteTokens": 0,
+        "totalTokens": 309480
+      },
+      "started_at": "2026-12-04T23:23:43+08:00",
+      "finished_at": "2026-12-04T23:24:54+08:00",
+      "duration_seconds": 71.3
+    }
+  ],
+  "note": "reported_total = input + output + cache_read as reported by DSH; cost/quota not visible"
+}

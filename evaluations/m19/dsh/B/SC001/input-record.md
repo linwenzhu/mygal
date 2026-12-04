@@ -1,0 +1,9 @@
+# SC001 输入记录（B 组）
+
+- 固定内容提交：`1dfc5c4bd911ad814044c368b32173d004a36212`
+- 管理基线：`origin/main` `635d510`
+- 输入快照与哈希：见 `../../inputs/` 与 `../../inputs/input-hashes.json`
+- 本题允许材料：characters.md、SC001.md、writing_style.md
+- 本组**不加载任何写作 Skill**，不使用 Oh Story / mygal-avg / story-*；直接依据材料创作。
+- 完整 prompt：`prompt-writer.md`、`prompt-review.md`、`prompt-revision.md`（sha256 见 run.json）
+- 输入文件哈希：{"characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c", "SC001.md": "2eb7aa3c6affc8afdd9dbf2ba743fbc0309ee071bc7fe7369f64d365b9c0ba1b", "writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9"}

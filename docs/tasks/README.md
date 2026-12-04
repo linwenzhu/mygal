@@ -47,3 +47,6 @@ W11 原生已技术完成 0319eb744c9f410ee5962738f8e735eef9fb4f13，不重复�
 
 ## 最新调度：M20-R1
 作者实玩三个版本均严重演出异常，暂停M20盲评；Mac DSH执行 [M20-R1](m20_visual_repair.md) 共同演出层修复、素材隔离、逐句与实机视觉验收，保留原稿。M19匿名阅读独立继续，Codex暂停，Windows W13原任务继续。禁止将技术可运行视为演出通过。
+
+## 最新调度：M21
+Mac DSH优先完成R1共用演出修复并开展 [M21 分镜Skill V2](m21_storyboard_skill_v2.md)，复用Drama Skills、GalForge与既有renpy-storyboard，独立创作/审查，SC001小规模实机对照及SC002复用验证。非商业本地试验不以商业许可调研阻塞；不公开内部素材/包。M19匿名整理独立继续；Windows既有任务不变，Codex暂停。

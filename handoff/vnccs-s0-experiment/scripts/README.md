@@ -10,13 +10,46 @@ python scripts/collect_env_evidence.py
 # -> work/w11-experiment/logs/w11_1_environment_evidence.json
 ```
 
-## B 组（原生，会失败并保留原始错误）
+## B 组（原生 VNCCS，已获作者授权安装依赖后跑通）
+
+依赖固定版本（详见 `docs/windows/W11_native_dependency_plan.md`，安装证据 `logs/native_dependency_install.json`）：
 
 ```powershell
-# 需要先把真实 CharacterCreator 输出放到 S0_TEST_B 的 Sprites/Casual/Neutral/pose_01.png
-python scripts/attempt_native_emotions.py
-# -> logs/native_emotions_attempt1.log.json（含完整 traceback）
+# 0) 必须先创建空文件，防止安装脚本自动下载 375 MB SAM 等
+New-Item -ItemType File -Force F:\MyGal-AI\ComfyUI_windows_portable\ComfyUI\custom_nodes\skip_download_model
+# 1) 固定 commit 两个节点包（shallow，HEAD 即固定 commit）
+git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Impact-Pack  <ComfyUI>/custom_nodes/ComfyUI-Impact-Pack      # 9.4 @7185cc8
+git clone --depth 1 https://github.com/ltdrdata/ComfyUI-Impact-Subpack <ComfyUI>/custom_nodes/ComfyUI-Impact-Subpack   # 1.3.6 @b4bf952
+# 2) 离线 wheel 安装 23 个 pip 包（torch 不替换；wheel 缓存在 work/w11-deps/wheels，不入库）
+python_embeded\python.exe -m pip install --no-index --find-links work/w11-deps/wheels -r work/w11-deps/req_resolved.txt
+# 3) 重启 ComfyUI 后确认 FaceDetailer / UltralyticsDetectorProvider 已注册
 ```
+
+原生生成（源立绘必须是 RGBA；792×1408 原生底图 -> VNCCSChromaKey 透明源）：
+
+```powershell
+# a) 用 VNCCS 自身 ChromaKey 生成透明源（写 Sprites/Casual/Neutral/pose_01.png 前备份原图）
+python scripts/native_source_rgba.py
+
+# b) 评估用 face bbox（与原生检测器同模型，用于指标 mask）
+python ComfyUI_windows_portable\python_embeded\python.exe scripts/detect_native_face.py
+
+# c) 原生六表情：natural=底图；先微笑，再其余（guide_size/max_size=768）
+python scripts/run_native_emotions.py smile --tag rgba
+python scripts/run_native_emotions.py laughing angry sad surprised --tag rgba
+# 第二次调参（未采用）：python scripts/run_native_emotions.py smile laughing angry sad surprised --tag attempt2 --bg-tweak
+
+# d) 原生 500×760 RGBA 导出 + 一致性指标 + 预览 + 盲评图对（A vs B）
+python scripts/export_b_native_metrics.py
+
+# e) B+ 绿色 fringe despill 后处理变体（非原生）
+python scripts/build_b_plus.py
+
+# f) Ren'Py 加入 B 六表情并分析切换
+python scripts/analyze_renpy_native.py
+```
+
+历史失败记录（依赖缺失时首次尝试）：`python scripts/attempt_native_emotions.py` → `logs/native_emotions_attempt1.log.json`（完整 traceback，保留不删）。
 
 原生 CharacterCreator 真实出图（VNCCS 自带 preview API）：
 

@@ -1,16 +1,23 @@
-# W11 · 原生 VNCCS 表情依赖补齐方案（只读调研，未安装）
+# W11 · 原生 VNCCS 表情依赖补齐方案（已获作者授权安装并跑通）
 
-2026-12-04（Asia/Shanghai）。依据最新审阅调度：`docs/reviews/2026-12-04-s0-w11-w12-m19.md`（origin/main `56eea48`）与 `docs/tasks/windows_deepseek.md` 的「最新审阅调度：W11/W12」——**未获作者安装授权前暂停 B；先明确 Impact Pack 及可能拆分子包/ultralytics 的版本、来源、许可、实际依赖和安装体积；仅在授权后有限安装并复测 B。**
-本文档是执行端的调研结果与待批安装方案：**本机未安装任何新依赖、未改 ComfyUI、未下载 SAM/大模型、未重跑 A/C、未自行批准或合并 main。**
+2026-12-04 调研，2026-12-05 更新。依据最新审阅调度：`docs/reviews/2026-12-04-s0-w11-w12-m19.md`（origin/main `56eea48`）与 `docs/tasks/windows_deepseek.md` 的「最新审阅调度：W11/W12」——未获作者安装授权前暂停 B；先明确 Impact Pack 及可能拆分子包/ultralytics 的版本、来源、许可、实际依赖和安装体积；仅在授权后有限安装并复测 B。
 
-## 1. 结论先行
+## 0. 最新状态：作者已批准 → 已安装 → 原生 B 已跑通
+
+- **作者于 2026-12-05 明确「批准安装」**，执行端按本方案第 6 节安装：ComfyUI-Impact-Pack `9.4` @`7185cc86a2552fbc2b50f5d1161c8396055474e6`（GPL-3.0）、ComfyUI-Impact-Subpack `1.3.6` @`b4bf952cde06df01eb3deff27d6dc6a9fc9d464a`（AGPL-3.0）、ultralytics `8.4.226`（AGPL-3.0）及 22 个传递依赖（离线 wheel，实测 76.4 MiB 下载 / 229.1 MiB 安装；torch/torchvision 未替换；创建 `custom_nodes/skip_download_model`，未下载 SAM/SeedVR2/Z-Image）。
+- ComfyUI 重启后 `FaceDetailer`、`UltralyticsDetectorProvider`、`SAMLoader` 注册成功；**原生 VNCCS 表情 6/6 已真实生成**（natural + smile/laugh/angry/sad/surprised，`guide_size/max_size=768`），结构/一致性/切换通过，作者质量审核待填。实测与指标见 `docs/windows/W11_vnccs_expression_acceptance.md` §2–§4、`handoff/vnccs-s0-experiment/logs/native_dependency_install.json`、`handoff/vnccs-s0-experiment/metrics.csv`。
+- 安装发生在本地生产机（未随游戏分发）；GPL-3.0 + AGPL-3.0 合规判断仍待作者/法务，**全部实验素材 `test_only: true`、`license_status: pending`**。
+- 6 GiB 验证结论：`guide_size/max_size=1536` 未采用，768 稳定可跑（单张 66.24 s，4 张任务 142.91 s，GPU 整卡峰值 5.53–5.60 GiB）；更高采样尺寸需更大显存复测。
+
+## 1. 结论先行（调研阶段结论，保留）
+
 
 1. VNCCS 3.4.4 的 `VNCCS_EmotionsGenerator` 需要 **两个** 上游节点包，不是只装 Impact Pack 就够：
    - `FaceDetailer`（及 `SAMLoader`，仅 `use_sam=true` 时需要）→ **ComfyUI-Impact-Pack**；
    - `UltralyticsDetectorProvider` → **ComfyUI-Impact-Subpack**（上游 README 明确：“not part of the ComfyUI-Impact-Pack … install the ComfyUI-Impact-Subpack separately”）。
 2. 已核清精确版本/来源/许可/依赖/体积，可执行安装（见 §4、§6）；实测需新增 **76.4 MiB 下载、约 229.1 MiB 安装磁盘**（不含已被 VNCCS 自动下载的 52 MB 人脸检测器）；**不需要** SAM 375 MB 权重，前提是按 §6 创建 `skip_download_model`。
-3. 6 GiB 显存下原生 FaceDetailer 默认 `guide_size/max_size=1536` 会把脸部 crop 放大到最高 1536×1536（≈2.36 MP），**首次授权测试必须先降 `guide_size/max_size`（768 起，失败再 1024/640）**，否则可能 OOM；这是原生 B 能否在 6 GiB 上跑通的主要未验证风险。
-4. 等待作者二选一：**（A）批准安装并只复测 B**，或 **（B）明确接受 C 作为 S0 替代**。未获授权前 B 保持暂停。
+3. **6 GiB 显存约束已验证**：原生默认 `guide_size/max_size=1536` 风险高，本次按本方案用 **768** 成功跑通（单张与批量均无 OOM）；更高采样尺寸未验证。
+4. 本轮已按授权执行安装并只复测原生 B；A/C 未重跑，未合并 main。剩余门禁为**作者质量/审美审核**与许可复核，见主报告 §7–§8。
 
 ## 2. 依赖映射（VNCCS 代码 → 上游节点包）
 
@@ -100,17 +107,18 @@ VNCCS 3.4.4 的 `requirements.txt` 未声明这两个节点包，只声明 Pytho
 6. 微笑成功后再补其余 5 表情（最大 2 轮配置调整；OOM 则依次试 1024/640），复用现有 mask/指标/盲评/RenPy 切换测试做原生 B 对照。
 7. 以下情况立即停止并报告原始错误：pip 试图替换 torch/torchvision；ComfyUI 启动或 VNCCS 节点注册异常；640 仍 OOM；注册后节点名/返回类型不符。
 
-## 7. 待作者决定（二选一）
+## 7. 作者决定与执行结果
 
-1. **批准安装**（Impact-Pack 9.4 @7185cc8 + Subpack 1.3.6 @b4bf952 + ultralytics 8.4.226 等 23 包，≈76 MiB 下载 / ≈235 MiB 磁盘，GPL-3.0 + AGPL-3.0；无需 SAM/大模型），随后仅复测 B。
-2. **确认接受 C 作为 S0 替代**（C 为普通 ComfyUI 局部 inpaint + 固定底图合成，**非 VNCCS 原生**）；则 W11 以「一致性技术可行、原生未通过、作者接受替代」结项。
+- **2026-12-05 作者明确「批准安装」** → 已按第 6 节执行：安装两个固定 commit 节点包 + 23 个 pip 包（离线 wheel），创建 `skip_download_model`，重启 ComfyUI；未替换 torch、未下载 SAM/SeedVR2/Z-Image。
+- **原生 B 复测结果**：6/6（natural=原生底图 + 5 张生成），`guide_size/max_size=768`；单张 66.24 s、4 张任务 142.91 s；GPU 峰值 5528/5595 MiB；原生 detailer 区域外 RGB 变化 0.0000%、alpha bbox/底部锚点偏移 0、alpha 差异 5.0–5.3k px；Ren'Py 6 表情切换无跳动。详见主报告 §2–§5。
+- **剩余门禁**：作者对原生 B（及 B+ 后处理变体）的审美/质量审核、许可复核（GPL-3.0/AGPL-3.0/apache-2.0）；在作者明确通过前不标「原生通过」、不自动批准。
+- 若作者判定质量不合格：可在同原生管线内调整 `bg_remove`/matte 参数（6 GiB 下最多再 1–2 轮）或换更大显存复测；也可接受 B+ 后处理变体（须标注「非纯原生」）。
 
-在作者回复前：B 保持暂停，不安装、不再跑 A/C；S0 表情质量结论维持「未批准」。
 
 ## 8. 证据与文件
 
 - 结构化调研数据：`handoff/vnccs-s0-experiment/logs/native_dependency_research.json`（含 23 个 wheel 的 SHA256/下载/解包大小、仓库 tree 体积、dry-run 列表、兼容性核对、安装/复测/终止条件）
 - 依赖缺口摘要（更新版）：`handoff/vnccs-s0-experiment/B_vnccs/environment_gap.json`
-- 原生失败原始记录：`handoff/vnccs-s0-experiment/logs/native_emotions_attempt1.log.json`、`B_vnccs/native_emotions_attempt1.graph.json`
+- 原生运行/安装/指标证据：`handoff/vnccs-s0-experiment/logs/native_dependency_install.json`、`logs/B_native_*.log.json|record.json`、`logs/B_native_metrics.json`、`previews/B_native_*`
 - 本地 wheel 缓存（不入库）：`work/w11-deps/wheels/`；调研脚本：`work/w11-deps/build_dependency_research.py`、`measure_sizes.py`
 - W11 总验收报告：`docs/windows/W11_vnccs_expression_acceptance.md`

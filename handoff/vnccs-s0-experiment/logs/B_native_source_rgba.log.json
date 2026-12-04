@@ -1,0 +1,134 @@
+{
+  "label": "B-native-source-rgba",
+  "status": "success",
+  "submission": {
+    "prompt_id": "e040b767-2fdc-46e9-9f48-11a5ad4d8669",
+    "number": 1,
+    "node_errors": {}
+  },
+  "history": {
+    "prompt": [
+      1,
+      "e040b767-2fdc-46e9-9f48-11a5ad4d8669",
+      {
+        "1": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "w11_B_native_base.png"
+          }
+        },
+        "2": {
+          "class_type": "VNCCSChromaKey",
+          "inputs": {
+            "image": [
+              "1",
+              0
+            ],
+            "tolerance": 0.15,
+            "softness": 0.12,
+            "despill_strength": 0.65,
+            "edge_width": 3,
+            "matte_cleanup": 0.1,
+            "foreground_recover": 0.35,
+            "edge_decontaminate": 0.75,
+            "edge_choke": 0.08,
+            "matte_method": "screen_matte",
+            "screen_mode": "auto",
+            "output_mode": "straight_rgba",
+            "use_sam3_recovery_mask": false
+          }
+        },
+        "3": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "2",
+              0
+            ],
+            "filename_prefix": "W11/B_native_base_rgba"
+          }
+        }
+      },
+      {
+        "client_id": "mygal-w11",
+        "create_time": 1796399770120
+      },
+      [
+        "3"
+      ]
+    ],
+    "outputs": {
+      "3": {
+        "images": [
+          {
+            "filename": "B_native_base_rgba_00001_.png",
+            "subfolder": "W11",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 792,
+              "height": 1408
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "e040b767-2fdc-46e9-9f48-11a5ad4d8669",
+            "timestamp": 1796399770122
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [],
+            "prompt_id": "e040b767-2fdc-46e9-9f48-11a5ad4d8669",
+            "timestamp": 1796399770140
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "e040b767-2fdc-46e9-9f48-11a5ad4d8669",
+            "timestamp": 1796399771604
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "3": {
+        "node_id": "3",
+        "display_node": "3",
+        "parent_node": null,
+        "real_node_id": "3"
+      }
+    }
+  },
+  "server_status": "success",
+  "completed": true,
+  "images": [
+    {
+      "filename": "B_native_base_rgba_00001_.png",
+      "subfolder": "W11",
+      "type": "output",
+      "metadata": {
+        "kind": "image",
+        "width": 792,
+        "height": 1408
+      }
+    }
+  ],
+  "image_bytes": 788265,
+  "elapsed_seconds": 2.234,
+  "gpu_peak_sampled_mib": 4867,
+  "ram_peak_sampled_mib": 14486,
+  "gpu_idle_before_mib": 4641,
+  "gpu_measurement": "0.5s nvidia-smi whole-device sampling; includes desktop/other apps",
+  "ram_measurement": "0.5s GlobalMemoryStatusEx whole-system sampling"
+}

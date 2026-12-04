@@ -1,0 +1,35 @@
+{
+  "base_image": "F:\\MyGal-AI\\work\\w11-experiment\\raw\\B_native_base_rgba.png",
+  "base_size": [
+    792,
+    1408
+  ],
+  "detector": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\models\\ultralytics\\bbox\\face_yolov8m.pt",
+  "detector_conf": 0.5,
+  "face_boxes": [
+    {
+      "xyxy": [
+        313.98,
+        165.62,
+        590.08,
+        440.24
+      ],
+      "conf": 0.9183,
+      "cls": 0
+    }
+  ],
+  "primary_face_bbox_xyxy": [
+    313.98,
+    165.62,
+    590.08,
+    440.24
+  ],
+  "config_reference": {
+    "bbox_dilation": 50,
+    "noise_mask_feather": 20,
+    "bbox_crop_factor": 3.0,
+    "guide_size": 768,
+    "max_size": 768,
+    "source": "native_emotions run widget_data (VNCCS defaults, guide/max reduced for 6 GiB)"
+  }
+}

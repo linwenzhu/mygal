@@ -28,6 +28,13 @@ image a angry = "images/w11_a_angry.png"
 image a sad = "images/w11_a_sad.png"
 image a surprised = "images/w11_a_surprised.png"
 
+image b natural = "images/b_natural.png"
+image b smile = "images/b_smile.png"
+image b laugh = "images/b_laugh.png"
+image b angry = "images/b_angry.png"
+image b sad = "images/b_sad.png"
+image b surprised = "images/b_surprised.png"
+
 transform w11_stand:
     xalign 0.5
     yalign 1.0
@@ -80,6 +87,30 @@ label start:
     $ renpy.say(e, "A 组对照：同种子重绘，身体与服装也会变化。", interact=False)
     $ w11_shot("a_07_dialogue_zh")
     $ renpy.pause(0.15, hard=True)
+
+    # --- B route: real native VNCCS Emotion Studio sprites, same 500x760 canvas ---
+    show b natural at w11_stand
+    $ w11_shot("b_01_natural")
+    show b smile at w11_stand
+    $ w11_shot("b_02_smile")
+    show b laugh at w11_stand
+    $ w11_shot("b_03_laugh")
+    show b angry at w11_stand
+    $ w11_shot("b_04_angry")
+    show b sad at w11_stand
+    $ w11_shot("b_05_sad")
+    show b surprised at w11_stand
+    $ w11_shot("b_06_surprised")
+
+    $ renpy.say(e, "B 组原生 VNCCS：固定底图与站位下连续切换六种表情，检查是否跳动、遮挡及中文对白布局。", interact=False)
+    $ w11_shot("b_07_dialogue_zh")
+    $ renpy.pause(0.15, hard=True)
+
+    $ renpy.pause(0.2, hard=True)
+    show b natural at w11_stand
+    $ w11_shot("b_08_loop_natural")
+    show b surprised at w11_stand
+    $ w11_shot("b_09_loop_surprised")
 
     $ renpy.pause(0.2, hard=True)
     $ renpy.quit()

@@ -1,52 +1,55 @@
-# B 组 · 原生 VNCCS 路线记录（未通过 / 依赖阻塞 / 等待安装授权）
+# B 组 · 原生 VNCCS 路线（已真实跑通 6/6，作者质量审核待填）
 
-结论：**原生 VNCCS 6 表情未产出，B 路线按最新审阅调度暂停**。该版本 VNCCS 的 Step 3 表情流程缺外部节点包；本目录保留真实提交、运行历史与原始报错，不把普通工作流冒充 VNCCS。
+结论：**原生 VNCCS 3.4.4 表情流程已在本地 6 GiB 环境真实跑通。** 作者批准安装依赖后，官方 Step 3 两节点图（`EmotionGeneratorV2 → VNCCS_EmotionsGenerator`）在固定原生 792×1408 底图上生成了 smile/laugh/angry/sad/surprised 五种表情，natural 使用原生底图；结构、指标与 Ren'Py 切换通过，**作者质量审核未完成，未标「原生通过」**。
 
-## 已真实验证的原生部分
+## 依赖与安装（作者授权后执行，可复现）
 
-| 项 | 结果 |
+| 项 | 固定值 |
 |---|---|
-| 安装与注册 | VNCCS 3.4.4，git HEAD `425ecd901deb4e87de067077ce8b0b24ac4a36e0`，21 个 VNCCS 节点在 `/object_info` 注册（见 `../logs/w11_1_environment_evidence.json`） |
-| CharacterCreator 真实出图 | `POST /vnccs/preview_generate` 成功，792×1408、绿背景，耗时 38.7 s（run1）/ 34.8 s（run2）；**按最新审阅要求，原生全身预览不入库，仅保留头部裁切、请求体、日志与头部对照预览** |
-| 复跑一致性 | 同请求同 seed 复跑构图/角色一致，但**非逐像素相同**（mean abs diff 1.3854，max 197），说明该预览管线不保证比特级确定性 |
-| 官方 Step 3 节点图 | 官方 `VNCCS_3.2_Step3_CharacterEmotions.json`（3.4 README 仍引用）就是 `EmotionGeneratorV2 → VNCCS_EmotionsGenerator` 两节点；已按其结构重建 API 图并真实提交（`native_emotions_attempt1.graph.json`） |
-| 原生表情执行结果 | 节点 404 执行完成，节点 405 `VNCCS_EmotionsGenerator` 抛错：`RuntimeError: Required node 'UltralyticsDetectorProvider' is not available`（见 `../logs/native_emotions_attempt1.log.json` 完整 traceback） |
-| 副作用 | VNCCS `ensure_runtime_model` 在报错前自动下载了固定的 `face_yolov8m.pt`（52,026,019 B，SHA256 `717923c1…`），未入库 |
+| ComfyUI-Impact-Pack | `9.4` @ `7185cc86a2552fbc2b50f5d1161c8396055474e6`（GPL-3.0） |
+| ComfyUI-Impact-Subpack | `1.3.6` @ `b4bf952cde06df01eb3deff27d6dc6a9fc9d464a`（AGPL-3.0） |
+| ultralytics | `8.4.226`（AGPL-3.0，满足 Subpack `>=8.3.162`） |
+| pip 依赖 | 离线 wheel 安装 23 包，实测 **76.4 MiB 下载 / 229.1 MiB 安装**；torch/torchvision 未被替换（2.14.1+cu126 / 0.29.1+cu126） |
+| 模型 | `face_yolov8m.pt`（52,026,019 B，apache-2.0）此前已存在；创建 `custom_nodes/skip_download_model`，**未下载 SAM 375 MB / SeedVR2 / Z-Image** |
+| 证据 | `../logs/native_dependency_install.json`、`../logs/native_dependency_pip_install.log`；方案与许可见 `docs/windows/W11_native_dependency_plan.md` |
 
-## 依赖缺口（已按最新调度核清，**未安装**）
+## 原生流程与产物
 
-关键修正：VNCCS 需要的两个节点来自**两个不同的包**，不是只装 Impact Pack 就够。
+1. 原生 CharacterCreator 预览 792×1408（绿背景）为底图；按审阅要求整图不入库，仅保留头部裁切 `B_charactercreator_neutral_headcrop.png` 与头部对照 `../previews/native_headcrop_run1_vs_run2.png`。
+2. 用 VNCCS 自身 `VNCCSChromaKey` 把底图转为透明源（`Sprites/Casual/Neutral/pose_01.png`，RGBA；工作流 `../workflows/B_native_source_rgba.api.json`）。
+3. 原生 Step 3：`../workflows/B_native_*.api.json`，Illustrious-XL-v0.1、seed 77002、26 steps、CFG 5.5、`guide_size=max_size=768`（默认 1536 在 6 GiB 下风险高）、batch 1、`use_sam=false`。
+4. 实际运行记录（`../logs/B_native_*.record.json` / `.log.json`）：
+   - attempt0：RGB 绿背景源，smile 69.29 s，输出 alpha 全 255（过程证据）；
+   - **attempt1（最终）**：RGBA 源，smile 66.24 s + laugh/angry/sad/surprised 一次任务 142.91 s；GPU 峰值 5528/5595 MiB，RAM 14.8/14.9 GiB；
+   - attempt2（未采用）：增强 despill/matte 复跑 5 表情 118.59 s，fringe 无改善、编辑边界外变化反而增大，保留为调参证据。
 
-| 节点 | 提供方 | 固定版本/commit | 许可 |
-|---|---|---|---|
-| `FaceDetailer`（+ 可选 `SAMLoader`） | ComfyUI-Impact-Pack | `9.4` @ `7185cc86a2552fbc2b50f5d1161c8396055474e6` | **GPL-3.0** |
-| `UltralyticsDetectorProvider` | **ComfyUI-Impact-Subpack**（上游 README 明确分开安装） | `1.3.6` @ `b4bf952cde06df01eb3deff27d6dc6a9fc9d464a` | **AGPL-3.0** |
-| 检测推理库 | ultralytics（PyPI） | `8.4.226`（满足 Subpack `>=8.3.162`） | **AGPL-3.0** |
-| 人脸检测器 | `bbox/face_yolov8m.pt`（固定 revision `53cc19de…`） | 已在本地 | apache-2.0 |
-| SAM 权重（可选） | `sam_vit_b_01ec64.pth` | **不装**（`use_sam=false` 不需要） | Apache-2.0 |
+| 文件 | 内容 |
+|---|---|
+| `sprites_500x760/B_<emotion>.png` | 原生六表情 500×760 RGBA，bottom-center，等比缩放、premultiplied LANCZOS |
+| `raw792/B_<emotion>_792x1408_rgba.png` | 原生分辨率母版（natural = 原生透明底图） |
+| `faces/` | 原生 Faces 输出（5 张） |
+| `native_stages/` | 原生去背中间产物 `emotion_000N_bg_remove_01.png`（4 张） |
+| `plus_500x760/B_plus_<emotion>.png` | B+ 后处理变体（绿色 fringe despill，仅头部区域，**非原生**） |
+| `attempts/attempt2_stronger_despill/` | 第二次调参输出（未采用） |
+| `B_charactercreator_neutral_headcrop.png` | 原生 CharacterCreator 头部裁切（全身整图不入库） |
+| `B_charactercreator_preview.request.json`、`native_emotions_attempt1.graph.json`、`environment_gap.json` | 原始请求/首个失败尝试图/依赖记录（历史） |
 
-- 实际 Python 依赖（Impact Pack + Subpack requirements，去重后）：`segment-anything`、`scikit-image`、`piexif`、`transformers`、`opencv-python-headless`、`scipy`、`numpy`、`dill`、`matplotlib`、`ultralytics`。
-- 本机已满足 `torch 2.14.1+cu126`、`torchvision 0.29.1+cu126`、`numpy 2.5.4`、`scipy 1.18.1`、`transformers 5.21.0`、`opencv-python 5.1.0.95` 等；pip dry-run 会新增 **23 个包**：**下载 76.4 MiB / 安装 229.1 MiB**（最大项 `polars-runtime-32` 48.9/156.3 MiB），**不会替换 torch/torchvision**。
-- 计划跳过 `opencv-python-headless`（5.1.0.95 wheel 47,789,463 B），因为本机 `opencv-python` 已提供 cv2，避免重复安装/覆盖。
-- 节点包 checkout 实测约 5.9 MiB（GitHub API 的 178.6 MiB 是含历史的仓库对象大小）；**新模型权重 0 B**（face 检测器已在本地；SAM 375 MB 不下载，需建 `custom_nodes/skip_download_model` 阻止安装脚本自动下载）。
-- **总新增磁盘约 235 MiB。**
+## 原生一致性指标（vs 原生 792×1408 底图）
 
-## 6 GiB 显存风险（授权后首测配置）
+- 评估 mask（由固定底图几何确定，与生成无关）：face detector bbox (314,166)–(590,440)；C 同款编辑边界 = 膨胀 12 px + 羽化 σ10；原生配置 detailer 区域 = 膨胀 50 px + 羽化 20。
+- 结果：**原生配置 detailer 区域外 RGB 变化 0.0000%**；C 同款边界外 0.028–0.031%（MAE 0.0004–0.0006）；face bbox 外 6.17–6.25%；**alpha 差异 5,042–5,330 px**（原生 matte 边界重键）；**alpha bbox / 底部锚点偏移 0**；变化区域稳定在 `[277,129,627,477]`；mask 覆盖率：face bbox 17.42%、C 同款 10.92%、原生 detailer 20.18%。
+- 完整数据 `../metrics.csv`（route=`B_vnccs`）与 `../logs/B_native_metrics.json`。
 
-VNCCS 默认 `emotion_generation.guide_size=max_size=1536`，FaceDetailer 会把脸部 crop 放大到最高 **1536×1536（≈2.36 MP）**；本机 Illustrious 采样整卡峰值已 5.43–5.60 GiB，默认值很可能 OOM。授权后首测必须把 `guide_size/max_size` 降到 **768**（失败再试 1024 / 640）、batch 1、先只跑微笑。
+## 预览与切换
 
-## 文件
+- `../previews/B_native_fullbody.png`、`B_native_face_zoom.png`、`B_native_diff_heatmap.png`、`switch_B_native.gif`、`B_native_ABC_overview.png`、`B_plus_vs_native_face_zoom.png`；
+- Ren'Py 8.6.2 临时工程按固定站位/同尺寸连续切换：表情帧渲染 bbox 全部 `[529,93,1068,899]`（无跳动），natural 循环帧逐像素一致，中文对白正常换行；截图 `../renpy_test/screenshots/b_*.png`（9 张）、`../previews/renpy_switch_B_native.gif`、分析 `../logs/renpy_switch_analysis.json`；
+- 盲评 A vs B 原生：`../previews/blind_native/pair_*.png`（随机 S1/S2，映射 `../logs/blind_mapping.csv`，分数留在 `../blind_scores.csv`）。
 
-- `B_charactercreator_neutral_headcrop.png`：原生 CharacterCreator 输出的**头部裁切**（按审阅要求不公开全身预览）
-- `B_charactercreator_preview.request.json`：实际请求体（character_info + gen_settings）
-- `native_emotions_attempt1.graph.json`：实际提交的 Step 3 API 图
-- `environment_gap.json`：依赖/许可/体积/兼容性/安装与终止条件的结构化记录（本轮更新）
-- `../logs/native_emotions_attempt1.log.json`：完整原始报错与 traceback
-- `../logs/native_charactercreator_run1.log.json`、`../logs/native_charactercreator_rerun.log.json`：两次真实出图日志
-- `../previews/native_headcrop_run1_vs_run2.png`：两次原生出图的头部对照
-- 完整依赖方案（版本/来源/许可/依赖/体积/安装步骤）：`docs/windows/W11_native_dependency_plan.md` 与 `../logs/native_dependency_research.json`
+## 仍存限制（待作者判断）
 
-## 当前状态
-
-- **未安装任何新依赖**，未改 ComfyUI/系统权限，未下载 SAM/大模型，未重跑 A/C。
-- 等待作者选择：**批准安装并只复测 B**，或 **明确接受 C 作为 S0 替代**。未获授权前 B 保持暂停（见 `docs/windows/W11_native_dependency_plan.md` §7）。
+1. 部分发丝边缘有青色/绿色 fringe 与轻微 matte 边界；B+ despill 仅减轻颜色，不是原生结果。
+2. 6 GiB 显存下使用 `guide_size/max_size=768`；默认 1536 未验证（需更大显存）。
+3. alpha 与原生底图有 5.0–5.3k px 差异（matte 边界重键），bbox/锚点一致。
+4. 原生画幅 792×1408 与 A/C 的 640×960 底图不同，指标各自对基准比较。
+5. 作者质量/审美审核未完成之前，本路线不标「通过」；许可（GPL-3.0/AGPL-3.0/apache-2.0）待复核。

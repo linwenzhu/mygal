@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-12-05T00:10:06+08:00",
+  "authorization": "作者于 2026-12-05 明确批准安装（对话记录：'批准安装'）",
+  "node_packs": {
+    "ComfyUI-Impact-Pack": {
+      "path": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\ComfyUI-Impact-Pack",
+      "commit": "7185cc86a2552fbc2b50f5d1161c8396055474e6",
+      "version_in_pyproject": "9.4",
+      "license": "GPL-3.0"
+    },
+    "ComfyUI-Impact-Subpack": {
+      "path": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\ComfyUI-Impact-Subpack",
+      "commit": "b4bf952cde06df01eb3deff27d6dc6a9fc9d464a",
+      "version_in_pyproject": "1.3.6",
+      "license": "AGPL-3.0"
+    }
+  },
+  "pip_packages_installed": {
+    "ultralytics": null,
+    "scikit-image": null,
+    "matplotlib": null,
+    "segment-anything": null,
+    "piexif": null,
+    "dill": null,
+    "polars": null,
+    "polars-runtime-32": null,
+    "nvidia-ml-py": null,
+    "ultralytics-thop": null,
+    "ultralytics-platform": null,
+    "httpx": null,
+    "httpcore": null,
+    "fonttools": null,
+    "ImageIO": null,
+    "tifffile": null,
+    "lazy-loader": null,
+    "contourpy": null,
+    "cycler": null,
+    "kiwisolver": null,
+    "pyparsing": null,
+    "python-dateutil": null,
+    "tzdata": null
+  },
+  "torch_before_after": {
+    "torch": null,
+    "torchvision": null,
+    "replaced": false
+  },
+  "install_method": "pip install --no-index --find-links work/w11-deps/wheels -r req_resolved.txt (offline wheel cache)",
+  "download_mib_measured": 76.4,
+  "installed_mib_measured": 229.1,
+  "skipped": {
+    "opencv-python-headless": "cv2 already provided by opencv-python 5.1.0.95"
+  },
+  "model_downloads": {
+    "skip_download_model": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\custom_nodes\\skip_download_model",
+    "skip_file_created": true,
+    "sam_weights_downloaded": false,
+    "face_yolov8m_pt_already_present": true,
+    "z_image_or_seedvr_downloaded": false
+  },
+  "server_restart": "ComfyUI 0.47.0 restarted after install; /object_info now has FaceDetailer, UltralyticsDetectorProvider, SAMLoader; torch unchanged",
+  "not_installed": [
+    "SAM weights (375 MB)",
+    "Z-Image Turbo / qwen_3_4b (18.96 GB)",
+    "SeedVR2 upscaler"
+  ],
+  "notes": "Full-body native CharacterCreator previews and all pip wheels remain local-only; no model weights were committed."
+}

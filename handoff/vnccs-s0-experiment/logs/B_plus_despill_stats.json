@@ -1,0 +1,29 @@
+{
+  "method": "green-dominant fringe despill, g'=max(r,b)+0.15*excess, head region only",
+  "region_ltrb": [
+    200,
+    60,
+    700,
+    580
+  ],
+  "stats": {
+    "natural": {
+      "despilled_pixels": 239
+    },
+    "smile": {
+      "despilled_pixels": 894
+    },
+    "laugh": {
+      "despilled_pixels": 809
+    },
+    "angry": {
+      "despilled_pixels": 908
+    },
+    "sad": {
+      "despilled_pixels": 886
+    },
+    "surprised": {
+      "despilled_pixels": 1241
+    }
+  }
+}

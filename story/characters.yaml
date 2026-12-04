@@ -1,0 +1,9 @@
+characters:
+  - id: CHR_TEST_A
+    name: 林遥
+    game_name: lin
+    test_only: true
+  - id: CHR_TEST_B
+    name: 周宁
+    game_name: zhou
+    test_only: true

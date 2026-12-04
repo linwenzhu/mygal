@@ -93,3 +93,7 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 - 授权记录应能追到工具、模型和附加权重版本、输入参考图或音频的来源、生成及人工处理记录、署名要求和许可证据。字体、音效和模板同样纳入发行检查。公开仓库中的候选素材与日志也按其各自许可和项目权限管理。
 
 本次完成了公开来源与核心文件核查、Mac 硬件探测和音频转码测试。Windows 端的显存、驱动和模型吞吐量、Ren’Py Lint 与两个游戏包、Oh Story 的项目内调用，以及美术和音乐盲评均待 S0 或后续阶段实测。本次未产生付费调用或模型下载，也未修改 GitHub 仓库。
+
+## S0-macOS 后续决策
+
+作者在 S0-macOS 任务书中确认已获得 renpy-storyboard Skill 的复用授权。本项目正式采用该 Skill，并由项目级适配保留其分镜模板与原版演出知识库。授权范围限于 MyGal 中对该 Skill 的使用与适配。完整 renpy-agent 流水线及其外部 API 和 TypeScript 运行环境不进入技术栈。上文为立项阶段记录。 [更新决策](decisions.md) · [安装与调用记录](macos/M07_storyboard_skill.md)

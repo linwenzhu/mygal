@@ -12,3 +12,6 @@ Windows 和核心端可立即并行。内容端可立即进行隔离 Skill 安�
 
 ## 最新调度
 核心 0feddb9 已有实际工程，暂冻 S0 契约。三个任务书末尾最新追加指令优先于旧内容。Windows 与 macOS DeepSeek 立即推进，Codex 暂停。核心分支源于旧基线，集成需保留 main 管理目录；不得自动合并 main。审阅记录见 ../reviews/2026-12-04-s0-macos-core.md。
+
+## 22:24 调度
+macOS 内容端 dd53c85 独立验收基本通过，最新追加指令仅有限修复/干净复验后暂停，等待 Windows。Windows 真实素材是主路径，优先交可审核的 SC001 素材。Codex 不新增任务。参见 ../reviews/2026-12-04-s0-macos-content.md。

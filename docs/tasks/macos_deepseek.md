@@ -24,3 +24,12 @@ docs/macos/deepseek/S0_content_acceptance.md：工具版本、安装调用证据
 核心端已完成 Codex 版 Oh Story、原版/适配 storyboard、模板、SC001、校验器和游戏，固定提交 0feddb90eda3cd149d86b33578d531a56c8ce9f2。不要重做。保留本地已有成果；内容工作树应以核心固定提交为代码基线，合入最新 origin/main 的管理文档（只在自身分支，冲突报告，不合并 main），或先独立隔离验证 DSH 后再接入。
 重点：实际安装并验证 oh-story-dsh，读取既有 mygal-avg、mygal-storyboard 及固定上游知识库；验证同一测试输入的写作、solo 审稿/替代机制、状态隔离、分镜输出及 schema 校验。不得覆盖 SC001 基准稿和现有 A/B/C 对照结果；新增 DSH 候选置于 evaluations/ 或 docs/macos/deepseek/。报告是否支持共享 Skill、hook/状态兼容性。核心契约以固定提交 storyboard/schema/README.md、capabilities.yaml、handoff/README.md 为准。
 随后在独立分支处理小型工程问题：更新 README/AGENTS 管理入口；为 check_dialogue 加严格集成模式（缺失/孤儿脚本及普通跳转验证），为测试素材保留 test_only、立绘替换规格校验、公开发布前强制 --release 门禁及正式剧本检查增加负例。不得以内部测试包冒充正式发布；复杂问题记录最小复现转交 Codex。Windows 素材未审时只做预检，作者批准后才导入。保留原核心测试报告并重新运行全套测试。此追加任务允许上述限定核心文件改动，不做架构重写。
+
+## 2026-12-04 22:24 最新调度（覆盖此前未完成状态）
+dd53c85 已审阅，独立任务基本通过，保留 SC001 与 SC002 候选，不重装工具、不重复创作或对照。只做以下有限任务：
+- 修复 import_assets 的 S0 test_only 强制保留（遗漏或 false 均不得降级），新增负例；修正预检文档：内部测试允许 test_only，双批准仍必需，未审批只结构预检。
+- 公开构建入口强制先运行 strict/分镜/素材/release gate，内部包单独；说明 Launcher 可绕过独立命令，不声称全局拦截；规划旧占位及导入旧版本媒体的干净构建隔离，保留原始交付。
+- strict 补段内提前 jump/return/错误合法目标负例，限定 S0 语法，不重写解析器。更复杂控制流后续再议。
+- 更正验收总述 oh_story_bundled_reference 未单独调用，保留 headless/hook/UI 限制；隔离凭据不入库、不打印。提交后在干净工作树固定 commit 复跑并记录证据。
+- 完成即暂停独立开发，不循环检查 Windows；等作者通知真实交付并审核后，按预检/导入流程完成集成，重建 Mac/Windows 内部包、双路径及存档测试，记录实际 SHA256。禁止自行批准素材、正式剧本或合并 main。SC002 不必接入游戏。本轮不提前启动 S1。
+详细审阅见 docs/reviews/2026-12-04-s0-macos-content.md。

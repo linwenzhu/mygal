@@ -1,0 +1,42 @@
+{
+  "status": "paused_by_user_shutdown_cleanup",
+  "date": "2026-12-05T01:30:00+08:00",
+  "reason": "author plans to shut down the PC overnight; download was stopped safely. Two concurrent downloader processes were detected (one from a second session) so the partial QI2 diffusion file was discarded to avoid a corrupted resume; it will be re-downloaded from scratch.",
+  "repo_state": {
+    "branch": "feature/s0-windows-assets",
+    "head": "0bedff1",
+    "working_tree": "clean"
+  },
+  "downloaded_complete": [],
+  "discarded_partial_mib": 4924,
+  "remaining_download": [
+    {"repo": "Comfy-Org/Qwen-Image-2.1", "path": "diffusion_models/qwen_image_2.1_turbo_int8_convrot.safetensors", "mib": 6920.6},
+    {"repo": "Comfy-Org/Qwen-Image-2.1", "path": "text_encoders/qwen3vl_8b_int8_convrot.safetensors", "mib": 8919},
+    {"repo": "Comfy-Org/Qwen-Image-2.1", "path": "vae/qwen_image_2.1_vae_bf16.safetensors", "mib": 645},
+    {"repo": "MIUProject/VNCCS_v3.0", "path": "models/loras/QI2.1/VNCCS/VNCCS_QI2_ClothesCoreV3.1.safetensors", "mib": 152},
+    {"repo": "MIUProject/VNCCS_v3.0", "path": "models/loras/QI2.1/VNCCS/VNCCS_QI2_PoseStudioV3.safetensors", "mib": 152}
+  ],
+  "total_remaining_mib": 16788.6,
+  "eta_minutes_at_6_mib_per_s": 47,
+  "resume_commands": [
+    "start ComfyUI: cd F:\\MyGal-AI\\ComfyUI_windows_portable; .\\python_embeded\\python.exe -s ComfyUI\\main.py --windows-standalone-build --port 8188 --listen 127.0.0.1 --disable-assets",
+    "download: cd F:\\MyGal-AI\\work\\w13-experiment\\scripts; $env:HTTPS_PROXY='http://127.0.0.1:7890'; $env:HTTP_PROXY='http://127.0.0.1:7890'; F:\\MyGal-AI\\ComfyUI_windows_portable\\python_embeded\\python.exe w13_qi2_http_download.py",
+    "verify: the script verifies size + sha256 (HF LFS oid) and writes work/w13-experiment/logs/W13_qi2_http_report.json",
+    "then run: F:\\MyGal-AI\\work\\venv\\Scripts\\python.exe F:\\MyGal-AI\\work\\w13-experiment\\scripts\\w13_native_qi2.py both (with PYTHONPATH=F:\\MyGal-AI\\work\\w11-experiment\\scripts)"
+  ],
+  "environment_state": {
+    "comfyui": "0.47.0 installed and currently running; will stop on shutdown, restart with the command above",
+    "vnccs_utils": "installed @fffc6ed4be5ee4e221f0cc2bce1dedcc062e0c89 (MIT), VNCCS_PoseStudio registered after restart",
+    "qi2_models": "not yet present",
+    "disk_free_gib": 68.1
+  },
+  "next_steps": [
+    "download all five QI2 files",
+    "verify size + sha256",
+    "restart ComfyUI and check QI2 nodes/models",
+    "run native QI2 clothes + additional poses with the pending Control Center state",
+    "write results into docs/windows/W13_costume_pose.md and handoff/w13-costume-pose/ (sanitized evidence only)",
+    "commit + push feature/s0-windows-assets"
+  ],
+  "note": "No approval is needed to resume; autonomous rules remain in force. W11 directory, handoff/windows-s0, W01-W07/W12 untouched."
+}

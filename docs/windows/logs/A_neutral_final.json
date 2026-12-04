@@ -1,0 +1,296 @@
+{
+  "workflow": "F:\\MyGal-AI\\work\\s0-assets\\workflows\\A_neutral_final.api.json",
+  "status": "success",
+  "submission": {
+    "prompt_id": "b9970a9d-eb24-48da-b112-a370417f6aba",
+    "number": 7,
+    "node_errors": {}
+  },
+  "history": {
+    "prompt": [
+      7,
+      "b9970a9d-eb24-48da-b112-a370417f6aba",
+      {
+        "1": {
+          "class_type": "CheckpointLoaderSimple",
+          "inputs": {
+            "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+          }
+        },
+        "2": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "masterpiece, best quality, amazing quality, anime coloring, visual novel sprite, 1girl, solo, adult woman, orange hair, side ponytail, pink hair bow, green eyes, cream cardigan, white blouse, teal pleated skirt, standing, arms at sides, looking at viewer, upper body, centered, simple light gray background, expressionless, calm"
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "worst quality, low quality, watermark, text, signature, logo, multiple views, extra fingers, bad hands, cropped head, child"
+          }
+        },
+        "4": {
+          "class_type": "EmptyLatentImage",
+          "inputs": {
+            "width": 640,
+            "height": 960,
+            "batch_size": 1
+          }
+        },
+        "5": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "1",
+              0
+            ],
+            "positive": [
+              "2",
+              0
+            ],
+            "negative": [
+              "3",
+              0
+            ],
+            "latent_image": [
+              "4",
+              0
+            ],
+            "seed": 77001,
+            "steps": 26,
+            "cfg": 5.5,
+            "sampler_name": "euler_ancestral",
+            "scheduler": "normal",
+            "denoise": 1.0
+          }
+        },
+        "6": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "5",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ]
+          }
+        },
+        "7": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "6",
+              0
+            ],
+            "filename_prefix": "S0/A_neutral_final"
+          }
+        }
+      },
+      {
+        "client_id": "mygal-windows-s0",
+        "create_time": 1796393151624
+      },
+      [
+        "7"
+      ]
+    ],
+    "outputs": {
+      "7": {
+        "images": [
+          {
+            "filename": "A_neutral_final_00001_.png",
+            "subfolder": "S0",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 640,
+              "height": 960
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "b9970a9d-eb24-48da-b112-a370417f6aba",
+            "timestamp": 1796393151625
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1",
+              "3"
+            ],
+            "prompt_id": "b9970a9d-eb24-48da-b112-a370417f6aba",
+            "timestamp": 1796393151627
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "b9970a9d-eb24-48da-b112-a370417f6aba",
+            "timestamp": 1796393170864
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "7": {
+        "node_id": "7",
+        "display_node": "7",
+        "parent_node": null,
+        "real_node_id": "7"
+      }
+    }
+  },
+  "elapsed_seconds": 20.297,
+  "gpu_peak_sampled_total_mib": 5453,
+  "gpu_measurement": "0.5s sampling, whole-device allocation including other apps; not torch peak",
+  "gpu_samples": [
+    {
+      "elapsed": 0.141,
+      "total_gpu_mib": 3906
+    },
+    {
+      "elapsed": 0.8,
+      "total_gpu_mib": 4897
+    },
+    {
+      "elapsed": 1.468,
+      "total_gpu_mib": 5445
+    },
+    {
+      "elapsed": 2.135,
+      "total_gpu_mib": 5357
+    },
+    {
+      "elapsed": 2.785,
+      "total_gpu_mib": 5453
+    },
+    {
+      "elapsed": 3.432,
+      "total_gpu_mib": 5357
+    },
+    {
+      "elapsed": 4.1,
+      "total_gpu_mib": 5451
+    },
+    {
+      "elapsed": 4.754,
+      "total_gpu_mib": 5355
+    },
+    {
+      "elapsed": 5.397,
+      "total_gpu_mib": 5355
+    },
+    {
+      "elapsed": 6.081,
+      "total_gpu_mib": 5355
+    },
+    {
+      "elapsed": 6.76,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 7.412,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 8.081,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 8.717,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 9.357,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 9.995,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 10.631,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 11.256,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 11.879,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 12.513,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 13.153,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 13.777,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 14.448,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 15.103,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 15.738,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 16.381,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 17.035,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 17.686,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 18.339,
+      "total_gpu_mib": 5323
+    },
+    {
+      "elapsed": 19.008,
+      "total_gpu_mib": 5227
+    },
+    {
+      "elapsed": 19.66,
+      "total_gpu_mib": 3915
+    },
+    {
+      "elapsed": 20.297,
+      "total_gpu_mib": 3915
+    }
+  ]
+}

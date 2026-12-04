@@ -1,0 +1,97 @@
+{
+  "7": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "S0/room_night_v3",
+      "images": [
+        "6",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "KSampler",
+    "inputs": {
+      "sampler_name": "euler_ancestral",
+      "steps": 30,
+      "positive": [
+        "2",
+        0
+      ],
+      "model": [
+        "1",
+        0
+      ],
+      "scheduler": "normal",
+      "negative": [
+        "3",
+        0
+      ],
+      "seed": 12042031,
+      "latent_image": [
+        "4",
+        0
+      ],
+      "cfg": 6.5,
+      "denoise": 0.72
+    }
+  },
+  "8": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "room_day_init.png"
+    }
+  },
+  "4": {
+    "class_type": "VAEEncode",
+    "inputs": {
+      "vae": [
+        "1",
+        2
+      ],
+      "pixels": [
+        "8",
+        0
+      ]
+    }
+  },
+  "1": {
+    "class_type": "CheckpointLoaderSimple",
+    "inputs": {
+      "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+    }
+  },
+  "3": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "worst quality, low quality, watermark, text, signature, logo, multiple views, humans, person, people, rain, text box, speech bubble, border, letters, blurry",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "2": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": "anime visual novel background, same Japanese reading room at night, dark blue night sky outside the large central window, window glass reflects warm indoor lamp light, indoor ceiling lamps turned on, warm cozy lighting, bookshelves on both sides, wooden floor, quiet after closing, no humans, 16:9",
+      "clip": [
+        "1",
+        1
+      ]
+    }
+  },
+  "6": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "5",
+        0
+      ],
+      "vae": [
+        "1",
+        2
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+# Windows S0 handoff structure preflight (macOS, latest import_assets)
+# source: origin/feature/s0-windows-assets commit 6e76047cb12f4f025e4b7bd656835a6ebc1ffe81
+# extracted paths: handoff/windows-s0, docs/windows
+# date: 2026-12-04T22:48:38+08:00
+# branch: feature/s0-macos-content
+
+## 1) dry-run structure preflight (no approval, no apply)
+$ uv run --locked python -m tools.import_assets --handoff handoff/windows-s0
+Handoff: 10 assets structurally verified (dry run)
+Pending approval (not importable yet): 10
+  - SPR_TEST_A_CASUAL_NEUTRAL: quality and license approval required before import
+  - SPR_TEST_A_CASUAL_SMILE: quality and license approval required before import
+  - SPR_TEST_B_CASUAL_NEUTRAL: quality and license approval required before import
+  - SPR_TEST_B_CASUAL_UNEASY: quality and license approval required before import
+  - SPR_TEST_B_CASUAL_SMILE: quality and license approval required before import
+  - BG_TEST_ROOM_DAY: quality and license approval required before import
+  - BG_TEST_ROOM_NIGHT: quality and license approval required before import
+  - BGM_TEST_DAILY: quality and license approval required before import
+  - SFX_TEST_TAPE: quality and license approval required before import
+  - SFX_TEST_RAIN: quality and license approval required before import
+exit=0
+
+## 2) validate_assets on the handoff (media, sha256, ids, dimensions/duration)
+STRUCT_OK assets= 10 licenses= 10
+SPR_TEST_A_CASUAL_NEUTRAL: type=sprite spec=[500, 760] test_only=True quality=generated license=pending sha256=b7e7fc254c401e32b087d8b7ea151a52243d44b23c0022fc8cb8a52342b6f713
+SPR_TEST_A_CASUAL_SMILE: type=sprite spec=[500, 760] test_only=True quality=generated license=pending sha256=02d18ff70236e74a02c91c45cb3238a3a4b32b2fd472f196883673b462e3acc9
+SPR_TEST_B_CASUAL_NEUTRAL: type=sprite spec=[500, 760] test_only=True quality=generated license=pending sha256=ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331
+SPR_TEST_B_CASUAL_UNEASY: type=sprite spec=[500, 760] test_only=True quality=generated license=pending sha256=59fec24150232c5f17b219eeb1071b63b4e6dd2ef3309e9dd7bf1453db04816d
+SPR_TEST_B_CASUAL_SMILE: type=sprite spec=[500, 760] test_only=True quality=generated license=pending sha256=3fff3f0deaf30b313172927282f7a828ac78df0baac8c9562f00d568b73b6a3f
+BG_TEST_ROOM_DAY: type=background spec=[1920, 1080] test_only=True quality=generated license=pending sha256=8e8ad4cfbaebee99c88798300e11b824be84013aeb319180304d765d0bcf3426
+BG_TEST_ROOM_NIGHT: type=background spec=[1920, 1080] test_only=True quality=generated license=pending sha256=53da360312ceb1752a928672f6ee69e20bf80c17f1000f7f6e45fa493596a0ff
+BGM_TEST_DAILY: type=bgm spec=44.25 test_only=True quality=generated license=pending sha256=899d148c7fd2ae5274302375bd559cae580ba257278091c464fe11c341853d81
+SFX_TEST_TAPE: type=sfx spec=0.22 test_only=True quality=generated license=pending sha256=edba7085c57f7fdde3a1163a52398e4961890ece20e1854e0a4d645aa2e809e5
+SFX_TEST_RAIN: type=sfx spec=2.5 test_only=True quality=generated license=pending sha256=f675c335c56b60baa0b304dc18c89d8f061158100ea6c96ee523131c1a000019
+
+## 3) ffprobe audio
+--- handoff/windows-s0/audio/daily.opus
+codec_name=opus
+sample_rate=48000
+channels=2
+duration=44.256500
+--- handoff/windows-s0/audio/tape.wav
+codec_name=pcm_s16le
+sample_rate=48000
+channels=1
+duration=0.220000
+--- handoff/windows-s0/audio/rain.opus
+codec_name=opus
+sample_rate=48000
+channels=1
+duration=2.506500
+--- handoff/windows-s0/audio/BGM_TEST_DAILY_RAW.wav
+codec_name=pcm_f32le
+sample_rate=48000
+channels=2
+duration=45.000000
+
+## 4) image mode/size/alpha
+characters/lin-neutral.png PNG (500, 760) RGBA alpha= (0, 255)
+characters/lin-smile.png PNG (500, 760) RGBA alpha= (0, 255)
+characters/zhou-neutral.png PNG (500, 760) RGBA alpha= (0, 255)
+characters/zhou-uneasy.png PNG (500, 760) RGBA alpha= (0, 255)
+characters/zhou-smile.png PNG (500, 760) RGBA alpha= (0, 255)
+backgrounds/room-day.webp WEBP (1920, 1080) RGB alpha= n/a
+backgrounds/room-night.webp WEBP (1920, 1080) RGB alpha= n/a
+
+## 5) size
+ 21M	handoff/windows-s0
+
+NOTE: every row is generated/pending/test_only=true; no approval has been written and no --apply was run.

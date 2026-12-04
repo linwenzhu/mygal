@@ -1,0 +1,403 @@
+{
+  "workflow": "F:\\MyGal-AI\\work\\s0-assets\\workflows\\room_night_img2img2.api.json",
+  "status": "success",
+  "submission": {
+    "prompt_id": "b71814fd-2336-42cb-b4d6-db960ec1473b",
+    "number": 4,
+    "node_errors": {}
+  },
+  "history": {
+    "prompt": [
+      4,
+      "b71814fd-2336-42cb-b4d6-db960ec1473b",
+      {
+        "7": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "filename_prefix": "S0/room_night_v3",
+            "images": [
+              "6",
+              0
+            ]
+          }
+        },
+        "5": {
+          "class_type": "KSampler",
+          "inputs": {
+            "sampler_name": "euler_ancestral",
+            "steps": 30,
+            "positive": [
+              "2",
+              0
+            ],
+            "model": [
+              "1",
+              0
+            ],
+            "scheduler": "normal",
+            "negative": [
+              "3",
+              0
+            ],
+            "seed": 12042031,
+            "latent_image": [
+              "4",
+              0
+            ],
+            "cfg": 6.5,
+            "denoise": 0.72
+          }
+        },
+        "8": {
+          "class_type": "LoadImage",
+          "inputs": {
+            "image": "room_day_init.png"
+          }
+        },
+        "4": {
+          "class_type": "VAEEncode",
+          "inputs": {
+            "vae": [
+              "1",
+              2
+            ],
+            "pixels": [
+              "8",
+              0
+            ]
+          }
+        },
+        "1": {
+          "class_type": "CheckpointLoaderSimple",
+          "inputs": {
+            "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "text": "worst quality, low quality, watermark, text, signature, logo, multiple views, humans, person, people, rain, text box, speech bubble, border, letters, blurry",
+            "clip": [
+              "1",
+              1
+            ]
+          }
+        },
+        "2": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "text": "anime visual novel background, same Japanese reading room at night, dark blue night sky outside the large central window, window glass reflects warm indoor lamp light, indoor ceiling lamps turned on, warm cozy lighting, bookshelves on both sides, wooden floor, quiet after closing, no humans, 16:9",
+            "clip": [
+              "1",
+              1
+            ]
+          }
+        },
+        "6": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "5",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ]
+          }
+        }
+      },
+      {
+        "client_id": "mygal-windows-s0",
+        "create_time": 1796392915067
+      },
+      [
+        "7"
+      ]
+    ],
+    "outputs": {
+      "7": {
+        "images": [
+          {
+            "filename": "room_night_v3_00001_.png",
+            "subfolder": "S0",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 1152,
+              "height": 648
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "b71814fd-2336-42cb-b4d6-db960ec1473b",
+            "timestamp": 1796392915068
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "8",
+              "1"
+            ],
+            "prompt_id": "b71814fd-2336-42cb-b4d6-db960ec1473b",
+            "timestamp": 1796392915073
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "b71814fd-2336-42cb-b4d6-db960ec1473b",
+            "timestamp": 1796392951144
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "7": {
+        "node_id": "7",
+        "display_node": "7",
+        "parent_node": null,
+        "real_node_id": "7"
+      }
+    }
+  },
+  "elapsed_seconds": 36.478,
+  "gpu_peak_sampled_total_mib": 5408,
+  "gpu_measurement": "0.5s sampling, whole-device allocation including other apps; not torch peak",
+  "gpu_samples": [
+    {
+      "elapsed": 0.157,
+      "total_gpu_mib": 3128
+    },
+    {
+      "elapsed": 0.831,
+      "total_gpu_mib": 3159
+    },
+    {
+      "elapsed": 1.48,
+      "total_gpu_mib": 4273
+    },
+    {
+      "elapsed": 2.152,
+      "total_gpu_mib": 4753
+    },
+    {
+      "elapsed": 2.817,
+      "total_gpu_mib": 4625
+    },
+    {
+      "elapsed": 3.472,
+      "total_gpu_mib": 5371
+    },
+    {
+      "elapsed": 4.125,
+      "total_gpu_mib": 5345
+    },
+    {
+      "elapsed": 4.783,
+      "total_gpu_mib": 5408
+    },
+    {
+      "elapsed": 5.5,
+      "total_gpu_mib": 5290
+    },
+    {
+      "elapsed": 6.145,
+      "total_gpu_mib": 5290
+    },
+    {
+      "elapsed": 6.828,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 7.487,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 8.139,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 8.799,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 9.479,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 10.139,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 10.778,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 11.403,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 12.054,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 12.699,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 13.336,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 13.973,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 14.61,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 15.255,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 15.905,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 16.543,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 17.219,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 17.85,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 18.477,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 19.115,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 19.769,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 20.408,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 21.047,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 21.684,
+      "total_gpu_mib": 5322
+    },
+    {
+      "elapsed": 22.327,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 22.983,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 23.637,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 24.278,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 24.92,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 25.574,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 26.289,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 26.93,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 27.571,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 28.209,
+      "total_gpu_mib": 5325
+    },
+    {
+      "elapsed": 28.863,
+      "total_gpu_mib": 5293
+    },
+    {
+      "elapsed": 29.504,
+      "total_gpu_mib": 5293
+    },
+    {
+      "elapsed": 30.145,
+      "total_gpu_mib": 5293
+    },
+    {
+      "elapsed": 30.817,
+      "total_gpu_mib": 5293
+    },
+    {
+      "elapsed": 31.453,
+      "total_gpu_mib": 5293
+    },
+    {
+      "elapsed": 32.107,
+      "total_gpu_mib": 5356
+    },
+    {
+      "elapsed": 32.759,
+      "total_gpu_mib": 5351
+    },
+    {
+      "elapsed": 33.406,
+      "total_gpu_mib": 5361
+    },
+    {
+      "elapsed": 34.088,
+      "total_gpu_mib": 5369
+    },
+    {
+      "elapsed": 34.762,
+      "total_gpu_mib": 5304
+    },
+    {
+      "elapsed": 35.488,
+      "total_gpu_mib": 4986
+    },
+    {
+      "elapsed": 36.148,
+      "total_gpu_mib": 3676
+    }
+  ]
+}

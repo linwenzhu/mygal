@@ -1,0 +1,289 @@
+{
+  "workflow": "F:\\MyGal-AI\\work\\s0-assets\\workflows\\B_neutral_final.api.json",
+  "status": "success",
+  "submission": {
+    "prompt_id": "fc706894-2c62-4dc4-ad05-5d9bfde623b2",
+    "number": 9,
+    "node_errors": {}
+  },
+  "history": {
+    "prompt": [
+      9,
+      "fc706894-2c62-4dc4-ad05-5d9bfde623b2",
+      {
+        "1": {
+          "class_type": "CheckpointLoaderSimple",
+          "inputs": {
+            "ckpt_name": "Illustrious-XL-v0.1.safetensors"
+          }
+        },
+        "2": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "masterpiece, best quality, amazing quality, anime coloring, visual novel sprite, 1girl, solo, adult woman, short dark blue hair, green eyes, khaki trench coat, black turtleneck, blue jeans, standing, arms at sides, looking at viewer, upper body, centered, simple light gray background, expressionless, calm"
+          }
+        },
+        "3": {
+          "class_type": "CLIPTextEncode",
+          "inputs": {
+            "clip": [
+              "1",
+              1
+            ],
+            "text": "worst quality, low quality, watermark, text, signature, logo, multiple views, extra fingers, bad hands, cropped head, child"
+          }
+        },
+        "4": {
+          "class_type": "EmptyLatentImage",
+          "inputs": {
+            "width": 640,
+            "height": 960,
+            "batch_size": 1
+          }
+        },
+        "5": {
+          "class_type": "KSampler",
+          "inputs": {
+            "model": [
+              "1",
+              0
+            ],
+            "positive": [
+              "2",
+              0
+            ],
+            "negative": [
+              "3",
+              0
+            ],
+            "latent_image": [
+              "4",
+              0
+            ],
+            "seed": 77002,
+            "steps": 26,
+            "cfg": 5.5,
+            "sampler_name": "euler_ancestral",
+            "scheduler": "normal",
+            "denoise": 1.0
+          }
+        },
+        "6": {
+          "class_type": "VAEDecode",
+          "inputs": {
+            "samples": [
+              "5",
+              0
+            ],
+            "vae": [
+              "1",
+              2
+            ]
+          }
+        },
+        "7": {
+          "class_type": "SaveImage",
+          "inputs": {
+            "images": [
+              "6",
+              0
+            ],
+            "filename_prefix": "S0/B_neutral_final"
+          }
+        }
+      },
+      {
+        "client_id": "mygal-windows-s0",
+        "create_time": 1796393200446
+      },
+      [
+        "7"
+      ]
+    ],
+    "outputs": {
+      "7": {
+        "images": [
+          {
+            "filename": "B_neutral_final_00001_.png",
+            "subfolder": "S0",
+            "type": "output",
+            "metadata": {
+              "kind": "image",
+              "width": 640,
+              "height": 960
+            }
+          }
+        ]
+      }
+    },
+    "status": {
+      "status_str": "success",
+      "completed": true,
+      "messages": [
+        [
+          "execution_start",
+          {
+            "prompt_id": "fc706894-2c62-4dc4-ad05-5d9bfde623b2",
+            "timestamp": 1796393200448
+          }
+        ],
+        [
+          "execution_cached",
+          {
+            "nodes": [
+              "1",
+              "3",
+              "4"
+            ],
+            "prompt_id": "fc706894-2c62-4dc4-ad05-5d9bfde623b2",
+            "timestamp": 1796393200448
+          }
+        ],
+        [
+          "execution_success",
+          {
+            "prompt_id": "fc706894-2c62-4dc4-ad05-5d9bfde623b2",
+            "timestamp": 1796393219422
+          }
+        ]
+      ]
+    },
+    "meta": {
+      "7": {
+        "node_id": "7",
+        "display_node": "7",
+        "parent_node": null,
+        "real_node_id": "7"
+      }
+    }
+  },
+  "elapsed_seconds": 19.364,
+  "gpu_peak_sampled_total_mib": 5484,
+  "gpu_measurement": "0.5s sampling, whole-device allocation including other apps; not torch peak",
+  "gpu_samples": [
+    {
+      "elapsed": 0.144,
+      "total_gpu_mib": 3924
+    },
+    {
+      "elapsed": 0.817,
+      "total_gpu_mib": 4946
+    },
+    {
+      "elapsed": 1.483,
+      "total_gpu_mib": 5484
+    },
+    {
+      "elapsed": 2.154,
+      "total_gpu_mib": 5447
+    },
+    {
+      "elapsed": 2.813,
+      "total_gpu_mib": 5447
+    },
+    {
+      "elapsed": 3.484,
+      "total_gpu_mib": 5382
+    },
+    {
+      "elapsed": 4.125,
+      "total_gpu_mib": 5476
+    },
+    {
+      "elapsed": 4.781,
+      "total_gpu_mib": 5284
+    },
+    {
+      "elapsed": 5.437,
+      "total_gpu_mib": 5284
+    },
+    {
+      "elapsed": 6.092,
+      "total_gpu_mib": 5284
+    },
+    {
+      "elapsed": 6.745,
+      "total_gpu_mib": 5284
+    },
+    {
+      "elapsed": 7.39,
+      "total_gpu_mib": 5284
+    },
+    {
+      "elapsed": 8.023,
+      "total_gpu_mib": 5284
+    },
+    {
+      "elapsed": 8.647,
+      "total_gpu_mib": 5284
+    },
+    {
+      "elapsed": 9.349,
+      "total_gpu_mib": 5284
+    },
+    {
+      "elapsed": 10.046,
+      "total_gpu_mib": 5339
+    },
+    {
+      "elapsed": 10.702,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 11.34,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 11.982,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 12.636,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 13.288,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 13.941,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 14.588,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 15.213,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 15.841,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 16.476,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 17.116,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 17.75,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 18.378,
+      "total_gpu_mib": 5275
+    },
+    {
+      "elapsed": 19.08,
+      "total_gpu_mib": 3931
+    }
+  ]
+}

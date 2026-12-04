@@ -41,3 +41,6 @@ Mac DSH立即执行 [M20分镜对照](m20_storyboard_comparison.md)；M19独立�
 
 ## 最新调度：M19/M20交付复审
 M19十二篇完成，Mac DSH匿名整理；M20九份及SC001三组实机完成，但远端缺转换/构建脚本，补交原脚本与最小复现证据，不重写实验；Codex暂停。W11等待作者明确依赖安装授权或接受替代方案。见 ../reviews/2026-12-05-m19-m20-w11.md。
+
+## 最新 Windows 调度（覆盖历史等待条款）
+W11 原生已技术完成 0319eb744c9f410ee5962738f8e735eef9fb4f13，不重复；W12完成。Windows 按 [自主执行规则](windows_autonomous_execution.md) 继续 [Windows任务](windows_deepseek.md) W13 最小服装/姿态验证，M20 Windows试玩在脚本可获取时自动构建，缺输入时不等待；作者审美与许可单独排队。Mac M19匿名汇总/M20补交、Codex暂停不变。

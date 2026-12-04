@@ -5,7 +5,7 @@
 - 实测 nvidia-smi（型号、专用显存、驱动）、CPU/RAM/磁盘、Git/Python/uv/Node/FFmpeg、代理及现有环境。按 6/8/12GB 实际情况选最小工作流。
 - ComfyUI NVIDIA 便携版优先；实际验证 CUDA、启动、最小图像输出。候选 v0.47.0。
 - VNCCS 候选 3.4.4 / 3.3.0，节点与工作流同一兼容快照；先验证 Character Creator、Emotion Studio、局部重绘、透明背景。
-- 调查 Anima/Illustrious 等具体权重，只下载第一轮必要模型；记录 checkpoint/VAE/编码器/LoRA 的来源、版本、许可、大小和校验值。确认大下载/付费前先报告，不盲装全部。
+- 调查 Anima/Illustrious 等具体权重，只下载第一轮必要模型；记录 checkpoint/VAE/编码器/LoRA 的来源、版本、许可、大小和校验值。按最新 Windows 自主执行规则在预算内直接下载必要免费组件；超预算/付费才需人工决定，不盲装全部。
 
 ## W05–W06 实际素材
 - 临时角色 A：参考图、自然/微笑/生气三种立绘；同底图局部修改表情，固定身份、姿势、服装、画布、站位；透明 PNG。角色 B：基础立绘，角色明显可区分。制作对照预览。
@@ -20,7 +20,7 @@
 ## W09–W10 交付及实机
 handoff/windows-s0/{manifest.yaml,licenses.yaml,characters/,backgrounds/,cg/,audio/,workflows/,previews/}。
 ID：SPR_TEST_A_CASUAL_NEUTRAL/SMILE/ANGRY、SPR_TEST_B_CASUAL_NEUTRAL、BG_TEST_ROOM_DAY、BG_TEST_ROOM_NIGHT、BGM_TEST_DAILY。manifest 每项 asset_id/type/relative_path（相对交付根）/dimensions 或 duration/source/model_version/quality_status/license_status/sha256；授权独立记录。临时质量待审核，不冒充作者批准。允许共享的小型测试成品可提交，其他提供明确交接方法及清单。禁止权重、密钥入库。
-收到 macOS 测试包后验证 Windows 启动、中文、图像、音频、选择、存读档。未收到标记阻塞，不伪造。
+从固定源码自动本地构建并验证 Windows，不等待 Mac ZIP，不要求手工传输；缺输入时先做其它独立任务。
 
 ## 验收
 docs/windows/W01_environment.md、docs/windows/S0_windows_acceptance.md（真实命令/版本、输出路径、日志、失败、资源用量、许可和人工待审）。提交独立分支并报告 commit。DeepSeek 不能解决的 CUDA/自定义节点问题整理最小复现、错误栈和尝试记录，由 ChatGPT 决定是否升级 Codex。不要等待其他端即可开展独立任务。
@@ -44,4 +44,9 @@ Windows 端直接从 GitHub 拉取已集成固定源码 commit 8abf49280db9fdff3
 Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP（时间戳、构建环境等），禁止宣称是 Mac 原 ZIP 字节级同一包；本轮验收口径变更为同一固定源码、同一资产哈希、同一 SDK 版本下各自构建并真实运行，两端记录各自包哈希。Mac 已有包验收证据不重跑，保留本地旧 ZIP，仅需确保证据和源码可获取。若必须验证同一个二进制包，以后在用户明确批准私有访问受控渠道后由执行 Agent 自动上传下载；当前无需该条件，不要求作者手动传文件。W11 继续并行、不覆盖旧集成资产。不得公开发行、调用 Codex 或擅自合并 main。
 
 ## 最新审阅调度：W11/W12
-2c3355b已审阅。W12同源Windows实机核心通过，不重建/重跑；61 pass/3权限失败如实保留，CRLF/权限兼容性列欠账，不改系统权限。W11 A/C六表情证据保留，B原生角色生成已跑通但表情缺节点。未获作者安装授权前暂停B；先明确 Impact Pack及可能拆分子包/ultralytics 的版本、来源、许可、实际依赖和安装体积；仅在授权后有限安装并复测B（先微笑再六表情，固定底图，复用现有指标与切换测试）。不重新生成A/C、不默认下载SAM或大模型；若仍阻塞报告并请求作者决定替代C。不要覆盖旧素材、自动批准或合并main。
+2c3355b已审阅。W12同源Windows实机核心通过，不重建/重跑；61 pass/3权限失败如实保留，CRLF/权限兼容性列欠账，不改系统权限。W11 A/C六表情证据保留，B原生角色生成已跑通但表情缺节点。（历史调度，已由最新自主执行规则及 W11 实际完成状态取代。）不重新生成A/C、不默认下载SAM或大模型；若仍阻塞报告并请求作者决定替代C。不要覆盖旧素材、自动批准或合并main。
+
+## 最新执行规则（覆盖前文）
+必须先读 [Windows 自主执行规则](windows_autonomous_execution.md)，例行安装、下载、调参、故障修复与独立分支提交无需逐项请示。W11 原生 6/6 技术完成 0319eb744c9f410ee5962738f8e735eef9fb4f13，W12 已完成，不重复实验。作者审美/公开许可留待独立审核，不是技术任务阻塞。
+## 下一项：W13 最小服装/姿态一致性验证（非正式生产）
+利用已跑通的 VNCCS，验证当前测试成年角色的 Clothes/Additional Poses 能否在固定角色档案下产出正常日常服装及一张不同姿态的透明立绘；各先一张，复用固定模型与现有配置，不新增角色/正式服装设定，不批量生成。若原生失败，按自主规则尝试必要依赖与有限修复，保留失败并用现有普通局部编辑/参考约束做最小替代，明确非原生。重点解决原生底图衣着与预设不符的问题，记录身份/服装/姿态/锚点/透明度、耗时和实机单场景展示；无审美评分不阻塞技术结项。输出 docs/windows/W13_costume_pose.md、可复现工作流与本地可打开预览；仅明确可公开共享的脱敏证据入自己分支，未批准素材留本地，不再把内部全身图上传 public Git。W11既有结果冻结不覆盖。若 M20 构建脚本已补齐且可从远端检出，则另以固定源码自动在 Windows 构建匿名试玩（不读取M19、不揭盲）；脚本仍缺则记为依赖未就绪、继续W13，不重建分镜设计。不调用Codex、不合并main。

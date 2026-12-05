@@ -1,0 +1,62 @@
+{
+  "scope": "M22-R2-C",
+  "package": {
+    "path": "evaluations/m22/router-strict/host-plugin",
+    "name": "mygal-m22-strict-router",
+    "version": "0.2.0",
+    "tool": "mygal_strict_delegate"
+  },
+  "suites": [
+    {
+      "id": "r2-plugin",
+      "tap": "plugin.tap",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "r1-strict",
+      "tap": "r1-strict.tap",
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "fixed-upstream",
+      "tap": "upstream-baseline.tap",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "host_smoke": {
+    "version": "0.2.2-rc.5",
+    "log": "rc5-host.log",
+    "passed_checkpoints": 7,
+    "failed_checkpoints": 0,
+    "isolated_blank_home": true,
+    "official_file_install": true,
+    "real_host_loaded": true,
+    "real_tool_registered": true,
+    "real_session_query": true,
+    "real_llm_waterfall": true,
+    "disable_and_remove_verified_after_reboot": true,
+    "synthetic_components": [
+      "Agent",
+      "spawn",
+      "in-memory provider"
+    ],
+    "local_preparations_before_veto": 2,
+    "local_streams_with_plugin_active": 0,
+    "web_started": false,
+    "gui_authorization_verified": false,
+    "real_account_mount_verified": false,
+    "electron_macos_codesign_warning_observed": true
+  },
+  "paid": "blocked",
+  "paid_trial_contract": "paid-trial-contract.json",
+  "r1_metadata_charge_pending": true,
+  "real_provider_metadata_requests": 0,
+  "real_model_requests": 0,
+  "actual_api_cost_usd": "0.00"
+}

@@ -1,0 +1,33 @@
+{
+  "scope": "M22-R2 first synthetic trial only",
+  "status": "blocked",
+  "total_limit_usd": "5.000000000",
+  "parent": { "provider": "deepseek-official", "model": "deepseek-flash" },
+  "child": { "provider": "kimi-custom", "model": "kimi-k3.1-pro" },
+  "provider_account_availability": "unknown",
+  "brief": "Reply with the single word READY.",
+  "proposed_max_requests": { "parent": 2, "child": 1, "paid_retry": 0, "parallel": 0, "recursive": 0, "automatic_reviewer": 0 },
+  "proposed_request_counts_are_enforced_on_real_host": false,
+  "verified_caps": {
+    "input": null, "output": null, "reasoning": null, "cache_read": null, "cache_write": null, "request_count": null
+  },
+  "required_for_reservation": [
+    "exact operator-approved route and live Session policy",
+    "all inference, metadata, tool continuation and retry cost paths limited before provider dispatch",
+    "verified official tariffs, currencies and conservative exchange bound for both accounts",
+    "authoritative request and Session identifiers with model identity, usage and billing",
+    "one non-bypassable atomic ledger for parent and child",
+    "existing pending metadata request resolved or bounded",
+    "independent explicit management dispatch"
+  ],
+  "previous_metadata_request": {
+    "source": "075c335607b9951bbbc865ee88a2b27d33ea5c37",
+    "count": 1,
+    "kind": "non-inference /models",
+    "billing": "unknown",
+    "remaining_budget": "unknown"
+  },
+  "r2_actual_model_requests": 0,
+  "r2_actual_provider_metadata_requests": 0,
+  "r2_actual_api_cost_usd": "0.00"
+}

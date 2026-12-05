@@ -1,0 +1,12 @@
+{
+  "name": "mygal-m22-strict-router",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "MyGal M22-R2 Host-only strict route inspection with paid execution disabled",
+  "license": "MIT",
+  "engines": { "dsh": "0.2.2-rc.5" },
+  "exports": { ".": "./lib/index.mjs" },
+  "files": ["lib", "cordis.patch.yml", "config", "LICENSE", "README.md"],
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}

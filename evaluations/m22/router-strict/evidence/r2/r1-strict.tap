@@ -1,0 +1,298 @@
+TAP version 13
+# Subtest: tests run with filesystem scoping, no network, no child process
+ok 1 - tests run with filesystem scoping, no network, no child process
+  ---
+  duration_ms: 0.560791
+  type: 'test'
+  ...
+# Subtest: real Host mode is blocked before consulting services or pricing
+ok 2 - real Host mode is blocked before consulting services or pricing
+  ---
+  duration_ms: 2.507666
+  type: 'test'
+  ...
+# Subtest: exact custom route sends flattened rc.5 activation and keeps authoritative fields unknown
+ok 3 - exact custom route sends flattened rc.5 activation and keeps authoritative fields unknown
+  ---
+  duration_ms: 6.707584
+  type: 'test'
+  ...
+# Subtest: a second explicitly approved custom provider is a distinct pair
+ok 4 - a second explicitly approved custom provider is a distinct pair
+  ---
+  duration_ms: 3.850917
+  type: 'test'
+  ...
+# Subtest: unknown model is rejected before spawn or hold
+ok 5 - unknown model is rejected before spawn or hold
+  ---
+  duration_ms: 1.589709
+  type: 'test'
+  ...
+# Subtest: wrong model case is rejected before spawn or hold
+ok 6 - wrong model case is rejected before spawn or hold
+  ---
+  duration_ms: 1.432
+  type: 'test'
+  ...
+# Subtest: wrong provider is rejected before spawn or hold
+ok 7 - wrong provider is rejected before spawn or hold
+  ---
+  duration_ms: 1.361083
+  type: 'test'
+  ...
+# Subtest: empty model is rejected before spawn or hold
+ok 8 - empty model is rejected before spawn or hold
+  ---
+  duration_ms: 1.724917
+  type: 'test'
+  ...
+# Subtest: trailing route whitespace is rejected before spawn or hold
+ok 9 - trailing route whitespace is rejected before spawn or hold
+  ---
+  duration_ms: 1.352584
+  type: 'test'
+  ...
+# Subtest: implicit model is rejected before spawn or hold
+ok 10 - implicit model is rejected before spawn or hold
+  ---
+  duration_ms: 1.479
+  type: 'test'
+  ...
+# Subtest: fallback override is rejected before spawn or hold
+ok 11 - fallback override is rejected before spawn or hold
+  ---
+  duration_ms: 1.637084
+  type: 'test'
+  ...
+# Subtest: alias input is rejected before spawn or hold
+ok 12 - alias input is rejected before spawn or hold
+  ---
+  duration_ms: 2.349708
+  type: 'test'
+  ...
+# Subtest: malformed or conflicting catalog configuration and budgets fail closed
+ok 13 - malformed or conflicting catalog configuration and budgets fail closed
+  ---
+  duration_ms: 2.558584
+  type: 'test'
+  ...
+# Subtest: policy absent blocks before dispatch
+ok 14 - policy absent blocks before dispatch
+  ---
+  duration_ms: 1.539834
+  type: 'test'
+  ...
+# Subtest: policy wrong shape blocks before dispatch
+ok 15 - policy wrong shape blocks before dispatch
+  ---
+  duration_ms: 1.448583
+  type: 'test'
+  ...
+# Subtest: policy duplicate route blocks before dispatch
+ok 16 - policy duplicate route blocks before dispatch
+  ---
+  duration_ms: 1.49375
+  type: 'test'
+  ...
+# Subtest: policy missing exact route blocks before dispatch
+ok 17 - policy missing exact route blocks before dispatch
+  ---
+  duration_ms: 1.657084
+  type: 'test'
+  ...
+# Subtest: policy wrong provider blocks before dispatch
+ok 18 - policy wrong provider blocks before dispatch
+  ---
+  duration_ms: 1.480084
+  type: 'test'
+  ...
+# Subtest: session missing blocks before dispatch
+ok 19 - session missing blocks before dispatch
+  ---
+  duration_ms: 1.487542
+  type: 'test'
+  ...
+# Subtest: parent changed model blocks before dispatch
+ok 20 - parent changed model blocks before dispatch
+  ---
+  duration_ms: 1.499667
+  type: 'test'
+  ...
+# Subtest: service missing blocks before dispatch
+ok 21 - service missing blocks before dispatch
+  ---
+  duration_ms: 2.433084
+  type: 'test'
+  ...
+# Subtest: spawn unavailable blocks before dispatch
+ok 22 - spawn unavailable blocks before dispatch
+  ---
+  duration_ms: 1.910542
+  type: 'test'
+  ...
+# Subtest: provider absent blocks before dispatch
+ok 23 - provider absent blocks before dispatch
+  ---
+  duration_ms: 1.894334
+  type: 'test'
+  ...
+# Subtest: model absent blocks before dispatch
+ok 24 - model absent blocks before dispatch
+  ---
+  duration_ms: 2.009917
+  type: 'test'
+  ...
+# Subtest: invalid discovery model provider blocks before dispatch
+ok 25 - invalid discovery model provider blocks before dispatch
+  ---
+  duration_ms: 1.71375
+  type: 'test'
+  ...
+# Subtest: policy change during catalog discovery is rechecked
+ok 26 - policy change during catalog discovery is rechecked
+  ---
+  duration_ms: 1.468542
+  type: 'test'
+  ...
+# Subtest: cwd escape, dot traversal and symlink are blocked
+ok 27 - cwd escape, dot traversal and symlink are blocked
+  ---
+  duration_ms: 1.967125
+  type: 'test'
+  ...
+# Subtest: parent and child reserve exactly USD 5 and reject one extra nanoUSD
+ok 28 - parent and child reserve exactly USD 5 and reject one extra nanoUSD
+  ---
+  duration_ms: 3.097
+  type: 'test'
+  ...
+# Subtest: non-USD amounts use an explicit conservative FX snapshot and round up
+ok 29 - non-USD amounts use an explicit conservative FX snapshot and round up
+  ---
+  duration_ms: 4.677333
+  type: 'test'
+  ...
+# Subtest: two asynchronous routes on separate DB connections produce one activation
+ok 30 - two asynchronous routes on separate DB connections produce one activation
+  ---
+  duration_ms: 2.916
+  type: 'test'
+  ...
+# Subtest: completed or renamed trials cannot be replayed under a new session
+ok 31 - completed or renamed trials cannot be replayed under a new session
+  ---
+  duration_ms: 4.783167
+  type: 'test'
+  ...
+# Subtest: actual settled amounts are shared with later trial reservations
+ok 32 - actual settled amounts are shared with later trial reservations
+  ---
+  duration_ms: 3.561042
+  type: 'test'
+  ...
+# Subtest: session and provider request evidence is bound; settlement is idempotent
+ok 33 - session and provider request evidence is bound; settlement is idempotent
+  ---
+  duration_ms: 5.078417
+  type: 'test'
+  ...
+# Subtest: missing provider return identity holds funds; known mismatch books charge and freezes
+ok 34 - missing provider return identity holds funds; known mismatch books charge and freezes
+  ---
+  duration_ms: 3.246417
+  type: 'test'
+  ...
+# Subtest: child route mismatch and missing Host identity cannot pass
+ok 35 - child route mismatch and missing Host identity cannot pass
+  ---
+  duration_ms: 6.3285
+  type: 'test'
+  ...
+# Subtest: unexpected fallback result is rejected and retains the hold
+ok 36 - unexpected fallback result is rejected and retains the hold
+  ---
+  duration_ms: 4.450416
+  type: 'test'
+  ...
+# Subtest: pre-aborted parent produces no spawn and no hold
+ok 37 - pre-aborted parent produces no spawn and no hold
+  ---
+  duration_ms: 1.806417
+  type: 'test'
+  ...
+# Subtest: pending result cancels without automatic retry; cleanup is awaited
+ok 38 - pending result cancels without automatic retry; cleanup is awaited
+  ---
+  duration_ms: 6.937125
+  type: 'test'
+  ...
+# Subtest: start or result rejection persists the reservation; cleanup failure retains the original error
+ok 39 - start or result rejection persists the reservation; cleanup failure retains the original error
+  ---
+  duration_ms: 5.117625
+  type: 'test'
+  ...
+# Subtest: bounded result and cleanup waits each retain the reservation
+ok 40 - bounded result and cleanup waits each retain the reservation
+  ---
+  duration_ms: 74.772667
+  type: 'test'
+  ...
+# Subtest: late acceptance is associated and disposed after the caller deadline
+ok 41 - late acceptance is associated and disposed after the caller deadline
+  ---
+  duration_ms: 39.676083
+  type: 'test'
+  ...
+# Subtest: only one explicitly reconciled transient retry is allowed
+ok 42 - only one explicitly reconciled transient retry is allowed
+  ---
+  duration_ms: 6.193917
+  type: 'test'
+  ...
+# Subtest: request IDs cannot be charged twice across trials
+ok 43 - request IDs cannot be charged twice across trials
+  ---
+  duration_ms: 4.656541
+  type: 'test'
+  ...
+# Subtest: coarse limits exceeding observed token caps trip a ledger violation
+ok 44 - coarse limits exceeding observed token caps trip a ledger violation
+  ---
+  duration_ms: 3.023
+  type: 'test'
+  ...
+# Subtest: private ledger file modes are enforced
+ok 45 - private ledger file modes are enforced
+  ---
+  duration_ms: 1.259334
+  type: 'test'
+  ...
+# Subtest: an interrupted process retains its reservation across a reopened DB
+ok 46 - an interrupted process retains its reservation across a reopened DB
+  ---
+  duration_ms: 2.718209
+  type: 'test'
+  ...
+# Subtest: per-request overcharge freezes dispatch even below the combined reservation
+ok 47 - per-request overcharge freezes dispatch even below the combined reservation
+  ---
+  duration_ms: 3.580958
+  type: 'test'
+  ...
+# Subtest: missing usage or incompatible currency cannot release the reservation
+ok 48 - missing usage or incompatible currency cannot release the reservation
+  ---
+  duration_ms: 3.302458
+  type: 'test'
+  ...
+1..48
+# tests 48
+# suites 0
+# pass 48
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.365167

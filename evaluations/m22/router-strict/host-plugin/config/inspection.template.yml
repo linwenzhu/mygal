@@ -1,0 +1,10 @@
+# Use only after replacing the workspace placeholder with a private physical test path.
+- id: mygal-m22-strict-router
+  config:
+    workspaceRoot: /ABSOLUTE/ISOLATED/M22-ROOT
+    parent: { provider: deepseek-official, model: deepseek-flash }
+    trialChild: { provider: kimi-custom, model: kimi-k3.1-pro }
+    children:
+      - { provider: kimi-custom, model: kimi-k3.1-pro }
+      # Optional catalog entry only. The first trial remains pinned to trialChild.
+      # - { provider: glm-custom, model: glm-5.3 }

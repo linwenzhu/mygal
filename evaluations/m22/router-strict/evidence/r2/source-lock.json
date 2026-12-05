@@ -1,0 +1,49 @@
+{
+  "management_commit": "1a95959d031a1bac08006137a8789bd7eb8f5015",
+  "r1_commit": "4ff4bc052cd7aff143fd77cade0b46c27df5770b",
+  "dsh_preflight_commit": "075c335607b9951bbbc865ee88a2b27d33ea5c37",
+  "upstream": {
+    "repository": "https://github.com/yunxiao11xie/dsh-model-router",
+    "version": "0.4.0",
+    "commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+    "files": {
+      "package.json": "65f65c1a62ef097ca8298b991ff627cb5570cd2036e70beacd09786dfbdb1c08",
+      "index.js": "d48858d8dd6ce7f0b2d7cb0b4cf80d82ba21027f10d20001d70f0913ca0ec1fe",
+      "cordis.patch.yml": "acae17f607cc5960908f4e1b29e5624c16a714046d655caed94d83a7e38c5598",
+      "README.md": "ec19b3db4fda3ba8484bbe8bb33ff8343a41da8908e9efe66aa4ad2169f906f8",
+      "README.zh.md": "8cd96a67f1ae237862b15ad178c97ebe700b04341ccab51244294c8d59c68bde",
+      "LICENSE": "f863978a255b6c89e0180b1f24cc3e84a0c33fa4078ec8b0d4c19de773b70b86"
+    }
+  },
+  "runtime": {
+    "host": "0.2.2-rc.5",
+    "architecture": "arm64",
+    "node_tests": "26.12.1",
+    "baseline_semver": "7.8.5",
+    "host_module_hashes": "host-interface.json"
+  },
+  "files_sha256": {
+    "docs/macos/M22_R2_host_plugin_acceptance.md": "52334284011a4b9be405d466abe4e8fca910ec9efeb2d6bd06d72df82c280382",
+    "evaluations/m22/router-strict/R2_HANDOFF.md": "ea725d015bbd1a461f5c16f787c27b233dfb0d52168455c15eb96f6f4efd3c61",
+    "evaluations/m22/router-strict/evidence/r2/host-interface.json": "d42ee8ef7c1b86f8f85ae4a06fb2fc1fd7cc3c6f59a97b959632d51c0996b7ba",
+    "evaluations/m22/router-strict/evidence/r2/paid-trial-contract.json": "ba8be99c3f3fbe7f650e1563349361f56338d222ecc58a64064be01134ba99b1",
+    "evaluations/m22/router-strict/host-plugin/LICENSE": "f863978a255b6c89e0180b1f24cc3e84a0c33fa4078ec8b0d4c19de773b70b86",
+    "evaluations/m22/router-strict/host-plugin/README.md": "21de28fe03d8c5f6034b87fa34b8d56c2f86544558eceba2255dfd8233da0f52",
+    "evaluations/m22/router-strict/host-plugin/build.sh": "67da908b3c59b7044c4cdeaed5f15bf4a43d47668efafba90bada66807456374",
+    "evaluations/m22/router-strict/host-plugin/config/disable.yml": "902fa9be465772d40903ba0ac96d6bd04e58aa8a44a9ca42f5d88604c975d5ca",
+    "evaluations/m22/router-strict/host-plugin/config/inspection.template.yml": "46cb18abd59edd59e2c7700e72aa276f43ea809b419125b64f52b3942c6f2a67",
+    "evaluations/m22/router-strict/host-plugin/config/verify-registry.mjs": "861db03496e692ff4fd1991857b55eeeb599929a82fcedfe1907d3e2091291d1",
+    "evaluations/m22/router-strict/host-plugin/config/verify-registry.yml": "6ffd0aa9521f2e3174341bb4ac8b8912e0c87c91eea69edd5165a96968d960de",
+    "evaluations/m22/router-strict/host-plugin/cordis.patch.yml": "398f142128bbf46a5258460a946b300513132cea13e1dea068405aecdbd2408e",
+    "evaluations/m22/router-strict/host-plugin/lib/contract.mjs": "adaae8a5c5491b780ff000c38e0376547b98809ca106ee93c576021736720444",
+    "evaluations/m22/router-strict/host-plugin/lib/index.mjs": "6d7d67a3555b52d45e52e993046340f2e574b45c68c16839ef5363ee9121976b",
+    "evaluations/m22/router-strict/host-plugin/lib/router.mjs": "c2a1174ccce06c2cdd05b572c1b942486e2ea57dcc9dca73c5e1886ab60ea42a",
+    "evaluations/m22/router-strict/host-plugin/package.json": "3380c773fcbc9db02ba56ff6c17a5056cfa442a8edb1bc8808a1f0004f2dc8cc",
+    "evaluations/m22/router-strict/host-plugin/src/index.mjs": "6d7d67a3555b52d45e52e993046340f2e574b45c68c16839ef5363ee9121976b",
+    "evaluations/m22/router-strict/host-plugin/tests/plugin.test.mjs": "24a8efb5a8745e01337f5ef1696a942aaf25155c29b5f8f8b7cba16cafa76c71",
+    "evaluations/m22/router-strict/host-plugin/tests/probe-rc5-static.py": "ac9c9d0f6a13cc375296b9bd299db3d77ca8af1288db6984ab952705c4dad95d",
+    "evaluations/m22/router-strict/host-plugin/tests/rc5-probe.mjs": "9fe0a16ad876ea27f248f4d91196801f153aa16b2619c06a6549c942cb1791d0",
+    "evaluations/m22/router-strict/host-plugin/tests/run-rc5-smoke.sh": "a2741e7d682adb2ea2c6bb8be9771045c0d3064be96256f69ec2e697b77b4744",
+    "evaluations/m22/router-strict/host-plugin/tests/run-tests.sh": "302bd0de9d1deec3045545448738980af432f2d5af2bbe9e0cc37d31bab896c2"
+  }
+}

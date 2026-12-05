@@ -1,0 +1,3 @@
+- insert:
+    - id: mygal-m22-verify-registry
+      name: ./verify-registry.mjs

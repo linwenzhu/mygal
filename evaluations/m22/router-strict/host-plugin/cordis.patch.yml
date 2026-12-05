@@ -1,0 +1,4 @@
+- insert:
+    - id: mygal-m22-strict-router
+      name: mygal-m22-strict-router
+      config: {}

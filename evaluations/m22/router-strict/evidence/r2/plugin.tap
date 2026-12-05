@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: the installed package has a separate name and registers only its inspection tool
+ok 1 - the installed package has a separate name and registers only its inspection tool
+  ---
+  duration_ms: 3.802875
+  type: 'test'
+  ...
+# Subtest: wrong profile never registers a tool or stream hook
+ok 2 - wrong profile never registers a tool or stream hook
+  ---
+  duration_ms: 1.505916
+  type: 'test'
+  ...
+# Subtest: empty configuration, duplicates and attempted paid override cannot dispatch
+ok 3 - empty configuration, duplicates and attempted paid override cannot dispatch
+  ---
+  duration_ms: 4.491458
+  type: 'test'
+  ...
+# Subtest: known route stays blocked without paid evidence while preserving structured unknowns
+ok 4 - known route stays blocked without paid evidence while preserving structured unknowns
+  ---
+  duration_ms: 2.322
+  type: 'test'
+  ...
+# Subtest: unknown, aliases, empty options and the non-trial GLM all refuse before lookup
+ok 5 - unknown, aliases, empty options and the non-trial GLM all refuse before lookup
+  ---
+  duration_ms: 1.806542
+  type: 'test'
+  ...
+# Subtest: coinstalled original delegate and missing services explicitly refuse
+ok 6 - coinstalled original delegate and missing services explicitly refuse
+  ---
+  duration_ms: 4.146042
+  type: 'test'
+  ...
+# Subtest: no authorization blocks and releases the observation
+ok 7 - no authorization blocks and releases the observation
+  ---
+  duration_ms: 1.845209
+  type: 'test'
+  ...
+# Subtest: wrong exact authorization blocks and releases the observation
+ok 8 - wrong exact authorization blocks and releases the observation
+  ---
+  duration_ms: 1.682792
+  type: 'test'
+  ...
+# Subtest: bad observation cursor blocks and releases the observation
+ok 9 - bad observation cursor blocks and releases the observation
+  ---
+  duration_ms: 2.000334
+  type: 'test'
+  ...
+# Subtest: cold fallback observation blocks and releases the observation
+ok 10 - cold fallback observation blocks and releases the observation
+  ---
+  duration_ms: 1.658084
+  type: 'test'
+  ...
+# Subtest: missing local activation backend blocks and releases the observation
+ok 11 - missing local activation backend blocks and releases the observation
+  ---
+  duration_ms: 1.597375
+  type: 'test'
+  ...
+# Subtest: an authorization change during lookup is rejected using the live cursor
+ok 12 - an authorization change during lookup is rejected using the live cursor
+  ---
+  duration_ms: 1.562292
+  type: 'test'
+  ...
+# Subtest: unloading closes the tool, restores the hook and rejects stale closures
+ok 13 - unloading closes the tool, restores the hook and rejects stale closures
+  ---
+  duration_ms: 1.489958
+  type: 'test'
+  ...
+# Subtest: parent changes, a nonempty directory and user cancellation deny activation
+ok 14 - parent changes, a nonempty directory and user cancellation deny activation
+  ---
+  duration_ms: 2.260541
+  type: 'test'
+  ...
+# Subtest: a working directory symlink cannot be authorized
+ok 15 - a working directory symlink cannot be authorized
+  ---
+  duration_ms: 2.233208
+  type: 'test'
+  ...
+# Subtest: first parent, later parent, child and retry all hit the stream middleware
+ok 16 - first parent, later parent, child and retry all hit the stream middleware
+  ---
+  duration_ms: 2.138417
+  type: 'test'
+  ...
+# Subtest: bundled offline router uses the exact rc.5 spec and preserves the ledger across restart
+ok 17 - bundled offline router uses the exact rc.5 spec and preserves the ledger across restart
+  ---
+  duration_ms: 14.122625
+  type: 'test'
+  ...
+# Subtest: bundled offline API retains the permission and mode boundary
+ok 18 - bundled offline API retains the permission and mode boundary
+  ---
+  duration_ms: 1.586458
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 58.350958

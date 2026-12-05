@@ -1,0 +1,4 @@
+- insert:
+    - id: mygal-desktop-model-router
+      name: mygal-desktop-model-router
+      config: { enabled: false }

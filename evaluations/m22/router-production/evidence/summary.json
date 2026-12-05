@@ -1,0 +1,86 @@
+{
+  "scope": "M22-R3-C",
+  "package": {
+    "name": "mygal-desktop-model-router",
+    "version": "0.3.0",
+    "tool": "mygal_model_delegate",
+    "path": "evaluations/m22/router-production/host-plugin"
+  },
+  "suites": [
+    {
+      "suite": "R3",
+      "log": "r3.tap",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "R2",
+      "log": "r2-regression.tap",
+      "passed": 18,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "R1",
+      "log": "r1-regression.tap",
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "suite": "pinned-upstream",
+      "log": "upstream.tap",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
+  "configuration_checks": {
+    "passed": 3,
+    "failed": 0,
+    "log": "config.log"
+  },
+  "host_smoke": {
+    "passed": 11,
+    "failed": 0,
+    "log": "rc5-host.log",
+    "host": "0.2.2-rc.5",
+    "official_desktop_add_remove_in_scratch_dsh_home": true,
+    "production_template_in_real_host": true,
+    "real_services": [
+      "AgentLoop",
+      "ToolRuntime",
+      "Session",
+      "SessionQuery",
+      "SubagentRuntime",
+      "spawn",
+      "LlmRuntime"
+    ],
+    "synthetic_services": [
+      "Provider adapter",
+      "workspace service",
+      "owner request input"
+    ],
+    "ordinary_inference_unchanged": true,
+    "kimi_mock": true,
+    "glm_mock": true,
+    "cancel_mock": true,
+    "electron_codesign_warning_observed": true,
+    "ordinary_user_desktop_started": false,
+    "ordinary_user_desktop_modified": false,
+    "desktop_gui_authorization_verified": false,
+    "real_account_delegation_verified": false
+  },
+  "real_provider_metadata_requests": 0,
+  "real_model_requests": 0,
+  "actual_api_cost_usd": "0.00",
+  "automated_production_delegation_enabled_by_default": false,
+  "global_llm_stream_hook": false,
+  "experiment": {
+    "limit_usd": "5.00",
+    "paid_trial_status": "blocked",
+    "r1_prior_metadata_charge": "unknown",
+    "full_chain_cost_and_account_caps": "unverified"
+  }
+}

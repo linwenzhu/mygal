@@ -1,0 +1,7 @@
+- id: mygal-desktop-model-router
+  config:
+    enabled: true
+    parent: { provider: deepseek-official, model: deepseek-flash }
+    children:
+      - { provider: kimi-custom, model: kimi-k3.1-pro }
+      - { provider: glm-custom, model: glm-5.3 }

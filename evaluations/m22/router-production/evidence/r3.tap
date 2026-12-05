@@ -1,0 +1,148 @@
+TAP version 13
+# Subtest: Node fixtures have no network or child-process permissions
+ok 1 - Node fixtures have no network or child-process permissions
+  ---
+  duration_ms: 0.488834
+  type: 'test'
+  ...
+# Subtest: Desktop install is inert by default and rejects malformed opt-in
+ok 2 - Desktop install is inert by default and rejects malformed opt-in
+  ---
+  duration_ms: 0.948333
+  type: 'test'
+  ...
+# Subtest: only an exact owner prompt with one plain text block arms delegation
+ok 3 - only an exact owner prompt with one plain text block arms delegation
+  ---
+  duration_ms: 0.376333
+  type: 'test'
+  ...
+# Subtest: Kimi and GLM are chosen exactly, in a flat caller-delivered spec, once per turn
+ok 4 - Kimi and GLM are chosen exactly, in a flat caller-delivered spec, once per turn
+  ---
+  duration_ms: 3.666708
+  type: 'test'
+  ...
+# Subtest: unknown model produces zero discovery and spawn
+ok 5 - unknown model produces zero discovery and spawn
+  ---
+  duration_ms: 0.251041
+  type: 'test'
+  ...
+# Subtest: model case mismatch produces zero discovery and spawn
+ok 6 - model case mismatch produces zero discovery and spawn
+  ---
+  duration_ms: 0.20825
+  type: 'test'
+  ...
+# Subtest: wrong explicit route produces zero discovery and spawn
+ok 7 - wrong explicit route produces zero discovery and spawn
+  ---
+  duration_ms: 0.215041
+  type: 'test'
+  ...
+# Subtest: unclaimed committed prompt produces zero discovery and spawn
+ok 8 - unclaimed committed prompt produces zero discovery and spawn
+  ---
+  duration_ms: 0.255625
+  type: 'test'
+  ...
+# Subtest: changed committed body produces zero discovery and spawn
+ok 9 - changed committed body produces zero discovery and spawn
+  ---
+  duration_ms: 0.238959
+  type: 'test'
+  ...
+# Subtest: ambiguous claimed batch produces zero discovery and spawn
+ok 10 - ambiguous claimed batch produces zero discovery and spawn
+  ---
+  duration_ms: 0.221042
+  type: 'test'
+  ...
+# Subtest: unverified policy produces zero discovery and spawn
+ok 11 - unverified policy produces zero discovery and spawn
+  ---
+  duration_ms: 0.297125
+  type: 'test'
+  ...
+# Subtest: missing policy produces zero discovery and spawn
+ok 12 - missing policy produces zero discovery and spawn
+  ---
+  duration_ms: 0.2175
+  type: 'test'
+  ...
+# Subtest: denied policy produces zero discovery and spawn
+ok 13 - denied policy produces zero discovery and spawn
+  ---
+  duration_ms: 0.19525
+  type: 'test'
+  ...
+# Subtest: original plugin present produces zero discovery and spawn
+ok 14 - original plugin present produces zero discovery and spawn
+  ---
+  duration_ms: 0.165792
+  type: 'test'
+  ...
+# Subtest: zero delegated depth produces zero discovery and spawn
+ok 15 - zero delegated depth produces zero discovery and spawn
+  ---
+  duration_ms: 0.20175
+  type: 'test'
+  ...
+# Subtest: inheriting backend produces zero discovery and spawn
+ok 16 - inheriting backend produces zero discovery and spawn
+  ---
+  duration_ms: 0.167458
+  type: 'test'
+  ...
+# Subtest: different cwd produces zero discovery and spawn
+ok 17 - different cwd produces zero discovery and spawn
+  ---
+  duration_ms: 0.172291
+  type: 'test'
+  ...
+# Subtest: exact directory miss or duplicate fails before start
+ok 18 - exact directory miss or duplicate fails before start
+  ---
+  duration_ms: 0.667167
+  type: 'test'
+  ...
+# Subtest: policy change while discovering cannot dispatch a stale authorization
+ok 19 - policy change while discovering cannot dispatch a stale authorization
+  ---
+  duration_ms: 0.350083
+  type: 'test'
+  ...
+# Subtest: nested invocation, stale first step and ordinary messages never authorize
+ok 20 - nested invocation, stale first step and ordinary messages never authorize
+  ---
+  duration_ms: 0.180291
+  type: 'test'
+  ...
+# Subtest: deferred acceptance stays serial and is disposed after cancellation
+ok 21 - deferred acceptance stays serial and is disposed after cancellation
+  ---
+  duration_ms: 3.415708
+  type: 'test'
+  ...
+# Subtest: a reported fallback or child-owned tool blocks successful completion
+ok 22 - a reported fallback or child-owned tool blocks successful completion
+  ---
+  duration_ms: 1.46775
+  type: 'test'
+  ...
+# Subtest: cleanup failure is recorded and freezes future delegation, leaving the parent untouched
+ok 23 - cleanup failure is recorded and freezes future delegation, leaving the parent untouched
+  ---
+  duration_ms: 0.576083
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18.21375

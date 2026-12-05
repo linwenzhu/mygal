@@ -1,0 +1,49 @@
+{
+  "management_commit": "abc1d1e31859e4f08afb00dc6003e7abe5e90d10",
+  "codex_base_commit": "3ca76f7b7bab416fd75d125310ba7debd7640101",
+  "dsh_preflight_commit": "0417c22f0322efb6f24ac7d7d912515923f06a8d",
+  "upstream": {
+    "repository": "https://github.com/yunxiao11xie/dsh-model-router",
+    "version": "0.4.0",
+    "commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+    "files": {
+      "package.json": "65f65c1a62ef097ca8298b991ff627cb5570cd2036e70beacd09786dfbdb1c08",
+      "index.js": "d48858d8dd6ce7f0b2d7cb0b4cf80d82ba21027f10d20001d70f0913ca0ec1fe",
+      "cordis.patch.yml": "acae17f607cc5960908f4e1b29e5624c16a714046d655caed94d83a7e38c5598",
+      "README.md": "ec19b3db4fda3ba8484bbe8bb33ff8343a41da8908e9efe66aa4ad2169f906f8",
+      "README.zh.md": "8cd96a67f1ae237862b15ad178c97ebe700b04341ccab51244294c8d59c68bde",
+      "LICENSE": "f863978a255b6c89e0180b1f24cc3e84a0c33fa4078ec8b0d4c19de773b70b86"
+    }
+  },
+  "runtime": {
+    "dsh": "0.2.2-rc.5",
+    "architecture": "arm64",
+    "node_tests": "26.12.1",
+    "semver": "7.8.5"
+  },
+  "host_asar_file_hashes": "host-interface.json",
+  "sha256": {
+    "docs/macos/M22_R3_production_router_acceptance.md": "de08fa36b63b74452bf5d95fe3c3dd847ebcae3867ebefd20a11bb31c98fa52f",
+    "evaluations/m22/router-production/M22_R3_HANDOFF.md": "8278525dfcb02800fdff6ae67084a2a61c87f73ccb24626f5ea1b6d212974a61",
+    "evaluations/m22/router-production/evidence/host-interface.json": "c42c531b9fee527237cf618ec89e0b82a85d2a816bfaa2db3b8ff3da3a8bb1e2",
+    "evaluations/m22/router-production/host-plugin/LICENSE": "f863978a255b6c89e0180b1f24cc3e84a0c33fa4078ec8b0d4c19de773b70b86",
+    "evaluations/m22/router-production/host-plugin/README.md": "751313cba886a83b447916f379c6e9fe4b05de7fd60f0c55a01fb81903bac49c",
+    "evaluations/m22/router-production/host-plugin/check.sh": "4328596e9ec4a5fb84fa8ad2727bcbccfc77e8cfdbf00108b1a4dfc3dc2d2034",
+    "evaluations/m22/router-production/host-plugin/config/desktop-disable.yml": "e7dafb7028decab0878103561c7aa93f6f105a55969fc76323290134b4247bc2",
+    "evaluations/m22/router-production/host-plugin/config/desktop-enable.yml": "89143ecdf0d63a45cc23c8475fd71b0ec987c6bf97ac8f205fda3c6c574ccb11",
+    "evaluations/m22/router-production/host-plugin/config/render-patch.rb": "3fe1e771f244290c04894fbb098a972fd2a250f9e71c7d7d59d947596884034e",
+    "evaluations/m22/router-production/host-plugin/cordis.patch.yml": "56ba4b146419443113b481f72095aa4e7f019f899ea90123285bd3d5b2b34885",
+    "evaluations/m22/router-production/host-plugin/lib/activation.mjs": "78c0a515539dbfd6fc38d98b4036e8a5e27a5191eb5ba2aae9d128720a2c6754",
+    "evaluations/m22/router-production/host-plugin/lib/contract.mjs": "adaae8a5c5491b780ff000c38e0376547b98809ca106ee93c576021736720444",
+    "evaluations/m22/router-production/host-plugin/lib/index.mjs": "c05ad85e550c7db69cb35eaba92d72cd57b30991f4fb9d81de765f4555345039",
+    "evaluations/m22/router-production/host-plugin/lib/router.mjs": "c2a1174ccce06c2cdd05b572c1b942486e2ea57dcc9dca73c5e1886ab60ea42a",
+    "evaluations/m22/router-production/host-plugin/lib/session.mjs": "a07d186ada93b2a587ab399840706911ff03ac676a8aa0ed00fafec876e9db0e",
+    "evaluations/m22/router-production/host-plugin/package.json": "f64359ac45eac9789b128d6eff18d2f48283ba4cb8ce72de4815d023561c25a4",
+    "evaluations/m22/router-production/host-plugin/tests/inspect-rc5.py": "6a6ff9ca7825ce254ce2a31ff14915c31c99aadaaf32626f3eea07e6c5f2fa79",
+    "evaluations/m22/router-production/host-plugin/tests/rc5-smoke.mjs": "a1a11a6c54689726752ad1b845a21c9f080e59a624b995f476c14b360d414d3a",
+    "evaluations/m22/router-production/host-plugin/tests/router.test.mjs": "860c1bf563828ebbdbc715bf5cd3a365b25b60364859b336a77b3744448b24a7",
+    "evaluations/m22/router-production/host-plugin/tests/run-config-tests.sh": "1020ca62c31c415c4d6d6891d516adf464952c89d0505523bda473cc97efcc24",
+    "evaluations/m22/router-production/host-plugin/tests/run-rc5-smoke.sh": "a618564b4cacbe3704dc2fd9f117aba56ef0bbc4423cffd8cc1a492d3885ab91",
+    "evaluations/m22/router-production/host-plugin/tests/run-tests.sh": "08507e804d3e84c047aca8ffb97141e3b5b34ded1668781e522e7cb2a5021ad5"
+  }
+}

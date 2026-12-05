@@ -1,0 +1,96 @@
+{
+  "host_version": "0.2.2-rc.5",
+  "files": {
+    "dsh-desktop-host/lib/cli.js": {
+      "sha256": "ae3ca48751bead01d968c197420082a327f4e9f734ceb08c2e5bc2a9f2f037c1",
+      "anchors": {
+        "manageDesktopProfile: true": 59
+      }
+    },
+    "dsh-plugin-manager/lib/types/tools.js": {
+      "sha256": "7bd2398447d97b4c1128ca387bd1b51c1a587e1a8837af510f81b752baca3159",
+      "anchors": {
+        "case 'install_bundle':": 136,
+        "case 'set_bundle':": 129,
+        "case 'remove_bundle':": 144
+      }
+    },
+    "dsh-agent/lib/index.js": {
+      "sha256": "bc2a39dea1174c2b2dc0641f08094f840d3a1e414bef42ac93c945f7235d7ead",
+      "anchors": {
+        "function agentEvents(": 358,
+        "\"agent/created\"": 705
+      }
+    },
+    "dsh-agent-loop/lib/index.js": {
+      "sha256": "f09f60814d4e96a880f41b9fc3832f33c56a28f954f48810d8439ce83ad6ffa8",
+      "anchors": {
+        "\"agent/inbox/claimed\"": 106,
+        "this.inbox.claim(target, position.turn)": 683,
+        "await this.loopCtx.tools.resolve(": 686,
+        "this.session.append(\"user/message\", message": 878,
+        "this.dispatch.waterfall(\"agent/request\"": 1007,
+        "action?.kind !== \"retry\"": 951
+      }
+    },
+    "dsh-api-session-controller/lib/index.js": {
+      "sha256": "c6ce8f8014d943c8f2dceaf7a9b184a56b2de757de6097938646549d2d2a9087",
+      "anchors": {
+        "const principal = principalOf(this.ctx.invocation)": 4150,
+        "kind: request.content.length === 0 ? \"retry\" : \"user\"": 4152,
+        "rpcId: request.requestId": 4153
+      }
+    },
+    "dsh-typert-protocol/lib/index.js": {
+      "sha256": "8d48ddbb4bbc62585ce5a4d3a7f53b39f55581b5320c1cae681766edd15ff8af",
+      "anchors": {
+        "principal?.kind === \"owner\" ? void 0 : principal": 296
+      }
+    },
+    "dsh-session-query/lib/index.js": {
+      "sha256": "cd479b998f66e04639ec3e626fca706ce4f8aad40b75e983e549043ae9d0185b",
+      "anchors": {
+        "source: \"live\"": 525,
+        "observeSession(sessionId, options = {})": 1100
+      }
+    },
+    "dsh-tool-subagent/lib/model-selection-settings.js": {
+      "sha256": "b4b2853c8bc2417091701f2d1ee322767b515cc993e8d097a641617ac85e2e48",
+      "anchors": {
+        "target.append(\"subagent/model-selection-policy\"": 100
+      }
+    },
+    "dsh-tools/lib/index.js": {
+      "sha256": "bf71a6ce1e95c5dfba06be7f69827bab19c5d2d9cf272875d92013ba2a8dadb0",
+      "anchors": {
+        "register(definition, options = {})": 433,
+        "async resolve(context)": 542,
+        "new Set(allow)": 460,
+        "this.guards.effect(": 650
+      }
+    },
+    "dsh-subagent/lib/index.js": {
+      "sha256": "47837c0cd3cd8259fbdd14b7a477f3df3f928946c5b9e261f35a883411ba3697",
+      "anchors": {
+        "async startActivation(spec)": 3018,
+        "spec.parent.id": 3024,
+        "const handle = create === void 0": 1956,
+        "const messageId = await this.locks.run": 1523
+      }
+    },
+    "dsh-subagent-spawn-in-process/lib/index.js": {
+      "sha256": "249df2c7bdc046c1dd7149acbb40e604eabcba28a7e07ffa4226c2a03f0a3aaa",
+      "anchors": {
+        "inheritsParentContext = false": 27,
+        "prepareContinuable()": 31
+      }
+    },
+    "dsh-llm/lib/index.js": {
+      "sha256": "1ed664800193b1ee9906fdb6fb79971a5a2817c20b939d151bc0ec596c5827d2",
+      "anchors": {
+        "adapter.listModels(provider)": 2193,
+        "\"llm/stream\", options": 2508
+      }
+    }
+  }
+}

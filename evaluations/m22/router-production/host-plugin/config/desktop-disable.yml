@@ -1,0 +1,2 @@
+- id: mygal-desktop-model-router
+  config: { enabled: false }

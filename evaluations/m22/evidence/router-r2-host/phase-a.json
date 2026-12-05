@@ -1,0 +1,62 @@
+{
+  "phase": "A (preparation before reviewed R2 SHA)",
+  "baseline_commit": "075c335607b9951bbbc865ee88a2b27d33ea5c37",
+  "host": {
+    "package": "@deepseek-ai/dsh",
+    "version": "0.2.2-rc.5",
+    "profile": "desktop",
+    "isolated_profile": "m22-router-test",
+    "isolation_creation": "dsh --profile m22-router-test --from-default-profile web",
+    "web_command": "ELECTRON_RUN_AS_NODE=1 <Electron> <dsh lib/bin.js> --profile m22-router-test --port <port> --no-open",
+    "web_auth": "token in printed localhost URL; token must not be committed or sent via GitHub/chat",
+    "test_web_stopped": true
+  },
+  "production_profile_untouched": true,
+  "router_plugin_installed_now": false,
+  "r1_plugin_removed": true,
+  "isolated_profile_bundle": [
+    "@deepseek-ai/dsh-base",
+    "@deepseek-ai/dsh-web-app"
+  ],
+  "credential_observation": "Credential store metadata check (no values printed): references matching deepseek/kimi/glm exist; shell key env vars absent. Isolated profile auth for kimi/glm is NOT verified without a model request; parent DeepSeek /models listing worked in R1.",
+  "fixed_router_source": {
+    "repo": "https://github.com/yunxiao11xie/dsh-model-router",
+    "commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+    "version": "0.4.0",
+    "license": "MIT",
+    "installed": false
+  },
+  "codex_r1_baseline": {
+    "commit": "4ff4bc052cd7aff143fd77cade0b46c27df5770b",
+    "tests": "48 strict + 23 original offline passed; not mounted on real host"
+  },
+  "r2_fixed_sha": "awaiting ChatGPT-reviewed delivery",
+  "model_map": {
+    "parent": [
+      "deepseek-official",
+      "deepseek-flash"
+    ],
+    "child": [
+      "kimi-custom",
+      "kimi-k3.1-pro"
+    ],
+    "optional": [
+      "glm-custom",
+      "glm-5.3"
+    ]
+  },
+  "model_requests_this_phase": 0,
+  "metadata_requests_previous_phase": 1,
+  "metadata_request_billing": "unknown; must stay pending until bill/account check",
+  "usd_budget_total": "5.00",
+  "usd_spent": "0.00",
+  "usd_reserved": "0.00",
+  "paid_execution": "blocked",
+  "blockers": [
+    "R2 fixed package SHA/review not delivered; original plugin must not be reinstalled",
+    "delegate/session policy cannot be verified without GUI/session automation; creating session risks model request",
+    "isolated profile credential resolution for kimi-custom/glm-custom unverified without a request",
+    "Kimi/GLM account balance, hard request/token limits and official bill linkage unavailable to agent UI",
+    "parent-first-request and child/tool-loop budget cannot be bounded by upstream plugin; wait for strict adapter and billing evidence"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "as_of": "2026-12-05",
+  "status": "unknown",
+  "source": "https://open.bigmodel.cn/pricing (page did not expose machine-readable rates); no model request allowed",
+  "models": {
+    "glm-5.3": null
+  },
+  "note": "GLM optional and not on first trial path; do not block Kimi first trial on GLM prices."
+}

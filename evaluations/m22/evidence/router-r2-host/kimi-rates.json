@@ -1,0 +1,33 @@
+{
+  "as_of": "2026-12-05",
+  "currency": "USD",
+  "unit": "per 1M tokens",
+  "source": "https://platform.kimi.ai/docs/pricing/chat (official page; K3 table extracted)",
+  "models": {
+    "kimi-k3.1-pro": {
+      "input": 2.0,
+      "output": 10.0,
+      "cached_input": 0.2,
+      "cache_write_5m": 2.0,
+      "cache_write_1h": 4.0,
+      "context": 1048576
+    },
+    "kimi-k3.1-pro-highspeed": {
+      "input": 4.0,
+      "output": 20.0,
+      "cached_input": 0.2,
+      "cache_write_5m": 4.0,
+      "cache_write_1h": 8.0,
+      "context": 1048576
+    },
+    "kimi-k3": {
+      "input": 3.0,
+      "output": 15.0,
+      "cached_input": 0.3,
+      "cache_write_5m": 3.0,
+      "cache_write_1h": 6.0,
+      "context": 1048576
+    }
+  },
+  "notes": "K3 series supports 1,048,576-token context per official page; batch inference 60% for kimi-k3.1-pro/kimi-k3 (not used)."
+}

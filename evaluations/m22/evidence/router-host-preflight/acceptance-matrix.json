@@ -1,0 +1,23 @@
+{
+  "phase": "C (install/config/zero-fee)",
+  "host_version": "0.2.2-rc.5",
+  "isolated_profile": true,
+  "plugin_fixed_commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+  "plugin_installed": true,
+  "plugin_removed_after_check": true,
+  "host_bundle_composed": "verified by dsh --dump-config",
+  "isolated_web_boot": "verified (HTTP 401 auth required, no plugin error)",
+  "host_loaded": "partial: bundle composition + web boot verified; runtime registry not directly inspected",
+  "delegate_available": "not verified (no session/GUI automation; avoided model-request risk)",
+  "session_policy_exact_allowlist": "not verified",
+  "negative_unknown_id_pre_spawn": "not live-tested",
+  "real_cross_model_requests": 0,
+  "real_model_requests": 0,
+  "provider_metadata_requests": 1,
+  "paid_cost": "0.00",
+  "m22_r_budget_total_usd": "5.00",
+  "m22_r_charged_usd": "0.00",
+  "m22_r_reserved_usd": "0.00",
+  "rollback_verified": true,
+  "production_profile_changed": false
+}

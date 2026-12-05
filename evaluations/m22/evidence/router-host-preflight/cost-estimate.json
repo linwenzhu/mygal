@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-12-05",
+  "currency": "USD",
+  "source": "https://api-docs.deepseek.com/quick_start/pricing/ (fetched 2026-12-05); Kimi/GLM official pricing not machine-readable / not verified",
+  "deepseek_flash": {
+    "input_cache_hit_offpeak": 0.003,
+    "input_cache_hit_peak": 0.006,
+    "input_cache_miss_offpeak": 0.15,
+    "input_cache_miss_peak": 0.3,
+    "output_offpeak": 0.6,
+    "output_peak": 1.2,
+    "unit": "USD per 1M tokens"
+  },
+  "deepseek_v4_pro": {
+    "input_cache_hit_offpeak": 0.022,
+    "input_cache_hit_peak": 0.044,
+    "input_cache_miss_offpeak": 0.66,
+    "input_cache_miss_peak": 1.32,
+    "output_offpeak": 1.98,
+    "output_peak": 3.96,
+    "unit": "USD per 1M tokens"
+  },
+  "kimi": {
+    "status": "unknown",
+    "reason": "official page fetched but rate table not machine-readable in text; no model request allowed"
+  },
+  "glm": {
+    "status": "unknown",
+    "reason": "official page did not expose rates; no model request allowed"
+  },
+  "hard_limits": {
+    "plugin_enforces_token_or_cost_cap": false,
+    "parent_tool_loop_bounded": false,
+    "provider_hard_token_caps_configured": "unknown",
+    "paid_execution": "blocked until Codex strict adapter audited"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "host_package": "@deepseek-ai/dsh",
+  "host_version": "0.2.2-rc.5",
+  "profile_before": "desktop",
+  "isolated_profile": "m22-router-test",
+  "isolation_mechanism": "dsh --profile <name> --from-default-profile web",
+  "web_ui_default": "http://127.0.0.1:54668/ (desktop, not used)",
+  "web_ui_isolated": "http://127.0.0.1:54672/ (token redacted)",
+  "cli": "packaged @deepseek-ai/dsh/lib/bin.js via ELECTRON_RUN_AS_NODE",
+  "pnpm_version": "11.28.5 (DSH runtime local)",
+  "production_profile_untouched": true,
+  "measured_at": "2026-12-05T14:12:00+08:00"
+}

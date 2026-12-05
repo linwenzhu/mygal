@@ -1,0 +1,20 @@
+# == dsh-model-router, patched by <local-path>
+- id: model-router
+  name: dsh-model-router
+  config:
+    defaultModel: deepseek-flash
+    models:
+      - id: deepseek-flash
+        provider: deepseek-official
+        strengths:
+          - fast
+      - id: kimi-k3.1-pro
+        provider: kimi-custom
+        strengths:
+          - chinese-writing
+          - long-context
+      - id: glm-5.3
+        provider: glm-custom
+        strengths:
+          - review
+          - engineering-rigor

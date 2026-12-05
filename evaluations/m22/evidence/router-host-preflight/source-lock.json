@@ -1,0 +1,10 @@
+{
+  "repo": "https://github.com/yunxiao11xie/dsh-model-router",
+  "commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+  "version": "0.4.0",
+  "license": "MIT",
+  "installed_index_sha256": "d48858d8dd6ce7f0b2d7cb0b4cf80d82ba21027f10d20001d70f0913ca0ec1fe",
+  "installed_package_sha256": "65f65c1a62ef097ca8298b991ff627cb5570cd2036e70beacd09786dfbdb1c08",
+  "install_method": "official CLI: dsh plugin --profile m22-router-test add file:<fixed local checkout>",
+  "dependency_removed_on_rollback": true
+}

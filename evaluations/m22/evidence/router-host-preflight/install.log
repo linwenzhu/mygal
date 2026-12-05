@@ -1,0 +1,12 @@
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: <local-path>
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+
+dependencies:
++ dsh-model-router dsh-model-router@file:../../../Projects/mygal/.local/m22/upstream/dsh-model-router
+
+Done in 295ms using pnpm v11.28.5

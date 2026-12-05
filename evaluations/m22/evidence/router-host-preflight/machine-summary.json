@@ -1,0 +1,12 @@
+{
+  "phase_C": "partial",
+  "zero_model_requests": true,
+  "real_cross_model": false,
+  "budget_remaining_usd": "5.00",
+  "blockers": [
+    "delegate/session-policy not verifiable without GUI/session automation under zero-request rule",
+    "Kimi/GLM route authorization not visible in current Session; actual account ids/availability unverified",
+    "official Kimi/GLM pricing and enforceable caps not verified",
+    "upstream default fallback/identity/usage weaknesses (Codex MR-01/02/06) require strict adapter before paid"
+  ]
+}

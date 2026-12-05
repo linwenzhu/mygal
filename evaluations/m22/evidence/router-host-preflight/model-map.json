@@ -1,0 +1,60 @@
+{
+  "note": "Provider/model ids are read from non-sensitive DSH profile configuration; no key read; account availability is NOT verified without a model request. Kimi/GLM routes are not authorized in the current Session.",
+  "deepseek": {
+    "provider": "deepseek-official",
+    "configured_default_model": "deepseek-flash",
+    "selectable_in_current_session": [
+      "deepseek-flash"
+    ],
+    "builtin_catalog": [
+      "deepseek-flash",
+      "deepseek-v4-pro"
+    ],
+    "deepseek_flash_context": 1048576,
+    "deepseek_flash_max_output": 393216,
+    "session_authorized": true
+  },
+  "kimi": {
+    "provider": "kimi-custom",
+    "endpoint": "https://api.moonshot.cn/v1",
+    "configured_models": [
+      "kimi-k3.1-pro",
+      "kimi-k3",
+      "kimi-k2.6",
+      "kimi-k2.7-code",
+      "kimi-k2.7-code-highspeed",
+      "kimi-k3.1-pro-highspeed"
+    ],
+    "intended_route": [
+      "kimi-custom",
+      "kimi-k3.1-pro"
+    ],
+    "session_authorized": false,
+    "account_availability": "unknown"
+  },
+  "glm": {
+    "provider": "glm-custom",
+    "endpoint": "https://open.bigmodel.cn/api/paas/v4",
+    "configured_models": [
+      "glm-4.5",
+      "glm-4.5-air",
+      "glm-4.6",
+      "glm-4.7",
+      "glm-5",
+      "glm-5-turbo",
+      "glm-5.1",
+      "glm-5.2",
+      "glm-5.3",
+      "glm-5.3-flash",
+      "glm-5.3-flashx",
+      "glm-5.3-flashx-legal",
+      "glm-5.4"
+    ],
+    "intended_route": [
+      "glm-custom",
+      "glm-5.3"
+    ],
+    "session_authorized": false,
+    "account_availability": "unknown"
+  }
+}

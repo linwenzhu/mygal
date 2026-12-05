@@ -85,3 +85,7 @@ R1 Codex 4ff4bc052cd7aff143fd77cade0b46c27df5770b（48+23 离线测试通过）�
 
 ## 最新调度 · M22-R3 生产端（2026-12-05）
 作者明确希望直接在日常 Desktop 使用 Model Router。R2 3ca76f7 安装/注册证据接受，但其隔离守卫与全局 veto 不适合生产；DSH 0417c22 生产试装拒绝后已回滚。发布 [M22-R3 生产插件](m22_r3_production_router.md)，Codex 优先最小兼容生产包，DSH 先准备，审阅后备份并安装到日常 Desktop，必要时请作者 GUI 授权。旧隔离授权调度取消，R2 检查包保留。专项 USD5 范围不扩大，Agent 不擅自付费试验；仅 Model Router。W14 技术结项，不重派。
+
+
+## 最新调度 · M22-R4 / M23（2026-12-05）
+R3 Codex 6cf18c7 及 DSH 9baab10 已审阅：112项自动化测试、11项真实Host检查；生产安装和作者两次Kimi委派技术通过，实际费用未核、专项5 USD仍未放行。GLM插件配置5.3与GUI5.4不一致。发布 [M22-R4](m22_r4_glm_route.md)（DSH最小配置修正）及 [M23创作评测](m23_writing_evaluation.md)（Codex复用评测工具、DSH并行准备）。M23新增付费预算0，等作者批准成本方案；M24分镜/M25流水线仅后续计划。Router工程停止扩张，仅Model Router。W14结项，不重派。

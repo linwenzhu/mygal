@@ -92,3 +92,7 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新任务：M22-R3-D（覆盖隔离 GUI 调度）
 按 [M22-R3 §B](m22_r3_production_router.md) 先准备生产端，收到审阅固定 SHA 后备份并用官方入口安装新生产包，必要时引导作者在日常 Desktop 授权。不得重装 R2 检查包、擅自发真实模型请求或影响普通聊天；失败回滚。旧隔离 GUI 不要求作者操作。
+
+
+## 最新任务：M22-R4 与 M23-D
+优先 [M22-R4](m22_r4_glm_route.md) 最小修正GLM实际精确ID，保留Kimi/默认模型与显式opt-in，费用未核继续挂账。并行执行 [M23 §B](m23_writing_evaluation.md) 写作Skill接入准备及成本方案；收到固定Codex交付后dry-run。M23新增预算0，不自动发模型评测请求，不挪用5 USD专项，不涉及Team Router。作者日常主动调用单列，不等于Agent付费授权。

@@ -1,0 +1,149 @@
+TAP version 13
+# Subtest: default catalog and Host-only manifest
+ok 1 - default catalog and Host-only manifest
+  ---
+  duration_ms: 1.174708
+  type: 'test'
+  ...
+# Subtest: register two custom provider and model IDs; outbound identity and parent signal match
+ok 2 - register two custom provider and model IDs; outbound identity and parent signal match
+  ---
+  duration_ms: 0.179833
+  type: 'test'
+  ...
+# Subtest: an override trims whitespace and keeps the built-in model ID
+ok 3 - an override trims whitespace and keeps the built-in model ID
+  ---
+  duration_ms: 0.162125
+  type: 'test'
+  ...
+# Subtest: duplicate catalog ID is overwritten by the last valid row
+ok 4 - duplicate catalog ID is overwritten by the last valid row
+  ---
+  duration_ms: 0.111167
+  type: 'test'
+  ...
+# Subtest: missing provider, blank provider, non-string ID and non-array catalog are ignored
+ok 5 - missing provider, blank provider, non-string ID and non-array catalog are ignored
+  ---
+  duration_ms: 0.168167
+  type: 'test'
+  ...
+# Subtest: invalid optional strengths can break injected prompt rendering
+ok 6 - invalid optional strengths can break injected prompt rendering
+  ---
+  duration_ms: 0.194042
+  type: 'test'
+  ...
+# Subtest: model-like config fields do not create an alias to the provider model
+ok 7 - model-like config fields do not create an alias to the provider model
+  ---
+  duration_ms: 0.103875
+  type: 'test'
+  ...
+# Subtest: unknown model typo dispatches to chosen allowed fallback; renderer hides its flag
+ok 8 - unknown model typo dispatches to chosen allowed fallback; renderer hides its flag
+  ---
+  duration_ms: 0.127
+  type: 'test'
+  ...
+# Subtest: invalid default uses first catalog entry, and fallback still requires policy
+ok 9 - invalid default uses first catalog entry, and fallback still requires policy
+  ---
+  duration_ms: 0.258
+  type: 'test'
+  ...
+# Subtest: known providers and models must exactly match latest policy
+ok 10 - known providers and models must exactly match latest policy
+  ---
+  duration_ms: 0.197625
+  type: 'test'
+  ...
+# Subtest: malformed latest policy denies; previous policy and parent are not used
+ok 11 - malformed latest policy denies; previous policy and parent are not used
+  ---
+  duration_ms: 0.426042
+  type: 'test'
+  ...
+# Subtest: session absent denies and malformed null event list errors before dispatch
+ok 12 - session absent denies and malformed null event list errors before dispatch
+  ---
+  duration_ms: 0.187
+  type: 'test'
+  ...
+# Subtest: no policy uses request header route; absent header cannot authorize
+ok 13 - no policy uses request header route; absent header cannot authorize
+  ---
+  duration_ms: 0.133459
+  type: 'test'
+  ...
+# Subtest: provider not mounted denies even when policy allows exact model
+ok 14 - provider not mounted denies even when policy allows exact model
+  ---
+  duration_ms: 0.056916
+  type: 'test'
+  ...
+# Subtest: provider discovery is optional; existing provider does not verify model registry
+ok 15 - provider discovery is optional; existing provider does not verify model registry
+  ---
+  duration_ms: 0.06675
+  type: 'test'
+  ...
+# Subtest: missing dispatch service or startup failure never auto-retries
+ok 16 - missing dispatch service or startup failure never auto-retries
+  ---
+  duration_ms: 0.122833
+  type: 'test'
+  ...
+# Subtest: empty or non-text output and diagnostic handling
+ok 17 - empty or non-text output and diagnostic handling
+  ---
+  duration_ms: 0.107166
+  type: 'test'
+  ...
+# Subtest: structured provider identity and usage are not propagated
+ok 18 - structured provider identity and usage are not propagated
+  ---
+  duration_ms: 0.064541
+  type: 'test'
+  ...
+# Subtest: result rejection calls dispose; synchronous dispose can mask the original error
+ok 19 - result rejection calls dispose; synchronous dispose can mask the original error
+  ---
+  duration_ms: 0.098583
+  type: 'test'
+  ...
+# Subtest: signal reaches mock child; simulated cancellation and timeout settle exactly once
+ok 20 - signal reaches mock child; simulated cancellation and timeout settle exactly once
+  ---
+  duration_ms: 2.836334
+  type: 'test'
+  ...
+# Subtest: async disposal is not awaited
+ok 21 - async disposal is not awaited
+  ---
+  duration_ms: 0.070708
+  type: 'test'
+  ...
+# Subtest: sequential repeats are not deduplicated and direct parallel calls are not locked
+ok 22 - sequential repeats are not deduplicated and direct parallel calls are not locked
+  ---
+  duration_ms: 0.254
+  type: 'test'
+  ...
+# Subtest: actual node-semver parses the declared prerelease and stable range
+ok 23 - actual node-semver parses the declared prerelease and stable range
+  ---
+  duration_ms: 2.802083
+  type: 'test'
+  ...
+# MODEL_ROUTER_SEMVER {"library":"7.8.5","range":">=0.2.0-rc.1 || >=0.2.1-rc.1 || >=0.2.2-rc.1","includePrerelease":false,"actual":{"0.2.0-rc.1":true,"0.2.1-rc.1":true,"0.2.2-rc.5":true,"0.2.0":true,"0.2.1":true,"0.2.2":true,"0.2.3":true,"1.0.0":true,"0.1.99":false,"0.2.3-alpha.3":false}}
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12.409958

@@ -1,0 +1,44 @@
+{
+  "scope": "M22-R1 Model Router",
+  "verified_implementation": "offline-mock",
+  "offline_acceptance": "passed",
+  "suites": [
+    {
+      "id": "strict-adapter",
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "tap": "strict.tap",
+      "command": "sh evaluations/m22/router-strict/run-tests.sh"
+    },
+    {
+      "id": "pinned-upstream",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "tap": "upstream-baseline.tap",
+      "command": "sh evaluations/m22/evidence/model-router-only/run.sh /absolute/path/to/pinned/model-router \"$(npm root -g)/npm/node_modules/semver\""
+    }
+  ],
+  "cli_preflight_example": {
+    "checked": true,
+    "log": "cli-preflight.log"
+  },
+  "node_network_permission": false,
+  "node_child_process_permission": false,
+  "host_static_package_inspected": true,
+  "host_started_for_trial": false,
+  "host_loaded": false,
+  "delegate_available_in_real_host": null,
+  "stage_c": "assigned-to-macos-dsh",
+  "paid": "blocked",
+  "blocked_by": [
+    "trusted_live_session_policy_mount_unverified",
+    "first_parent_dispatch_precedes_delegate",
+    "parent_child_continuations_and_retry_entry_points_unproven",
+    "provider_hard_caps_and_authoritative_receipts_unverified"
+  ],
+  "real_cross_model": false,
+  "real_model_requests": 0,
+  "actual_api_cost_usd": "0.00"
+}

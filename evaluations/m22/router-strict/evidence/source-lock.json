@@ -1,0 +1,39 @@
+{
+  "management_commit": "83165278d0ced9f5ccf9b4ccb5e9fc804e90aa32",
+  "codex_base_commit": "46b6d782bb07fa4c4b80aa327f8479baf0395368",
+  "m22_c_read_only_commit": "2e014bf9137d1f4b164fdf6c33522484790e2d13",
+  "upstream": {
+    "repository": "https://github.com/yunxiao11xie/dsh-model-router",
+    "version": "0.4.0",
+    "commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+    "files": {
+      "package.json": "65f65c1a62ef097ca8298b991ff627cb5570cd2036e70beacd09786dfbdb1c08",
+      "index.js": "d48858d8dd6ce7f0b2d7cb0b4cf80d82ba21027f10d20001d70f0913ca0ec1fe",
+      "cordis.patch.yml": "acae17f607cc5960908f4e1b29e5624c16a714046d655caed94d83a7e38c5598",
+      "README.md": "ec19b3db4fda3ba8484bbe8bb33ff8343a41da8908e9efe66aa4ad2169f906f8",
+      "README.zh.md": "8cd96a67f1ae237862b15ad178c97ebe700b04341ccab51244294c8d59c68bde",
+      "LICENSE": "f863978a255b6c89e0180b1f24cc3e84a0c33fa4078ec8b0d4c19de773b70b86"
+    }
+  },
+  "tested_runtime": {
+    "dsh_app": "0.2.2-rc.5",
+    "host_arch": "arm64",
+    "node": "26.12.1",
+    "baseline_semver": "7.8.5",
+    "packaged_host_evidence": "host-static.json"
+  },
+  "adapted_files_sha256": {
+    "docs/macos/M22_R1_strict_router_acceptance.md": "a6cfd52f2eb952008b04a542fd8cbe0cb0133fe2d91ab19b85b1475ab797c547",
+    "evaluations/m22/router-strict/HANDOFF.md": "c4c07b55f5c64ae87203dd964442491d632cac66cf94f013c6e71244056e170a",
+    "evaluations/m22/router-strict/LICENSE.upstream": "f863978a255b6c89e0180b1f24cc3e84a0c33fa4078ec8b0d4c19de773b70b86",
+    "evaluations/m22/router-strict/acceptance-contract.json": "ace5f620b7cec665bb6dd97defe1be7446031be3605f9d8df643741c2e988938",
+    "evaluations/m22/router-strict/cli.mjs": "dcf2c7db4ddcdbad3f69b6430f64fe6507183f6b9c0d8e0fd359fa3f19b67003",
+    "evaluations/m22/router-strict/contract.mjs": "adaae8a5c5491b780ff000c38e0376547b98809ca106ee93c576021736720444",
+    "evaluations/m22/router-strict/ledger.mjs": "e263ec1ebbdbcca440f7c16b621f3a38aac585ec232d97f91b43b924e020377f",
+    "evaluations/m22/router-strict/probe-host-bundle.py": "dcb342c971625fe853b74a57dd2cd807d047cc1cbd5be080635a244481b1de68",
+    "evaluations/m22/router-strict/router.mjs": "c2a1174ccce06c2cdd05b572c1b942486e2ea57dcc9dca73c5e1886ab60ea42a",
+    "evaluations/m22/router-strict/run-tests.sh": "ab934fff92979a5dfbd3ad661b23e32efda26fd0370c3ab7529d68dc6a2a39c4",
+    "evaluations/m22/router-strict/tests/mock.mjs": "ea7e123f6f12bdc298bd1674276d2a3dd81c67c6ba75412ba7d67fd54857e54b",
+    "evaluations/m22/router-strict/tests/strict.test.mjs": "5c799370ab058bae2e908ed1e6c46044d2361bc0dc08bba7cd7fb4cd2e13b946"
+  }
+}

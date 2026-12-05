@@ -1,0 +1,51 @@
+{
+  "contract": "M22-R1-offline-v1",
+  "scope": "M22-R",
+  "expected_host_version": "0.2.2-rc.5",
+  "mode": "offline-mock",
+  "runtime": {
+    "node_major": 26,
+    "tested_version": "26.12.1",
+    "network": false,
+    "child_process": false,
+    "host_mount": false
+  },
+  "routing": {
+    "explicit_fields": ["provider", "model"],
+    "exact_match": true,
+    "fallback": false,
+    "check_before_spawn": ["approved_trial", "live_parent", "session_allowlist", "parent_and_child_catalog", "local_spawn", "isolated_cwd", "budget_hold"],
+    "result_fields": ["status", "requested", "selected", "hostChildRoute", "fallback", "parentId", "childId", "stopReason", "output", "diagnostic", "error", "cleanupError"],
+    "unknown_without_authoritative_receipt": ["providerReturnedIdentity", "providerUsage"]
+  },
+  "ledger": {
+    "limit_usd": "5.000000000",
+    "unit_usd": "0.000000001",
+    "shared_roles": ["parent", "child"],
+    "token_buckets": ["input", "cacheRead", "cacheWrite", "output", "reasoning"],
+    "max_open_trials": 1,
+    "allowed_explicit_retries": 1,
+    "retry_requires": ["both_sides_reconciled_transient_not_accepted", "zero_charge", "new_parent_session", "same_contract", "remaining_budget"],
+    "states": ["held", "unknown", "settled", "retryable", "violation"],
+    "accepted_receipt_source": "mock-billing"
+  },
+  "stage_c": {
+    "owner": "macos-dsh",
+    "allowed": ["isolated_original_plugin_install", "non_sensitive_catalog_and_policy", "no_request_registration_check", "rollback_check"],
+    "allowed_model_requests": 0,
+    "required_evidence": ["profile_isolation", "fixed_hash", "host_loaded", "delegate_available", "exact_catalog_pairs", "session_policy", "rollback", "no_trial_requests"]
+  },
+  "paid_stage": {
+    "status": "blocked",
+    "required_before_reconsideration": [
+      "verified_policy_and_strict_adapter_mount_in_target_host",
+      "all_chargeable_entry_points_guarded_before_dispatch",
+      "parent_first_request_and_every_parent_child_loop_and_retry_covered",
+      "model_specific_prices_fx_and_hard_provider_or_gateway_request_and_token_caps",
+      "one_shared_non_bypassable_ledger",
+      "original_request_ids_and_authoritative_identity_usage_billing",
+      "fail_closed_timeout_cancel_and_reconciliation",
+      "separate_management_approval"
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "kind": "static-package-inspection",
+  "host_started": false,
+  "files": {
+    "dsh-agent/lib/index.js": {
+      "sha256": "bc2a39dea1174c2b2dc0641f08094f840d3a1e414bef42ac93c945f7235d7ead",
+      "anchors": {}
+    },
+    "dsh-agent-loop/lib/index.js": {
+      "sha256": "f09f60814d4e96a880f41b9fc3832f33c56a28f954f48810d8439ce83ad6ffa8",
+      "anchors": {
+        "this.loopCtx.llm.stream(request)": 890,
+        "\"agent/request-error\"": 942,
+        "this.loopCtx.tools.execute(": 974
+      }
+    },
+    "dsh-llm/lib/index.js": {
+      "sha256": "1ed664800193b1ee9906fdb6fb79971a5a2817c20b939d151bc0ec596c5827d2",
+      "anchors": {
+        "listProviders()": 2014,
+        "async listModels(provider)": 2192,
+        "adapter.listModels(provider)": 2193,
+        "\"llm/stream\", options": 2508
+      }
+    },
+    "dsh-session/lib/index.js": {
+      "sha256": "d9911b5e1585bcb142d03ce46eb2990b3fc7c254de5a76d3ffb124bd2469216c",
+      "anchors": {
+        "inheritedEventCount;": 1419
+      }
+    },
+    "dsh-subagent/lib/index.js": {
+      "sha256": "47837c0cd3cd8259fbdd14b7a477f3df3f928946c5b9e261f35a883411ba3697",
+      "anchors": {
+        "async startActivation(spec)": 3018,
+        "spec.parent.id": 3024,
+        "provider.prepareContinuable": 3020
+      }
+    },
+    "dsh-subagent/lib/typert.host.js": {
+      "sha256": "d56650b235ec81bebbfd609ea96546ed4f276ff4158bdeaa29fccb53fb4096a3",
+      "anchors": {
+        "startActivation(spec: SubagentActivationSpec)": 155
+      }
+    },
+    "dsh-subagent-spawn-in-process/lib/index.js": {
+      "sha256": "249df2c7bdc046c1dd7149acbb40e604eabcba28a7e07ffa4226c2a03f0a3aaa",
+      "anchors": {
+        "prepareContinuable()": 31
+      }
+    },
+    "dsh-tool-subagent/lib/index.js": {
+      "sha256": "13ae95219c99308fa85f543f66ba54ae0b5beb2940686958ff38df9a16a2a39f",
+      "anchors": {
+        "key: \"subagentModelSelectionPolicy\"": 125,
+        ".stateOf(session)": 147,
+        "ctx.subagents.startActivation({": 468,
+        "...request,": 472
+      }
+    }
+  }
+}

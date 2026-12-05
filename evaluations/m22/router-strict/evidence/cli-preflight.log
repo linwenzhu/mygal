@@ -1,0 +1,26 @@
+{
+  "requested": {
+    "provider": "synthetic-private-k-provider",
+    "model": "synthetic-k-model"
+  },
+  "parent": {
+    "provider": "synthetic-root-provider",
+    "model": "synthetic-root-model"
+  },
+  "intentHash": "a4d979451e5332e567ed883df650e757b41219ec1c9ef67f719f7857895a6134",
+  "parentUsd": "1.000000000",
+  "childUsd": "4.000000000",
+  "combinedUsd": "5.000000000",
+  "execution": "offline-preflight-only",
+  "paid": "blocked"
+}
+{
+  "settled": 0,
+  "held": 0,
+  "open": 0,
+  "violations": 0,
+  "limitUsd": "5.000000000",
+  "settledUsd": "0.000000000",
+  "heldUsd": "0.000000000",
+  "pending": []
+}

@@ -1,93 +1,87 @@
-# M25-D · 最小多模型创作流水线：零请求就绪与费用申请
+# M25-D · 最小多模型创作流水线：单链成功、GLM 审稿链在修订门禁失败
 
-2026-12-05 · 任务书 [M25-D](https://github.com/linwenzhu/mygal/blob/main/docs/tasks/m25_macos_dsh_pipeline.md) · 执行分支 `feature/m22-dsh-eval` · 基线 `f50fae137046b7a791bf6127930d69eca91c68d1` · M25-C 尚未交付 · 真实模型请求 **0**
+2026-12-05 · 任务书 [M25-D](https://github.com/linwenzhu/mygal/blob/main/docs/tasks/m25_macos_dsh_pipeline.md) · 固定包 `62ad2d86e9453038b9044427aea2de0ab61fb84d` · 分支 `feature/m22-dsh-eval` · 预算 USD 2.00 · Ren'Py `8.6.2.26112614`
 
 ## 结论
 
-**M25 已开始零请求准备，但尚不能执行真实流水线。** 本地模型/Skill/工具已核实，两链与费用申请已写；阻塞是 **M25-C 固定包未到**、**M25 预算未批准**、**共同初稿未定**（M23 Kimi 稿与 SC001 素材不兼容）、**私有 truth 未冻结**。未生成新初稿、审稿、修订或分镜，未发送真实 M25 请求。
+**S 单模型链（Kimi 审稿→Kimi 修订→Kimi 分镜）完成并可玩；M 多模型链（GLM 审稿→Kimi 修订→Kimi 分镜）在修订门禁失败，未生成终稿/分镜。** GLM 审稿漏掉一处 major 时间矛盾（F02，recall 3/4）；Kimi 修订随后改了该漏报位置 L013，确定性 gate 判为“问题单未授权的剧情/散文改动”并 blocked。按任务书不重试、不替换、不绕过，M 链保留失败。因此本轮没有可比的 A/B 终稿质量对照，只有 S 链一个可玩候选；作者评分只针对可玩的 B。真实费用估算约 **USD 0.971（非高峰）/1.108（峰价）**，低于 USD 2.00 批准上限；实际账单 unknown。
 
-## 1. 基线与交付状态
+## 1. 固定包与零费用验收
 
-- M25-D 基线 `f50fae1`；M24-C `436eb8d`；M21 `b379fb7`；M23-R1 `ad02d21`。
-- `feature/m21-codex-toolchain` 当前仍为 `436eb8d`，没有 `evaluations/m25` 或 `M25_codex_pipeline_handoff.md`；M25-C 固定包/审阅 SHA 未到。
-- M25 新增真实调用预算未批准；本报告只交零费用就绪，不假装流水线已完成。
+- M25-C `62ad2d8`；M25/M24/M21 测试 **60 passed**；`control.py` 离线控制两条链均可跑，`model_requests=0`。
+- 固定 SC001、共同合成初稿、私有 truth、V2 素材/编译/实机；4 处客观控制缺陷（知识、时间、分支事实、持物归属），不是审美判断。
+- read 模式；每阶段独立 subagent、同一 task/roles/Skill；模型可读工作区，但未写回锁定工作区，无父改写；记录 25 个 provider 响应 + 5 个 title/metadata 请求（usage 未入主统计，预留约 $0.005）。
 
-## 2. 本地环境与模型
+## 2. 两链结果
 
-| 项 | 实际 |
-| --- | --- |
-| DSH | `0.2.2-rc.5` |
-| Kimi | `kimi-custom/kimi-k3.1-pro`，M23/M24 实际成功 |
-| GLM | `glm-custom/glm-5.4`，探针/写作/分镜实际成功 |
-| DeepSeek | `deepseek-official/deepseek-flash`，日常编排/工程，不另设创作链 |
-| Ren'Py | `8.6.2.26112614` |
-| 分镜工具 | M24 `m24.py`/M21 编译器/实机工具；M25-C 固定包未到，尚未接入 |
+| 链 | 审稿 | 修订 | 分镜 | 结果 |
+| --- | --- | --- | --- | --- |
+| S | Kimi：4 TP / 0 FP / 0 FN，precision 1.0，recall 1.0 | Kimi：accepted；4 处修正；strict 48 | Kimi：first attempt playable，0 repair；2 paths / 92 checks / 0 diagnostics | **完成** |
+| M | GLM：3 TP / 0 FP / 1 FN，precision 1.0，recall 0.75；漏 F02（major 时间矛盾） | Kimi：**blocked**，`unauthorized plot or prose change at SC001_L013` | 未运行 | **失败，保留** |
 
-Skill 锁已记录在 `evaluations/m25/evidence/dsh/skill-locks.json`：mygal-avg `f48bfd5e…`、story-short-write `0e417848…`、story-review `b3fda663…`、story-deslop `fc65fb43…`、mygal-storyboard-v2 `b3988a5b…`、mygal-storyboard-review `918b8bf9…`。
+### S 链
 
-## 3. 共同初稿兼容性（关键发现）
+- 审稿 4 条全中；修订接受，4 个已知缺陷均有对应修改；strict `48`，两条路线 `35/36`。
+- 分镜首次即 playable，无确定性修复；fact review `confirmed`；2 paths、92 checks、0 diagnostics。
+- 这是本轮唯一可玩/可阅读的终稿。
 
-- M23 Kimi 稿 `K-W01`（727 CJK、Q/F、地图室）与 `K-W02`（687 CJK、L/M、花房）均完整，raw sha `2eeb68ba…`/`890e917a…`。
-- M24 SC001 冻结素材只有 `CHR_TEST_A/B`、阅览室日/夜和 3 条音频；没有地图室/花房背景，也没有 Q/F/L/M 立绘。
-- 直接把 K-W01/K-W02 套到 SC001 素材需要改角色/场景，等同于新写基线，不能算“复用 Kimi 初稿”；新生成素材不在本轮授权内。
-- **建议 Codex M25-C 固定包提供使用 A/B 阅览室素材的短合成 prose 初稿**（保留两个合法路线），或明确授权匹配 Q/F/L/M 的新内部测试素材。DSH 在固定包到达前不改写 K-W01/K-W02，也不把改角色稿冒充原稿。
+### M 链
 
-## 4. 两链方案（待固定包/预算）
+- GLM 审稿发现 F01/F03/F04，但把 L014 的读感写成 style，未把 L013 的“半分钟 vs 十秒”列为 objective，漏 F02。
+- Kimi 修订在 L013 把它改成十秒；该位置不在问题单中，`m25` 修订 gate 判为 unauthorized change，整份修订 blocked。没有冻结终稿，也没有分镜。
+- 这是“审稿漏报 + 修订越权”的联合失败，不是可修复的渲染问题；gate 的拒绝是正确行为。没有用 S 稿替换、没有重抽、没有人工补改。
 
-- **S 单模型**：共同初稿 → Kimi 独立审稿 → Kimi 一次修订 → Kimi 一次 V2 分镜 → 同一确定性检查/实机。
-- **M 多模型**：共同初稿 → GLM 独立审稿 → Kimi 一次修订 → Kimi 一次 V2 分镜 → 同一确定性检查/实机。
-- 两链共用同一基础稿、审稿规范、修订机会、素材/事件能力、输出契约；审稿/修订/分镜各自独立会话，不泄露模型名、另一链内容或私有 truth。
-- 审稿最小结构：问题 ID、严重程度、原文证据/位置、冲突事实、修订建议；区分客观错误与风格建议。
-- 修订只按对应审稿报告一次；保留修改前后、逐问题已修/未修/新错误、冻结事实与分支契约。
-- 分镜复用 M24 工具；只允许 M25-C 验证过的共享状态收束确定性修复，最多一次；原稿/诊断/diff/新 hash 分列；语义歧义或需补剧情/资产则 blocked，不用 LLM 反复修。
-- 匿名交付：两链终稿阅读 + Ren'Py 可玩 A/B，随机编号；作者只给 0–100 或序数；评分前不揭盲。
+## 3. 审稿客观指标
 
-## 5. 私有 truth 计划（待 baseline）
+| 链 | TP | FP | FN | precision | recall | serious missed | style |
+| --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| S | 4 | 0 | 0 | 1.0 | 1.0 | — | 0 |
+| M | 3 | 0 | 1 | 1.0 | 0.75 | F02 | 2 |
 
-固定 baseline 后，在测试副本设置 **3–5 处可独立验证的客观缺陷**，原稿保留，truth 只在本地：
+- 仅 4 个控制缺陷、一个场景；不能据此给 GLM/Kimi 普适审稿排名。
+- 但在这轮最小流水线里，**GLM 审稿不足以单独作为修订门禁**；漏掉一个 major 后，修订无法合法补齐。
 
-1. 人物知识越界（角色说了当时不知道的事实）。
-2. 时间/因果矛盾（先后顺序与冻结事实冲突）。
-3. 分支事实错误（某路线引用另一路线专有动作/结果）。
-4. 固定设定/道具归属矛盾。
-5. 可选：审稿建议会破坏冻结事实的负例（用于验证“不能乱改”）。
+## 4. 作者体验与评分
 
-审美争议不设为客观错误；truth 不进入审稿/修订/分镜上下文；TP/FP/FN、precision/recall、严重错误漏报和有效新增问题由本地验收端核对，不用问题数量定胜负。
+- 作者包：`.local/m25/author/`；只有 **B** 可阅读/可玩；A 无终稿（修订 gate blocked）。
+- A 链失败说明在 `A-失败说明.md`；未把失败稿伪装成终稿，未重抽。
+- 作者只给 B 一个 0–100 总分/备注；`scores.csv` 只含 B。A/B 与 S/M 映射在评分锁定前不公开。
+- 评分锁定后再揭盲；一条链失败时不做 A/B 质量胜负结论。
 
-## 6. 费用申请（未批准）
+## 5. 费用（usage 估算，不是账单）
 
-| 阶段 | 预计 USD |
-| --- | ---: |
-| Kimi 审稿 | 0.06–0.12 |
-| GLM 审稿 | 0.05–0.10 |
-| Kimi 修订 ×2 | 0.20–0.36 |
-| Kimi 分镜 ×2 | 0.30–0.50（M24 实测单份约 0.187） |
-| 子模型小计 | **0.61–1.08** |
-| 工具循环/父编排 | 0.25–0.40 |
-| 合计（未加预留） | **0.86–1.48** |
-| +25% 预留 | **1.08–1.85** |
+| 阶段 | provider 响应 | title | 估算 USD |
+| --- | ---: | ---: | ---: |
+| S Kimi 审稿 | 6 | 1 | 0.213364 |
+| S Kimi 修订 | 3 | 1 | 0.089768 |
+| S Kimi 分镜 | 5 | 1 | 0.177670 |
+| M GLM 审稿 | 7 | 1 | 0.208800 |
+| M Kimi 修订 | 4 | 1 | 0.143896 |
+| 子模型小计 | 25 | 5 | **0.833498** |
+| 父会话编排（M25 开始后 53 responses） | — | — | 0.137059 非高峰 / 0.274118 峰价 |
+| **M25 all-in** | — | — | **0.970557 非高峰 / 1.107616 峰价** |
 
-- 申请硬上限 **USD 2.00**；币种 USD，GLM 按 CNY 7.2 折算；含工具循环/父编排估计，不含实际 Provider 账单差异。
-- 估算基于 M24 实测（Kimi 分镜约 $0.187、GLM 分镜约 $0.471、父编排约 $0.195/82 responses）；M25-C baseline 长度未知，属**初步申请**。
-- 不使用 M23 单测<2、M24 $1 或 USD5 Router 专项作为 M25 授权；未批准前不调用收费模型。
+- 未运行 M 分镜，因此比原申请少一个分镜任务；批准上限 **USD 2.00** 未超。
+- 实际 Provider 账单 unknown；GLM 按 CNY 7.2 折算；title usage 未入主统计，按 $0.005 预留。
+- 不含更早 M23/M24 费用；旧专项未挪用。
 
-## 7. 阻塞
+## 6. 生产建议（单场景，小样本）
 
-1. **M25-C 固定包未交付**：无 baseline/工具/HANDOFF；DSH 不能接入或 dry-run 完整流程。
-2. **M25 预算未批准**：申请 USD 2.00，等待明确批准。
-3. **共同初稿未定**：K-W01/K-W02 与 SC001 素材不兼容；需 Codex 固定 A/B 阅览室短稿或新素材授权。
-4. **私有 truth 未冻结**：baseline 未定，无法设置 3–5 处客观缺陷。
-5. **GLM 审稿能力未验证**：不能预设多模型优于单模型。
+1. **本场景可用单模型 Kimi 链**：独立审稿→一次修订→一次分镜→确定性 gate→Ren'Py；它是本轮唯一走通且可玩的链。
+2. **GLM 审稿不单独作为唯一 reviewer**：它漏了 major 时间矛盾；如保留多模型，需要第二个独立 reviewer 或人工复核，且修订仍只能改问题单内的位置。
+3. **保留确定性 gate**：它正确阻止了 L013 未授权修改，避免“审稿漏报被修订悄悄补上”造成不可追溯；不因某链失败而放宽。
+4. 正式生产仍由作者确认企划、剧本定稿、资产和追加修复额度；本轮不外推 M26 或批量生产。
 
-## 8. 下一步
+## 7. 限制
 
-1. 等 Codex 推送 M25-C 固定 SHA；审阅 HANDOFF 与 baseline/工具。
-2. 用固定包准备 fixture/truth、两链工作区、Skill 锁、dry-run 编译/双路线/实机/匿名入口。
-3. 提交最终 readiness + 精确费用；作者批准后，各链一次审稿/修订/分镜。
-4. 不调用 Codex 子 Agent、不合并 main、不挪用 USD5/M23/M24 预算、不提前 M26。
+- 只有一个 SC001 场景、4 个合成控制缺陷、一次审稿/修订；样本小，不能宣布普适模型优劣。
+- M 链没有终稿，无法比较 S/M 的最终文本质量；失败原因是流程/审稿漏报，不等于 GLM 文笔差。
+- S 分镜虽 playable，但音频未实听、动作中间帧/叠化中间态/旧素材债仍存在；技术可玩不等于审美通过。
+- 作者尚未给 B 分数；评分锁定前不揭盲 A/B/S/M 映射。
 
-## 9. 交付
+## 8. 交付
 
-- 本报告；`evaluations/m25/evidence/dsh/`（`readiness.md`、`cost-application.json`、`baseline-compatibility.md`、`skill-locks.json`、`machine-summary.json`）。
-- 原始 K-W01/K-W02、truth/映射、会话/账单后续只留本地 gitignored；公开只保留脱敏证据。
-- 本次真实 M25 请求 0、费用 0；M25-C/预算到位后再更新为实测报告。
+- 本报告；`evaluations/m25/evidence/dsh/`（`run-summary.json`、`review-metrics.json`、`cost.json`、`author-entry.md`、`machine-summary.json`、`readiness.md`、`cost-application.json`、`baseline-compatibility.md`、`skill-locks.json`）。
+- 作者入口：`.local/m25/author/`（B 可玩；A 无终稿）。
+- 私有原稿/truth/映射/会话日志/账单：`.local/m25/private/`，不提交。
+- 固定包 M25-C `62ad2d8`；只 push `feature/m22-dsh-eval`，不合并 main。

@@ -1,0 +1,31 @@
+{
+  "budget_cap_usd": "2.00",
+  "currency": "USD",
+  "title_requests": 5,
+  "title_cost_reserve_usd": "0.005",
+  "stages": {
+    "S_review": {"provider": "kimi-custom/kimi-k3.1-pro", "provider_responses": 6, "metadata_requests": 1, "estimated_usd": "0.213364"},
+    "S_revision": {"provider": "kimi-custom/kimi-k3.1-pro", "provider_responses": 3, "metadata_requests": 1, "estimated_usd": "0.089768"},
+    "S_board": {"provider": "kimi-custom/kimi-k3.1-pro", "provider_responses": 5, "metadata_requests": 1, "estimated_usd": "0.177670"},
+    "M_review": {"provider": "glm-custom/glm-5.4", "provider_responses": 7, "metadata_requests": 1, "estimated_usd": "0.208800"},
+    "M_revision": {"provider": "kimi-custom/kimi-k3.1-pro", "provider_responses": 4, "metadata_requests": 1, "estimated_usd": "0.143896"},
+    "M_board": {"provider": null, "status": "not_run_revision_blocked", "estimated_usd": "0"}
+  },
+  "child_total_usd": "0.833498",
+  "parent_m25": {
+    "responses": 53,
+    "input_tokens": 41688,
+    "output_tokens": 45339,
+    "cache_read_tokens": 34534144,
+    "off_peak_usd": 0.137059,
+    "peak_usd": 0.274118
+  },
+  "all_in_usd": {"off_peak": "0.970557", "peak": "1.107616"},
+  "actual_bill": "unknown",
+  "notes": [
+    "usage x official rates; GLM CNY converted at 7.2",
+    "4 objective controls, 1 scene; M board not run because M revision was blocked",
+    "title requests counted (5), usage not in main assistant stats; 0.005 reserved",
+    "older M23/M24 costs not included"
+  ]
+}

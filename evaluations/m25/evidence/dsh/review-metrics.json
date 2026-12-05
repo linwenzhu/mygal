@@ -1,0 +1,6 @@
+{
+  "S": {"tp": 4, "fp": 0, "fn": 0, "precision": 1.0, "recall": 1.0, "serious_missed": [], "style": []},
+  "M": {"tp": 3, "fp": 0, "fn": 1, "precision": 1.0, "recall": 0.75, "serious_missed": ["F02"], "style": ["RV004", "RV005"], "missed_kind": "major time contradiction"},
+  "controls": 4,
+  "note": "one synthetic SC001 scene; not a universal model ranking"
+}

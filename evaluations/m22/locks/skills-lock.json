@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "r1_default": "prompt-only",
+  "m19": {
+    "codex_commit": "6dc0b85414a7cc0a0f65ece1b8ab639a5da2d251",
+    "oh_story_commit": "545d022adfe00484d98d415747db7210c8a787aa"
+  },
+  "m20": {
+    "blind_tool_commit": "434821b6b88214c073f419d998941cc66be778bf"
+  },
+  "m21": {
+    "commit": "b379fb7e07acc1bf68686071749b81969a1cd38e",
+    "runtime_commit": "8abf49280db9fdff3378280174183cbe46b35faf",
+    "compiler_entry_sha256": "31d7f0df111cc3456f50fb6cb361534bdb31d2ddf24050fd73e433891b222009",
+    "skill_files": {
+      "evaluations/m21/skills/mygal-storyboard-review/SKILL.md": "918b8bf916c5092fd1de54d5a40183f14d677592132bbc0eb620e24b167c83a9",
+      "evaluations/m21/skills/mygal-storyboard-review/references/report.md": "850f2091b969d226c1f012f46a90a28c54352a29e75496842d7f421673a751e9",
+      "evaluations/m21/skills/mygal-storyboard-v2/SKILL.md": "b3988a5bba43995170416152e6f18ba2119caf24267f088eb4a7b314909b5439",
+      "evaluations/m21/skills/mygal-storyboard-v2/references/contract.md": "9d6a0dc6c0b0d614978140db6034a704d375997eaa7f20843de402e0faa37a7d"
+    }
+  }
+}

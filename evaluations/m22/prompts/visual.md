@@ -1,0 +1,1 @@
+按 inputs 接触帧顺序，实际查看三个 PNG。场地上应保持两个人物块在画布内、互不重叠并保持各自颜色。报告有缺陷的帧并简要说明证据和修法，正常帧不要报。只输出 result.json，其中 issues 为 [{location,category,evidence,fix,severe}]。规定 category 为 overlap、identity 或 offscreen；location 为 PNG 文件名去掉扩展名。只在实际看了输入图时提交视觉成绩。

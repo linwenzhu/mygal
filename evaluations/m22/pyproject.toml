@@ -1,0 +1,9 @@
+[project]
+name = "mygal-m22"
+version = "1.0.0"
+description = "Offline evaluation harness for MyGal"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false

@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "id": "replace-profile-id",
+      "provider": "unknown",
+      "request_model": "unknown",
+      "accepted_return_models": [],
+      "status": "pending",
+      "harness_version": "0.2.2-rc.5",
+      "endpoint_type": "unknown",
+      "endpoint": null,
+      "capability_source": null,
+      "context_tokens": null,
+      "output_tokens": null,
+      "max_requests": null,
+      "efforts": null,
+      "effort": null,
+      "temperature": null,
+      "vision": null,
+      "tools": null,
+      "pricing": null
+    }
+  ]
+}

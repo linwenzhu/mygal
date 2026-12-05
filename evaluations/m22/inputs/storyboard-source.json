@@ -1,0 +1,1 @@
+{"scene_id":"M22STG","route_id":"ROUTE_CONTROL","use":"internal_test","status":"draft","start":"m22stg_start","segments":[{"label":"m22stg_start","lines":[{"line_id":"M22STG_L01","type":"narration","text":"控制场景。两人站定。"},{"line_id":"M22STG_L02","type":"dialogue","character_id":"CHR_TEST_B","text":"我在这里。"}]}]}

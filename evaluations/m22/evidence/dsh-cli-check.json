@@ -1,0 +1,15 @@
+{
+  "app_and_cli_version": "0.2.2-rc.5",
+  "help_flags_confirmed": [
+    "--json",
+    "--session-id",
+    "--permission-mode",
+    "--approval-policy",
+    "--add-dir"
+  ],
+  "per_run_model_max_output_and_cost_flags_in_headless_help": false,
+  "isolated_profile": true,
+  "opened_model_sessions": 0,
+  "packaged_headless_source_sha256": "5625b3c7fb7b0e6334c3e661cce8761004f17ca0877dcc312da75b5b93f05c34",
+  "packaged_json_stream_sha256": "b3855e7169b03abf0d747dc672c7ee6a39be4cb019ddb2ba51433a308c093db1"
+}

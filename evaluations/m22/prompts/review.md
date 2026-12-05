@@ -1,0 +1,1 @@
+在独立会话只读 inputs/case.json 的事实表和标号正文。找可证实的问题，可以保留正常或含混但自洽的内容。只输出 result.json，字段 issues 是 [{location,category,evidence,fix,severe}]。location 为正文里的主定位 ID，category 从 knowledge、time、place、causality、branch、voice 取值。引用可核对的证据和最小修订要求。不要改原稿。也可以提交 issues 空数组。

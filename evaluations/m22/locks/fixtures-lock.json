@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "files": {
+    "fixtures/tasks.json": "73098ce3999fae6290f3814052637fa40e1aec9ec98c64e918d8c7dd9813d263",
+    "inputs/storyboard-source.json": "3d504aedeecda20971339660013226f0f8842a6c08e6d9498de4875520e778a6",
+    "inputs/synthetic-cases.json": "53f06f15941d917c76229165ad888e6da2f380f5fac811070f1197775d555194",
+    "prompts/continuity.md": "bbaf61002fa2d791456568b36a238c794efb8a2f101cb89fd5bfa6957ca40011",
+    "prompts/outline.md": "95a1334f21f50831f691ace5b6a6fbaaf70cb8cb97628f613b056f6f38422653",
+    "prompts/probe.md": "83ca481941097d4cf828bbb2a7a9f0aa902c63625c2ab7596b5031c1427cb480",
+    "prompts/review.md": "86868bc2d61beb8eeca58c6bf8ab31a8270e13abb9ca35a346e401f8359a9fa1",
+    "prompts/script.md": "04dfbb9f5139d7e8850c4fdf927620bbb3332c8418f8c5126240b1ba38979210",
+    "prompts/storyboard.md": "7bd5723be0d8dc6e163082d0035e503ca797290205e8cc6430fd7c11ce914552",
+    "prompts/tool.md": "79c0eae7dd8377115a1f6d3c1da414c6101008624ce27574cc07e9667f4a868b",
+    "prompts/visual-r0.md": "63734dd5ccf68d41cf1f4b14915a66033e9d08bff0e38a98dcb1cbe438d4cf45",
+    "prompts/visual.md": "f1aa744271d1df1a9f16bb8bfe2e5300378e2a0192f2e73a78bb4fd3823f7549",
+    "schemas/continuity.json": "f080e83e3f7b90092ca44d2e3c3e0d2709516f51db086ad8cfdb6977ad42586d",
+    "schemas/outline.json": "ef203ccefe6a7378b3cc2304509938936b9d106374d08f83edd7872ab9ede226",
+    "schemas/probe.json": "2a2cbcc20b916dbdc1bf37de4036a2d0b3ce794e8902325897a817632f0333d1",
+    "schemas/review.json": "64cd4a0f69771f3be31717c9518762f68868fc75ac3e547e865a3ee29121efb8",
+    "schemas/script.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+    "schemas/tool.json": "37c40492f3123d7e780b60205634095ff66ebe5b5698cb196610d2738cbb21e7",
+    "schemas/visual.json": "ea2a8b5354581ff8581d6ba06eaf0ba0ebb52a8ad4d00c4cc29c234ce0bac17e",
+    "tools/fixture.py": "0fdeb56c99514c5c99c2f825a0901a4dabb53875bbafe3b167b2cb06a0e31b67"
+  }
+}

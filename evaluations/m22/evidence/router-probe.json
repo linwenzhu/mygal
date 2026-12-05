@@ -1,0 +1,9 @@
+{
+  "serial": "explicit dispatch, unknown-model fallback and denied route observed in mock",
+  "serial_concurrency_safe": false,
+  "team": "passive default, explicit custom selection and unauthorized route tested as pure modules",
+  "team_engine": "0.2.3-alpha.3",
+  "installed_host": "0.2.2-rc.5",
+  "host_loaded": false,
+  "network_requests": 0
+}

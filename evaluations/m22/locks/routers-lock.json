@@ -1,0 +1,12 @@
+{
+  "dsh-model-router": {
+    "source": "https://github.com/yunxiao11xie/dsh-model-router",
+    "commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+    "version": "0.4.0"
+  },
+  "dsh-team-router": {
+    "source": "https://github.com/MorseWayne/dsh-team-router",
+    "commit": "0c480ee05ad7c1f37b2b5ee77cc95c7d6e650c4b",
+    "version": "2.2.2"
+  }
+}

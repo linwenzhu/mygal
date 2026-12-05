@@ -1,0 +1,1 @@
+依据 inputs/case.json 写第一稿。只输出 result.json，格式为 segments [{id,lines:[{id,speaker,text}]}]，以及 choices [{id,text,target}]。segments 必须使用冻结顺序和 ID。speaker 用输入人物 ID 或 NARRATION；line id 全稿唯一。选项原文与跳转保持一致。对白、旁白和选项共有 650–850 汉字，字段名与 ID 不计。直接呈现文学正文，结构字段不写自评。只提交一次首稿。

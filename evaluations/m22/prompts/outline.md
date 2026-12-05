@@ -1,0 +1,1 @@
+依据 inputs/case.json 为一段中文视觉小说给出主线节拍、伏笔和两条分支的结果。写出两条来路独有的变化与共同结尾，保持人物声线和剧本限制。只输出 result.json，其中 beats 为至少三个 {id,text}，foreshadow 为至少一个 {plant,payoff}，endings 为两条 {option_id,text}。再给 constraints [{id,text}]，将 case.json 里 fixed 的每条限制按 F01、F02、F03 逐字列出，不夹进正文。结构可用性由程序核验，文学效果由作者盲评。

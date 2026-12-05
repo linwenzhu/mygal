@@ -26,7 +26,7 @@
 
 ## 0.2 已完成的旁路预览（2026-12-05）
 
-DSH 已用 4 个 `subagent` 隔离会话跑完 D-W01/K-W01/D-W02/K-W02，4 篇结构/字数合规、两个 Skill 事件齐全、零工具调用；但 prompt 末尾有 subagent harness 说明，且两篇有参考段落单字差异，prompt SHA 不等于冻结 `task.md`，outputTokens 也超过 4096 cap。因此这是预览，不是官方 ledger 样本。作者匿名包在本地 `.local/m23/preview/author/`；不要把它当作正式 M23 结果。作者仍可按本文件在 GUI 重跑 4 篇作为正式/半正式样本。
+DSH 已用 4 个 `subagent` 隔离会话跑完 D-W01/K-W01/D-W02/K-W02，4 篇结构/字数合规、两个 Skill 事件齐全、零工具调用；但 prompt 末尾有 subagent harness 说明，且两篇有参考段落单字差异，prompt SHA 不等于冻结 `task.md`，outputTokens 也超过 4096 cap。因此这是预览，不是官方 ledger 样本。作者匿名包在本地 `.local/m23/preview/author/`；不要把它当作正式 M23 结果。**M23-R1 管理决定已接受四篇为探索性内部样本，不要求作者重跑**；本文件仅保留作历史/GLM 参考，原严格 ledger 仍 blocked。
 
 ## 1. 每个 Session 的操作步骤
 

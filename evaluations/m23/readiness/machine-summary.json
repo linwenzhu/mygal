@@ -1,17 +1,20 @@
 {
-  "task": "M23 DSH readiness",
-  "budget": "0 approved; cost plan only",
-  "real_requests": 0,
-  "real_cost": "0.00",
+  "task": "M23 DSH readiness / M23-R1 internal writing",
+  "budget": "0 approved for new paid work; 4 preview calls already occurred",
+  "real_requests": 4,
+  "official_ledger_tickets": 0,
+  "new_model_requests": 0,
+  "real_cost": "unknown; preview estimate 0.247145 USD",
   "preview_requests": 4,
   "preview_cost_estimate_usd": "0.247145",
   "preview_status": "non-official subagent preview; prompt SHA differs from frozen task; output cap exceeded; not importable",
+  "author_scored_count": 0,
   "models_ready": [
     "deepseek-official/deepseek-flash",
     "kimi-custom/kimi-k3.1-pro"
   ],
   "models_blocked": [
-    "glm-custom/glm-5.4 (pricing/account caps unknown)",
+    "glm-custom/glm-5.4 (account availability unknown; pricing found; output cap unverified)",
     "deepseek-official/deepseek-v4-pro (not authorized)"
   ],
   "skill": {
@@ -19,9 +22,10 @@
     "sha256": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
     "native_load": "ok"
   },
-  "dry_run": "Codex M23 fixed tools: 12/12 tests, native/read freeze, 6 mock jobs all ok, rc5 native skill smoke 2/2 PASS, 0 official requests",
+  "dry_run": "Codex M23 fixed tools: 12/12 tests, native/read freeze, 6 mock jobs all ok, rc5 native skill smoke 2/2 PASS",
   "codex_m23_fixed_sha": "e098f905263a04d9aa8f88c54e3a9babfe06f5c0",
   "blockers": "see blockers.md",
-  "note": "official M23 candidate 0; 4 non-official preview drafts; no author scores",
-  "real_evaluation": "blocked: no exact approved budget amount; GLM rate/caps unknown; official runner cannot issue tickets; preview drafts exist but are not official samples"
+  "note": "4 preview calls occurred; official ledger 0; no author scores; GLM prepared_not_run",
+  "real_evaluation": "official ledger blocked; 4 exploratory internal previews accepted under M23-R1; GLM prepared_not_run",
+  "m23_r1_summary": "evaluations/m23/readiness/m23-r1-summary.json"
 }

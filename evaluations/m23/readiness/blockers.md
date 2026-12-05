@@ -8,7 +8,7 @@
 4. 单模型评测必须与 R3 Router 隔离；关闭 R3 managed row / 禁止显式 delegate 的方案尚未在实际评测 profile 验证。
 5. 标题/元数据 LLM、缓存/推理计费、R1 未决 `/models` 请求仍可能产生额外费用；未核清前不得发请求。
 6. 官方评测候选仍为 0；已生成 4 篇 agent 隔离旁路预览（D-W01/K-W01/D-W02/K-W02，均为 subagent 子会话，prompt 带 harness 后缀，非官方 ledger），详见 readiness 报告第 8 节。
-7. 路由现状（2026-12-05 复检）：`list_subagent_models` 已可见 `deepseek-official`、`kimi-custom`、`glm-custom`；但 M23 仍要求每模型独立 Session，Agent 不得用 R3 Router/subagent 包装冒充单模型；正式样本应由作者在 GUI 或经批准的独立 Session 执行。
-8. 用户“批准继续”已记录，但未给出确切预算金额；GLM-5.4 官方费率/账号 caps 仍缺，不能开始付费首稿。
+7. 路由现状（2026-12-05 复检）：`list_subagent_models` 已可见 `deepseek-official`、`kimi-custom`、`glm-custom`；M23-R1 已接受四篇为探索性内部样本，不要求作者重跑；原严格 ledger 仍 blocked，不得用 R3 Router/subagent 包装冒充正式单模型票据。
+8. 原“批准继续”未给出确切官方预算金额；GLM-5.4 官方费率已查到（input 8 / output 28 / cache hit 2 CNY/M），但账号可用性与 caps 仍 unknown；官方严格首稿未开始，4 篇预览见第 6、10 条。
 9. 手动批次与官方 ledger 的缺口：`manual-plan.json` 的 6 个 job 仍 blocked；本地实测 `init` 可建 ledger，但 `prepare W01__deepseek-flash` 被 `reserve` 以 `DSH provider/model capability not verified; pricing or enforceable request caps unknown` 拒绝，无法生成 ticket，因而不能走固定 `import` 落账。作者手动/旁路样本只能作证据预览，除非先解除 blocked 并获批预算/费率。
 10. 4 篇旁路预览虽结构/字数合规、两个 Skill 事件与零工具调用可证，但 prompt SHA 与冻结 `task.md` 不一致（subagent harness 追加 final-answer 说明；两篇另有参考段落单字差异），且 outputTokens 均超过 4096 cap；因此不能 `import`，不能冒充官方 M23 样本。

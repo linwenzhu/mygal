@@ -1,0 +1,43 @@
+{
+  "task": "M23-R1 internal writing",
+  "baseline": "4f8f96470c5cdb58f45ceba87541eb65f844ed56",
+  "management": "8b4c65d3216607c7e0a98c60ef7d6a4a912dcb34",
+  "existing_preview_count": 4,
+  "official_ledger_count": 0,
+  "new_model_requests": 0,
+  "reuse_count": 4,
+  "rejected_count": 0,
+  "author_scored_count": 0,
+  "preview_cost_estimate_usd": "0.247145",
+  "actual_bill": "unknown",
+  "preview_cost_note": "usage x official rates; excludes parent orchestration, title/metadata and provider bill",
+  "differences": {
+    "subagent_harness_suffix_chars": 364,
+    "prompt_body_matches_task": 2,
+    "one_char_reference_differences": 2,
+    "output_cap_exceeded": 4
+  },
+  "glm": {
+    "status": "prepared_not_run",
+    "provider_model": "glm-custom/glm-5.4",
+    "official_model_code": "glm-5.4",
+    "context": "1M",
+    "max_output": "128K",
+    "pricing_cny_per_million": {
+      "input": 8,
+      "output": 28,
+      "cache_hit": 2,
+      "cache_storage": "limited-time free"
+    },
+    "currency": "CNY",
+    "requested_budget_cny": "2.00",
+    "requested_budget_usd_approx": "0.28",
+    "samples": 2,
+    "account_availability": "unknown",
+    "output_cap_enforceable": "unverified",
+    "paid_probe_sent": false
+  },
+  "new_budget_approved": false,
+  "m24_preparation": "docs/macos/deepseek/M24_storyboard_preparation.md",
+  "anonymous_packet": ".local/m23/preview/author/ (local, not committed)"
+}

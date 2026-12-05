@@ -1,12 +1,14 @@
 {
   "task": "M23 DSH readiness / M23-R1 internal writing",
-  "budget": "0 approved for new paid work; 4 preview calls already occurred",
-  "real_requests": 4,
+  "budget": "0 approved for new paid writing; 4 preview calls + 1 GLM probe occurred",
+  "real_requests": 5,
   "official_ledger_tickets": 0,
   "new_model_requests": 0,
-  "real_cost": "unknown; preview estimate 0.247145 USD",
+  "glm_probe_requests": 1,
+  "real_cost": "unknown; preview estimate 0.247145 USD + GLM probe ~0.017 USD",
   "preview_requests": 4,
   "preview_cost_estimate_usd": "0.247145",
+  "glm_probe_cost_estimate_usd": "0.017",
   "preview_status": "non-official subagent preview; prompt SHA differs from frozen task; output cap exceeded; not importable",
   "author_scored_count": 0,
   "models_ready": [
@@ -14,7 +16,7 @@
     "kimi-custom/kimi-k3.1-pro"
   ],
   "models_blocked": [
-    "glm-custom/glm-5.4 (account availability unknown; pricing found; output cap unverified)",
+    "glm-custom/glm-5.4 (connectivity verified by one probe; quota/balance and output cap unverified; samples not run)",
     "deepseek-official/deepseek-v4-pro (not authorized)"
   ],
   "skill": {
@@ -25,7 +27,7 @@
   "dry_run": "Codex M23 fixed tools: 12/12 tests, native/read freeze, 6 mock jobs all ok, rc5 native skill smoke 2/2 PASS",
   "codex_m23_fixed_sha": "e098f905263a04d9aa8f88c54e3a9babfe06f5c0",
   "blockers": "see blockers.md",
-  "note": "4 preview calls occurred; official ledger 0; no author scores; GLM prepared_not_run",
-  "real_evaluation": "official ledger blocked; 4 exploratory internal previews accepted under M23-R1; GLM prepared_not_run",
+  "note": "4 preview calls + 1 GLM probe; official ledger 0; no author scores; GLM samples not run",
+  "real_evaluation": "official ledger blocked; 4 exploratory internal previews accepted under M23-R1; GLM connectivity verified by one probe, two samples not run",
   "m23_r1_summary": "evaluations/m23/readiness/m23-r1-summary.json"
 }

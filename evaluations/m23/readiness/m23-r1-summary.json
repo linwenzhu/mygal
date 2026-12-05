@@ -5,10 +5,12 @@
   "existing_preview_count": 4,
   "official_ledger_count": 0,
   "new_model_requests": 0,
+  "glm_probe_requests": 1,
   "reuse_count": 4,
   "rejected_count": 0,
   "author_scored_count": 0,
   "preview_cost_estimate_usd": "0.247145",
+  "glm_probe_cost_estimate_usd": "0.017",
   "actual_bill": "unknown",
   "preview_cost_note": "usage x official rates; excludes parent orchestration, title/metadata and provider bill",
   "differences": {
@@ -18,7 +20,7 @@
     "output_cap_exceeded": 4
   },
   "glm": {
-    "status": "prepared_not_run",
+    "status": "connectivity_verified_samples_not_run",
     "provider_model": "glm-custom/glm-5.4",
     "official_model_code": "glm-5.4",
     "context": "1M",
@@ -33,9 +35,25 @@
     "requested_budget_cny": "2.00",
     "requested_budget_usd_approx": "0.28",
     "samples": 2,
-    "account_availability": "unknown",
+    "account_availability": "verified_by_one_probe; quota/balance not checked",
     "output_cap_enforceable": "unverified",
-    "paid_probe_sent": false
+    "paid_probe_sent": true,
+    "probe": {
+      "result": "OK",
+      "provider_model": "glm-custom/glm-5.4",
+      "usage": {
+        "inputTokens": 14740,
+        "outputTokens": 40,
+        "totalTokens": 14780
+      },
+      "cost_estimate_cny": "0.11904",
+      "title_request_possible": true,
+      "title_max_tokens": 64,
+      "cost_with_title_reserve_cny": "0.122",
+      "cost_estimate_usd": "0.017",
+      "response_id_recorded_locally": true,
+      "not_a_writing_sample": true
+    }
   },
   "new_budget_approved": false,
   "m24_preparation": "docs/macos/deepseek/M24_storyboard_preparation.md",

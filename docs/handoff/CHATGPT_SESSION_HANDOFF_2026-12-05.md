@@ -73,7 +73,7 @@ MyGal 是作者个人兴趣、非商业导向的传统 2D AVG/视觉小说项目
 | feature/m20-r1 | 33370b3924b348cfb9857dfa4803f63fbaa354d8 | M20-R1 原始视觉修复证据 |
 | feature/m20-dsh-storyboard | 434821b6b88214c073f419d998941cc66be778bf | M20 DSH 原始分镜交付/补交 |
 | feature/m19-codex-writing | 6dc0b85414a7cc0a0f65ece1b8ab639a5da2d251 | M19 Codex 创作候选 |
-| feature/m19-dsh-writing | 0125f9b1676b72a60f65ece1b8ab639a5da2d251 | M19 DSH 创作候选；请以 GitHub 实际分支头为准，勿使用本行误抄值 |
+| feature/m19-dsh-writing | 0125f9b1676b72a60f611ad7f3892ce3b032ca28 | M19 DSH 创作候选； |
 | feature/s0-windows-assets | 1346c319cf8aaf9f8a1d02bc70bb675e1009a029 | Windows 美术/音乐工作；W13 当前暂停记录 |
 | feature/s0-macos-core | 0feddb90eda3cd149d86b33578d531a56c8ce9f2 | S0 Mac 核心 |
 | feature/s0-macos-content | 1dfc5c4bd911ad814044c368b32173d004a36212 | S0 Mac 内容交付 |

@@ -19,3 +19,6 @@ A: 直接设计，不加载分镜Skill；B: 原版 renpy-storyboard（上游9664
 - 验收：9份实际设计+统一输入/完整记录；9份结构校验或明确失败；SC001三组同素材同剧本可实机运行且匿名可试玩，全部来源一致与控制流不变；用户评分前仅技术验收。若资源/环境限制未完成，准确说明已完成项，不宣称完整通过。无自动审批、无正式游戏改动。
 ## 6. 交付目录
 evaluations/m20/inputs/, {A,B,C}/{SC001,SC002,SC003}/ (native-design.md, review.md, final-design.md, scene.yaml, asset_requests.yaml, mapping-notes.md, run.json, prompts/), tools/, runtime/（可复现测试源码，不含游戏包、密钥、上游未授权全文、权重或大缓存）, evidence/（不含敏感信息）, metrics.csv, blind_scores.csv（空分数）, README.md；报告 docs/macos/deepseek/M20_storyboard_acceptance.md。真实匿名映射不入公共Git、匿名测试入口本地生成。汇报固定commit、实测日志、路径和剩余阻塞。所有测试资产和剧本维持internal_test；最终不发布、不合并main。
+
+## 作者体验反馈与当前状态
+三个匿名版本存在严重立绘重叠、错误表情及人物乱动，M20演出质量未通过。原始实验冻结，优先 [M20-R1](m20_visual_repair.md)；此前运行测试通过不等于视觉通过，初始组间排名无效，修复后需重新作者评估。

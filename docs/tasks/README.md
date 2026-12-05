@@ -44,3 +44,15 @@ M19十二篇完成，Mac DSH匿名整理；M20九份及SC001三组实机完成�
 
 ## 最新 Windows 调度（覆盖历史等待条款）
 W11 原生已技术完成 0319eb744c9f410ee5962738f8e735eef9fb4f13，不重复；W12完成。Windows 按 [自主执行规则](windows_autonomous_execution.md) 继续 [Windows任务](windows_deepseek.md) W13 最小服装/姿态验证，M20 Windows试玩在脚本可获取时自动构建，缺输入时不等待；作者审美与许可单独排队。Mac M19匿名汇总/M20补交、Codex暂停不变。
+
+## 最新调度：M20-R1
+作者实玩三个版本均严重演出异常，暂停M20盲评；Mac DSH执行 [M20-R1](m20_visual_repair.md) 共同演出层修复、素材隔离、逐句与实机视觉验收，保留原稿。M19匿名阅读独立继续，Codex暂停，Windows W13原任务继续。禁止将技术可运行视为演出通过。
+
+## 最新调度：M21
+Mac DSH优先完成R1共用演出修复并开展 [M21 分镜Skill V2](m21_storyboard_skill_v2.md)，复用Drama Skills、GalForge与既有renpy-storyboard，独立创作/审查，SC001小规模实机对照及SC002复用验证。非商业本地试验不以商业许可调研阻塞；不公开内部素材/包。M19匿名整理独立继续；Windows既有任务不变，Codex暂停。
+
+## 最新调度：Codex重新启用，长期研发分工
+作者明确要求主动给Codex安排高价值工作。[M21-C](m21_codex_toolchain.md) 由Codex负责R1共同演出层、V2创作/审查Skill、编译器、校验器及核心回归；[M21-D](m21_dsh_validation.md) 由Mac DSH负责交接、M19匿名整理、固定素材控制及真实Skill使用/内容生产/独立视觉验收。两端独立分支、不得同时修改同一工具，固定commit自动交接。Windows既有任务继续。以上覆盖所有历史暂停Codex/DSH包办M21的调度；以后按D013主动分配Codex高价值工作。
+
+## 最新追加：M22 多模型选型
+作者准备API，新增 [M22任务书](m22_multimodel_evaluation.md)。Codex负责固定评测工具与router研究，M21 P0先收尾；Mac DSH接入能力核查及实际对照，预算批准前只做无收费准备。P0 DeepSeek Flash/Pro、Kimi、GLM，实际ID以Provider为准；Windows第二阶段视觉测试，当前原任务继续。默认不启用自动路由、不上传密钥/正式企划、不手传、不合并main。

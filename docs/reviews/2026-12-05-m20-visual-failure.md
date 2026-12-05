@@ -1,0 +1,2 @@
+# M20 作者试玩缺陷复审
+作者实际反馈：三个版本立绘重叠、错误表情、乱动，演出验收失败。固定 M20 7eb7eb5736dec34bfe41a88369221b48e010afea。已读取三份生成rpy、三份SC001 scene.yaml/mapping-notes、neutral_tests.rpy 与固定8abf492的game/transforms.rpy、characters.rpy、assets.rpy。具体证据与任务见 ../tasks/m20_visual_repair.md。A结尾双center是确定缺陷；slow_zoom绝对中心对齐、B重复move_center、C无显式站位变化的动画却用slot_center、背景scene后未明确恢复角色，是需实际复现的实现/设计问题；旧同seed整图表情可能造成额外身体跳变。未看到作者实际逐帧录屏，无法确定全部具体表情错误及每处实际画面；不得将代码推断当实机结论。原中性测试不含视觉断言。暂停M20评分与选型，保留原始产出，修复并补交复现工具；不重写正式剧本，不以统一导演掩盖对照差异。M19写作独立，不追加Codex任务。

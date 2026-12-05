@@ -24,3 +24,9 @@
 
 ## 最新调度
 M19 六篇已交并审阅，停止创作，等待作者盲评，不再消耗Codex额度，不读取或评价DSH候选。
+
+## 最新授权与任务（覆盖此前暂停/仅M19条款）
+作者要求今后主动给Codex安排长期高价值工作。现在执行 [M21-C](m21_codex_toolchain.md)：P0接管M20-R1共同演出层、状态、编译器/校验、测试，设计与复用两个V2 Skill；P1审查既有mygal-avg适配及通用Skill回归。独立feature/m21-codex-toolchain，保护DSH现有成果，固定commit/HANDOFF交付DSH实际使用验收，不重写九份分镜、不读M19盲评。不再默认暂停；完成后由指挥安排下一项高价值任务，仍避免无意义消耗额度。
+
+## 最新追加：M22-C 多模型评测研发
+读取 [M22任务书](m22_multimodel_evaluation.md) §2–6，当前M21 P0优先收尾，独立worktree feature/m22-codex-eval 复用已有匿名/校验工具，开发固定题包、可复现评测、脱敏、断点、预算门禁、模拟负例与匿名评分工具，P1核查两个DSH router插件（不启用生产）。作者准备API期间先做不收费研发；不调用付费API、不接触密钥，不覆盖M21或正式剧本，固定commit/HANDOFF交DSH。不要猜DSH接口。

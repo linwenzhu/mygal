@@ -77,3 +77,7 @@ Codex 静态审查 46b6d782bb07fa4c4b80aa327f8479baf0395368 已接受：23/23 �
 | Windows DSH | [W14 角色一致性联合验证](w14_character_consistency.md) | feature/s0-windows-assets |
 
 三端并行；DSH 仅阶段 C，真实付费委派须经 R1 固定交付审阅及 Host 预算门禁后由指挥再次调度。原 USD 5.00 专项额度保留，不新增预算；仅 Model Router，不安装/测试/研究 Team Router。M22 单模型仍 0 预算；M21 审美、M19 匿名评分独立保留。任务书直接由 ChatGPT 上传 GitHub，Agent 自取，不要求作者手传。
+
+
+## 最新调度 · M22-R2（2026-12-05）
+R1 Codex 4ff4bc052cd7aff143fd77cade0b46c27df5770b（48+23 离线测试通过）已接受离线交付；DSH 075c335607b9951bbbc865ee88a2b27d33ea5c37 原版隔离安装/启动部分通过，delegate 与 GUI Session 授权未完成且已回滚。现推进 [M22-R2-C 插件封装](m22_r2_codex.md) 与 [M22-R2-D 安装/作者授权](m22_r2_macos_dsh.md)。Codex 先交可安装严格包，DSH 并行查官方费率/准备隔离环境，固定 SHA 经审阅后安装，再通知作者手动授权；不要提前卸载就绪环境。真实推理暂不放行，5 USD 专项预算不增加，仅 Model Router。Windows 继续 W14，不重复派单；最新 4a47f613 为 W11 clothed B 六表情证据，不能直接替代 W14 全部验收。

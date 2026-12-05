@@ -59,7 +59,7 @@ def failure(layer, detail, *, severity="blocker"):
     return {"severity": severity, "responsibility": layer, "detail": detail}
 
 
-def evaluate(runtime, source, original, private, sdk, graph):
+def evaluate(runtime, source, original, private, sdk, graph, *, expected_count=48):
     raw = immutable_file(original)
     report = {"raw_sha256": digest(raw), "status": "blocked", "issues": []}
     try:
@@ -79,7 +79,7 @@ def evaluate(runtime, source, original, private, sdk, graph):
     out = private / "build"
     try:
         counts = m21.build(out, [comp], blind=False, native=False)
-        require(counts == [48], "strict frozen dialogue/option count differs")
+        require(counts == [expected_count], "strict frozen dialogue/option count differs")
         report["strict_text_and_options"] = counts[0]
         native = run(sdk, M21 / "tools", out / "project", private, comp, graph)
     except (ValueError, OSError, RuntimeError) as exc:

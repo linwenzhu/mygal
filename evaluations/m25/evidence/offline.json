@@ -1,0 +1,156 @@
+{
+  "audio_listening": "unknown",
+  "author_score_status": "pending",
+  "budget": "no paid tests authorized",
+  "cases": {
+    "M": {
+      "all_line_frames": true,
+      "frame_count": 100,
+      "minimum_middle_gap_px": 36.0,
+      "missing_midpoints": [
+        "path1/mid-002",
+        "path2/mid-002"
+      ],
+      "native_cases": [
+        "v1/lint: passed",
+        "v1/path1: passed",
+        "v1/path2: passed",
+        "v1/save: passed",
+        "v1/load: passed",
+        "v1/preferences_rollback: passed"
+      ],
+      "observed_audio_channels": [
+        "m21_fx_sfx_test_rain",
+        "m21_fx_sfx_test_tape",
+        "music"
+      ],
+      "review_counts": {
+        "fn": 1,
+        "fp": 1,
+        "precision": 0.75,
+        "recall": 0.75,
+        "tp": 3
+      },
+      "reviewed_frames": {
+        "v1-p1-SC001_L016": {
+          "sha256": "e34beb80ef07d3353bf402c97a51a7b0c51b96a42d883da1229fc9f1b35e9b22",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "v1-p2-SC001_L040": {
+          "sha256": "4e80a9873448e18937c898196c41677d95e92726b456e1c7be80970913220da4",
+          "size": [
+            1920,
+            1080
+          ]
+        }
+      },
+      "route_line_counts": {
+        "path1": 35,
+        "path2": 36
+      },
+      "settled_overlap_or_bounds_faults": 0,
+      "status": {
+        "fact_review": "partial",
+        "frozen_source_sha256": "d4bacadf058c6706705e9070494cb90d0a756afec3d4d5dfded49bf479c47b70",
+        "original": "blocked",
+        "playable_attempt": "repaired",
+        "repair_operations": 1,
+        "repaired": "playable"
+      },
+      "strict_text_and_options": 48
+    },
+    "S": {
+      "all_line_frames": true,
+      "frame_count": 87,
+      "minimum_middle_gap_px": 462.0,
+      "missing_midpoints": [
+        "path1/mid-002",
+        "path2/mid-002"
+      ],
+      "native_cases": [
+        "v1/lint: passed",
+        "v1/path1: passed",
+        "v1/path2: passed",
+        "v1/save: passed",
+        "v1/load: passed",
+        "v1/preferences_rollback: passed"
+      ],
+      "observed_audio_channels": [
+        "m21_fx_sfx_test_rain",
+        "m21_fx_sfx_test_tape",
+        "music"
+      ],
+      "review_counts": {
+        "fn": 0,
+        "fp": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "tp": 4
+      },
+      "reviewed_frames": {
+        "v1-p1-SC001_L016": {
+          "sha256": "e34beb80ef07d3353bf402c97a51a7b0c51b96a42d883da1229fc9f1b35e9b22",
+          "size": [
+            1920,
+            1080
+          ]
+        },
+        "v1-p2-SC001_L040": {
+          "sha256": "d9a10b75fb5a027b260201eb0f42c1d68ec9ec7d9fd9d2055048b7862d27f699",
+          "size": [
+            1920,
+            1080
+          ]
+        }
+      },
+      "route_line_counts": {
+        "path1": 36,
+        "path2": 37
+      },
+      "settled_overlap_or_bounds_faults": 0,
+      "status": {
+        "fact_review": "confirmed",
+        "frozen_source_sha256": "da845d93c802422d3ac7ed36870dcda07f017b69a141240fd89b97ed680eec18",
+        "original": "playable",
+        "playable_attempt": "first",
+        "repair_operations": 0
+      },
+      "strict_text_and_options": 49
+    }
+  },
+  "environment": {
+    "Pillow": "12.3.0",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "fixture_only": true,
+  "historical_repair": {
+    "diagnostic_before": "entry/SC001_L016_2:sc001_return sc001_end/SC001_S009/event 1: branch state leaks into a shared interaction; explicitly reconcile it",
+    "diagnostics_after": [],
+    "diff_sha256": "639214824fc6db1ef2bba0685d935f942f0c1a1cd1c7da8b4d445e96d588efb8",
+    "historical_dsh_repair_yaml_semantically_equal": true,
+    "operation": "move_first_shared_dissolve_after_static_resets",
+    "operation_count": 1,
+    "original_sha256": "91f4fdfb9b90b633138b77f85005d8b161b565798ccd4636ad17e5705e928980",
+    "repaired_sha256": "030b5bf4952eda29918e7672f085e1a5cbfba035deb716372d9067ba0690c2b9",
+    "routes_reconciled": 2,
+    "shot": "SC001_S009",
+    "source_sha256": "d4bacadf058c6706705e9070494cb90d0a756afec3d4d5dfded49bf479c47b70"
+  },
+  "history_source_verified_using_authorized_local_file": true,
+  "host": "macOS arm64",
+  "models_called": 0,
+  "pytest_passed": 60,
+  "python": [
+    3,
+    12,
+    14
+  ],
+  "review_workspace_same_hash": "5b141fabb4ceb885ad383ed91142d6ded001b6bc06d13903ff0c5a05bf76f72d",
+  "sdk": "8.6.2.26112614",
+  "two_anonymous_loaders_gl2_initialized": true,
+  "video_recorded": false
+}

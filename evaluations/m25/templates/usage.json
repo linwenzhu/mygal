@@ -1,0 +1,19 @@
+{
+  "phase": "review",
+  "provider_requests": null,
+  "metadata_requests": null,
+  "parent_requests": null,
+  "input_tokens": null,
+  "output_tokens": null,
+  "reasoning_tokens": null,
+  "cache_read_tokens": null,
+  "cache_write_tokens": null,
+  "quoted_currency": null,
+  "estimated_cost": null,
+  "actual_cost": null,
+  "approval_reference": null,
+  "skill_mode": "unverified",
+  "skill_evidence": null,
+  "turn_limit_evidence": null,
+  "manual_rework_minutes": null
+}

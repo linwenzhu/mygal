@@ -76,13 +76,15 @@ def check_sdk(sdk):
     return LOCK["sdk"]["version"]
 
 
-def script_graph(raw):
+def script_graph(raw, *, require_frozen_ids=True):
     story = yaml.safe_load(raw)
     require(story["scene_id"] == "SC001" and story["route_id"] == "ROUTE_COMMON"
             and story["use"] == "internal_test", "unexpected frozen fixture")
     by_label = {row["label"]: row for row in story["segments"]}
     lines = [line for segment in story["segments"] for line in segment["lines"]]
-    require([line["line_id"] for line in lines] == [f"SC001_L{i:03}" for i in range(1, 48)], "47 line IDs changed")
+    if require_frozen_ids:
+        require([line["line_id"] for line in lines] == [f"SC001_L{i:03}" for i in range(1, 48)],
+                "47 line IDs changed")
 
     def visit(label, trail, choices):
         require(label in by_label and label not in trail, "unexpected frozen graph")

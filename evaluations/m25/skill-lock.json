@@ -1,0 +1,112 @@
+{
+  "contract": {
+    "facts.md": "611aaa221c072b0aeaf09cc9c40b27699d6d0fe6c5cfd4de4f21c21b6f1daf2f",
+    "roles.md": "16b2c452d626654ea79e316fc9a077766fd7e5a1b9e0365de30c33436df7d7b3"
+  },
+  "m23_dsh": "ad02d21556b6d7c39306818e40df352e91ea789d",
+  "m23_tools": "e098f905263a04d9aa8f88c54e3a9babfe06f5c0",
+  "m24_dsh": "f50fae137046b7a791bf6127930d69eca91c68d1",
+  "m24_tools": "436eb8d0740d77044d89032a86a40f13aeb1d5ed",
+  "management": "b7f4ba45e5dcb8d3629730f345c25a65fd328fe0",
+  "sources": {
+    "m21": {
+      "commit": "b379fb7e07acc1bf68686071749b81969a1cd38e",
+      "files": {
+        "evaluations/m21/skills/mygal-storyboard-review/SKILL.md": {
+          "sha256": "918b8bf916c5092fd1de54d5a40183f14d677592132bbc0eb620e24b167c83a9",
+          "target": "mygal-storyboard-review/SKILL.md"
+        },
+        "evaluations/m21/skills/mygal-storyboard-review/references/report.md": {
+          "sha256": "850f2091b969d226c1f012f46a90a28c54352a29e75496842d7f421673a751e9",
+          "target": "mygal-storyboard-review/references/report.md"
+        },
+        "evaluations/m21/skills/mygal-storyboard-v2/SKILL.md": {
+          "sha256": "b3988a5bba43995170416152e6f18ba2119caf24267f088eb4a7b314909b5439",
+          "target": "mygal-storyboard-v2/SKILL.md"
+        },
+        "evaluations/m21/skills/mygal-storyboard-v2/references/contract.md": {
+          "sha256": "9d6a0dc6c0b0d614978140db6034a704d375997eaa7f20843de402e0faa37a7d",
+          "target": "mygal-storyboard-v2/references/contract.md"
+        }
+      }
+    },
+    "mygal": {
+      "commit": "1dfc5c4bd911ad814044c368b32173d004a36212",
+      "files": {
+        ".agents/skills/mygal-avg/SKILL.md": {
+          "sha256": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+          "target": "mygal-avg/SKILL.md"
+        },
+        "docs/technical_design.md": {
+          "sha256": "c6d37666c5aeb1673b8669c0d7a7a3634a5b14a8f59b4edc4a473ff22a70c08b",
+          "target": "project/docs/technical_design.md"
+        },
+        "story/writing_style.md": {
+          "sha256": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+          "target": "project/story/writing_style.md"
+        }
+      }
+    },
+    "oh-story": {
+      "commit": "545d022adfe00484d98d415747db7210c8a787aa",
+      "files": {
+        "skills/story-deslop/SKILL.md": {
+          "sha256": "fc65fb433538649de43c1299c717608850132e2337f2747eb0f87398ead76726",
+          "target": "story-deslop/SKILL.md"
+        },
+        "skills/story-deslop/references/banned-words.md": {
+          "sha256": "964d1700e7428c16c524dd5c6870a02821e4cfdd34a5e756b30cdd861940b905",
+          "target": "story-deslop/references/banned-words.md"
+        },
+        "skills/story-deslop/references/deslop-guide.md": {
+          "sha256": "9f186f44470728fd606922a4ad996fddd2a06846eb6d2af5e5c28f0b3256b264",
+          "target": "story-deslop/references/deslop-guide.md"
+        },
+        "skills/story-deslop/references/short-deslop.md": {
+          "sha256": "c527b712bb7fc936916a038434c72c81b08ce6a0774b622c297d9bc802d1163c",
+          "target": "story-deslop/references/short-deslop.md"
+        },
+        "skills/story-deslop/references/style-resolution.md": {
+          "sha256": "466b6d66756c0cce6c94887262d8c8f9c457fbc74871d7207493509e36d48315",
+          "target": "story-deslop/references/style-resolution.md"
+        },
+        "skills/story-review/SKILL.md": {
+          "sha256": "b3fda6632dc399cf594442b667c3d2c92267d9c1fea521d591909de38426733d",
+          "target": "story-review/SKILL.md"
+        },
+        "skills/story-review/references/banned-words.md": {
+          "sha256": "964d1700e7428c16c524dd5c6870a02821e4cfdd34a5e756b30cdd861940b905",
+          "target": "story-review/references/banned-words.md"
+        },
+        "skills/story-review/references/deslop-guide.md": {
+          "sha256": "9f186f44470728fd606922a4ad996fddd2a06846eb6d2af5e5c28f0b3256b264",
+          "target": "story-review/references/deslop-guide.md"
+        },
+        "skills/story-review/references/quality-rubric.md": {
+          "sha256": "abd0e5a34142a7603aca29a946aa19d3a2eb74a031670fa5eaa45fabb5c850cb",
+          "target": "story-review/references/quality-rubric.md"
+        },
+        "skills/story-review/references/short-deslop.md": {
+          "sha256": "c527b712bb7fc936916a038434c72c81b08ce6a0774b622c297d9bc802d1163c",
+          "target": "story-review/references/short-deslop.md"
+        },
+        "skills/story-review/references/solo.md": {
+          "sha256": "a836ed8f06a2d4c7a3570ca7cbe3a89484a42674a87c0c26959a8b91bae8b877",
+          "target": "story-review/references/solo.md"
+        },
+        "skills/story-review/references/style-resolution.md": {
+          "sha256": "466b6d66756c0cce6c94887262d8c8f9c457fbc74871d7207493509e36d48315",
+          "target": "story-review/references/style-resolution.md"
+        },
+        "skills/story-short-write/SKILL.md": {
+          "sha256": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34",
+          "target": "story-short-write/SKILL.md"
+        },
+        "skills/story-short-write/references/genre-styles/通用短篇.md": {
+          "sha256": "7e3b6a8d5be942239be41d915734895d1c5e3e574e379fbecfade7567675c5a5",
+          "target": "story-short-write/references/genre-styles/通用短篇.md"
+        }
+      }
+    }
+  }
+}

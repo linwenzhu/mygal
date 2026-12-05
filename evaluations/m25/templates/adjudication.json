@@ -1,0 +1,7 @@
+{
+  "R01": {"verdict": "known", "truth_id": "<private truth id>", "notes": "<why the cited text conflicts>"},
+  "R02": {"verdict": "false", "notes": "<why this is correct or held as a normal control>"},
+  "R03": {"verdict": "new", "notes": "<independently confirmed objective issue>"},
+  "R04": {"verdict": "style", "notes": "<subjective>"},
+  "R05": {"verdict": "unverified", "notes": "<missing evidence>"}
+}

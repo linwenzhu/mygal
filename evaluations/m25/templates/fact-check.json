@@ -1,0 +1,7 @@
+{
+  "status": "partial",
+  "evidence": "本地独立核对记录。逐路线核对人物所知、时间、道具归属和结局。",
+  "issues": [
+    {"line_id": "SC001_L039", "status": "unverified", "notes": "说明具体事实、原文和判定依据。"}
+  ]
+}

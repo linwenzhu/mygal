@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/yunxiao11xie/dsh-model-router",
+  "version": "0.4.0",
+  "commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+  "files": {
+    "package.json": "65f65c1a62ef097ca8298b991ff627cb5570cd2036e70beacd09786dfbdb1c08",
+    "index.js": "d48858d8dd6ce7f0b2d7cb0b4cf80d82ba21027f10d20001d70f0913ca0ec1fe",
+    "cordis.patch.yml": "acae17f607cc5960908f4e1b29e5624c16a714046d655caed94d83a7e38c5598",
+    "README.md": "ec19b3db4fda3ba8484bbe8bb33ff8343a41da8908e9efe66aa4ad2169f906f8",
+    "README.zh.md": "8cd96a67f1ae237862b15ad178c97ebe700b04341ccab51244294c8d59c68bde",
+    "LICENSE": "f863978a255b6c89e0180b1f24cc3e84a0c33fa4078ec8b0d4c19de773b70b86"
+  }
+}

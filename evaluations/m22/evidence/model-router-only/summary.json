@@ -1,0 +1,39 @@
+{
+  "upstream_version": "0.4.0",
+  "upstream_commit": "f97a824f8ad4c5d507762a6a46874cb32a5778a8",
+  "task_start": "cc49f356c0aa100fdef27c1ef207f2334d7772b6",
+  "node": "v26.12.1",
+  "counts": {
+    "tests": 23,
+    "pass": 23,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "phases": {
+    "static_review": true,
+    "offline_mock": true,
+    "host_loaded": false,
+    "real_cross_model": false
+  },
+  "network_permission": false,
+  "network_requests": 0,
+  "actual_api_cost_usd": "0.00",
+  "semver": {
+    "library": "7.8.5",
+    "range": ">=0.2.0-rc.1 || >=0.2.1-rc.1 || >=0.2.2-rc.1",
+    "includePrerelease": false,
+    "actual": {
+      "0.2.0-rc.1": true,
+      "0.2.1-rc.1": true,
+      "0.2.2-rc.5": true,
+      "0.2.0": true,
+      "0.2.1": true,
+      "0.2.2": true,
+      "0.2.3": true,
+      "1.0.0": true,
+      "0.1.99": false,
+      "0.2.3-alpha.3": false
+    }
+  }
+}

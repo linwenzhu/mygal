@@ -80,3 +80,7 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新追加：M22-R 仅测试 Model Router
 执行 [M22-R](m22_router_plugin_trial.md)。作者决定本轮**只使用 dsh-model-router v0.4.0**（固定 commit f97a824f8ad4c5d507762a6a46874cb32a5778a8），不测试、不安装、不研究 dsh-team-router。当前 DSH 0.2.2-rc.5 声明落在其 >=0.2.2-rc.1 范围内，但必须本机实测。先隔离 profile 安装、核实真实 Kimi provider/model ID、配置 Subagent model-selection allowlist 并新建 Session；先完成零费用配置与负例 dry-run。作者已批准本插件合成跨模型实测合计 USD 5.00；每次调用前核对官方费率、token上限、单次最坏成本并预留，已结算+未决+本次最坏成本不得超过5美元。先做一条 Kimi 真实委派，再根据结果与剩余预算决定是否加测最多2条串行合成任务。GLM只有已配置且路由可用才加测。严格检查 result.model/route/fallback，不得将回退默认模型误记为目标模型。无并发、无自动重试、无自动reviewer；请求状态/费用未知即停止。M22单模型基准关闭delegate。分支 feature/m22-dsh-eval，不手传、不调用Codex、不合并main。
+
+
+## 最新任务：M22-R1-D（优先于旧真实委派指令）
+执行 [M22-R1-D Host零费用预检](m22_r1_macos_dsh.md)，在 feature/m22-dsh-eval 保留已有交付；可与Codex并行。当前只做阶段C，严禁发真实模型请求，直到指挥审阅严格适配及Host预算证据并另行调度。USD5预算范围不变，不重新索要key，不涉及Team Router。

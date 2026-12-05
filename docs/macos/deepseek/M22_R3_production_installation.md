@@ -16,7 +16,7 @@
 - `check.sh` 通过；**23/23** R3 单元测试、**3/3** 配置测试、**11/11** rc.5 Host smoke 全部通过（一次性空白 DSH home；真实模型/Provider 请求 0）。
 - 安装后 `lib/index.mjs` 与固定包逐字节一致：`c05ad85e550c7db69cb35eaba92d72cd57b30991f4fb9d81de765f4555345039`。
 - 生产安装方式：官方 `plugin_manager install_bundle`（`file:<fixed package>`），应用成功；插件条目 `include:mygal-desktop-model-router` 已 active。
-- 启用配置：R3 自带 `render-patch.rb enable` 写入唯一的 managed row（parent `deepseek-official/deepseek-flash`；children `kimi-custom/kimi-k3.1-pro`、`glm-custom/glm-5.3`），HMR 生效，无需重启；profile diff 仅包含 R3 依赖、bundle 与 managed row，未改 Provider、默认模型、其他插件。
+- 启用配置：R3 自带 `render-patch.rb enable` 写入唯一的 managed row（parent `deepseek-official/deepseek-flash`；children `kimi-custom/kimi-k3.1-pro`、`glm-custom/glm-5.3`（R4 已修正为 `glm-5.4`）），HMR 生效，无需重启；profile diff 仅包含 R3 依赖、bundle 与 managed row，未改 Provider、默认模型、其他插件。
 - 普通聊天仍使用原 DeepSeek 路由；生产包**没有**全局 `llm/stream` veto；不自动派单、不并发/递归/重试/自动 reviewer。
 
 ## 2. 作者 GUI 授权与当前状态
@@ -41,7 +41,7 @@
 
 - 第一行两个值是实际 Provider ID 与 Model ID；正文是允许发给 Kimi 的全部任务文本。
 - 插件只处理这一次明确委派；不会根据普通聊天自动选择模型、不会自动追加 reviewer/重试/并发。
-- GLM 只有在作者需要且实际可用时，才写 `@mygal-route glm-custom glm-5.3`（当前 GUI allowlist 里是 glm-5.4，需作者按实际可用 ID 调整）。
+- GLM 只有在作者需要且实际可用时，才写 `@mygal-route glm-custom glm-5.4`（R4 已把 managed row 修正为 GUI allowlist 的 5.4；账号可用性仍未验证）。
 - 费用与数据提示：Kimi/GLM 请求使用作者正常账户计费，任务正文会发送给对应 Provider；不要发送正式企划、私密素材、完整会话或未批准内容。USD 5 专项预算不覆盖日常生产对话。
 
 ## 4. 证据与状态
@@ -139,7 +139,7 @@ Provider 实际请求 ID/计费仍 unknown；本次属于作者正常账户使�
 - **未完成**：Provider 实际账单金额、请求 ID 对账、币种、缓存/推理实际计费口径、账号余额/限额、R1 一次 `/models` 是否收费。
 - 因此当前验收不能写“费用核验通过”：R3 状态应为 **production install/real delegation 技术通过，费用核验 partial/未完成**。
 - 原因：Agent 无权访问作者账户的 Provider 账单/用量页面，且不能读取/打印 API Key；仅用 token×官方费率不能替代实际扣费。
-- 关闭条件：作者提供 Kimi/BigModel 在 2026-12-05 16:42、18:04 两次 `kimi-k3.1-pro` 调用的用量/账单导出（或官方 usage API 结果），并提供对应 DeepSeek 父调用账单；据此核对 request ID、币种与实收金额。
+- 关闭条件：作者提供 Kimi Platform（Moonshot，不是 BigModel）在 2026-12-05 16:42、18:04 两次 `kimi-k3.1-pro` 调用的用量/账单导出（或官方 usage API 结果），并提供对应 DeepSeek 父调用账单；据此核对 request ID、币种与实收金额。
 - 这两次是作者正常账户调用；USD 5 专项预算未使用。
 
 证据：`evaluations/m22/evidence/router-r3-production/install.json` 的 `cost_verification` 字段。

@@ -26,3 +26,7 @@
 5. 统一加载同一 `mygal-avg` Skill 版本、固定题包/输入、每模型每题一次首稿，不重抽/不人工润色。
 
 在这些条件满足前，不发送任何 M23 模型请求。
+
+## 手动执行交接
+
+作者在新会话执行的完整步骤、四个冻结 workspace 路径、模型选择、成本上限与停止条件见：[M23_manual_execution_handoff.md](../../docs/macos/deepseek/M23_manual_execution_handoff.md)。

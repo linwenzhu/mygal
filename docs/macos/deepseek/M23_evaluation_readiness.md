@@ -4,7 +4,7 @@
 
 ## 结论
 
-**就绪准备完成，真实评测 blocked。** 已核对本机模型、写作 Skill、M22-C 复用工具、成本与匿名流程；未生成任何 M23 候选、未调用模型、未评分。
+**零费用就绪与 Codex M23 固定工具 dry-run 完成，真实评测 blocked。** 已冻结 W01/W02、验证 native/read Skill 模式、跑通 mock/匿名/评分流程；未生成任何 M23 候选、未调用真实模型、未评分。用户“批准继续”已记录，但未给出可执行的确切预算金额，GLM 费率/账号 caps 仍未知，单模型与 Router 隔离的实际执行尚未开始。
 
 ## 1. 候选模型（本机非敏感目录）
 
@@ -23,15 +23,15 @@
 
 ## 3. 题目/工具
 
-- Codex M23 固定题包与 runner 尚未交付；不能伪造 W01/W02 最终题面。
-- 复用 M22-C 固定 `2e014bf` 工具做通用 dry-run：25/25 单测、24 mock jobs、真实请求 0、费用 0；这是工具链验证，不是 M23 固定题包执行。
+- Codex M23 固定题包已交付：`e098f90`；W01/W02 已冻结，native/read 两种 Skill 模式。
+- 已用固定工具执行离线 pipeline：freeze native/read、6 个 mock job 全部 ok、12/12 M23 单元测试、rc5 Skill smoke 2/2 PASS；真实请求 0。manual-dsh plan 的所有真实 job 仍因 provider capability/pricing/caps 未证而 blocked。
 - 计划：W01/W02 各 650–850 汉字；每模型每题独立新 Session、一次首稿、无审稿/修订/重抽；单模型评测关闭 R3 Router/delegate，禁止 `@mygal-route`，父模型不包装润色。
 
 ## 4. 成本计划（未批准）
 
-- 计划最多 3×2=6 首稿；规划 caps：input 8,192 / output 4,096 tokens/请求，1 请求/样本，retry=0；实际 caps 必须由 runner 强制，prompt 约束不算。
+- 计划最多 3×2=6 首稿；M23 固定包 caps：input 32,768 / output 4,096 tokens/请求，1 请求/样本，retry=0；实际 caps 必须由 runner 强制，prompt 约束不算。
 - 官方费率：DeepSeek Flash peak cache-miss input $0.30/M、output $1.20/M（off-peak 半价）；Kimi K3.1 Pro input $2/M、output $10/M、cache-write 5m $2/M。GLM-5.4 官方费率 unknown。
-- 仅 token 估算：DeepSeek 2 题约 $0.0147；Kimi 2 题约 $0.1147；4 题小计 $0.1294；加 25% 标题/元数据/瞬态预留约 $0.1618。GLM 2 题无法计算，**6 题总预算不能给出**。
+- 仅 token 估算：DeepSeek 2 题约 $0.0295；Kimi 2 题约 $0.2130；4 题小计 $0.2425；加 25% 标题/元数据/瞬态预留约 $0.3031。GLM 2 题无法计算，**6 题总预算不能给出**。
 - 实际费用必须以 Provider 账单为准；usage 估算单列。当前预算 0，不发送请求；R1 未决 `/models` 计费仍挂账。
 
 ## 5. 匿名与评分
@@ -41,7 +41,7 @@
 
 ## 6. 阻塞
 
-1. Codex M23 固定题包/工具 SHA 未交付/未审阅；
+1. Codex M23 固定交付 `e098f90` 已到，但管理审阅/执行调度与固定 SHA 发布仍需确认；
 2. 新预算 0；GLM 官方费率、账号 caps 与 6 样本总上界未证；
 3. 单模型与 Router 隔离的实际评测 profile/关闭方式未实测；
 4. 标题/元数据/缓存/推理计费与 R1 `/models` 未决费用未核清；

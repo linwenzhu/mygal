@@ -1,0 +1,36 @@
+{
+  "codex_m23_commit": "e098f905263a04d9aa8f88c54e3a9babfe06f5c0",
+  "management_commit": "a388f13d5a6b9291a2a1d85542761146a0948dfb",
+  "fixed_task_ids": [
+    "W01",
+    "W02"
+  ],
+  "skill_mode": [
+    "native",
+    "read"
+  ],
+  "bundle_sha256": {
+    "native": "8fab70374dfdc0be3e9dfcc80f5888fb203b6726a0251306975cbed338d636fb",
+    "read": "b06161baee61fdaa0ed4f652a69b36a5b722306da93493cf6b9e0caa2aeffad4"
+  },
+  "offline": {
+    "unit_tests": "12/12 pass",
+    "mock_jobs": 6,
+    "mock_statuses": "all ok",
+    "native_rc5_skill_smoke": "2/2 PASS",
+    "real_model_requests": 0,
+    "real_cost": "0.00"
+  },
+  "manual_plan": "generated but every real job blocked: provider/model capability unverified and pricing/enforceable caps unknown",
+  "caps_from_fixed_pack": {
+    "input_cap": 32768,
+    "output_cap": 4096,
+    "requests_per_sample": 1
+  },
+  "remaining_blockers": [
+    "exact M23 budget/approval amount not specified",
+    "GLM-5.4 official rate/caps/account availability unverified",
+    "real single-model DSH sessions require approved manual execution plan and no Router/delegate; not executed",
+    "provider billing/request IDs unavailable; title/metadata/retry costs unresolved"
+  ]
+}

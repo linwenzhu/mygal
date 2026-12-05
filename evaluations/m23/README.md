@@ -1,12 +1,12 @@
 # M23 · 多模型 GAL 剧本创作评测（DSH 就绪阶段）
 
-本轮为 **零付费准备**：没有生成任何真实候选，没有作者评分，没有排名。M23 新增预算为 **0 USD**，等待作者批准成本方案；Codex M23 固定题包/工具 SHA 尚未交付。
+本轮完成 **零付费准备 + Codex M23 固定工具 dry-run**：没有生成任何真实候选，没有作者评分，没有排名。M23 新增预算仍为 **0 USD**；用户口头“批准继续”未给出确切金额，GLM 费率/账号 caps 与单模型-Router 隔离执行仍未闭合。
 
 ## 已完成
 
 - 三候选实际本机模型目录/状态核对：`deepseek-official/deepseek-flash`、`kimi-custom/kimi-k3.1-pro` 可用；`glm-custom/glm-5.4` 已配置但账号可用性/官方费率未证；DeepSeek Pro 本会话未授权，排除。
 - 写作 Skill：`mygal-avg` 固定源内容 `1dfc5c4`，本地 `.agents/skills/mygal-avg/SKILL.md` hash 与源一致；native load 成功。Oh Story 0.1.30 的 `story-short-write`/`story-review`/`story-deslop` 路径已记录。
-- 复用 M22-C `2e014bf` 离线工具：25/25 单测、24 个 mock job、0 真实请求/0 费用；作为工具链 dry-run，不冒充 M23 固定题包。
+- Codex M23 `e098f90` 固定工具：12/12 单测、W01/W02 mock 6/6 ok、native/read bundle、rc5 Skill smoke 2/2；0 真实请求/0 费用。manual-dsh 真实 job 仍全部 blocked。
 - 成本计划：6 首稿上限、DeepSeek/Kimi 官方费率、规划 caps、估算；GLM 费率与账号 caps 未证，**不能计算 6 样本总预算**。
 - 匿名阅读模板/空白总分表/阻塞与机器摘要。
 

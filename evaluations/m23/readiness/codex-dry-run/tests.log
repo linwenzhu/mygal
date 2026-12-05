@@ -1,0 +1,17 @@
+test_anonymous_raw_bytes_scores_lock_and_separate_reveal (__main__.M23Test.test_anonymous_raw_bytes_scores_lock_and_separate_reveal) ... ok
+test_delegation_is_classed_contaminated_and_first_bytes_stay_private (__main__.M23Test.test_delegation_is_classed_contaminated_and_first_bytes_stay_private) ... ok
+test_duplicate_attempt_and_unknown_resume_keep_hold (__main__.M23Test.test_duplicate_attempt_and_unknown_resume_keep_hold) ... ok
+test_identity_and_short_drafts_are_screened_without_editing_bytes (__main__.M23Test.test_identity_and_short_drafts_are_screened_without_editing_bytes) ... ok
+test_insufficient_mock_budget_stops_pre_reservation (__main__.M23Test.test_insufficient_mock_budget_stops_pre_reservation) ... ok
+test_known_official_shaped_pricing_still_requires_new_author_approval (__main__.M23Test.test_known_official_shaped_pricing_still_requires_new_author_approval) ... ok
+test_locked_two_questions_and_separate_skill_modes (__main__.M23Test.test_locked_two_questions_and_separate_skill_modes) ... ok
+test_manual_reimport_cannot_change_original (__main__.M23Test.test_manual_reimport_cannot_change_original) ... ok
+test_more_than_three_or_duplicate_routes_refused (__main__.M23Test.test_more_than_three_or_duplicate_routes_refused) ... ok
+test_pending_actual_unknown_prices_stay_blocked (__main__.M23Test.test_pending_actual_unknown_prices_stay_blocked) ... ok
+test_proof_requires_full_native_instruction_body (__main__.M23Test.test_proof_requires_full_native_instruction_body) ... ok
+test_six_jobs_fixed_single_submission_and_resume (__main__.M23Test.test_six_jobs_fixed_single_submission_and_resume) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.578s
+
+OK

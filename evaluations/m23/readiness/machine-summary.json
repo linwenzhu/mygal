@@ -16,8 +16,9 @@
     "sha256": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
     "native_load": "ok"
   },
-  "dry_run": "M22-C tools 25/25 tests, 24 mock jobs, 0 real requests",
-  "codex_m23_fixed_sha": "pending",
+  "dry_run": "Codex M23 fixed tools: 12/12 tests, native/read freeze, 6 mock jobs all ok, rc5 native skill smoke 2/2 PASS, 0 real requests",
+  "codex_m23_fixed_sha": "e098f905263a04d9aa8f88c54e3a9babfe06f5c0",
   "blockers": "see blockers.md",
-  "note": "no M23 candidate generated; no author scores"
+  "note": "no M23 candidate generated; no author scores",
+  "real_evaluation": "blocked: no exact approved budget amount; GLM rate/caps unknown; manual single-model DSH execution not performed"
 }

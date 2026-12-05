@@ -4,10 +4,11 @@
   "approval_status": "NOT approved; new M23 budget = 0",
   "scenario": "3 models x 2 tasks = 6 first drafts, no revision/review/retry",
   "assumed_caps_for_planning": {
-    "input_tokens_per_request": 8192,
+    "input_tokens_per_request": 32768,
     "output_tokens_per_request": 4096,
     "requests_per_sample": 1,
-    "retries": 0
+    "retries": 0,
+    "source": "M23 fixed pack task caps (fixture)"
   },
   "official_rate_sources": {
     "deepseek": "https://api-docs.deepseek.com/quick_start/pricing/ (read 2026-12-05): flash peak cache-miss input $0.30/M, output $1.20/M; off-peak half",
@@ -15,14 +16,14 @@
     "glm": "official BigModel pricing not machine-readable in read attempt; unknown; no request allowed"
   },
   "estimates_only_not_bills": {
-    "deepseek_flash_2_samples_peak_usd": "0.014746",
-    "kimi_2_samples_peak_usd": "0.114688",
-    "subtotal_4_samples_usd": "0.129434",
-    "25pct_overhead_allowance_usd": "0.161792",
-    "glm_2_samples": "unknown (pricing and account caps unverified)",
-    "total_for_6_samples": "NOT CALCULABLE until GLM official rate/caps and title/metadata costs are known"
+    "deepseek_flash_2_samples_peak_usd": "0.0294912",
+    "kimi_2_samples_peak_usd": "0.212992",
+    "subtotal_4_samples_usd": "0.2424832",
+    "25pct_overhead_allowance_usd": "0.303104",
+    "glm_2_samples": "unknown",
+    "total_for_6_samples": "NOT CALCULABLE until GLM official rate/caps and title/metadata costs known"
   },
-  "proposed_request_to_author": "Provide GLM-5.4 official rate/currency/cache/reasoning billing and account hard caps; approve a total that includes 6 samples plus title/metadata/transient retry reserve. Until then only DeepSeek/Kimi 4-sample dry-run/approved subset is possible; M23 execution blocked.",
+  "proposed_request_to_author": "Confirm exact approved amount for 6 samples including GLM, or approve DeepSeek+Kimi only (4 samples) with a hard cap; provide GLM official rate/caps. No real request may be sent before that and before single-model-Router isolation is verified.",
   "other_costs": [
     "DSH session title LLM may add one request per session; M23 must count it",
     "Provider account balance/limits not visible to Agent",

@@ -65,3 +65,15 @@ Mac DSH优先完成R1共用演出修复并开展 [M21 分镜Skill V2](m21_storyb
 
 
 **M22-R 范围更新：** 本轮仅测试 [dsh-model-router](m22_router_plugin_trial.md)，不测试、不安装、不研究 dsh-team-router。作者批准的 USD 5.00 总预算全部适用于 Model Router 合成跨模型实测，其他 M22 单模型任务预算不变。
+
+
+## 2026-12-05 最新调度 · M22-R1 / W14（覆盖旧调度）
+Codex 静态审查 46b6d782bb07fa4c4b80aa327f8479baf0395368 已接受：23/23 离线测试通过，Host/真实 API 尚未验证；高风险为未知 ID 先派单再 fallback、配置路由不是 Provider 身份、无硬预算/去重。Windows W13 699193895c86d8b527e1021e2753bc650147d756 已完成 QI2 下载及原生 Clothes 生成，静态姿态参考的原生 AdditionalPosesGenerator 部分通过，Pose Studio 仍 blocked，审美未验收。
+
+| 执行端 | 最新任务 | 执行分支 |
+| --- | --- | --- |
+| macOS Codex | [M22-R1 严格适配与预算守卫](m22_r1_codex.md) | feature/m22-router-codex |
+| macOS DSH | [M22-R1-D Host 零费用预检](m22_r1_macos_dsh.md) | feature/m22-dsh-eval |
+| Windows DSH | [W14 角色一致性联合验证](w14_character_consistency.md) | feature/s0-windows-assets |
+
+三端并行；DSH 仅阶段 C，真实付费委派须经 R1 固定交付审阅及 Host 预算门禁后由指挥再次调度。原 USD 5.00 专项额度保留，不新增预算；仅 Model Router，不安装/测试/研究 Team Router。M22 单模型仍 0 预算；M21 审美、M19 匿名评分独立保留。任务书直接由 ChatGPT 上传 GitHub，Agent 自取，不要求作者手传。

@@ -38,3 +38,6 @@
 
 
 2026-12-05：作者收窄 M22-R 范围，明确**只测试 dsh-model-router，不测试、不安装、不研究 dsh-team-router**，也不创建独立 0.2.3-alpha.3 sandbox。已将 Codex 静态审查与 macOS DSH 实机任务书同步收窄。此前批准的 USD 5.00 总预算保留，但现在全部仅适用于 Model Router 的合成跨模型实测；M22 单模型评测预算仍为0。当前尚无真实插件加载/跨模型请求证据。
+
+
+2026-12-05 最新审阅：M22-R Codex 46b6d78 静态审查/23项离线Mock通过，实际费用0，真实Host/跨模型尚未通过；W13 Windows 6991938 QI2已下载、原生Clothes完成、静态参考原生Additional Poses部分完成，完整Pose Studio及审美待验。发布 [M22-R1-C](../tasks/m22_r1_codex.md)、[M22-R1-D](../tasks/m22_r1_macos_dsh.md)、[W14](../tasks/w14_character_consistency.md) 并行任务；DSH仅开放零费用Host预检，真实委派等待严格适配审阅与费用门禁；USD5专项额度保留，单模型预算0。任务书GitHub直取，执行端独立分支，不手传、不合并main。

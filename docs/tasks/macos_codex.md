@@ -34,3 +34,7 @@ M19 六篇已交并审阅，停止创作，等待作者盲评，不再消耗Code
 
 ## 最新追加：M22-R Model Router 静态审查
 只执行 [M22-R](m22_router_plugin_trial.md) §2 的 dsh-model-router 静态审查：固定上游 v0.4.0 commit f97a824f8ad4c5d507762a6a46874cb32a5778a8，检查自定义 provider/model 配置、delegate、allowlist、fallback、授权、失败/取消、重复派单和上下文隔离，输出 docs/macos/M22_model_router_codex_review.md 及复现证据。不要测试、安装或研究 dsh-team-router；不读取 API Key、不发 API 请求、不操作用户本机 DSH、不调用 dsh-subagent-codex。独立分支 feature/m22-router-codex，不抢占 M21-C 核心任务。
+
+
+## 最新任务：M22-R1
+46b6d78 静态审查已接受，不重复。执行 [M22-R1 严格适配与预算守卫](m22_r1_codex.md)，在 feature/m22-router-codex 继续，离线研发、真实费用0。交付精确拒绝fallback、证据关联、预算预留/去重及测试；不安装用户Host，不涉及Team Router。

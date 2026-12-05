@@ -1,0 +1,187 @@
+{
+  "scene_id": "SC002",
+  "schema_version": 2,
+  "task": "M21 V2 SC002 独立分镜创作（泛化验证）",
+  "agent": {
+    "name": "m21-sc002-create",
+    "kind": "DSH subagent of lead",
+    "reporting": "结果回报给 lead，不向其他会话复制旧分镜"
+  },
+  "model": {
+    "reported_model": "deepseek-flash",
+    "source": "会话运行时标注（system prompt）",
+    "reasoning_effort": "unknown",
+    "note": "无独立 provider 路由信息可核验；按运行时标注记录，未猜测"
+  },
+  "toolchain": {
+    "worktree": "/Users/Admin1/Projects/mygal/.local/m21/codex",
+    "commit": "b379fb7e07acc1bf68686071749b81969a1cd38e",
+    "runtime": "/Users/Admin1/Projects/mygal/.local/m20/runtime",
+    "runtime_commit": "8abf49280db9fdff3378280174183cbe46b35faf",
+    "python": "Python 3.12.14"
+  },
+  "skill": {
+    "requested": "mygal-storyboard-v2",
+    "skill_tool": {
+      "called": true,
+      "success": false,
+      "error": "Error: skill \"mygal-storyboard-v2\" is unknown or no longer available"
+    },
+    "mode": "read_fallback",
+    "fallback_reason": "skill 工具不可用，按任务约定显式读取安装目录中的完整 SKILL.md 与 references/contract.md",
+    "files": [
+      {
+        "path": "/Users/Admin1/Projects/mygal/.agents/skills/mygal-storyboard-v2/SKILL.md",
+        "sha256": "b3988a5bba43995170416152e6f18ba2119caf24267f088eb4a7b314909b5439",
+        "lines": 16
+      },
+      {
+        "path": "/Users/Admin1/Projects/mygal/.agents/skills/mygal-storyboard-v2/references/contract.md",
+        "sha256": "9d6a0dc6c0b0d614978140db6034a704d375997eaa7f20843de402e0faa37a7d",
+        "lines": 26
+      }
+    ],
+    "native_load_claimed": false
+  },
+  "inputs": {
+    ".local/inputs/SC002.yaml": "5fcb007918f17d062fd83c61c9297830170a480ffcf17bbba0a95330b201283a",
+    ".local/inputs/characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+    ".local/inputs/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+    ".local/inputs/shared-context.md": "a26dc8bd06c1a76b81382295a5fc0c6f2e0bec28b2bbc08f72688038d3ecb038",
+    ".local/inputs/capabilities.yaml": "fb11b98cac2d82d254ffb791f799502eba41251f15aead0a5552b35faf267945",
+    ".local/inputs/assets.md": "1e353280204d4a81818c5eb1262b770960b443c42ee018d08085e5955cd553f4",
+    ".local/inputs/A_expressions.png": "6d5f0f729f0657bd0e1fef660aaf7b5551b4d20be2d426f1d9874f6a56d2275e",
+    ".local/inputs/B_expressions.png": "4df8feaeed2bd3245756261023fd26004c10621586784375d63d23f56f73f02e",
+    ".local/inputs/backgrounds.png": "8e56c74dafee3a5b7ec4bde548f14d8c0f3945ae6d387106a85428b0eb48159d"
+  },
+  "reference_reads": {
+    "method_spec": [
+      ".local/inputs/v2-prompts/SC002-create-review.md",
+      ".local/inputs/v2-prompts/SC001-create.md"
+    ],
+    "tooling": [
+      "evaluations/m21/HANDOFF.md",
+      "evaluations/m21/fixtures/scene.yaml",
+      "evaluations/m21/tools/m21.py",
+      "evaluations/m21/tools/compiler.py",
+      "evaluations/m21/tools/staging.py",
+      "evaluations/m21/tools/asset_diff.py",
+      ".local/inputs/storyboard-schema.md",
+      "/Users/Admin1/Projects/mygal/.local/m20/runtime/tools/validate_storyboard.py"
+    ],
+    "note": "均为流程规格/工具契约/输入说明；未读 M20/M19 旧分镜、候选或评分"
+  },
+  "timestamps": {
+    "started_at": "2026-12-05T11:59:41+08:00",
+    "started_at_source": "会话运行时在 turn 1 的采样时间（近似）",
+    "finished_at": "2026-12-05T12:12:00+08:00",
+    "timezone": "Asia/Shanghai",
+    "approx_duration_seconds": 194
+  },
+  "tokens": {
+    "prompt_tokens": "unknown",
+    "completion_tokens": "unknown",
+    "total_tokens": "unknown",
+    "note": "本会话不暴露 token 计数，未伪造任何数值"
+  },
+  "check": {
+    "command": "/Users/Admin1/Projects/mygal/.local/m20/runtime/.venv/bin/python evaluations/m21/tools/m21.py check --runtime /Users/Admin1/Projects/mygal/.local/m20/runtime --board evaluations/m21/SC002/v2/scene.yaml --source .local/inputs/SC002.yaml --out .local/sc002-check2",
+    "cwd": "/Users/Admin1/Projects/mygal/.local/m21/codex",
+    "exit_code": 0,
+    "stdout": [
+      "Playable paths: 1",
+      "Recorded fallbacks/deduplications: 0"
+    ],
+    "summary_path": ".local/sc002-check2/summary.json",
+    "summary": {
+      "scene": "SC002",
+      "paths": 1,
+      "checks": 52,
+      "diagnostics": []
+    },
+    "diagnostics_count": 0,
+    "storyboard_source": ".local/sc002-check2/storyboard.md",
+    "storyboard_sha256": "84f04c3d44dd8dc399dd36c90cffe6f2c375e250aaaae49a6fd7cfeabe3d07ed",
+    "state_trace_source": ".local/sc002-check2/state_trace.csv",
+    "state_trace_sha256": "16136a83e7466ec7a5358525cc38a3e0c228ec033150b78e7096abe9575aa917",
+    "first_run_passed": true,
+    "repairs_after_check": "REV-001 表情事件顺序修订后重跑，0 diagnostics；REV-002/REV-003 为记录与交付修正，不涉及演出事件"
+  },
+  "revisions": [
+    {
+      "review": "review-1.md",
+      "item": "REV-001",
+      "change": "把 A→SMILE 事件移到 SC002_L014 dialogue 之前、A→NEUTRAL 事件移到 SC002_L015 say 之前；L015 行状态为 A=NEUTRAL",
+      "scope": "scene.yaml 事件顺序（台词/表情素材/镜头划分未改）"
+    },
+    {
+      "review": "review-1.md",
+      "item": "REV-002",
+      "change": "动画记录由 2 处 close_up 更正为 1 处（close_up@SC002_L013，CHR_TEST_A），与 scene.yaml/trace 一致",
+      "scope": "run.json / emotional-beats.md / notes.md"
+    },
+    {
+      "review": "review-1.md",
+      "item": "REV-003",
+      "change": "把检查器 state_trace.csv（53 行）纳入候选目录，并在 outputs 记录 sha256",
+      "scope": "evaluations/m21/SC002/v2/state_trace.csv / run.json"
+    }
+  ],
+  "result": {
+    "output_dir": "evaluations/m21/SC002/v2/",
+    "shots": 11,
+    "segments": ["sc002_intro", "sc002_end"],
+    "source_lines": 35,
+    "line_coverage": "35/35，每行恰好一次，顺序与源稿一致",
+    "events": 52,
+    "expressions": 10,
+    "animations": 1,
+    "animation_ids": ["close_up@SC002_L013(CHR_TEST_A)"],
+    "music_triggers": 1,
+    "sfx": 0,
+    "positions": "A left / B right，同场无 center",
+    "ends": "sc002_intro 末事件 jump: sc002_end；sc002_end 由引擎 return"
+  },
+  "outputs": {
+    "scene.yaml": "d5b3e4e8c0a104686ddde963f49dbde8c16e1ac68d1fb8b3acbaf0750881fdc0",
+    "storyboard.md": "84f04c3d44dd8dc399dd36c90cffe6f2c375e250aaaae49a6fd7cfeabe3d07ed",
+    "state_trace.csv": "16136a83e7466ec7a5358525cc38a3e0c228ec033150b78e7096abe9575aa917",
+    "emotional-beats.md": "785e54ba51337bbe3820307897b3540afc16f4d729e3723b772a4e8052892bf0",
+    "asset_requests.yaml": "5055779759b5052488128408ed589969addb54e9ef0554a4e296274e3b12a753",
+    "notes.md": "ed08bc502bcf235128ca17c8e9b645f4084cca3e539a351ae09c32f8c8b174b7",
+    "run.json": "not_self_hashed"
+  },
+  "deviations": [
+    {
+      "item": "Skill 加载方式",
+      "deviation": "skill 工具调用失败，改用显式读文件 fallback；未同时声称 native load 成功",
+      "impact": "无，两个文件均完整读取并记录 SHA-256"
+    },
+    {
+      "item": "额外读取流程规格",
+      "deviation": "读了 .local/inputs/v2-prompts/SC001-create.md 以恢复 SC002 任务引用的三遍法与输出规格",
+      "impact": "仅流程规范，不含分镜/候选/评分内容，不改变冻结输入"
+    },
+    {
+      "item": "背景近似",
+      "deviation": "L027 起用 BG_TEST_ROOM_NIGHT 代替缺失的傍晚变体（源稿“窗外已经发灰”）",
+      "impact": "已记录 reason、在 asset_requests.yaml 记 AR03；未新增素材"
+    },
+    {
+      "item": "表情素材缺陷",
+      "deviation": "现有表情图 alpha 几何一致但身体/服装可见 RGB 变化（A_SMILE 231662、B_UNEASY 195272、B_SMILE 195283 像素）",
+      "impact": "属已登记素材缺陷；本轮只能用注册素材，记 AR02，未改图"
+    },
+    {
+      "item": "未实机",
+      "deviation": "只跑 check，没有 build Ren'Py 工程与引擎回放",
+      "impact": "遮挡、身体连戏、听感仍待独立审查/实机；check 为机械与状态验证"
+    }
+  ],
+  "boundaries": {
+    "network": "未联网",
+    "read_prohibited": "未读 M20/M19 旧分镜/候选/评分；未读 evaluations/m21/SC001/ 与 .local/control-review、.local/v2-build 的内容",
+    "writes": "只写 evaluations/m21/SC002/v2/；.local/sc002-check2/ 为检查命令要求的输出目录",
+    "tooling_changes": "未改 Codex 工具、Skill 安装目录或运行时"
+  }
+}

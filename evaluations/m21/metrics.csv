@@ -1,0 +1,4 @@
+candidate,scene,shots,events,line_coverage,checker_diagnostics,lint,two_routes,cross_process_save_load,rollback,review_blocker,review_major,review_minor,visual_frames_inspected,author_score
+SC001-V2,SC001,7,68,47/47,0,pass,pass,pass,pass,0,0,2,12+,
+SC001-R1C-baseline,SC001,21,93,47/47,0 (legacy-safe),pass,pass,pass,fail (1 assertion in preferences_rollback),not independently re-reviewed,,
+SC002-V2,SC002,11,52,35/35,0,pass,single-route n/a,not captured,n/a,0,0,1,11,

@@ -1,0 +1,20 @@
+positions: [left, center, right]
+transitions: [fade, dissolve]
+animations: [enter_left, enter_right, fade_in, fade_out, shake, bounce, move_center, close_up, step_back, slow_zoom]
+events:
+  background: {fields: [asset_id, transition], required: [asset_id], asset_type: background}
+  show_character: {fields: [character_id, asset_id, position, animation], required: [character_id, asset_id, position], asset_type: sprite}
+  hide_character: {fields: [character_id, transition], required: [character_id]}
+  expression: {fields: [character_id, asset_id], required: [character_id, asset_id], asset_type: sprite}
+  position: {fields: [character_id, position, animation], required: [character_id, position]}
+  animation: {fields: [character_id, animation], required: [animation]}
+  dialogue: {fields: [line_id], required: [line_id]}
+  narration: {fields: [line_id], required: [line_id]}
+  music: {fields: [asset_id, fadein, fadeout], required: [asset_id], asset_type: bgm}
+  stop_music: {fields: [fadeout], required: []}
+  sound: {fields: [asset_id], required: [asset_id], asset_type: sfx}
+  transition: {fields: [transition], required: [transition]}
+  pause: {fields: [seconds], required: [seconds]}
+  show_cg: {fields: [asset_id, transition], required: [asset_id], asset_type: cg}
+  choice: {fields: [line_id], required: [line_id]}
+  jump: {fields: [target], required: [target]}

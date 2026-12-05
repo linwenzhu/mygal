@@ -1,0 +1,264 @@
+{
+  "task": "M21 / SC001 V2 storyboard creation (DSH independent session, native-skill-load attempt + explicit read fallback)",
+  "candidate": {
+    "scene_id": "SC001",
+    "route_id": "ROUTE_COMMON",
+    "version": "v2",
+    "output_dir": "evaluations/m21/SC001/v2/",
+    "source_script": "story/fixtures/scripts/SC001.yaml"
+  },
+  "revision": {
+    "revision_round": 1,
+    "review_reference": "evaluations/m21/SC001/v2/review-1.md",
+    "review_basis": "review-1（2026-12-05，Minor 2 / Note 8）；本轮只处理可客观修复项：REV-001（stay 线音效锚点）、REV-009（自报文本项数）、REV-010（末尾 stop_music）",
+    "revised_at": "2026-12-05T12:00+08:00",
+    "time_note": "分钟精度，取本修订会话 shell 时间；未记录 token/耗时，tokens 保持 unknown",
+    "changes": [
+      "scene.yaml SH03：sound SFX_TEST_RAIN 由 L019 之后移到 L019 之前；sound SFX_TEST_TAPE（按停）由 L023 之后移到 L023 之前。声音事件数仍为 3，素材未变。",
+      "scene.yaml SH07：在 L047 之后新增 {type: stop_music}（无字段；capabilities 已注册，required 为空），两路线共同 end 段在引擎 return 前收住 BGM。",
+      "run.json：design.source_text_items 由 48 更正为 46（47 行含 1 个 choice，与 lint 的 46 dialogue blocks 一致）。",
+      "storyboard.md / state_trace.csv：由本轮 m21.py check 重新生成并逐字同步（state_trace 81 行数据）。",
+      "notes.md：末尾追加“修订记录”4 行。"
+    ],
+    "unchanged": "未改表情/expression 素材、slot/站位、对白/旁白文本、choice 选项、镜头划分与分段归属；未新增素材或能力；未生成第二候选。",
+    "not_addressed": "REV-002（表情差分整身重绘，素材层返工，素材冻结）与 REV-003～REV-008（Note）本轮未处理；REV-009 仅按授权更正 run.json 的 48→46，emotional-beats.md:3 的“48 文本项”不在本次授权修改范围内，保持原文。REV-001 只做锚点前移：SFX_TEST_RAIN 仍为单次 2.5065s，未延长/重复素材，L022 后 3 秒停顿内是否仍有雨声不保证覆盖（按“不改声音数量/素材”约束未做）。",
+    "check": {
+      "command": ".local/m20/runtime/.venv/bin/python evaluations/m21/tools/m21.py check --runtime /Users/Admin1/Projects/mygal/.local/m20/runtime --board evaluations/m21/SC001/v2/scene.yaml --out .local/v2-review2-check",
+      "result": {
+        "paths": 2,
+        "checks": 81,
+        "diagnostics": []
+      }
+    }
+  },
+  "worktree": {
+    "path": "/Users/Admin1/Projects/mygal/.local/m21/codex",
+    "commit": "b379fb7e07acc1bf68686071749b81969a1cd38e",
+    "detached": true
+  },
+  "skill": {
+    "name": "mygal-storyboard-v2",
+    "native_load": {
+      "attempted": true,
+      "tool": "skill",
+      "result": "failed",
+      "error": "Error: skill \"mygal-storyboard-v2\" is unknown or no longer available",
+      "observed_at": "2026-12-05T11:47:07+08:00",
+      "note": "工具报错即止，未重试第二次；本轮没有声称 native load 成功。"
+    },
+    "fallback": {
+      "method": "explicit_read",
+      "reason": "native load 失败（该 Skill 不在本会话可用 Skill 目录中），按交接文档改用显式读取 SKILL.md + 其 references/contract.md。",
+      "files": [
+        {
+          "role": "SKILL.md",
+          "path": "/Users/Admin1/Projects/mygal/.agents/skills/mygal-storyboard-v2/SKILL.md",
+          "sha256": "b3988a5bba43995170416152e6f18ba2119caf24267f088eb4a7b314909b5439",
+          "read_at": "2026-12-05T11:47+08:00 (minute precision; first tool batch after session start 11:47:07)"
+        },
+        {
+          "role": "references/contract.md",
+          "path": "/Users/Admin1/Projects/mygal/.agents/skills/mygal-storyboard-v2/references/contract.md",
+          "sha256": "9d6a0dc6c0b0d614978140db6034a704d375997eaa7f20843de402e0faa37a7d",
+          "read_at": "2026-12-05T11:47+08:00 (minute precision; same batch)"
+        }
+      ],
+      "codex_copy_crosscheck": {
+        "path": "evaluations/m21/skills/mygal-storyboard-v2/ (SKILL.md, references/contract.md)",
+        "identical_by_sha256_to_install_dir": true,
+        "note": "两份 sha256 完全一致，仅读取安装目录版本作为规则来源。"
+      }
+    },
+    "rules_used": [
+      "schema_version: 2",
+      "每条 source line 恰好一次、按源顺序，choice 在段末、jump 只用源稿 next，末段由引擎 return",
+      "expression/position/animation 及含 animation 的事件必须带 anchor_line_id + reason，锚点在本段内",
+      "show_character 显式指定 left/center/right；expression 只替换已在场角色自己的素材",
+      "普通对话静态优先；只有有动机的事件才用短动作；fade_out 才移除角色"
+    ]
+  },
+  "model": {
+    "provider": "deepseek",
+    "model": "deepseek-flash",
+    "reasoning_effort": "unknown (not exposed to this session; harness default)",
+    "dsh_session_id": "5e2dd5bd-7c3a-4337-a4c5-36aa2ebe9230",
+    "dsh_version": "0.2.2-rc.5 (CFBundleShortVersionString); `DeepSeek Harness --version` 另回 v24.21.0（疑似内置运行时版本，未用于判定）",
+    "platform": "macOS 26.6.2 (25G83), arm64"
+  },
+  "inputs": [
+    {
+      "path": ".local/inputs/SC001.yaml",
+      "sha256": "01ffedcc91df4002392a599a80f0c389067cb07d28b958a53064025c322fffd0"
+    },
+    {
+      "path": ".local/inputs/characters.md",
+      "sha256": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c"
+    },
+    {
+      "path": ".local/inputs/writing_style.md",
+      "sha256": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9"
+    },
+    {
+      "path": ".local/inputs/shared-context.md",
+      "sha256": "a26dc8bd06c1a76b81382295a5fc0c6f2e0bec28b2bbc08f72688038d3ecb038"
+    },
+    {
+      "path": ".local/inputs/capabilities.yaml",
+      "sha256": "fb11b98cac2d82d254ffb791f799502eba41251f15aead0a5552b35faf267945"
+    },
+    {
+      "path": ".local/inputs/assets.md",
+      "sha256": "1e353280204d4a81818c5eb1262b770960b443c42ee018d08085e5955cd553f4"
+    },
+    {
+      "path": ".local/inputs/A_expressions.png",
+      "sha256": "6d5f0f729f0657bd0e1fef660aaf7b5551b4d20be2d426f1d9874f6a56d2275e"
+    },
+    {
+      "path": ".local/inputs/B_expressions.png",
+      "sha256": "4df8feaeed2bd3245756261023fd26004c10621586784375d63d23f56f73f02e"
+    },
+    {
+      "path": ".local/inputs/backgrounds.png",
+      "sha256": "8e56c74dafee3a5b7ec4bde548f14d8c0f3945ae6d387106a85428b0eb48159d"
+    },
+    {
+      "path": ".local/inputs/storyboard-schema.md",
+      "sha256": "4db9d4bd8d6d33a1229c49aa7895fae656b168887eb204223032a336df430e6a"
+    },
+    {
+      "path": "evaluations/m21/skills/mygal-storyboard-v2/",
+      "sha256": "b3988a5b…/9d6a0dc6… (与安装目录一致，见 skill.fallback)"
+    }
+  ],
+  "inputs_note": "源稿运行副本 .local/m20/runtime/story/fixtures/scripts/SC001.yaml 的 sha256 与冻结输入一致（01ffedcc…），check 时由 --runtime 直接解析该固定源。图片预览通过 read_image 实际查看：A 只有 neutral/smile，B 有 neutral/uneasy/smile；日景为暖色窗光，夜景窗暗、室内灯亮。",
+  "design": {
+    "shots": 7,
+    "segments_covered": [
+      "sc001_intro",
+      "sc001_stay",
+      "sc001_return",
+      "sc001_end"
+    ],
+    "source_lines": 47,
+    "source_text_items": 46,
+    "line_coverage": "47/47，每条恰好一次，顺序与源稿一致；两路线 option 由源 line_id 唯一确定，未改写文本/顺序/目标",
+    "staging": "双人全程 A left / B right，同场不用 center；表情只换脸图不改 slot/scale/anchor；全部对话静态，唯一人物动作为 L010 step_back",
+    "events_total": 68,
+    "event_types_used": [
+      "background",
+      "show_character",
+      "expression",
+      "animation",
+      "music",
+      "sound",
+      "stop_music",
+      "pause",
+      "dialogue",
+      "narration",
+      "choice",
+      "jump"
+    ],
+    "expression_changes": [
+      "B uneasy -> neutral @L007（护物戒备放下）",
+      "B neutral -> uneasy @L012（要不要放录音的犹豫）",
+      "stay: B uneasy -> smile @L026（磁带安全交回、道谢）",
+      "return: B uneasy -> neutral @L033（决定自己补标签，镇定下来）",
+      "return: B neutral -> smile @L037（标签补清、能认出来）",
+      "汇合: B smile -> neutral @L040（收束两路线末态）",
+      "A neutral -> smile @L043（第一次主动约下次）",
+      "B neutral -> smile @L044（答应下次见，小幅相互信任落点）"
+    ],
+    "branch_convergence": "两路线末态相同（BG_TEST_ROOM_NIGHT、A left smile、B right smile），BGM 持续到 SH07 末尾 stop_music 为止；SH07 在 L040 前显式 expression→neutral 收束，再进入共同收尾，check 未记录 dedup/fallback。",
+    "reason_placement": "reason/anchor_line_id 只加在 contract 要求的 expression、position、animation 及含 animation 的事件上；dialogue/choice 在 capabilities 中只注册 line_id，若加 reason 会被 strict check 判为多余字段，故不添加。7 个镜头的 emotional_intent 全部必填且非空，strict check 0 diagnostics 证明字段用法合规。",
+    "choice_source_of_truth": "choice 事件只引用 SC001_L016；两条选项文本/顺序/目标由冻结源稿 line_id 唯一确定，scene.yaml 不复制选项文本，故与源稿天然一致；source_script 指向 story/fixtures/scripts/SC001.yaml（运行副本 sha256 与冻结输入一致）。"
+  },
+  "validation": {
+    "tool": "evaluations/m21/tools/m21.py check（仅运行，未读源码猜规则）",
+    "runtime": {
+      "path": ".local/m20/runtime（固定运行时 worktree，只读；HANDOFF 指定的固定 runtime 提交）",
+      "commit": "8abf49280db9fdff3378280174183cbe46b35faf"
+    },
+    "command": ".local/m20/runtime/.venv/bin/python evaluations/m21/tools/m21.py check --runtime /Users/Admin1/Projects/mygal/.local/m20/runtime --board evaluations/m21/SC001/v2/scene.yaml --out .local/v2-review2-check",
+    "result": {
+      "paths": 2,
+      "checks": 81,
+      "diagnostics": [],
+      "recorded_fallbacks_or_deduplications": 0
+    },
+    "extra_checks": {
+      "yaml_vs_storyboard_md": "逐镜、逐事件、逐字段一致（7 镜 / 68 事件，脚本核对通过；storyboard.md 与 check 输出逐字一致）",
+      "line_coverage": "47/47，无缺、无重、顺序一致",
+      "capabilities": "所有 event type 与字段均属 capabilities 注册范围；anchor_line_id/reason 为 contract 要求的附加字段",
+      "slot_safety": "trace 中两人同时可见时从未出现 center；可见 bbox 左 [349,754] / 右 [1216,1555] 不相交",
+      "asset_ownership": "expression/show_character 素材均属本人（A×2、B×3）",
+      "route_end_state": "两路线最终态完全相同（BG_TEST_ROOM_NIGHT / A smile left / B smile right），SH07 末尾 stop_music 后 music 通道为空（BGM 已停）"
+    }
+  },
+  "outputs": [
+    {
+      "path": "evaluations/m21/SC001/v2/emotional-beats.md",
+      "sha256": "4174de6b409a79a6046eb0857889587f6323d9f72d4cc7e35915ac469423a728",
+      "role": "第一遍情绪节拍（含听后反应依据/保持判定）"
+    },
+    {
+      "path": "evaluations/m21/SC001/v2/scene.yaml",
+      "sha256": "db92eb6ce95d1a6fd8a0372769fe1eeb1058a64ff6d2708246dcc78705fc5717",
+      "role": "唯一机器源（schema_version 2，revision_round 1）"
+    },
+    {
+      "path": "evaluations/m21/SC001/v2/storyboard.md",
+      "sha256": "26865c1c620108141141ac4ed216331a60b12809ac38fdbf18799ee2ff62b6f9",
+      "role": "由 m21.py check 从 scene.yaml 生成的人读分镜，逐字复制，无额外演出意图（revision_round 1 重新生成）"
+    },
+    {
+      "path": "evaluations/m21/SC001/v2/asset_requests.yaml",
+      "sha256": "8b7627cf308c7345ae7dd9de41fcefb35e9f4d928af1c4ddcf8cbdf3cad01628",
+      "role": "缺素材需求（均不进入本轮演出）"
+    },
+    {
+      "path": "evaluations/m21/SC001/v2/notes.md",
+      "sha256": "38da1afb61b04ea784f2e2b7f390d1cc8b42f571574bbb8b26f46291a54902df",
+      "role": "设计取舍/无法安全表达的原设计意图，末尾附 review-1 修订记录（5 行）"
+    },
+    {
+      "path": "evaluations/m21/SC001/v2/state_trace.csv",
+      "sha256": "27a7f51504a5b3bf998e3f9cf7084f3ea19a2150b6661fb09acc3b10f04d55e8",
+      "role": "check 生成的状态轨迹（82 行含表头，81 行数据；含 stop_music 后的 music 空值），按原 v2 任务要求保留"
+    }
+  ],
+  "timing": {
+    "start_time": "2026-12-05T11:47:07+08:00",
+    "end_time": "2026-12-05T11:51:57+08:00",
+    "start_time_note": "start = 本轮 harness 首次采样的时间；end = 全部产物落盘后的时间（分钟精度）"
+  },
+  "tokens": {
+    "available": false,
+    "value": "unknown",
+    "reason": "本会话经 shell 无法读取 token 用量；按任务要求写 unknown，不估算。"
+  },
+  "deviations": [
+    "native skill load 失败，改用显式读取 fallback（记录见 skill 段）；未同时声称两种方式。",
+    "v2 任务原文要求 run.md，本次交付按委派改为 run.json（内容覆盖 run.md 所需字段）。",
+    "m21.py check 输出到 .local/v2-review2-check（含 trace.jsonl），trace.jsonl 未复制进候选目录（体量大且可从 state_trace.csv/命令复现）；state_trace.csv 保留。",
+    "未做 Ren'Py native replay / build（本次只做创作与 check；build/native 证据不在本候选授权范围）。"
+  ],
+  "degraded_or_unimplemented": [
+    "缺少 A 的 uneasy 表情：L004/L006/L010 的歉意与窘迫一律静态 neutral，未新增演出。",
+    "缺少道具素材：磁带（含标签两态）、待处理盒、借阅袋、录音机、耳机、笔的手部/连戏动作只能由旁白与台词承载；capabilities 未注册 prop 事件类型，未强行演出。",
+    "十秒听雨未做字面 10 秒停顿：L022 后改用 3 秒 pause 让“把话咽回去”落地，十秒由旁白与 SFX_TEST_RAIN 表达。",
+    "没有镜头级相机能力（无 pan/zoom 镜头字段），close_up 等只能作用于人物或省略；本场选择全静态，避免用 slow_zoom 把两人吸到中心。",
+    "BGM 按 assets.md 只登记一次触发（L001 music）；修订轮依 review-1 REV-010 在 SH07 末尾加 stop_music，两路线 return 前收住 BGM。",
+    "return 线机器始终没响：全段无 sound 事件，这是有意的声音缺席，不是漏配。"
+  ],
+  "read_scope": {
+    "allowed": "仅 .local/inputs 冻结输入、evaluations/m21/skills 两套 Skill 文本、固定 runtime 只读用于 check",
+    "not_read": [
+      "M20 的九份旧分镜/审查",
+      "M19 候选/评分",
+      "其他候选",
+      "tools 源码（仅运行 m21.py，未读源码猜规则）"
+    ],
+    "network": "未联网；未调用 web_search / web_fetch"
+  }
+}

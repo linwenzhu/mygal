@@ -1,0 +1,138 @@
+schema_version: 2
+scene_id: SC001
+route_id: ROUTE_COMMON
+source_script: story/fixtures/scripts/SC001.yaml
+# 双人全程同框：A 固定 left、B 固定 right；两人同场时不使用 center（真实 500px 立绘会在中缝重叠）。
+# 表情只替换脸图，不改 slot / scale / anchor。普通对话保持静止，唯一人物动作为 L010 的 step_back。
+shots:
+- shot_id: SC001_SH01
+  segment: sc001_intro
+  emotional_intent: 周宁为被陌生人翻动的磁带开口，林遥收手道歉；戒备与让步第一次对上。
+  events:
+  - {type: background, asset_id: BG_TEST_ROOM_DAY}
+  - {type: show_character, character_id: CHR_TEST_A, asset_id: SPR_TEST_A_CASUAL_NEUTRAL, position: left}
+  - {type: show_character, character_id: CHR_TEST_B, asset_id: SPR_TEST_B_CASUAL_UNEASY, position: right}
+  - {type: music, asset_id: BGM_TEST_DAILY, fadein: 2}
+  - {type: narration, line_id: SC001_L001}
+  - {type: dialogue, line_id: SC001_L002}
+  - {type: narration, line_id: SC001_L003}
+  - {type: dialogue, line_id: SC001_L004}
+  - {type: dialogue, line_id: SC001_L005}
+  - {type: dialogue, line_id: SC001_L006}
+- shot_id: SC001_SH02
+  segment: sc001_intro
+  emotional_intent: 她松手后，林遥的提议触到私人录音，周宁从缓和重新犹豫，只肯给十秒。
+  events:
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    anchor_line_id: SC001_L007
+    reason: 林遥认错并把待处理盒挪到脚边，她松开盒盖，护物的戒备放下。
+  - {type: narration, line_id: SC001_L007}
+  - {type: dialogue, line_id: SC001_L008}
+  - {type: dialogue, line_id: SC001_L009}
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: step_back
+    anchor_line_id: SC001_L010
+    reason: 提议说完才发现手又伸向录音机，他把手收回来，身体顺势后撤，表示不逼她。
+  - {type: narration, line_id: SC001_L010}
+  - {type: dialogue, line_id: SC001_L011}
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_UNEASY
+    anchor_line_id: SC001_L012
+    reason: 她看向窗户、摸标签边角，在要不要把这段录音放给别人听上重新犹豫。
+  - {type: narration, line_id: SC001_L012}
+  - {type: dialogue, line_id: SC001_L013}
+  - {type: dialogue, line_id: SC001_L014}
+  - {type: dialogue, line_id: SC001_L015}
+  - {type: choice, line_id: SC001_L016}
+- shot_id: SC001_SH03
+  segment: sc001_stay
+  emotional_intent: 十秒雨声里她把私人录音放给林遥听，手一直停在停止键旁；他咽回了追问。
+  events:
+  - {type: dialogue, line_id: SC001_L017}
+  - {type: narration, line_id: SC001_L018}
+  - {type: sound, asset_id: SFX_TEST_TAPE}
+  - {type: narration, line_id: SC001_L019}
+  - {type: sound, asset_id: SFX_TEST_RAIN}
+  - {type: dialogue, line_id: SC001_L020}
+  - {type: dialogue, line_id: SC001_L021}
+  - {type: narration, line_id: SC001_L022}
+  - {type: pause, seconds: 3}
+  - {type: narration, line_id: SC001_L023}
+  - {type: sound, asset_id: SFX_TEST_TAPE}
+- shot_id: SC001_SH04
+  segment: sc001_stay
+  emotional_intent: 磁带平安交回，周宁用一句谢谢松了口，戒备落到笑。
+  events:
+  - {type: dialogue, line_id: SC001_L024}
+  - {type: narration, line_id: SC001_L025}
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+    anchor_line_id: SC001_L026
+    reason: 磁带被她接稳、没被追问，她的不安在这次道谢里落下，露出小幅笑意。
+  - {type: dialogue, line_id: SC001_L026}
+  - {type: dialogue, line_id: SC001_L027}
+  - {type: jump, target: sc001_end}
+- shot_id: SC001_SH05
+  segment: sc001_return
+  emotional_intent: 今天不听；磁带交回，她用拇指盖住模糊的标签，林遥没有追问。
+  events:
+  - {type: narration, line_id: SC001_L028}
+  - {type: dialogue, line_id: SC001_L029}
+  - {type: narration, line_id: SC001_L030}
+  - {type: dialogue, line_id: SC001_L031}
+  - {type: narration, line_id: SC001_L032}
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    anchor_line_id: SC001_L033
+    reason: 她决定自己把标签补清楚，从“不愿被看清”的不安转成动手处理，表情镇定下来。
+  - {type: dialogue, line_id: SC001_L033}
+  - {type: dialogue, line_id: SC001_L034}
+- shot_id: SC001_SH06
+  segment: sc001_return
+  emotional_intent: 她把标签补清楚，机器始终没响；她用一句“能认出来”收住，林遥记下先问。
+  events:
+  - {type: narration, line_id: SC001_L035}
+  - {type: narration, line_id: SC001_L036}
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+    anchor_line_id: SC001_L037
+    reason: 标签补清楚，她确认这回认得出，绷着的那点不安松成笑意。
+  - {type: dialogue, line_id: SC001_L037}
+  - {type: dialogue, line_id: SC001_L038}
+  - {type: narration, line_id: SC001_L039}
+  - {type: jump, target: sc001_end}
+- shot_id: SC001_SH07
+  segment: sc001_end
+  emotional_intent: 窗外黑了，两人互相报名，约下次见面；这次初见到此收尾。
+  events:
+  - {type: background, asset_id: BG_TEST_ROOM_NIGHT, transition: dissolve}
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    anchor_line_id: SC001_L040
+    reason: 汇合段收束两路线末态（都是笑），夜色落下、开始收拾东西，表情回到平静，给收尾的笑留出落点。
+  - {type: narration, line_id: SC001_L040}
+  - {type: dialogue, line_id: SC001_L041}
+  - {type: dialogue, line_id: SC001_L042}
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+    anchor_line_id: SC001_L043
+    reason: 他不再收回手，第一次主动约下次见面，神态放松下来。
+  - {type: dialogue, line_id: SC001_L043}
+  - type: expression
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_SMILE
+    anchor_line_id: SC001_L044
+    reason: 她答应下次见并回以笑意，本场“小幅相互信任”在这一次对上里成立。
+  - {type: dialogue, line_id: SC001_L044}
+  - {type: narration, line_id: SC001_L045}
+  - {type: dialogue, line_id: SC001_L046}
+  - {type: narration, line_id: SC001_L047}

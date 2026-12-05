@@ -1,0 +1,23 @@
+
+Full traceback:
+  File "renpy/bootstrap.py", line 465, in bootstrap
+    renpy.main.main()
+    ~~~~~~~~~~~~~~~^^
+  File "renpy/main.py", line 598, in main
+    run(restart)
+    ~~~^^^^^^^^^
+  File "renpy/main.py", line 87, in run
+    if not renpy.arguments.post_init():
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^ 
+  File "renpy/arguments.py", line 353, in post_init
+    return commands[command]()
+           ~~~~~~~~~~~~~~~~~^^
+  File "renpy/test/testcli.py", line 192, in test_command
+    run_plan = ExecutionFilter(include_filters)
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "renpy/test/testfilter.py", line 263, in __init__
+    raise KeyError(f"No test cases match the provided filters: {include_filters!r}.")
+KeyError: "No test cases match the provided filters: ['m21.v1_preferences_rollback']."
+
+After initialization, but before game start.
+KeyError: "No test cases match the provided filters: ['m21.v1_preferences_rollback']."

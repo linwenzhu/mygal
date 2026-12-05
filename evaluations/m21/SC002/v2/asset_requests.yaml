@@ -1,0 +1,75 @@
+scene_id: SC002
+schema_version: 2
+note: >-
+  以下均为缺项或已登记素材的合规缺口；本轮可执行演出全部使用已注册素材，
+  未把任何需求写进 scene.yaml。necessity 为本场语义必要性判断，static_handling
+  写明本轮如何在不新增素材的前提下处理。
+requests:
+- request_id: SC002_AR01
+  kind: sprite_expression
+  character_id: CHR_TEST_A
+  missing_expression: uneasy  # 尴尬 / 自责 / 担心
+  needed_for_lines: [SC002_L009, SC002_L010, SC002_L013, SC002_L015]
+  spec: >-
+    500x760 RGBA；与 SPR_TEST_A_CASUAL_NEUTRAL 同画布、同 alpha 轮廓、同底锚点；
+    仅脸部像素变化，服装、身体、发丝与 neutral 完全一致。
+  necessity: high
+  static_handling: >-
+    林遥在这几拍是“尴尬/自责/担心”的混合情绪，当前只有 neutral 与 smile，
+    按规则保留中性表情（不借用他人笑脸、不换 slot/scale），情绪由台词与旁白承担。
+- request_id: SC002_AR02
+  kind: sprite_expression_compliance
+  character_ids: [CHR_TEST_A, CHR_TEST_B]
+  affected_assets: [SPR_TEST_A_CASUAL_SMILE, SPR_TEST_B_CASUAL_UNEASY, SPR_TEST_B_CASUAL_SMILE]
+  spec: >-
+    与各自 neutral 同底、同姿势；保留 alpha 轮廓；仅脸部区域像素变化。
+    经 asset_diff 实测：alpha 轮廓与 neutral 完全一致，但可见 RGB 变化像素为
+    A_SMILE 231662、B_UNEASY 195272、B_SMILE 195283，说明身体/服装像素也在变化。
+  necessity: high
+  static_handling: >-
+    本轮只能用已注册素材，未改图；表情切换在几何上安全，但会带出身体与服装的观感变化，
+    属已登记素材缺陷，交由素材侧修复后再做画面级验收。
+- request_id: SC002_AR03
+  kind: background_variant
+  missing_asset: BG_TEST_ROOM_DUSK
+  needed_for_lines: [SC002_L027, SC002_L035]
+  spec: >-
+    1920x1080；同一阅览室、同一机位；窗外为傍晚发灰色天空而非夜间全暗；
+    室内灯具亮起，窗玻璃能映出灯影；与 DAY/NIGHT 两版构图一致。
+  necessity: medium
+  static_handling: >-
+    源稿写“窗外已经发灰”“窗玻璃上映出两盏灯”，本场在 L027 用已注册的
+    BG_TEST_ROOM_NIGHT + dissolve 近似（该素材为夜间、室内灯亮），并记录为近似换景。
+- request_id: SC002_AR04
+  kind: prop_asset_or_cg
+  missing_assets: [借书卡（单张/整摞）, 橡皮, 橡皮筋, 借阅袋, 窗边空卡]
+  needed_for_lines: [SC002_L001, SC002_L011, SC002_L015, SC002_L021, SC002_L025, SC002_L026, SC002_L030, SC002_L035]
+  spec: >-
+    透明底道具 sprite 或手部/桌面插入 CG（1920x1080）；卡面需能分辨“格子、日期栏、
+    还书栏”，橡皮与橡皮屑、束卡橡皮筋、借阅袋需与背景桌面色温一致。
+  necessity: high
+  static_handling: >-
+    本场是“桌面整理物件”的戏，但固定 10 项素材中没有道具与 CG；本轮全部靠
+    台词语义与人物表演承担，不新增演出事件、不使用未注册 show_cg。
+- request_id: SC002_AR05
+  kind: sfx
+  missing_assets: [纸张摩擦/整摞卡顿桌声, 橡皮擦纸声, 橡皮筋束卡声]
+  needed_for_lines: [SC002_L001, SC002_L011, SC002_L017, SC002_L030]
+  spec: >-
+    0.2–1.5s 内部测试 WAV/Opus；音量温和，可循环触发由场景控制；
+    需与阅览室安静环境匹配。
+  necessity: low
+  static_handling: >-
+    不借用 SFX_TEST_TAPE / SFX_TEST_RAIN（两者是磁带内容提示，会造成语义误导）；
+    本场仅保留 BGM_TEST_DAILY 一次触发，其余静默。
+- request_id: SC002_AR06
+  kind: pose_variant
+  character_ids: [CHR_TEST_A, CHR_TEST_B]
+  needed_for_lines: [SC002_L001, SC002_L004, SC002_L011, SC002_L017, SC002_L021, SC002_L030, SC002_L035]
+  spec: >-
+    桌面作业用坐姿/伏案半身或“身后带桌沿前景”的构图版本；与现有 500x760 便服立绘
+    同角色、同服装、同底锚点，避免站姿与“摊卡在桌上”的旁白冲突。
+  necessity: medium
+  static_handling: >-
+    两条都是全身站姿立绘，本场旁白大量写“桌上/手里”的动作；本轮以左右站姿 +
+    中性镜头承担，未用未注册动作或自造坐标，画面语义偏差记入 notes。

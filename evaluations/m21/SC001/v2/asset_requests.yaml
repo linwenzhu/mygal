@@ -1,0 +1,46 @@
+schema_version: 2
+scene_id: SC001
+source_script: story/fixtures/scripts/SC001.yaml
+generated_from: scene.yaml
+requested_at: "2026-12-05T11:52:00+08:00"
+# 本轮判定：无阻塞需求。以下需求一律不进入本轮实际演出；scene.yaml 只引用
+# .local/inputs/assets.md 已导入的 10 项素材（test_only，internal_test）。
+requests:
+- request_id: AR_SC001_01
+  kind: sprite_expression
+  character_id: CHR_TEST_A
+  proposed_asset_id: SPR_TEST_A_CASUAL_UNEASY
+  needed_for_line_ids: [SC001_L004, SC001_L006, SC001_L010]
+  spec: >-
+    与 SPR_TEST_A_CASUAL_NEUTRAL 同画布 500x760、同身体、同服装、同底锚点与透明 alpha 的
+    窘迫/不安表情；仅脸部像素变化，保持同一可见 alpha 外框。
+  necessity: non_blocking_optional
+  motivation: 林遥的歉意（L004）、承认收得太快（L006）与说完话才收回手（L010）都有可见的收束情绪，但清单里 A 只有 neutral/smile。
+  current_handling: 三段一律 expression 静态 neutral 降级，不借用周宁的表情，不新增未注册演出。
+- request_id: AR_SC001_02
+  kind: prop
+  character_id: null
+  proposed_asset_id: PROP_TEST_CASSETTE
+  needed_for_line_ids: [SC001_L001, SC001_L003, SC001_L007, SC001_L013, SC001_L018, SC001_L023, SC001_L025, SC001_L028, SC001_L030, SC001_L033, SC001_L035, SC001_L037, SC001_L040]
+  spec: >-
+    磁带道具，需要两种标签状态：被水晕过、字迹模糊的旧标签（L001–L030），以及周宁补写后
+    能认出字迹的标签（L033 之后）。用于把“标签看不清→补清楚”这条道具线可视化。
+  necessity: non_blocking_but_narratively_core
+  motivation: 标签的模糊与补写是本路线（sc001_return）的核心动作；没有道具图，观众只能从旁白得知变化。
+  current_handling: 纯旁白承载，不新增 show_cg 或道具事件；连戏状态写在旁白里。
+- request_id: AR_SC001_03
+  kind: prop
+  character_id: null
+  proposed_asset_id: PROP_TEST_DESK_SET
+  needed_for_line_ids: [SC001_L001, SC001_L003, SC001_L007, SC001_L010, SC001_L018, SC001_L022, SC001_L028, SC001_L031, SC001_L032, SC001_L034, SC001_L035, SC001_L039, SC001_L040]
+  spec: >-
+    桌面道具组：待处理盒（L001/L003/L007）、借阅袋（L003/L007 之外由旁白提及）、录音机与耳机
+    （L009–L010、L018、L028）、登记笔（L031–L032、L039）、桌面杂物（L034–L035）。俯视或正面小图均可。
+  necessity: non_blocking_optional
+  motivation: 林遥反复伸手、收手、挪盒、递笔、收电线等动作只能靠旁白说明；道具图可让动作有落点。
+  current_handling: 全部用旁白与台词承载；不使用未注册的 prop 事件类型（capabilities 未注册 prop）。
+asset_id_map:
+  unused_existing_asset_ids: []
+  note: >-
+    清单内 10 项素材本轮全部被引用（BG_TEST_ROOM_DAY/NIGHT、A neutral/smile、B neutral/uneasy/smile、
+    BGM_TEST_DAILY、SFX_TEST_TAPE、SFX_TEST_RAIN）。新增需求 ID 仅供后续补图，无一条进入 scene.yaml。

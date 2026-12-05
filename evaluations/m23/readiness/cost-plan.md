@@ -21,3 +21,4 @@
 - 合计约 **$0.247145**：DeepSeek $0.040798（cacheRead 保守按输入价 $0.30/M）；Kimi $0.206347（input $2/M、output $10/M、cache read $0.20/M、cache write $2/M）。
 - 不是 Provider 账单；不含父会话编排 token、标题/元数据请求和缓存/推理差异。4 篇均为 subagent 旁路预览，不是官方 ledger。
 - 2026-12-05 GLM-5.4 连通性探针 1 次（非写作样本）：input 14,740 / output 40，主请求约 CNY 0.119；可能另有 maxTokens 64 的 title 请求，保守合计约 **CNY 0.122 / USD 0.017**。实际账单 unknown。
+- 2026-12-05 GLM-5.4 batch2 两篇：G-W01 input 20,853 / output 31,015 ≈ CNY 1.035；G-W02 input 20,913 / output 32,187 ≈ CNY 1.069；合计 **CNY 2.104 / USD 0.292**；加探针 CNY 2.226 / USD 0.309。单篇均 <2 元，两篇合计略超最初 2.00 批次估算；未追加第三篇；账单 unknown。

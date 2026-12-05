@@ -4,13 +4,17 @@
   "management": "8b4c65d3216607c7e0a98c60ef7d6a4a912dcb34",
   "existing_preview_count": 4,
   "official_ledger_count": 0,
-  "new_model_requests": 0,
+  "new_model_requests": 2,
   "glm_probe_requests": 1,
+  "glm_sample_requests": 2,
   "reuse_count": 4,
   "rejected_count": 0,
   "author_scored_count": 0,
   "preview_cost_estimate_usd": "0.247145",
   "glm_probe_cost_estimate_usd": "0.017",
+  "glm_sample_cost_estimate_usd": "0.292228",
+  "glm_total_cost_estimate_cny": "2.22604",
+  "glm_total_cost_estimate_usd": "0.3092",
   "actual_bill": "unknown",
   "preview_cost_note": "usage x official rates; excludes parent orchestration, title/metadata and provider bill",
   "differences": {
@@ -20,7 +24,7 @@
     "output_cap_exceeded": 4
   },
   "glm": {
-    "status": "connectivity_verified_samples_not_run",
+    "status": "samples_run_2",
     "provider_model": "glm-custom/glm-5.4",
     "official_model_code": "glm-5.4",
     "context": "1M",
@@ -35,7 +39,7 @@
     "requested_budget_cny": "2.00",
     "requested_budget_usd_approx": "0.28",
     "samples": 2,
-    "account_availability": "verified_by_one_probe; quota/balance not checked",
+    "account_availability": "verified_by_probe_and_two_samples; quota/balance not checked",
     "output_cap_enforceable": "unverified",
     "paid_probe_sent": true,
     "probe": {
@@ -53,8 +57,47 @@
       "cost_estimate_usd": "0.017",
       "response_id_recorded_locally": true,
       "not_a_writing_sample": true
-    }
+    },
+    "sample_results": [
+      {
+        "sample": "G-W01",
+        "usage": {
+          "inputTokens": 20853,
+          "outputTokens": 31015,
+          "totalTokens": 51932,
+          "cacheReadTokens": 64
+        },
+        "cost_estimate_cny": "1.035372",
+        "cjk_prose": 686,
+        "lines": 45,
+        "unique_lines": 45,
+        "skills": "mygal-avg seq17 / story-short-write seq18",
+        "tool_calls": 0,
+        "prompt_delta": "364-char harness suffix; body matches task"
+      },
+      {
+        "sample": "G-W02",
+        "usage": {
+          "inputTokens": 20913,
+          "outputTokens": 32187,
+          "totalTokens": 53164,
+          "cacheReadTokens": 64
+        },
+        "cost_estimate_cny": "1.068668",
+        "cjk_prose": 790,
+        "lines": 45,
+        "unique_lines": 45,
+        "skills": "mygal-avg seq17 / story-short-write seq18",
+        "tool_calls": 0,
+        "prompt_delta": "364-char harness suffix; body matches task"
+      }
+    ],
+    "samples_cost_cny": "2.10404",
+    "samples_cost_usd_approx": "0.292228",
+    "batch2_anonymous_packet": ".local/m23/preview/batch2/author/ (local, not committed)",
+    "note": "single samples each below CNY 2; two-sample total 2.104 CNY, slightly above the original 2.00 batch estimate; no third sample"
   },
+  "author_approval": "tests below CNY 2 pre-approved by author; official ledger unchanged",
   "new_budget_approved": false,
   "m24_preparation": "docs/macos/deepseek/M24_storyboard_preparation.md",
   "anonymous_packet": ".local/m23/preview/author/ (local, not committed)"

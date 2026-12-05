@@ -12,7 +12,7 @@
 | --- | --- | --- |
 | DeepSeek Flash | `deepseek-official/deepseek-flash` | 本会话可用；官方 1M context、max output 384K；off/low/high/max |
 | Kimi K3.1 Pro | `kimi-custom/kimi-k3.1-pro` | 作者配置；R3 两次真实委派已验证 child route/response；实际账单未核 |
-| GLM-5.4 | `glm-custom/glm-5.4` | 作者配置、R4 已修正；连通性已由一次探针验证（返回 `OK`，usage 14,740/40）；官方费率 8/28/2 CNY/M；余额/额度/硬 caps unknown；两篇补测未跑 |
+| GLM-5.4 | `glm-custom/glm-5.4` | 作者配置、R4 已修正；连通性与两篇 batch2 已验证（G-W01/G-W02，686/790 CJK；usage 20,853/31,015 与 20,913/32,187；两篇 CNY 2.104）；官方费率 8/28/2 CNY/M；余额/额度/硬 caps unknown；仍未进官方 ledger |
 | DeepSeek Pro | `deepseek-official/deepseek-v4-pro` | 内置 catalog 但本会话未授权，**排除**，不凑数 |
 
 ## 2. 写作 Skill 证据
@@ -61,6 +61,6 @@
 - 作者口头授权后，DSH 用 4 个 `subagent` 隔离会话跑 D-W01/K-W01/D-W02/K-W02；每篇一次，两个 Skill 事件齐全，零工具调用，结构/字数合规（727/727/697/687 CJK）。
 - 限制：subagent harness 在 task 末尾追加 final-answer 说明；D-W01 与 K-W02 各有一个参考段落单字差异；prompt SHA 与冻结 `task.md` 不一致；outputTokens 8,267/7,732/15,019/6,767 均超过 4096 cap。因此不是官方 M23 样本，不能走 `import`/ledger。
 - 成本（usage × 官方费率，不是账单）：DeepSeek Flash 2 篇约 $0.0408（缓存读保守按输入价）；Kimi K3.1 Pro 2 篇约 $0.2063；合计约 $0.2471。父会话编排 token 未计。
-- 2026-12-05 追加：作者授权一次最小 GLM-5.4 连通性探针，返回 `OK`，usage 14,740/40，主请求约 CNY 0.119（title 另计保守约 CNY 0.122 / USD 0.017）；两篇 GLM 补测未执行，余额/额度/output cap 未核。
+- 2026-12-05 追加：GLM-5.4 连通性探针返回 `OK`（usage 14,740/40，约 CNY 0.122），随后 G-W01/G-W02 两篇补测完成（686/790 CJK，usage 20,853/31,015 与 20,913/32,187，两篇 CNY 2.104 / USD 0.292；加探针 CNY 2.226 / USD 0.309）；batch2 匿名包已生成；仍非官方 ledger，余额/额度/output cap 未核。
 - 匿名作者包在本地 `.local/m23/preview/author/`；映射/原始输出/usage 在 `.local/m23/preview/vault/`；未提交 Git。
 - **2026-12-05 M23-R1 管理决定**：接受四篇为第一轮探索性内部样本，不要求作者重跑；原严格 ledger 仍为 0 票据，不把预览当正式票据。详见 `M23_R1_internal_writing_acceptance.md`。

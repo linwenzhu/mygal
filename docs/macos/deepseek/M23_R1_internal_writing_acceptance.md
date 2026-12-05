@@ -4,7 +4,7 @@
 
 ## 结论
 
-**管理已接受 D-W01/K-W01/D-W02/K-W02 四篇为第一轮探索性内部创作对照，不要求作者重跑；原严格 M23 ledger 仍为 0 票据。** 四篇的 provider/model、两个 Skill 注入事件、原始首稿、结构/字数与费用已复核；真实差异（subagent harness 后缀、两份参考单字差异、output 超 4096 cap）全部保留，未改稿、未伪造票据、未放宽账本。匿名阅读包已交付；GLM-5.4 补测已完成准备并提交预算申请（CNY 2.00 级别）；作者授权后发了一条最小连通性探针，GLM-5.4 正常返回 `OK`（usage 14,740/40，约 CNY 0.12），两篇补测仍未执行，未获新写作预算。M24 只做既有证据核对与准备清单。
+**管理已接受 D-W01/K-W01/D-W02/K-W02 四篇为第一轮探索性内部创作对照，不要求作者重跑；原严格 M23 ledger 仍为 0 票据。** 四篇的 provider/model、两个 Skill 注入事件、原始首稿、结构/字数与费用已复核；真实差异（subagent harness 后缀、两份参考单字差异、output 超 4096 cap）全部保留，未改稿、未伪造票据、未放宽账本。匿名阅读包已交付；GLM-5.4 补测已完成准备并提交预算申请，作者按“单测 <2 元”批准后先发一条最小连通性探针（返回 `OK`，约 CNY 0.12），再跑 G-W01/G-W02 两篇（686/790 CJK，两篇合计约 CNY 2.104 / USD 0.292）；batch2 匿名包已生成，仍未进官方 ledger，单篇均低于 2 元但两篇合计略高于最初 2.00 批次估算，未追加第三篇。M24 只做既有证据核对与准备清单。
 
 ## 1. 基线与范围
 
@@ -57,21 +57,26 @@
 | K-W02 | 55 | 6,767 | 9,216 | 10,240 | 0.090103 |
 
 - 另有 GLM-5.4 连通性探针 1 次：input 14,740 / output 40，主请求约 **CNY 0.119**；可能另有 maxTokens 64 的 title 请求，保守合计约 **CNY 0.122 / USD 0.017**。不是写作样本，实际账单 unknown。
+- GLM-5.4 两篇补测：G-W01 input 20,853 / output 31,015，约 CNY 1.035；G-W02 input 20,913 / output 32,187，约 CNY 1.069；两篇合计 **CNY 2.104 / USD 0.292**。加探针后 GLM 合计约 **CNY 2.226 / USD 0.309**；单篇均低于 2 元，两篇合计略高于最初 CNY 2.00 批次估算，未追加第三篇。
 
-## 5. GLM-5.4 补测准备（仅连通性探针，未跑两篇）
+## 5. GLM-5.4 补测结果（batch2 已生成）
 
 - 本地配置：`glm-custom`，baseURL `https://open.bigmodel.cn/api/paas/v4`；模型 `glm-5.4`；GUI 子智能体 allowlist 与 R4 managed row 已含 `glm-custom/glm-5.4`。渠道为 Zhipu/BigModel，不是 Kimi。
 - 官方资料（2026-12-05 读取）：
   - [API 定价](https://docs.bigmodel.cn/cn/guide/start/pricing.md)：GLM-5.4 1M context；输入 **8 CNY/M**、输出 **28 CNY/M**、缓存命中 **2 CNY/M**、缓存存储限时免费；按元/百万 Tokens 计费。
   - [GLM-5.4 模型页](https://docs.bigmodel.cn/cn/guide/models/glm-5.4)：Model Code `glm-5.4`；最大输出 128K；推荐 `temperature: 1`、`top_p: 0.95`、`reasoning_effort: max`；思考模式 enabled。
 - **连通性探针（2026-12-05，作者授权）**：`glm-custom/glm-5.4` 返回 `OK`；context 1M；usage input 14,740 / output 40；responseId 已本地记录（公开报告只保留脱敏引用）；无工具调用。主请求约 CNY 0.119，title 请求最多 64 tokens 可能另计，合计保守约 **CNY 0.122 / USD 0.017**。这不是写作样本。
-- 计划：W01/W02 各一次，最多 2 篇；同 Skill、同冻结题面、同写作要求；不审稿、不润色、不重试、不并发；独立 Session；若只能用 subagent，记录 harness 后缀、模型可见上下文、无父改写和 output 限制。
-- 预算申请：按每篇 input 32,768 / output 16,384 tokens 的保守上界，2 篇 + 25% 标题/元数据/瞬态预留 ≈ **CNY 1.80**；申请硬上限 **CNY 2.00**（约 USD 0.28，按 7.2 汇率），不追加样本、不跑 GLM 其他题。
-- 阻塞（未解决则不跑）：
-  1. **连通性已验证，额度仍未核**：一次最小探针成功返回 `OK`，证明 key/路由/GLM-5.4 至少可调用；但余额/额度/限流/持续可用性仍未核，需作者在控制台确认或明确接受两篇补测的预算。
-  2. **output cap 不可证明可强制**：DSH 侧目前没有看到 `max_tokens` 配置证据；计划 cap 4,096 不能被当作硬限制，预算已按 16,384 输出保守计。
-  3. 实际计费路径（reasoning 是否全部计入 output、缓存命中率、标题/元数据）与汇率仍需账单核对；探针已出现 maxTokens 64 的 title 请求记录，主 usage 未含该项。
-- 探针是作者单独授权的一次最小验证，不作为写作样本，也不等于批准两篇 GLM；两篇补测仍需明确预算/调度。不擅自用 USD5 Router 预算或赠送余额。
+- **两篇补测结果**：G-W01/G-W02 各一次；同 Skill、同冻结题面；subagent harness 后缀 364 字符；无工具、无父改写；`screen` 均返回 `None`；CJK 686/790；行 45/45；`outputTokens` 31,015/32,187；usage input 20,853/20,913。
+
+| 样本 | 路由 | CJK/行 | outputTokens | 工具 | 估算 CNY |
+| --- | --- | --- | ---: | ---: | ---: |
+| G-W01 | `glm-custom/glm-5.4` | 686 / 45 | 31,015 | 0 | 1.035 |
+| G-W02 | `glm-custom/glm-5.4` | 790 / 45 | 32,187 | 0 | 1.069 |
+
+- 成本：两篇合计 **CNY 2.104 / USD 0.292**；加探针后 GLM 合计约 **CNY 2.226 / USD 0.309**。单篇均低于 2 元，两篇合计略高于最初 CNY 2.00 批次估算；未追加第三篇。
+- batch2 匿名包：`.local/m23/preview/batch2/author/index.html`；2 篇匿名稿、`scores.csv` 2 行；不含模型/Provider/Session/费用/hash；映射在本地受限目录。
+- 限制：账号余额/额度/限流仍未核；output cap 未证明可强制（实际 31k/32k，远超 4,096）；title 请求可能另计；实际账单 unknown。batch2 与第一轮不是同一批次，评分需注明。
+- 不擅自用 USD5 Router 预算或赠送余额；如再加 GLM 样本，需另行批准。
 
 ## 6. M24 分镜准备
 
@@ -84,9 +89,9 @@
 ## 7. 交付与本地入口
 
 - 本报告；`evaluations/m23/readiness/m23-r1-summary.json`；`docs/macos/deepseek/M24_storyboard_preparation.md`。
-- 匿名入口：`.local/m23/preview/author/index.html`（本地，不提交 Git）。
-- 私有证据：`.local/m23/preview/vault/{mapping,m23-r1-evidence,cost,limitations}.json/md`；Session ID、原始稿、映射和费用明细不上传。
-- M23-R1 写作样本 0 新请求；GLM 连通性探针 1 次（非写作样本，约 CNY 0.122）；`official_ledger_count=0`，`existing_preview_count=4`，`author_scored_count=0`，GLM 两篇补测 `samples_not_run`。
+- 匿名入口：第一轮 `.local/m23/preview/author/index.html`；GLM 补测 `.local/m23/preview/batch2/author/index.html`（均本地，不提交 Git）。
+- 私有证据：`.local/m23/preview/vault/{mapping,m23-r1-evidence,cost,limitations}.json/md` 与 `.local/m23/preview/glm/vault/`；Session ID、原始稿、映射和费用明细不上传。
+- 第一轮 4 篇为既有预览（0 新请求）；GLM 连通性探针 1 次 + GLM 两篇补测 2 次；`official_ledger_count=0`，`existing_preview_count=4`，`author_scored_count=0`，GLM 两篇 `samples_run_2`（batch2 匿名包已生成）。
 
 ## 8. 边界
 

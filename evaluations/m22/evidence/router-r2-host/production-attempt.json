@@ -1,0 +1,19 @@
+{
+  "attempt": "author-authorized production Desktop install (plugin_manager install_bundle)",
+  "target": "file:<fixed R2 host-plugin>",
+  "package_result": {
+    "exitCode": 0,
+    "dependency_added": true
+  },
+  "application": "failed",
+  "diagnostic": "dsh: warning: 1 entry did not activate / mygal-m22-strict-router: Error: Install only in the isolated M22 Router profile.",
+  "meaning": "the strict R2 package itself refuses non-isolated production profile; no production delegate can be activated this way",
+  "rollback": {
+    "package_json_restored_sha256": "ffec69e93c08e5b33fd0ee74fde5d11a97722ad0a724db3a9c637adfe9ff76ca",
+    "cordis_patch_restored_sha256": "390a7987a4054479587c0e0e277a189dc0da5c116c8b2d560f66f2df44d237e4",
+    "node_modules_removed": true,
+    "dump_config_mygal_entries": 0,
+    "model_requests": 0
+  },
+  "conclusion": "production cannot host this strict package by its own guard; isolated m22-router-test remains the only supported GUI authorization environment"
+}

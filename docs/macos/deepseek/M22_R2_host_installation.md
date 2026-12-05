@@ -67,3 +67,12 @@
 - 当前环境：隔离 profile 已装严格包并运行测试 Web；生产 profile 干净；专项模型请求 **0**；M22-R USD 5 未消费。
 - 阻塞：账号硬限额/余额/账单与全链可强制 cap；作者 GUI 授权完成；ChatGPT 明确首次试次调度。任一缺失不发送真实请求。
 - 未调用 Codex 子 Agent；未安装/研究 Team Router；未合并 main；未提交 token/key/完整配置/私有 URL。
+
+## 7. 生产 Desktop profile 尝试（作者明确授权后）与结果
+
+- 作者明确授权“备份后修改生产 Desktop profile”，已先备份 `package.json`、`cordis.patch.yml`、`pnpm-lock.yaml` 并记录 SHA256。
+- 使用官方 `plugin_manager install_bundle` 指向固定 R2 包；包依赖安装成功，但 Host 激活**失败**，包自身诊断：
+  `mygal-m22-strict-router: Error: Install only in the isolated M22 Router profile.`
+- 说明：严格 R2 包内置隔离 profile 守卫，**即使作者授权也不会在生产 Desktop 激活**；这不是安装命令错误。
+- 已恢复 Desktop profile 三个非敏感文件到安装前 SHA256，回退新增依赖后 `node_modules` 无该包、`--dump-config` 中 `mygal-m22-strict-router` 条目为 0；运行中 plugin 列表无该工具；0 模型请求。
+- 结论：GUI 授权只能在隔离 `m22-router-test` 完成。证据：`evidence/router-r2-host/production-attempt.json`。

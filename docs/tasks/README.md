@@ -81,3 +81,7 @@ Codex 静态审查 46b6d782bb07fa4c4b80aa327f8479baf0395368 已接受：23/23 �
 
 ## 最新调度 · M22-R2（2026-12-05）
 R1 Codex 4ff4bc052cd7aff143fd77cade0b46c27df5770b（48+23 离线测试通过）已接受离线交付；DSH 075c335607b9951bbbc865ee88a2b27d33ea5c37 原版隔离安装/启动部分通过，delegate 与 GUI Session 授权未完成且已回滚。现推进 [M22-R2-C 插件封装](m22_r2_codex.md) 与 [M22-R2-D 安装/作者授权](m22_r2_macos_dsh.md)。Codex 先交可安装严格包，DSH 并行查官方费率/准备隔离环境，固定 SHA 经审阅后安装，再通知作者手动授权；不要提前卸载就绪环境。真实推理暂不放行，5 USD 专项预算不增加，仅 Model Router。Windows 继续 W14，不重复派单；最新 4a47f613 为 W11 clothed B 六表情证据，不能直接替代 W14 全部验收。
+
+
+## 最新调度 · M22-R3 生产端（2026-12-05）
+作者明确希望直接在日常 Desktop 使用 Model Router。R2 3ca76f7 安装/注册证据接受，但其隔离守卫与全局 veto 不适合生产；DSH 0417c22 生产试装拒绝后已回滚。发布 [M22-R3 生产插件](m22_r3_production_router.md)，Codex 优先最小兼容生产包，DSH 先准备，审阅后备份并安装到日常 Desktop，必要时请作者 GUI 授权。旧隔离授权调度取消，R2 检查包保留。专项 USD5 范围不扩大，Agent 不擅自付费试验；仅 Model Router。W14 技术结项，不重派。

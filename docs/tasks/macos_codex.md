@@ -42,3 +42,7 @@ M19 六篇已交并审阅，停止创作，等待作者盲评，不再消耗Code
 
 ## 最新任务：M22-R2-C
 执行 [M22-R2-C](m22_r2_codex.md)，继续 feature/m22-router-codex。把 4ff4bc0 离线严格适配封装为真实可安装 Host 插件，核实 rc.5 接口与可信 Session policy，优先最小可复现安装及不可绕过的费用门禁证据，无法证明则保持 paid blocked。只离线研发，不操作用户生产 Host，不研究 Team Router，不重复 R1。
+
+
+## 最新任务：M22-R3-C
+按 [M22-R3 §A](m22_r3_production_router.md) 实现独立生产包，支持 Desktop 显式启用，保留精确路由/授权与兼容修复，不全局拦截普通推理，不直接移除 R2 守卫，不改用户生产端，真实请求0。固定交付给 ChatGPT 审阅。

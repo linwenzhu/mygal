@@ -17,7 +17,8 @@
     "production_profile_untouched": true,
     "test_web_port": 54674,
     "test_web_running_for_author": true,
-    "test_web_auth": "token only in local 0600 file, not in Git/chat"
+    "test_web_auth": "token only in local 0600 file, not in Git/chat",
+    "test_web_token_file": "local 0600 file only; token not committed/sent"
   },
   "virtual_config": {
     "parent": [
@@ -66,5 +67,8 @@
       "billing": "unknown"
     },
     "remaining": "unknown until metadata charge/bill check"
-  }
+  },
+  "kimi_provider_added_to_isolated_profile": true,
+  "kimi_provider_config_note": "non-secret provider/model definitions copied from Desktop profile (kimi-custom/glm-custom); keys not copied/read; credential-store refs already present; isolated profile restart at port 54674",
+  "test_web_restarted_with_kimi_config": true
 }

@@ -28,3 +28,5 @@
 2026-12-05：作者明确非商业兴趣项目，优先复用现成Skill，商业许可调研不阻塞本地测试。发布[M21分镜Skill V2](../tasks/m21_storyboard_skill_v2.md)；Drama Skills/GalForge固定源码已核查，尚未实际安装执行。R1共用修复先行/并行独立复用，SC001两版本小样和SC002泛化，不重复旧九份；作者验收前不替换正式Skill。M19独立、Windows不受影响。
 
 2026-12-05 作者明确要求今后主动安排Codex高价值研发；D013固化长期分工。当前M21拆为[M21-C](../tasks/m21_codex_toolchain.md)（Codex接管R1核心修复、V2 Skill设计、编译器与校验器/P1写作Skill审查）与[M21-D](../tasks/m21_dsh_validation.md)（Mac DSH交接、M19匿名、内容创作与独立实机验收）。以固定提交自动交接，保护DSH本地已做成果；远端尚未见新R1/M21代码，任务已安排，未宣称执行完成。Windows既有任务继续。
+
+2026-12-05：作者准备第三方API，新增[M22多模型评测](../tasks/m22_multimodel_evaluation.md)，Codex研发评测工具及路由研究，DSH真实执行、作者匿名评分；首轮拟四模型三题，后续筛选与组合复验。具体API可用性、费率和预算尚待核实/批准，不宣称模型优劣；M21当前远端有新提交，未在本任务中审阅，仍按既有验收门禁。Windows后续视觉实验，既有任务不变。

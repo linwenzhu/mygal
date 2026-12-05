@@ -96,3 +96,7 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新任务：M22-R4 与 M23-D
 优先 [M22-R4](m22_r4_glm_route.md) 最小修正GLM实际精确ID，保留Kimi/默认模型与显式opt-in，费用未核继续挂账。并行执行 [M23 §B](m23_writing_evaluation.md) 写作Skill接入准备及成本方案；收到固定Codex交付后dry-run。M23新增预算0，不自动发模型评测请求，不挪用5 USD专项，不涉及Team Router。作者日常主动调用单列，不等于Agent付费授权。
+
+
+## 最新任务：M23-R1（覆盖要求作者重跑四篇的旧手动交接）
+执行 [M23-R1 内部写作对照](m23_r1_internal_writing.md)。复用 4f8f964 已有四篇旁路原稿，保留实际 prompt/token/费用差异，以内部探索性样本交匿名阅读和0–100总分；不要重生成、不要强行import原ledger。先准备 GLM两篇补测及M24证据清单，新增付费须明确审批，未审批只做零费用工作。仅 push 自己分支。

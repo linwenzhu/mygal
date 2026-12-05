@@ -89,3 +89,7 @@ R1 Codex 4ff4bc052cd7aff143fd77cade0b46c27df5770b（48+23 离线测试通过）�
 
 ## 最新调度 · M22-R4 / M23（2026-12-05）
 R3 Codex 6cf18c7 及 DSH 9baab10 已审阅：112项自动化测试、11项真实Host检查；生产安装和作者两次Kimi委派技术通过，实际费用未核、专项5 USD仍未放行。GLM插件配置5.3与GUI5.4不一致。发布 [M22-R4](m22_r4_glm_route.md)（DSH最小配置修正）及 [M23创作评测](m23_writing_evaluation.md)（Codex复用评测工具、DSH并行准备）。M23新增付费预算0，等作者批准成本方案；M24分镜/M25流水线仅后续计划。Router工程停止扩张，仅Model Router。W14结项，不重派。
+
+
+## 最新调度 · M23-R1 内部创作对照（2026-12-05）
+DSH 4f8f964 已生成4篇实际旁路预览（DeepSeek Flash/Kimi 各两篇），原严格 ledger 仍0、prompt差异及 output cap 超限如实保留，估算约 USD0.247145（非账单）。接受四篇为探索性内部样本，**不重跑**。执行 [M23-R1](m23_r1_internal_writing.md)：DSH 先交匿名阅读与单一总分表，再准备 GLM5.4 两篇补测、M24 零费用准备；新增付费预算未批准，不挪用 USD5 Router 专项。原严格 ledger 不修改、不伪造票据；Codex 暂不追加工程，Windows W14 结项。

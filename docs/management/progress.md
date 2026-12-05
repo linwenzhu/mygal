@@ -50,3 +50,6 @@
 
 
 2026-12-05：R3 6cf18c7/9baab10 审阅接受生产安装与Kimi两次实际委派技术通过；账单与额外标题调用待核，整体费用partial，5 USD专项保持原范围。GLM 5.3/5.4配置差异待修。发布 [M22-R4](../tasks/m22_r4_glm_route.md) 和 [M23](../tasks/m23_writing_evaluation.md)，停止Router工程扩张，先固定写作两题/最多六样本及匿名总分，真实评测新增预算0等待审批。M24/M25后续另派；W14已结项。
+
+
+2026-12-05：审阅 DSH 4f8f964，实际4篇旁路预览已经生成、两Skill证据齐全，prompt hash差异和output超限导致原严格ledger不能导入；约USD0.247145为usage估算而非账单，额外费用未知。管理决定接受四篇为探索性内部选型样本，不要求作者重跑，保留历史严格ledger与限制。发布 [M23-R1](../tasks/m23_r1_internal_writing.md) 给DSH：现有匿名包交付、总分后揭盲、GLM两篇预算/能力准备、M24只准备。新付费预算尚无明确批准；旧USD5不挪用。Codex不追加评测工程，Windows W14结项。

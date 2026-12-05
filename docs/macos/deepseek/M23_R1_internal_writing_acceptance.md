@@ -4,7 +4,7 @@
 
 ## 结论
 
-**管理已接受 D-W01/K-W01/D-W02/K-W02 四篇为第一轮探索性内部创作对照，不要求作者重跑；原严格 M23 ledger 仍为 0 票据。** 四篇的 provider/model、两个 Skill 注入事件、原始首稿、结构/字数与费用已复核；真实差异（subagent harness 后缀、两份参考单字差异、output 超 4096 cap）全部保留，未改稿、未伪造票据、未放宽账本。匿名阅读包已交付；GLM-5.4 补测已完成准备并提交预算申请，作者按“单测 <2 元”批准后先发一条最小连通性探针（返回 `OK`，约 CNY 0.12），再跑 G-W01/G-W02 两篇（686/790 CJK，两篇合计约 CNY 2.104 / USD 0.292）；batch2 匿名包已生成，仍未进官方 ledger，单篇均低于 2 元但两篇合计略高于最初 2.00 批次估算，未追加第三篇。M24 只做既有证据核对与准备清单。
+**管理已接受 D-W01/K-W01/D-W02/K-W02 四篇为第一轮探索性内部创作对照，不要求作者重跑；原严格 M23 ledger 仍为 0 票据。** 四篇的 provider/model、两个 Skill 注入事件、原始首稿、结构/字数与费用已复核；真实差异（subagent harness 后缀、两份参考单字差异、output 超 4096 cap）全部保留，未改稿、未伪造票据、未放宽账本。匿名阅读包已交付；GLM-5.4 补测已完成准备并提交预算申请，作者按“单测 <2 元”批准后先发一条最小连通性探针（返回 `OK`，约 CNY 0.12），再跑 G-W01/G-W02 两篇（686/790 CJK，两篇合计约 CNY 2.104 / USD 0.292）；batch2 匿名包已生成，仍未进官方 ledger，单篇均低于 2 元但两篇合计略高于最初 2.00 批次估算，未追加第三篇。作者确认暂时序数结论：**Kimi > GLM > DeepSeek**（非 0–100，不代填分数；2 题小样本、GLM 跨批次）。M24 只做既有证据核对与准备清单。
 
 ## 1. 基线与范围
 
@@ -39,7 +39,7 @@
 - 结构：W01/W02 各两篇，匿名编号稳定随机；`index.html`、`README.md`、`scores.csv`、`W01-input.json`、`W02-input.json`；每题稿末附选项。
 - 只含匿名稿、题面、总分表和简单说明；**不含**模型/Provider、真实 Session ID、费用、来源 hash、私有映射或逐篇成本。
 - 正文处理：原始 JSON 原样保存在 `.local/m23/preview/raw/`；Markdown 仅按确定性规则把 speaker ID 映射为角色名并追加选项，文本不删改、不润色。
-- 评分：只填每篇 0–100 总分（两位小数以内）与可选备注；当前 `author_scored_count=0`，未揭盲、未排名、未预设模型优劣。
+- 评分：作者未填数字，但已给出模型级暂时序数结论（见 5.1）；`author_scored_count=0`，不把序数当 0–100 分数，匿名映射未公开，不预设统计显著。
 - 泄漏检查：对 author 目录 grep `deepseek|kimi|glm|D-W0|K-W0|provider|session|usd|cost|hash` 无命中；文件名、README、index、题面均无模型标识。
 
 ## 4. 费用记录
@@ -78,6 +78,13 @@
 - 限制：账号余额/额度/限流仍未核；output cap 未证明可强制（实际 31k/32k，远超 4,096）；title 请求可能另计；实际账单 unknown。batch2 与第一轮不是同一批次，评分需注明。
 - 不擅自用 USD5 Router 预算或赠送余额；如再加 GLM 样本，需另行批准。
 
+### 5.1 作者暂时结论（2026-12-05）
+
+- 作者确认 **Kimi > GLM > DeepSeek** 为暂时结论；这是序数判断，不是 0–100 分，`scores.csv` 不代填。
+- 依据：2 题 × 3 模型（GLM 为 batch2 子会话）的阅读感受；2 题小样本、跨批次，不是统计显著结论，也不宣称严格对照。
+- 暂定方向：Kimi 主笔；GLM 备选（情绪冲突/重写）；DeepSeek 低成本结构初稿与迭代。正式剧本/资产由作者决定。
+- 匿名映射仍本地保留，不因排序公开逐篇对照；`author_scored_count` 仍为 0。
+
 ## 6. M24 分镜准备
 
 已核对 M21 V2 固定 Skill/契约、编译器/校验器及 SC001/SC002 证据，另写 [M24_storyboard_preparation.md](M24_storyboard_preparation.md)。要点：
@@ -91,7 +98,7 @@
 - 本报告；`evaluations/m23/readiness/m23-r1-summary.json`；`docs/macos/deepseek/M24_storyboard_preparation.md`。
 - 匿名入口：第一轮 `.local/m23/preview/author/index.html`；GLM 补测 `.local/m23/preview/batch2/author/index.html`（均本地，不提交 Git）。
 - 私有证据：`.local/m23/preview/vault/{mapping,m23-r1-evidence,cost,limitations}.json/md` 与 `.local/m23/preview/glm/vault/`；Session ID、原始稿、映射和费用明细不上传。
-- 第一轮 4 篇为既有预览（0 新请求）；GLM 连通性探针 1 次 + GLM 两篇补测 2 次；`official_ledger_count=0`，`existing_preview_count=4`，`author_scored_count=0`，GLM 两篇 `samples_run_2`（batch2 匿名包已生成）。
+- 第一轮 4 篇为既有预览（0 新请求）；GLM 连通性探针 1 次 + GLM 两篇补测 2 次；`official_ledger_count=0`，`existing_preview_count=4`，`author_scored_count=0`，GLM 两篇 `samples_run_2`（batch2 匿名包已生成）；作者暂时序数结论 **Kimi > GLM > DeepSeek**。
 
 ## 8. 边界
 

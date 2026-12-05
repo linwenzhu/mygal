@@ -30,7 +30,7 @@
   "dry_run": "Codex M23 fixed tools: 12/12 tests, native/read freeze, 6 mock jobs all ok, rc5 native skill smoke 2/2 PASS",
   "codex_m23_fixed_sha": "e098f905263a04d9aa8f88c54e3a9babfe06f5c0",
   "blockers": "see blockers.md",
-  "note": "4 previews + 1 GLM probe + 2 GLM samples; official ledger 0; no author scores",
+  "note": "4 previews + 1 GLM probe + 2 GLM samples; official ledger 0; author temporary ranking Kimi > GLM > DeepSeek (no numeric scores)",
   "real_evaluation": "official ledger blocked; 4 exploratory internal previews accepted; GLM two samples run (batch2), not official ledger",
   "m23_r1_summary": "evaluations/m23/readiness/m23-r1-summary.json"
 }

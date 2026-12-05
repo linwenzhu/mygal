@@ -97,6 +97,16 @@
     "batch2_anonymous_packet": ".local/m23/preview/batch2/author/ (local, not committed)",
     "note": "single samples each below CNY 2; two-sample total 2.104 CNY, slightly above the original 2.00 batch estimate; no third sample"
   },
+  "author_conclusion": {
+    "status": "temporary_ordinal",
+    "ranking": [
+      "kimi-custom/kimi-k3.1-pro",
+      "glm-custom/glm-5.4",
+      "deepseek-official/deepseek-flash"
+    ],
+    "numeric_scores": false,
+    "note": "author-confirmed temporary conclusion; 2 tasks per model; GLM batch2 separate; exploratory, not a controlled benchmark"
+  },
   "author_approval": "tests below CNY 2 pre-approved by author; official ledger unchanged",
   "new_budget_approved": false,
   "m24_preparation": "docs/macos/deepseek/M24_storyboard_preparation.md",

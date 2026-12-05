@@ -4,7 +4,11 @@
   "fixed_pack": "436eb8d0740d77044d89032a86a40f13aeb1d5ed",
   "sdk": "8.6.2.26112614",
   "candidates": 3,
-  "playable": ["A", "B", "C"],
+  "playable": [
+    "A",
+    "B",
+    "C"
+  ],
   "blocked": [],
   "repaired_variants": 1,
   "repair": "B original SC001_S009 background transition moved after expression/position/stop_music; no dialogue, line ID, choice, route or story changes",
@@ -15,12 +19,34 @@
   "metrics": {
     "routes": 2,
     "strict_text_and_options": 48,
-    "frame_counts": [100, 112, 99],
-    "minimum_middle_gaps_px": [36, 36, 462],
+    "frame_counts": [
+      100,
+      112,
+      99
+    ],
+    "minimum_middle_gaps_px": [
+      36,
+      36,
+      462
+    ],
     "lint_exit": 0,
     "native_runner_exit": 0,
     "coverage_issue": "some motion/transition midpoints not captured (minor)"
   },
   "author_packet": ".local/m24/author2/",
-  "mapping": "private; not committed"
+  "mapping": "private; not committed",
+  "author_result": {
+    "status": "ordinal_locked",
+    "ranking": [
+      "A",
+      "C",
+      "B"
+    ],
+    "notes": "B: characters vary in size; author prefers A; no 0-100 numeric scores",
+    "mapping_round2": {
+      "A": "kimi-custom/kimi-k3.1-pro (repaired)",
+      "B": "deepseek-official/deepseek-flash",
+      "C": "glm-custom/glm-5.4"
+    }
+  }
 }

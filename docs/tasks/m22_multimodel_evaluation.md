@@ -34,3 +34,7 @@ DSH提交 evaluations/m22/{runs/（脱敏且允许共享）,metrics.csv,provider
 
 ## 最新追加：M22-R 路由插件试验
 执行 [M22-R 插件专项](m22_router_plugin_trial.md)。固定源码：dsh-model-router 0.4.0/f97a824；dsh-team-router 2.2.2/0c480ee。当前 DSH 0.2.2-rc.5 只先实机验证前者（声明兼容 >=0.2.2-rc.1，rc.5 具体实测仍待做）；后者固定要求 0.2.3-alpha.3，不可在当前 host 强装/绕过，Codex 研究隔离 host 方案。M22-D 已有纯模块 mock 探针，host_loaded=false/network_requests=0，不代表真实安装。用户已配置 Kimi API，DSH 先核对实际非敏感 provider/model IDs 并覆盖插件内置 moonshot/zai provider 映射；精确 Session allowlist、新 Session、检查 fallback，先无调用验证。实际跨模型请求先报一次最小费用及总上限，待作者明确预算后执行。单模型基准实验关闭路由器，防止模型串组。
+
+
+## M22-R 预算审批范围澄清（2026-12-05）
+作者另行批准 M22-R 插件实测总预算 USD 5.00，仅适用于 `docs/tasks/m22_router_plugin_trial.md` 中两个路由插件的合成跨模型调用；两个插件及所有模型共用一个上限。该审批**不改变**本任务 M22 单模型 R0/R1/R2/R3 的默认新增付费预算 0，也不授权正式内容生产。M22-R 必须单独记账、逐次预留，已结算费用 + 未决预留 + 本次最坏成本不得超过 USD 5.00；未知费率/模型 ID/用量、无法控制最坏成本或请求状态不明时停止。

@@ -59,3 +59,6 @@ Mac DSH优先完成R1共用演出修复并开展 [M21 分镜Skill V2](m21_storyb
 
 ## M22-R · 多模型路由插件实机试验
 作者要求测试两个插件，执行 [M22-R](m22_router_plugin_trial.md)。当前 0.2.2-rc.5 先实测 dsh-model-router v0.4.0；dsh-team-router v2.2.2 要求 0.2.3-alpha.3，先由 Codex 研究隔离宿主方案，禁止强装或升级现有环境。DSH 先做零调用安装/配置/负例验证，实际 API 派单需单独估算并取得作者预算批准。单模型基准关闭 router。
+
+
+**M22-R 预算：** 作者已批准本轮两个路由插件跨模型合计 USD 5.00，详见 [M22-R 任务书](m22_router_plugin_trial.md) 的预算审批段。此授权不覆盖 M22 单模型评测或正式内容生产。

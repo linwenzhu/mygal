@@ -36,3 +36,7 @@ Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP�
 
 ## D015 · M22 路由插件分阶段试验
 作者明确要求测试 dsh-model-router 与 dsh-team-router。先在当前 DSH 0.2.2-rc.5 试验前者 v0.4.0；它声明 >=0.2.2-rc.1，仍须本机实测；按真实自定义 provider ID 映射，启用 Subagent model-selection 策略并新建 Session，检查 unknown ID fallback。后者 v2.2.2 的上游 manifest/peerDependencies 固定要求 DSH 0.2.3-alpha.3，不在现有 host 强装，Codex 研究隔离 host 方案。M22-D 已有静态/mock 探针，不等于 host 加载/真实委派。付费跨模型调用需先估算并获得作者预算金额；单模型能力评测关闭路由器。不得为测试破坏现有 DSH 配置。
+
+
+## D016 · M22-R 跨模型插件实测预算审批
+作者于 2026-12-05 明确批准 dsh-model-router / dsh-team-router 本轮合计 USD 5.00。仅限任务书 M22-R 的合成跨模型插件测试；两个插件与所有模型共用一个总额。请求前核对实际 model/provider ID、官方价格、token上限与单次最坏成本并预留，已结算+未决+本次最坏成本不得超过USD 5.00。未知费率/用量、账单不明、不可控最坏成本或到达上限即停；不自动重试/并发/充值。此授权不包括 M22 单模型评测、正式内容生产或其他任务，其他预算仍为0。

@@ -56,3 +56,6 @@
 
 
 2026-12-05：审阅 ad02d21，M23 内部六稿（DeepSeek/Kimi/GLM各2），作者暂定 Kimi > GLM > DeepSeek，无数值分；GLM真实可用，probe+2稿，已知费用估算合计约USD0.5564（不含全部额外路径，实际账单未知，原严格ledger 0）。内部写作选型结项。发布 [M24-C](../tasks/m24_codex_storyboard.md)、[M24-D](../tasks/m24_macos_dsh_storyboard.md)，首轮单SC001×3候选，统一M21契约/素材/编译与匿名真实演出，费用需新审批，先准备；SC002/M25后续另派。W14结项。
+
+
+2026-12-05：核查Windows 14aa832 既有 W05/W06 音乐证据：ACE-Step 1.5 Turbo 原始45秒日常纯音乐，循环约44.25秒，生成约25秒（首次加载约1108秒），技术通过，作者试听pending；两种NumPy音效已有。发布 [W15](../tasks/w15_music_generation.md) 六类配乐、统一循环/响度及Ren'Py实际试听，复用本地环境、无外部付费API或新大型权重，与M24并行；W14保持结项，正式音乐审美及发行授权待验。

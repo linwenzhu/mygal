@@ -54,3 +54,7 @@ Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP�
 
 ## 最新任务：W14
 6991938 已审阅，QI2下载和原生Clothes完成、静态参考Additional Poses部分通过，完整Pose Studio仍阻塞。执行 [W14角色一致性](w14_character_consistency.md)，复用已有模型和成品，优先同底表情差分、换装/姿态、锚点和实机切换。不得升级系统驱动、批量重抽、上传未批准彩色图或覆盖原素材。只提交 Windows 独立分支。
+
+
+## 最新任务：W15 音乐专项
+执行 [W15](w15_music_generation.md)，继续 feature/s0-windows-assets，从14aa832核对已有成果。复用W05/W06 ACE-Step 1.5 Turbo和FFmpeg，六首GAL不同情绪纯音乐，串行生成、统一循环与音量、独立Ren'Py试听场景、作者总分/备注。原始音频/成品/试听工程本地保留，公共Git仅脚本、脱敏清单和证据。无新大型模型下载、驱动升级、付费API或正式游戏修改，不重复W14；不干扰M24。

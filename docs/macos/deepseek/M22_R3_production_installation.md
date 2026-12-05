@@ -120,3 +120,15 @@ dsh plugin --profile desktop remove mygal-desktop-model-router
 - 结论：**新版 Session 的 Kimi 委派已实际成功**；旧 Session `2c9037ba` 只是创建于插件启用前，不含 delegate 工具。
 
 Provider 实际请求 ID/计费仍 unknown；本次属于作者正常账户使用，USD 5 专项预算未用于此。证据：`evaluations/m22/evidence/router-r3-production/author-delegation-check.json`。
+
+## 9. 生产实际调用审计（2026-12-05 18:10）
+
+- 共发现 **2 次显式 Kimi 委派成功**，时间 16:42 与 18:04；两次均：
+  - 父工具 `mygal_model_delegate`，参数 `kimi-custom/kimi-k3.1-pro`
+  - `hostChildRoute=kimi-custom/kimi-k3.1-pro`，`fallback=false`，`status=completed`
+  - child 实际请求/响应 provider/model 均为 `kimi-custom/kimi-k3.1-pro`
+  - responseId 分别为 `chatcmpl-6b13ce…`、`chatcmpl-6b13e1…`
+- 未发现无 `@mygal-route` 显式标记的自动 child 会话；普通会话不受影响。
+- 旧失败会话 `2c9037ba` 确认为插件启用前的旧 Session，无 delegate 工具。
+- 费用：两次 Kimi child usage 分别约 1,633/1,661 total tokens；按官方费率估算合计约 **USD 0.0133**，父 DeepSeek 约 **USD 0.0031**，仅估算、**不是账单**。Provider request ID/账单/币种仍 unknown；USD 5 专项额度未使用，本次为作者正常账户调用。
+- 证据：`evaluations/m22/evidence/router-r3-production/post-install-audit.json`。

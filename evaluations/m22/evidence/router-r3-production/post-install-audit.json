@@ -1,0 +1,70 @@
+{
+  "checked_at": "2026-12-05T18:10+08:00",
+  "result": "production router works; two explicit author-initiated Kimi delegations completed",
+  "delegations": [
+    {
+      "parent": "8dbe0ec0-38e9-4bab-b083-868523f8d61b",
+      "child": "940d21a5-8e9f-417a-8fff-1ec8f65fe63d",
+      "started": "16:42",
+      "route": "kimi-custom/kimi-k3.1-pro",
+      "fallback": false,
+      "status": "completed",
+      "child_request_config": {
+        "provider": "kimi-custom",
+        "model": "kimi-k3.1-pro",
+        "maxTokens": 2048
+      },
+      "child_response": {
+        "provider": "kimi-custom",
+        "model": "kimi-k3.1-pro",
+        "responseId": "chatcmpl-6b13ce796a4f9a6ca32b59c8",
+        "stopReason": "stop"
+      },
+      "usage": {
+        "inputTokens": 207,
+        "outputTokens": 402,
+        "totalTokens": 1633,
+        "cacheWriteTokens": 1024
+      }
+    },
+    {
+      "parent": "31f792bd-7314-41ea-aeec-5992e74b5774",
+      "child": "fd39e3d8-e72e-4b52-aa73-0d73bb77e405",
+      "started": "18:04",
+      "route": "kimi-custom/kimi-k3.1-pro",
+      "fallback": false,
+      "status": "completed",
+      "child_request_config": {
+        "provider": "kimi-custom",
+        "model": "kimi-k3.1-pro",
+        "maxTokens": 2048
+      },
+      "child_response": {
+        "provider": "kimi-custom",
+        "model": "kimi-k3.1-pro",
+        "responseId": "chatcmpl-6b13e1ba05762e9281f9cfbc",
+        "stopReason": "stop"
+      },
+      "usage": {
+        "inputTokens": 202,
+        "outputTokens": 435,
+        "totalTokens": 1661,
+        "cacheWriteTokens": 1024
+      }
+    }
+  ],
+  "no_automatic_calls": "No child session exists without an explicit @mygal-route parent/tool call in the audited logs.",
+  "old_session": {
+    "parent": "2c9037ba-7cc4-462a-877c-9bc75a46d732",
+    "reason": "created before R3 activation; no mygal_model_delegate in tool registry"
+  },
+  "ordinary_chat": "current production session continues; R3 mock tests show ordinary inference unchanged and no global stream veto",
+  "estimated_cost_only": {
+    "note": "not a provider bill; do not present as actual; based on official Kimi K3.1 Pro rate input $2/M, output $10/M, cache-write 5m $2/M",
+    "kimi_calls_estimate_usd": "0.013284",
+    "parent_deepseek_estimate_usd": "~0.0031",
+    "total_estimate_usd": "~0.0164"
+  },
+  "actual_cost": "unknown; provider request IDs/bill not available",
+  "usd5_special_budget": "untouched; these were normal author account calls"
+}

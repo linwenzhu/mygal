@@ -41,3 +41,6 @@
 
 
 2026-12-05 最新审阅：M22-R Codex 46b6d78 静态审查/23项离线Mock通过，实际费用0，真实Host/跨模型尚未通过；W13 Windows 6991938 QI2已下载、原生Clothes完成、静态参考原生Additional Poses部分完成，完整Pose Studio及审美待验。发布 [M22-R1-C](../tasks/m22_r1_codex.md)、[M22-R1-D](../tasks/m22_r1_macos_dsh.md)、[W14](../tasks/w14_character_consistency.md) 并行任务；DSH仅开放零费用Host预检，真实委派等待严格适配审阅与费用门禁；USD5专项额度保留，单模型预算0。任务书GitHub直取，执行端独立分支，不手传、不合并main。
+
+
+2026-12-05：R1 Codex 4ff4bc0 交付 48+23 离线测试、真实 Host 挂载未完成；DSH 075c335 隔离原版安装/启动部分通过、会话授权和 delegate 未验、已回滚，专项推理0（一次非推理目录请求计费未知）。作者同意先 Codex 封装，再 DSH 安装并准备 GUI，最后作者手动授权。已发布 [R2-C](../tasks/m22_r2_codex.md) / [R2-D](../tasks/m22_r2_macos_dsh.md)；付费仍 blocked，5 USD 专项不变。Windows 继续 W14；4a47f613 是 W11 clothed B 六表情新证据，尚未完整审阅，不认定 W14 已验收。

@@ -38,3 +38,7 @@ M19 六篇已交并审阅，停止创作，等待作者盲评，不再消耗Code
 
 ## 最新任务：M22-R1
 46b6d78 静态审查已接受，不重复。执行 [M22-R1 严格适配与预算守卫](m22_r1_codex.md)，在 feature/m22-router-codex 继续，离线研发、真实费用0。交付精确拒绝fallback、证据关联、预算预留/去重及测试；不安装用户Host，不涉及Team Router。
+
+
+## 最新任务：M22-R2-C
+执行 [M22-R2-C](m22_r2_codex.md)，继续 feature/m22-router-codex。把 4ff4bc0 离线严格适配封装为真实可安装 Host 插件，核实 rc.5 接口与可信 Session policy，优先最小可复现安装及不可绕过的费用门禁证据，无法证明则保持 paid blocked。只离线研发，不操作用户生产 Host，不研究 Team Router，不重复 R1。

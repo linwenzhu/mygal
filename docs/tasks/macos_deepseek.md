@@ -84,3 +84,7 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新任务：M22-R1-D（优先于旧真实委派指令）
 执行 [M22-R1-D Host零费用预检](m22_r1_macos_dsh.md)，在 feature/m22-dsh-eval 保留已有交付；可与Codex并行。当前只做阶段C，严禁发真实模型请求，直到指挥审阅严格适配及Host预算证据并另行调度。USD5预算范围不变，不重新索要key，不涉及Team Router。
+
+
+## 最新任务：M22-R2-D（覆盖此前原版安装/实测调度）
+执行 [M22-R2-D](m22_r2_macos_dsh.md)，继续 feature/m22-dsh-eval。先并行准备隔离 profile、官方费率、硬限额；收到经审阅的 R2 固定 SHA 后安装严格插件，再给作者真实测试 Web 与 GUI 手动授权步骤。就绪后不要提前卸载，授权后核验 allowlist；本任务不发真实推理请求，USD5 预算仍仅限后续单插件专项。禁止 Team Router、生产改动、索要密钥。

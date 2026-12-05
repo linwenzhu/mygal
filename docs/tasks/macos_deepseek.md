@@ -104,3 +104,7 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新任务：M24-D
 执行 [M24-D 三模型分镜实测](m24_macos_dsh_storyboard.md)，继续 feature/m22-dsh-eval。M23六篇内部选型结项，保留作者暂定排序，不重跑。先准备同Skill/模型/费用和Codex固定交付接入，明确M24预算后才生成3份SC001分镜。必须提供匿名Ren'Py可玩演出与两路线验收，作者只给总分/备注；不提前SC002/M25，不挪用Router专项，不研究Team Router。
+
+
+## 最新任务：M25-D
+执行 [M25-D 创作流水线实测](m25_macos_dsh_pipeline.md)，继续 feature/m22-dsh-eval。M24阶段性结项，保留Kimi修复版偏好及原稿失败。先准备同Skill/共同合成初稿/两链费用及Codex固定包接入；明确M25预算后才执行Kimi独立审稿vs GLM审稿、各一次Kimi修订及分镜，确定性检查与匿名实际游玩。最多6个逻辑任务，禁止无限修复/重试，不改Router、不提前正式生产。

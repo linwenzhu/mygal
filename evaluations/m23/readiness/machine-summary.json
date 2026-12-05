@@ -1,0 +1,23 @@
+{
+  "task": "M23 DSH readiness",
+  "budget": "0 approved; cost plan only",
+  "real_requests": 0,
+  "real_cost": "0.00",
+  "models_ready": [
+    "deepseek-official/deepseek-flash",
+    "kimi-custom/kimi-k3.1-pro"
+  ],
+  "models_blocked": [
+    "glm-custom/glm-5.4 (pricing/account caps unknown)",
+    "deepseek-official/deepseek-v4-pro (not authorized)"
+  ],
+  "skill": {
+    "name": "mygal-avg",
+    "sha256": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+    "native_load": "ok"
+  },
+  "dry_run": "M22-C tools 25/25 tests, 24 mock jobs, 0 real requests",
+  "codex_m23_fixed_sha": "pending",
+  "blockers": "see blockers.md",
+  "note": "no M23 candidate generated; no author scores"
+}

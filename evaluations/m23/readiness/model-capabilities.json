@@ -1,0 +1,39 @@
+{
+  "deepseek-flash": {
+    "provider": "deepseek-official",
+    "model": "deepseek-flash",
+    "available_in_current_session": true,
+    "reasoning": "off/low/high/max",
+    "modalities": [
+      "text",
+      "image"
+    ],
+    "context": 1048576,
+    "max_output": 393216,
+    "source": "DSH 0.2.2-rc.5 installed DeepSeek route"
+  },
+  "kimi-k3.1-pro": {
+    "provider": "kimi-custom",
+    "model": "kimi-k3.1-pro",
+    "available_in_current_session": true,
+    "configured_by": "author",
+    "r3_real_call_verified": true,
+    "context": 1048576,
+    "source": "R3 production model router child request/response + Kimi official pricing page"
+  },
+  "glm-5.4": {
+    "provider": "glm-custom",
+    "model": "glm-5.4",
+    "available_in_current_session": false,
+    "configured_by": "author",
+    "account_availability": "unknown",
+    "pricing": "unknown",
+    "source": "Desktop provider config and GUI allowlist; R4 corrected managed row; no request sent"
+  },
+  "deepseek-v4-pro": {
+    "provider": "deepseek-official",
+    "model": "deepseek-v4-pro",
+    "available_in_current_session": false,
+    "note": "built-in catalog but not authorized for this Session; excluded from M23 candidate set"
+  }
+}

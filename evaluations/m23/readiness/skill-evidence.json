@@ -1,0 +1,32 @@
+{
+  "writing_skill": {
+    "name": "mygal-avg",
+    "path": "/Users/Admin1/Projects/mygal/.agents/skills/mygal-avg/SKILL.md",
+    "sha256": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+    "source_commit": "1dfc5c4bd911ad814044c368b32173d004a36212",
+    "native_load": "succeeded in this DSH session (base path reported by skill tool)"
+  },
+  "oh_story_plugin": {
+    "package": "@oh-story/dsh",
+    "version": "0.1.30",
+    "skills": {
+      "story-short-write": {
+        "path": "/Users/Admin1/.dsh/profiles/desktop/node_modules/@oh-story/dsh/lib/oh-story/skills/story-short-write/SKILL.md",
+        "exists": true,
+        "sha256": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34"
+      },
+      "story-review": {
+        "path": "/Users/Admin1/.dsh/profiles/desktop/node_modules/@oh-story/dsh/lib/oh-story/skills/story-review/SKILL.md",
+        "exists": true,
+        "sha256": "b3fda6632dc399cf594442b667c3d2c92267d9c1fea521d591909de38426733d"
+      },
+      "story-deslop": {
+        "path": "/Users/Admin1/.dsh/profiles/desktop/node_modules/@oh-story/dsh/lib/oh-story/skills/story-deslop/SKILL.md",
+        "exists": true,
+        "sha256": "fc65fb433538649de43c1299c717608850132e2337f2747eb0f87398ead76726"
+      }
+    },
+    "note": "mygal-avg references story-short-write/story-review/story-deslop; these are installed Oh Story skills, not copied into project"
+  },
+  "isolation_rule": "All candidates must load/read the same mygal-avg SKILL.md and same Oh Story skill versions; native load vs explicit read fallback recorded per session; no model name in prompt."
+}

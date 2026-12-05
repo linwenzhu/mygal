@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-12-05",
+  "currency": "USD",
+  "approval_status": "NOT approved; new M23 budget = 0",
+  "scenario": "3 models x 2 tasks = 6 first drafts, no revision/review/retry",
+  "assumed_caps_for_planning": {
+    "input_tokens_per_request": 8192,
+    "output_tokens_per_request": 4096,
+    "requests_per_sample": 1,
+    "retries": 0
+  },
+  "official_rate_sources": {
+    "deepseek": "https://api-docs.deepseek.com/quick_start/pricing/ (read 2026-12-05): flash peak cache-miss input $0.30/M, output $1.20/M; off-peak half",
+    "kimi": "https://platform.kimi.ai/docs/pricing/chat (read 2026-12-05): kimi-k3.1-pro input $2.00/M, output $10.00/M, cached input $0.20/M, cache-write 5m $2.00/M",
+    "glm": "official BigModel pricing not machine-readable in read attempt; unknown; no request allowed"
+  },
+  "estimates_only_not_bills": {
+    "deepseek_flash_2_samples_peak_usd": "0.014746",
+    "kimi_2_samples_peak_usd": "0.114688",
+    "subtotal_4_samples_usd": "0.129434",
+    "25pct_overhead_allowance_usd": "0.161792",
+    "glm_2_samples": "unknown (pricing and account caps unverified)",
+    "total_for_6_samples": "NOT CALCULABLE until GLM official rate/caps and title/metadata costs are known"
+  },
+  "proposed_request_to_author": "Provide GLM-5.4 official rate/currency/cache/reasoning billing and account hard caps; approve a total that includes 6 samples plus title/metadata/transient retry reserve. Until then only DeepSeek/Kimi 4-sample dry-run/approved subset is possible; M23 execution blocked.",
+  "other_costs": [
+    "DSH session title LLM may add one request per session; M23 must count it",
+    "Provider account balance/limits not visible to Agent",
+    "failure/refusal must be retained, not retried"
+  ],
+  "router_isolation": "M23 single-model must disable/avoid R3 production router; no @mygal-route, no auto delegation, no parent-model rewriting. Use fresh independent Sessions; do not use Router parent wrapper."
+}

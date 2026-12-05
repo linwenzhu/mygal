@@ -1,0 +1,46 @@
+{
+  "native_qi2_clothes": {
+    "size": [
+      500,
+      760
+    ],
+    "alpha_bbox": [
+      139,
+      44,
+      351,
+      753
+    ],
+    "base_alpha_bbox": [
+      92,
+      39,
+      408,
+      759
+    ],
+    "alpha_mask_diff_px": 77630,
+    "bottom_anchor_offset_px": -6,
+    "horizontal_center_offset_px": -5.0,
+    "transparent_frac": 0.7529
+  },
+  "native_qi2_additional_pose": {
+    "size": [
+      500,
+      760
+    ],
+    "alpha_bbox": [
+      135,
+      39,
+      330,
+      740
+    ],
+    "base_alpha_bbox": [
+      92,
+      39,
+      408,
+      759
+    ],
+    "alpha_mask_diff_px": 99239,
+    "bottom_anchor_offset_px": -19,
+    "horizontal_center_offset_px": -17.5,
+    "transparent_frac": 0.8088
+  }
+}

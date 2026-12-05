@@ -86,3 +86,10 @@ python work\w13-experiment\scripts\w13_finalize.py
 - `logs/W13_qi2_http_report.json`：QI2 五件套下载完成记录（size + sha256，与 HF LFS 一致）。
 - `logs/W13_qi2_native_clothes_attempt.json`：原生 QI2 Clothes 真实运行失败记录（最终阻塞：VNCCS-Utils Pose Studio 需浏览器前端 live capture；此前已绕过 flash KV 与 int8 attention 的 CUDA 驱动不匹配）。
 - 结论：原生 QI2 Clothes/Additional Poses blocked（headless 无法满足前端捕获）；本地补丁已全部回滚，QI2 权重不入库。
+
+## 原生 QI2 headless 成功记录（2026-12-05）
+- `workflows/W13_qi2_headless_clothes.api.json`、`W13_qi2_headless_pose.api.json`：绕过 Pose Studio、静态姿态参考的原生 QI2 图。
+- `logs/W13_qi2_native_clothes.record.json`、`W13_qi2_native_additional_pose.record.json`：两次成功运行记录（耗时 195.07 s / 186.98 s）。
+- `logs/W13_qi2_native_metrics.json`：对中性底图的 alpha 差异与锚点/中心偏移。
+- `silhouettes/W13_qi2_clothes_native_alpha_500x760.png`、`native_qi2_additional_pose_alpha_500x760.png`：脱敏 alpha 轮廓。
+- 彩色成品与 QI2 权重只留本地不入库；Clothes=completed，Additional Poses=partial（姿态参考为静态图）。

@@ -1,0 +1,186 @@
+{
+  "label": "W13_qi2_native_additional_pose",
+  "native": true,
+  "workflow": "F:\\MyGal-AI\\work\\w13-experiment\\workflows\\W13_qi2_native_additional_pose.api.json",
+  "log": "F:\\MyGal-AI\\work\\w13-experiment\\logs\\W13_qi2_native_additional_pose.log.json",
+  "status": "success",
+  "elapsed_seconds": 186.977,
+  "gpu_peak_sampled_mib": 5706,
+  "ram_peak_sampled_mib": 14938,
+  "gpu_idle_before_mib": 2410,
+  "total_wall_seconds": 187.008,
+  "new_files": [
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\Neutral\\sprite_pose_0002.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\V1\\pose_generation_01.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\V1\\source_upscaler\\source_upscaler_01.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\V1\\upscaler\\upscaler_01.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\bg_remove.images\\0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\bg_remove.images\\count",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\input_character_1a4768278b744368bc81aef83a32a804_0.images\\0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\input_character_1a4768278b744368bc81aef83a32a804_0.images\\count",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\input_poses_1a4768278b744368bc81aef83a32a804_0.images\\0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\input_poses_1a4768278b744368bc81aef83a32a804_0.images\\count",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\inputs.json",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\pose_generation.images\\0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\pose_generation.images\\count",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\bg_remove_01.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\pose_generation_01.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\upscaler\\upscaler_01.png"
+  ],
+  "outputs": [
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_00_sprite_pose_0002.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_00_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        182,
+        74,
+        527,
+        1323
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_01_pose_generation_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_01_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_02_source_upscaler_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_02_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_03_upscaler_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_03_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_04_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_04_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        182,
+        74,
+        527,
+        1323
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_06_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_06_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_08_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_08_500x760.png",
+      "size": [
+        792,
+        1408
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        792,
+        1408
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_11_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_11_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_13_bg_remove_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_13_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        182,
+        74,
+        527,
+        1323
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_14_pose_generation_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_14_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_15_upscaler_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_pose_15_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    }
+  ]
+}

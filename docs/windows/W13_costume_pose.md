@@ -115,3 +115,12 @@
 - **结论**：原生 QI2 **Clothes / Additional Poses = blocked（需交互式浏览器前端）**；W13 既有「原生 CharacterCreator 替代 + 普通局部编辑服装/姿态替代 + RenPy 单场景」结论不变（非 QI2 原生、质量待作者审）。
 - **若要完成原生 QI2**：需要交互式会话——打开 ComfyUI 网页、载入 VNCCS 工作流并保持前端连接，再执行；且需驱动支持 CUDA 13（或换 cu126 兼容的 comfy_kitchen 构建，本机 torch 为 cu126，当前 int8 内核不可用）。这两项均超出本轮 headless 自动范围，交作者决定。
 - **预算/资源**：本轮新增下载 16.4 GiB（QI2）+ SAM-3D-body 依赖；磁盘 F: 约 50.9 GiB 空余。
+
+## 11. 原生 QI2 模块最终结果（2026-12-05，headless 变体成功）
+
+- **关键突破**：绕过 `VNCCS_PoseManager`/Pose Studio（其 live capture 需浏览器前端），改用「静态姿态参考图 → 原生 ClothesGenerator / AdditionalPosesGenerator」的 headless 变体；同时为规避 cu130 扩展在 cu126 驱动上的内核报错，本次运行临时禁用 `comfy_kitchen` CUDA 扩展并启用 int8 回退（运行后已恢复原状）。
+- **原生 QI2 Clothes（completed）**：白衬衫 + 藏青百褶裙 + 棕色乐福鞋，透明 500×760 RGBA；耗时 195.07 s；对中性底图 alpha 差异 77,630 px、底部锚点 -6 px、水平中心 -5 px（整张生成，非局部编辑）。
+- **原生 QI2 Additional Poses（partial）**：同服装 + 单手叉腰/身体侧转，透明 500×760 RGBA；耗时 186.98 s；alpha 差异 99,239 px、底部锚点 -19 px、水平中心 -17.5 px。**姿态来源为静态参考图（非 Pose Studio 原生 3D 渲染）**，生成器本身是 VNCCS 原生节点。
+- **性质边界**：生成器原生；Clothes 服装提示真实生效；Additional Poses 的「不同姿态」由静态参考引导，姿态渲染本身仍未经 Pose Studio（该模块需交互式浏览器前端，保持 blocked）。
+- **环境**：临时补丁全部回滚、扩展已恢复、ComfyUI 已停止；QI2 权重与彩色成品保留本地（不入 Git），公开仓库只含脱敏证据（workflow / 日志 / 指标 / alpha 轮廓）。
+- **证据**：`handoff/w13-costume-pose/workflows/W13_qi2_headless_*.api.json`、`logs/W13_qi2_native_*.record.json`、`logs/W13_qi2_native_metrics.json`、`silhouettes/*_alpha_500x760.png`。

@@ -1,0 +1,156 @@
+{
+  "label": "W13_qi2_native_clothes",
+  "native": true,
+  "workflow": "F:\\MyGal-AI\\work\\w13-experiment\\workflows\\W13_qi2_native_clothes.api.json",
+  "log": "F:\\MyGal-AI\\work\\w13-experiment\\logs\\W13_qi2_native_clothes.log.json",
+  "status": "success",
+  "elapsed_seconds": 195.07,
+  "gpu_peak_sampled_mib": 5770,
+  "ram_peak_sampled_mib": 14722,
+  "gpu_idle_before_mib": 1897,
+  "total_wall_seconds": 195.112,
+  "new_files": [
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\Neutral\\V1\\pose_01.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\Neutral\\sprite_pose_0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\bg_remove.images\\0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\bg_remove.images\\count",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\input_character_e2cadfc3e5834135b7bc5a392d339b33_0.images\\0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\input_character_e2cadfc3e5834135b7bc5a392d339b33_0.images\\count",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\input_poses_e2cadfc3e5834135b7bc5a392d339b33_0.images\\0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\input_poses_e2cadfc3e5834135b7bc5a392d339b33_0.images\\count",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\inputs.json",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\pose_generation.images\\0001.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\_stage_cache\\pose_generation.images\\count",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\pose_generation_01.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\source_upscaler\\source_upscaler_01.png",
+    "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\cache\\poses\\4\\upscaler\\upscaler_01.png"
+  ],
+  "outputs": [
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_00_pose_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_00_500x760.png",
+      "size": [
+        792,
+        1408
+      ],
+      "alpha_bbox": [
+        108,
+        76,
+        686,
+        1408
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_01_sprite_pose_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_01_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_02_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_02_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_04_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_04_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_06_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_06_500x760.png",
+      "size": [
+        792,
+        1408
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        792,
+        1408
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_09_0001.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_09_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_11_pose_generation_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_11_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_12_source_upscaler_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_12_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    },
+    {
+      "raw": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_13_upscaler_01.png",
+      "sprite": "F:\\MyGal-AI\\work\\w13-experiment\\raw\\W13_qi2_clothes_13_500x760.png",
+      "size": [
+        768,
+        1360
+      ],
+      "alpha_bbox": [
+        0,
+        0,
+        768,
+        1360
+      ]
+    }
+  ]
+}

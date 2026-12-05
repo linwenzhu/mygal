@@ -1,0 +1,2 @@
+PASS rc.5 discovers both frozen workspace Skills without inference
+PASS same message loads two full Skill instructions before one in-memory stream; zero tool calls

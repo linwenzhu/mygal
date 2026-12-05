@@ -1,0 +1,10 @@
+{
+  "execution": "dsh",
+  "prompt_sha256": "<task.md digest from the same frozen ticket>",
+  "skill_mode": "native",
+  "skills": {},
+  "router_disabled": false,
+  "human_intervention": false,
+  "observed_steps": null,
+  "ancillary_requests": {"title":null,"discovery":null,"retry":null,"tool_loop":null,"other":null}
+}

@@ -1,0 +1,54 @@
+{
+  "jobs": 6,
+  "current_real_budget_usd": "0.00",
+  "planned_upper_by_job": {
+    "W02__deepseek-flash": {
+      "currency": null,
+      "max": null,
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ]
+    },
+    "W02__glm-candidate": {
+      "currency": null,
+      "max": null,
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ]
+    },
+    "W01__deepseek-flash": {
+      "currency": null,
+      "max": null,
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ]
+    },
+    "W02__kimi-pro": {
+      "currency": null,
+      "max": null,
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ]
+    },
+    "W01__glm-candidate": {
+      "currency": null,
+      "max": null,
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ]
+    },
+    "W01__kimi-pro": {
+      "currency": null,
+      "max": null,
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ]
+    }
+  }
+}

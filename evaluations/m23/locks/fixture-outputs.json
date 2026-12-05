@@ -1,0 +1,32 @@
+{
+  "native": {
+    "bundle_sha256": "8fab70374dfdc0be3e9dfcc80f5888fb203b6726a0251306975cbed338d636fb",
+    "inputs": {
+      "W01": {
+        "inputs/case.json": "7cdb8d1175d38df05dbb13178b88d3c90dd8393dcb043a2f65810af809e4e019",
+        "output.schema.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+        "task.md": "23ea3ed9da57daedef32aa5e6d849bbeae09c66b4503da98422af248f65ddc40"
+      },
+      "W02": {
+        "inputs/case.json": "46282ab420ec8a4546d07c743ac72280e72b86fb33635a4d73fe88b41c27ee6a",
+        "output.schema.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+        "task.md": "012571f59a6aaf6b62719afd09d3a92fd743b00e5abf4dd066ce914859d66197"
+      }
+    }
+  },
+  "read": {
+    "bundle_sha256": "b06161baee61fdaa0ed4f652a69b36a5b722306da93493cf6b9e0caa2aeffad4",
+    "inputs": {
+      "W01": {
+        "inputs/case.json": "7cdb8d1175d38df05dbb13178b88d3c90dd8393dcb043a2f65810af809e4e019",
+        "output.schema.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+        "task.md": "dc5a180f67b866a90c3c686e2c376f2c458e92dce31b37e471f186676189298b"
+      },
+      "W02": {
+        "inputs/case.json": "46282ab420ec8a4546d07c743ac72280e72b86fb33635a4d73fe88b41c27ee6a",
+        "output.schema.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+        "task.md": "3e46837ba3896329445197f5386ffb3253a7c741563cdf510b8324df902a475b"
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "scope": "M23-C",
+  "starting_commit": "2e014bf9137d1f4b164fdf6c33522484790e2d13",
+  "tasks": [
+    "W01",
+    "W02"
+  ],
+  "planned_slots": 6,
+  "max_drafts_per_model_and_task": 1,
+  "schedule_seed": 231205,
+  "m23_tests": {
+    "passed": 12,
+    "failed": 0,
+    "log": "unit.log"
+  },
+  "m22_regression": {
+    "passed": 25,
+    "failed": 0,
+    "log": "m22-regression.log"
+  },
+  "package_modes": {
+    "native": {
+      "bundle_sha256": "8fab70374dfdc0be3e9dfcc80f5888fb203b6726a0251306975cbed338d636fb",
+      "inputs": {
+        "W01": {
+          "inputs/case.json": "7cdb8d1175d38df05dbb13178b88d3c90dd8393dcb043a2f65810af809e4e019",
+          "output.schema.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+          "task.md": "23ea3ed9da57daedef32aa5e6d849bbeae09c66b4503da98422af248f65ddc40"
+        },
+        "W02": {
+          "inputs/case.json": "46282ab420ec8a4546d07c743ac72280e72b86fb33635a4d73fe88b41c27ee6a",
+          "output.schema.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+          "task.md": "012571f59a6aaf6b62719afd09d3a92fd743b00e5abf4dd066ce914859d66197"
+        }
+      }
+    },
+    "read": {
+      "bundle_sha256": "b06161baee61fdaa0ed4f652a69b36a5b722306da93493cf6b9e0caa2aeffad4",
+      "inputs": {
+        "W01": {
+          "inputs/case.json": "7cdb8d1175d38df05dbb13178b88d3c90dd8393dcb043a2f65810af809e4e019",
+          "output.schema.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+          "task.md": "dc5a180f67b866a90c3c686e2c376f2c458e92dce31b37e471f186676189298b"
+        },
+        "W02": {
+          "inputs/case.json": "46282ab420ec8a4546d07c743ac72280e72b86fb33635a4d73fe88b41c27ee6a",
+          "output.schema.json": "d90da660a2bc4543d45fac9e4dec3a462ed437897759e45a459a8b3ed1de95a3",
+          "task.md": "3e46837ba3896329445197f5386ffb3253a7c741563cdf510b8324df902a475b"
+        }
+      }
+    }
+  },
+  "mock_cli_checks": {
+    "passed": 5,
+    "log": "mock-cli.log"
+  },
+  "host_native_skill_checks": {
+    "passed": 2,
+    "log": "rc5-skill.log",
+    "version": "0.2.2-rc.5",
+    "synthetic_llm_adapter": true,
+    "native_full_instruction_events": 2,
+    "real_accounts_used": false,
+    "python": "3.15.2"
+  },
+  "synthetic_attempts": 6,
+  "synthetic_scored_samples": 6,
+  "real_api_requests": 0,
+  "actual_api_cost_usd": "0.00",
+  "approved_m23_usd": "0.00",
+  "real_gates": {
+    "approval": "missing",
+    "model_account_caps": "unverified",
+    "r0_evidence": "pending_separate_management_approval",
+    "glm_actual_model": "pending_r4",
+    "paid_or_credit_usage": "blocked"
+  }
+}

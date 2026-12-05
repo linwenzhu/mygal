@@ -1,0 +1,30 @@
+test_approval_does_not_accept_plan_tampering (test_m22.M22.test_approval_does_not_accept_plan_tampering) ... ok
+test_authored_crlf_bytes_are_preserved (test_m22.M22.test_authored_crlf_bytes_are_preserved) ... ok
+test_authorizes_only_declared_provider_currency (test_m22.M22.test_authorizes_only_declared_provider_currency) ... ok
+test_blind_raw_bytes_scoring_and_reveal_are_separate (test_m22.M22.test_blind_raw_bytes_scoring_and_reveal_are_separate) ... ok
+test_blind_refuses_identity_not_rewriting_content (test_m22.M22.test_blind_refuses_identity_not_rewriting_content) ... ok
+test_bundle_same_seed_and_truth_isolation (test_m22.M22.test_bundle_same_seed_and_truth_isolation) ... ok
+test_concurrent_start_does_not_double_reserve (test_m22.M22.test_concurrent_start_does_not_double_reserve) ... ok
+test_counts_never_charge_cache_or_reasoning_twice (test_m22.M22.test_counts_never_charge_cache_or_reasoning_twice) ... ok
+test_disclosure_session_and_wrong_model_are_quarantined (test_m22.M22.test_disclosure_session_and_wrong_model_are_quarantined) ... ok
+test_incremental_comparison_reuses_completed_original_experiment (test_m22.M22.test_incremental_comparison_reuses_completed_original_experiment) ... ok
+test_missing_rate_or_cap_is_blocked (test_m22.M22.test_missing_rate_or_cap_is_blocked) ... ok
+test_model_addition_and_vision_gate (test_m22.M22.test_model_addition_and_vision_gate) ... ok
+test_native_summary_ignores_text_thinking_and_arguments (test_m22.M22.test_native_summary_ignores_text_thinking_and_arguments) ... ok
+test_portable_skill_lock_and_provenance (test_m22.M22.test_portable_skill_lock_and_provenance) ... ok
+test_pricing_metadata_cannot_contain_secret_urls (test_m22.M22.test_pricing_metadata_cannot_contain_secret_urls) ... ok
+test_r0_tool_and_unknown_totals (test_m22.M22.test_r0_tool_and_unknown_totals) ... ok
+test_realized_overrun_remains_charged_and_blocks_provider (test_m22.M22.test_realized_overrun_remains_charged_and_blocks_provider) ... ok
+test_receipt_is_idempotent_and_request_has_one_owner (test_m22.M22.test_receipt_is_idempotent_and_request_has_one_owner) ... ok
+test_review_rules_formula_denominators_and_duplicate_claims (test_m22.M22.test_review_rules_formula_denominators_and_duplicate_claims) ... ok
+test_shared_session_context_and_unexpected_workspace_writes (test_m22.M22.test_shared_session_context_and_unexpected_workspace_writes) ... ok
+test_transient_only_one_retry_and_reopen (test_m22.M22.test_transient_only_one_retry_and_reopen) ... ok
+test_unapproved_and_insufficient_budget (test_m22.M22.test_unapproved_and_insufficient_budget) ... ok
+test_unknown_keeps_provider_hold_and_stops_retry (test_m22.M22.test_unknown_keeps_provider_hold_and_stops_retry) ... ok
+test_unknown_reconciliation_may_not_drop_request_ids (test_m22.M22.test_unknown_reconciliation_may_not_drop_request_ids) ... ok
+test_positive_approval_and_r0_prerequisites_offline (test_m22.ManualDSH.test_positive_approval_and_r0_prerequisites_offline) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.912s
+
+OK

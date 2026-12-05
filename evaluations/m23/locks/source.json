@@ -1,0 +1,21 @@
+{
+  "management": "a388f13d5a6b9291a2a1d85542761146a0948dfb",
+  "m22": "2e014bf9137d1f4b164fdf6c33522484790e2d13",
+  "m19": ["6dc0b85414a7cc0a0f65ece1b8ab639a5da2d251","0125f9b1676b72a60f611ad7f3892ce3b032ca28"],
+  "m21": "b379fb7e07acc1bf68686071749b81969a1cd38e",
+  "mygal": {
+    "commit": "1dfc5c4bd911ad814044c368b32173d004a36212",
+    "files": {
+      ".agents/skills/mygal-avg/SKILL.md": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+      "story/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+      "docs/technical_design.md": "c6d37666c5aeb1673b8669c0d7a7a3634a5b14a8f59b4edc4a473ff22a70c08b"
+    }
+  },
+  "oh_story": {
+    "commit": "545d022adfe00484d98d415747db7210c8a787aa",
+    "files": {
+      "skills/story-short-write/SKILL.md": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34"
+    }
+  },
+  "m22_cases_sha256": "53f06f15941d917c76229165ad888e6da2f380f5fac811070f1197775d555194"
+}

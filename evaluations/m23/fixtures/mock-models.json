@@ -1,0 +1,85 @@
+{
+  "models": [
+    {
+      "id": "sample-a",
+      "provider": "mock-source",
+      "request_model": "sample-alpha",
+      "status": "mock",
+      "harness_version": "mock-1",
+      "endpoint_type": "mock",
+      "context_tokens": 65536,
+      "output_tokens": 8192,
+      "max_requests": 5,
+      "tools": true,
+      "vision": true,
+      "pricing": {
+        "currency": "CNY",
+        "rates": {
+          "uncached": "1",
+          "cache_read": "0.1",
+          "cache_write": "1.2",
+          "output": "2",
+          "reasoning": "2"
+        },
+        "source": "synthetic-test",
+        "as_of": "2026-12-05",
+        "input": "includes_cache",
+        "output": "includes_reasoning"
+      }
+    },
+    {
+      "id": "sample-b",
+      "provider": "mock-other",
+      "request_model": "sample-beta",
+      "status": "mock",
+      "harness_version": "mock-1",
+      "endpoint_type": "mock",
+      "context_tokens": 65536,
+      "output_tokens": 8192,
+      "max_requests": 5,
+      "tools": true,
+      "vision": false,
+      "pricing": {
+        "currency": "CNY",
+        "rates": {
+          "uncached": "1.5",
+          "cache_read": "0.2",
+          "cache_write": "1.5",
+          "output": "3",
+          "reasoning": "3"
+        },
+        "source": "synthetic-test",
+        "as_of": "2026-12-05",
+        "input": "includes_cache",
+        "output": "excludes_reasoning"
+      }
+    },
+    {
+      "id": "sample-c",
+      "provider": "mock-third",
+      "request_model": "sample-gamma",
+      "status": "mock",
+      "harness_version": "mock-1",
+      "endpoint_type": "mock",
+      "context_tokens": 65536,
+      "output_tokens": 8192,
+      "max_requests": 5,
+      "tools": true,
+      "vision": true,
+      "pricing": {
+        "currency": "CNY",
+        "rates": {
+          "uncached": "1",
+          "cache_read": "0.1",
+          "cache_write": "1.2",
+          "output": "2",
+          "reasoning": "2"
+        },
+        "source": "synthetic-test",
+        "as_of": "2026-12-05",
+        "input": "includes_cache",
+        "output": "includes_reasoning"
+      }
+    }
+  ]
+}

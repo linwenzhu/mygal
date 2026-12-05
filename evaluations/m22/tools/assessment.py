@@ -10,11 +10,12 @@ import subprocess
 import tempfile
 import unicodedata
 
-from common import (ROOT, canonical, data, digest, file_hash, inspect_text, loads,
+from common import (EvalError, ROOT, canonical, data, digest, file_hash, inspect_text, loads,
                     locked_path, new_private_dir, opaque, plain_text, private_dir, require, write_new)
 from models import readable
 
 SCORE_FIELDS = ("candidate_id", "scene_id", "score_0_to_100", "severe_error", "notes")
+TOTAL_SCORE_FIELDS = tuple(field for field in SCORE_FIELDS if field != "severe_error")
 REVIEW_CATS = {"knowledge", "time", "place", "causality", "branch", "voice"}
 VISUAL_CATS = {"overlap", "identity", "offscreen"}
 IDENTITY = r"(?i)\b(deepseek|kimi|moonshot|glm|chatgpt|openai|claude|anthropic|qwen|doubao|codex|dsh)\b"
@@ -270,7 +271,8 @@ def readable_candidate(raw, kind):
     return f"{fence}text\n{body}\n{fence}\n".encode()
 
 
-def blind(ledger, bundle, output, mapping, *, tasks=None, comparisons=()):
+def blind(ledger, bundle, output, mapping, *, tasks=None, comparisons=(),
+          total_only=False, screen=None, exclusions=None):
     output, mapping = Path(output), Path(mapping)
     require(not (mapping.resolve().is_relative_to(output.resolve()) or
                  output.resolve().is_relative_to(mapping.resolve())), "map and review package must be separate")
@@ -300,8 +302,21 @@ def blind(ledger, bundle, output, mapping, *, tasks=None, comparisons=()):
             result = attempts[-1]
             if result["state"] == "ok":
                 raw = result["output"]
-                for profile in profiles:
-                    identity_check(raw, profile)
+                reason = None
+                try:
+                    for profile in profiles:
+                        identity_check(raw, profile)
+                except EvalError:
+                    if exclusions is None:
+                        raise
+                    reason = "identity_or_disclosure"
+                if reason is None and screen is not None:
+                    reason = screen(task, raw)
+                if reason is not None:
+                    if exclusions is not None:
+                        exclusions.append({"task": task, "job": job["id"], "sha256": result["output_hash"],
+                                           "reason": reason})
+                    continue
                 eligible.append((key, job, result, raw))
         require(len(eligible) >= 2, "blind comparison requires two eligible outputs for each selected task")
         secrets.SystemRandom().shuffle(eligible)
@@ -310,7 +325,8 @@ def blind(ledger, bundle, output, mapping, *, tasks=None, comparisons=()):
     require(not mapping.exists() and not mapping.is_symlink(), "mapping already exists")
     new_private_dir(output)
     private = {"fixture_sha256": plan["fixture_sha256"], "candidates": {}}
-    author = ["# MyGal M22 匿名评分", "", "按题阅读统一材料和每份原稿。只填总分、严重问题及可选备注。", ""]
+    author = ["# MyGal M23 匿名评分" if total_only else "# MyGal M22 匿名评分", "", "按题阅读统一材料和每份原稿。填写 0–100 总分，可选备注。" if total_only
+              else "按题阅读统一材料和每份原稿。只填总分、严重问题及可选备注。", ""]
     sheet = []
     for task, entries in packets.items():
         author.extend([f"## {task}", "", f"统一输入见 {task}-input.json。", ""])
@@ -330,21 +346,24 @@ def blind(ledger, bundle, output, mapping, *, tasks=None, comparisons=()):
             else:
                 write_new(output / f"{cid}.md", view)
                 author.append(f"- [{cid}]({cid}.md)")
-            sheet.append({"candidate_id": cid, "scene_id": task, "score_0_to_100": "", "severe_error": "", "notes": ""})
+            row = {"candidate_id": cid, "scene_id": task, "score_0_to_100": "", "notes": ""}
+            if not total_only:
+                row["severe_error"] = ""
+            sheet.append(row)
         author.append("")
     write_new(output / "README.md", ("\n".join(author) + "\n").encode())
-    write_new(output / "scores.csv", csv_bytes(sheet, SCORE_FIELDS))
+    write_new(output / "scores.csv", csv_bytes(sheet, TOTAL_SCORE_FIELDS if total_only else SCORE_FIELDS))
     write_new(mapping, private)
     return len(sheet)
 
 
-def score_import(mapping, sheet, output):
+def score_import(mapping, sheet, output, *, total_only=False):
     private_dir(mapping.parent)
     actual = data(mapping)
     returned = {}
     with sheet.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.DictReader(stream)
-        require(tuple(reader.fieldnames or ()) == SCORE_FIELDS, "score columns differ from template")
+        require(tuple(reader.fieldnames or ()) == (TOTAL_SCORE_FIELDS if total_only else SCORE_FIELDS), "score columns differ from template")
         for row in reader:
             cid = row["candidate_id"]
             require(None not in row and cid in actual["candidates"] and cid not in returned,
@@ -353,13 +372,15 @@ def score_import(mapping, sheet, output):
             value = row["score_0_to_100"]
             require(value and re.fullmatch(r"(?:100(?:\.0{1,2})?|\d{1,2}(?:\.\d{1,2})?)", value),
                     "fill every score with a number from 0 to 100")
-            severe = row["severe_error"]
-            require(severe in {"yes", "no", "有", "无"}, "fill serious problem as 有/无 or yes/no")
             notes = row["notes"]
             require(isinstance(notes, str) and len(notes) <= 4000, "invalid author notes")
             inspect_text(notes)
             require(not notes.lstrip().startswith(("=", "+", "-", "@")), "spreadsheet formula not allowed in notes")
-            returned[cid] = {"score": value, "severe_error": severe, "notes": notes}
+            returned[cid] = {"score": value, "notes": notes}
+            if not total_only:
+                severe = row["severe_error"]
+                require(severe in {"yes", "no", "有", "无"}, "fill serious problem as 有/无 or yes/no")
+                returned[cid]["severe_error"] = severe
     require(set(returned) == set(actual["candidates"]), "scores incomplete")
     write_new(output, {"mapping_sha256": file_hash(mapping), "scores": returned})
 

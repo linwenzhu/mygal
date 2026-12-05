@@ -1,0 +1,38 @@
+{
+  "experiment": "M23",
+  "approved_usd": "0.00",
+  "approval_ref": null,
+  "proposed_usd": null,
+  "schedule_ref": null,
+  "max_visible_samples": 6,
+  "per_candidate": [
+    {"profile":"deepseek-flash","known_route":"deepseek-official/deepseek-flash","provider_statement":null,"currency":null,"official_tariff":null,"usd_upper_fx":null,"account_cap":null},
+    {"profile":"kimi-pro","known_route":"kimi-custom/kimi-k3.1-pro","provider_statement":null,"currency":null,"official_tariff":null,"usd_upper_fx":null,"account_cap":null},
+    {"profile":"glm-candidate","unconfirmed_route":"glm-custom/glm-5.4","provider_statement":null,"currency":null,"official_tariff":null,"usd_upper_fx":null,"account_cap":null}
+  ],
+  "per_request": {
+    "evaluation_input_target": 32768,
+    "evaluation_output_including_reasoning_target": 4096,
+    "verified_max_input_including_all_cache_buckets": null,
+    "verified_max_output_including_all_reasoning": null,
+    "verified_max_metadata_requests": null,
+    "verified_max_auto_title_requests": null,
+    "verified_max_dsh_or_sdk_retries": null,
+    "verified_max_tool_loop_requests": null,
+    "verified_max_other_requests": null,
+    "planned_parent_router_requests": 0,
+    "planned_writer_requests_per_sample": 1
+  },
+  "requires": [
+    "Exact DSH provider/model and authorization for each included route and Skill mode",
+    "Official current tariff covering input, output, cache reads/writes, reasoning and any other billed operation",
+    "If needed, a verified conservative upper USD conversion and documented minor-unit rounding",
+    "Hard caps for all charged requests, including failed/unknown or ancillary requests",
+    "Reconciled billing and original per-provider request IDs, independent of usage estimates",
+    "Separate approved M23 budget and reviewed release schedule"
+  ],
+  "usage_based_total_usd": null,
+  "conservative_worst_case_total_usd": null,
+  "real_api_visits_this_round": 0,
+  "status": "blocked"
+}

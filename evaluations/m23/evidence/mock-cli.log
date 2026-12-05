@@ -1,0 +1,5 @@
+PASS frozen tasks and seeded schedule produced six synthetic attempts
+PASS copied unmodified anonymous drafts and generated total-only score sheet
+PASS idempotent byte-preserving raw import through the CLI
+PASS independent score-lock and reveal for six synthetic scores
+PASS zero-approval manual ticket refused before workspace creation

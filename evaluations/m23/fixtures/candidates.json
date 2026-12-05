@@ -1,0 +1,5 @@
+{"models":[
+  {"id":"deepseek-flash","provider":"deepseek-official","request_model":"deepseek-flash","status":"pending","harness_version":"0.2.2-rc.5","endpoint_type":"unknown","pricing":null},
+  {"id":"kimi-pro","provider":"kimi-custom","request_model":"kimi-k3.1-pro","status":"pending","harness_version":"0.2.2-rc.5","endpoint_type":"unknown","pricing":null},
+  {"id":"glm-candidate","provider":"glm-custom","request_model":"glm-5.4","status":"pending","harness_version":"0.2.2-rc.5","endpoint_type":"unknown","pricing":null}
+]}

@@ -1,0 +1,11 @@
+PASS official rc.5 file install and identical bundle bytes
+PASS official Desktop add/remove against disposable desktop profile
+PASS rc.5 ordinary inference unchanged and delegation unavailable
+PASS rc.5 ordinary inference schema unchanged; automatic and unknown routes hidden
+PASS rc.5 owner prompt, native tool registry, live policy, local spawn and disposal for Kimi/GLM fixtures
+PASS rc.5 child tool list empty, bounded local loop and exact brief without parent history
+PASS rc.5 persisted authorization required before discovery or spawn
+PASS rc.5 owner cancellation reaches child; live child disposed and no retry
+PASS rc.5 ordinary inference unchanged and delegation unavailable
+PASS rc.5 ordinary inference unchanged and delegation unavailable
+PASS official uninstall and ordinary inference restored

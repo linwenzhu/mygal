@@ -1,0 +1,57 @@
+{
+  "host": "0.2.2-rc.5",
+  "profile": "desktop (author-authorized production target)",
+  "r3_candidate_commit": "6cf18c7551ac90780ff9acb9b52534e5b4fd94f2",
+  "management_review_publication": "not observed on origin/main at install time; Codex acceptance delivered; production install performed only after explicit author confirmation",
+  "package": {
+    "name": "mygal-desktop-model-router",
+    "version": "0.3.0",
+    "license": "MIT",
+    "tool": "mygal_model_delegate",
+    "installed_index_sha256": "c05ad85e550c7db69cb35eaba92d72cd57b30991f4fb9d81de765f4555345039",
+    "fixed_index_sha256": "c05ad85e550c7db69cb35eaba92d72cd57b30991f4fb9d81de765f4555345039"
+  },
+  "install": {
+    "method": "official plugin_manager install_bundle with fixed local package",
+    "application": "applied",
+    "bundle_added": "mygal-desktop-model-router",
+    "package_dependency_added": true,
+    "profile_plugin_entry": "include:mygal-desktop-model-router active",
+    "config_enable": "managed row written with render-patch.rb enable",
+    "hmr": "plugin entry active without process restart"
+  },
+  "verification": {
+    "r3_unit_tests": "23/23 pass",
+    "r3_config_tests": "3/3 PASS",
+    "rc5_host_smoke": "11/11 PASS marks",
+    "real_model_requests": 0,
+    "provider_metadata_requests": 0,
+    "paid_cost_usd": "0.00",
+    "ordinary_chat": "current production session continues; no global llm/stream veto installed by package"
+  },
+  "author_gui_policy_observed": {
+    "source": "existing production cordis.patch subagent-model-selection-settings (non-secret)",
+    "allowed_models": [
+      "kimi-custom/kimi-k3.1-pro",
+      "glm-custom/glm-5.4",
+      "deepseek-official/deepseek-flash",
+      "deepseek-official/deepseek-v4-pro"
+    ],
+    "note": "author had already configured Kimi route; R3 requires per-new-Session policy; exact live-session check not performed to avoid accidental inference"
+  },
+  "rollback": {
+    "backup_dir_local": "<local-path>",
+    "commands": [
+      "ruby render-patch.rb remove <profile>/cordis.patch.yml",
+      "dsh plugin --profile desktop remove mygal-desktop-model-router"
+    ],
+    "python_launcher": "<local-path>"
+  },
+  "blockers": [
+    "real cross-model delegation not sent; requires explicit user message/authorized dispatch",
+    "Provider account balance/hard limits/bill linkage and enforceable parent+child cost caps still unknown",
+    "R1 non-inference /models charge unknown; USD 5 special budget remains untouched but not treated as spendable"
+  ],
+  "model_requests_this_install": 0,
+  "pending": "actual first delegated Kimi request by author (normal account billing) or separately dispatched acceptance"
+}

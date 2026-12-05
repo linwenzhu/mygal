@@ -1,0 +1,40 @@
+--- package.json backup/current ---
+--- <local-path>	2026-12-05 16:27:35
++++ <local-path>	2026-12-05 16:27:41
+@@ -2,7 +2,8 @@
+   "name": "dsh-profile-desktop",
+   "private": true,
+   "dependencies": {
+-    "@oh-story/dsh": "0.1.30"
++    "@oh-story/dsh": "0.1.30",
++    "mygal-desktop-model-router": "file:<local-path>"
+   },
+   "dsh": {
+     "profile": {
+@@ -17,7 +18,8 @@
+         "@deepseek-ai/dsh-cua-bundle",
+         "@deepseek-ai/dsh-experimental-cot-translation-bundle",
+         "@deepseek-ai/dsh-experimental-session-titles-bundle",
+-        "@oh-story/dsh"
++        "@oh-story/dsh",
++        "mygal-desktop-model-router"
+       ]
+     }
+   }
+
+--- cordis.patch.yml backup/current ---
+--- <local-path>	2026-12-05 16:27:35
++++ <local-path>	2026-12-05 16:27:53
+@@ -97,3 +97,12 @@
+         model: deepseek-flash
+       - provider: deepseek-official
+         model: deepseek-v4-pro
++# >>> MyGal Model Router managed row
++- id: mygal-desktop-model-router
++  config:
++    enabled: true
++    parent: { provider: deepseek-official, model: deepseek-flash }
++    children:
++      - { provider: kimi-custom, model: kimi-k3.1-pro }
++      - { provider: glm-custom, model: glm-5.3 }
++# <<< MyGal Model Router managed row

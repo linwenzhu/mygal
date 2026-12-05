@@ -46,6 +46,7 @@
 3. 单模型与 Router 隔离的实际评测 profile/关闭方式未实测；
 4. 标题/元数据/缓存/推理计费与 R1 `/models` 未决费用未核清；
 5. 尚无真实候选/作者评分。
+6. 当前 Agent 的模型路由仅允许 deepseek-official；Kimi/GLM 需作者在 Desktop GUI 新建独立 Session，Agent 不能通过 subagent 路由代跑，也不能用 R3 Router 包装。用户“批准继续”未给出确切金额/GLM caps，故不开始付费首稿。
 
 ## 7. 交付
 

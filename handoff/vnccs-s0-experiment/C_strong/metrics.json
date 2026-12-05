@@ -1,0 +1,300 @@
+{
+  "route": "C_strengthened",
+  "note": "stronger expression weights + denoise, same fixed base/mask; not VNCCS native",
+  "results": {
+    "natural": {
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 0,
+      "rgb_change_ratio_outside_raw_mask_pct": 0.0,
+      "mae_outside_raw_mask": 0.0,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 0.0,
+      "mae_inside_raw_mask": 0.0,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "file": "C_strong/C_natural.png",
+      "source_raw": "fixed neutral base (no generation)",
+      "route": "C_strengthened"
+    },
+    "smile": {
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 19152,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.3719,
+      "mae_outside_raw_mask": 0.9157,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 99.8842,
+      "mae_inside_raw_mask": 43.1744,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "file": "C_strong/C_smile.png",
+      "source_raw": "C_smile_strong_crop.png",
+      "route": "C_strengthened"
+    },
+    "laugh": {
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 19349,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.4374,
+      "mae_outside_raw_mask": 0.9714,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 100.0,
+      "mae_inside_raw_mask": 53.2044,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "file": "C_strong/C_laugh.png",
+      "source_raw": "C_laugh_strong_crop.png",
+      "route": "C_strengthened"
+    },
+    "angry": {
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 19402,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.455,
+      "mae_outside_raw_mask": 0.9996,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 99.9895,
+      "mae_inside_raw_mask": 51.2974,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "file": "C_strong/C_angry.png",
+      "source_raw": "C_angry_strong_crop.png",
+      "route": "C_strengthened"
+    },
+    "sad": {
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 18949,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.3043,
+      "mae_outside_raw_mask": 0.8728,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 99.9737,
+      "mae_inside_raw_mask": 45.5083,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "file": "C_strong/C_sad.png",
+      "source_raw": "C_sad_strong_crop.png",
+      "route": "C_strengthened"
+    },
+    "surprised": {
+      "visible_pixels": 319574,
+      "mask_coverage_raw": 0.030929,
+      "mask_coverage_feathered": 0.071079,
+      "changed_px_outside_raw_mask": 18986,
+      "rgb_change_ratio_outside_raw_mask_pct": 6.3166,
+      "mae_outside_raw_mask": 0.9949,
+      "changed_px_outside_feathered_mask": 0,
+      "rgb_change_ratio_outside_feathered_mask_pct": 0.0,
+      "mae_outside_feathered_mask": 0.0,
+      "changed_ratio_inside_raw_mask_pct": 100.0,
+      "mae_inside_raw_mask": 51.2086,
+      "alpha_diff_pixels": 0,
+      "base_anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "anchor": {
+        "alpha_bbox_xyxy": [
+          103,
+          0,
+          535,
+          959
+        ],
+        "bbox_bottom": 959,
+        "bbox_horizontal_center": 319.0,
+        "bbox_width": 433,
+        "bbox_height": 960
+      },
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0,
+      "file": "C_strong/C_surprised.png",
+      "source_raw": "C_surprised_strong_crop.png",
+      "route": "C_strengthened"
+    }
+  }
+}

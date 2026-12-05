@@ -144,3 +144,13 @@
 - `manifest.yaml`（31 个主资产）/`checksums.sha256`（232 个文件，LF 字节；根 `.gitattributes` 固定该目录 `-text`，新 checkout 校验 0 mismatch）
 - `metrics.csv`（18 行：A/C 12 + B 6，新增 `route=B_vnccs` 行，A/C 数值未改）、`blind_scores.csv`（24 行，分数留空）
 - 全部条目 `test_only: true`、`quality_status: generated`、`license_status: pending`；权重/wheel/缓存/密钥未入库；未改 `handoff/windows-s0/`、`docs/windows/W01–W07`、W12；**未 commit/push**（按最新指令交主 agent）。
+
+## 10. 作者决策与 C 表情加强（2026-12-05）
+
+- **作者不采用盲评打分表**，直接给出判断：**整张重绘不可行**——A（同种子整张 txt2img）与 B（原生 VNCCS 整张重绘）都无法保证衣服一致性；要求**必须保证衣服一致性**，真实人物生成时将**逐张表情审核**。
+- 因此正式路线收敛为：**固定底图 + 预定义脸部 mask 局部重绘 + 固定底图合成（C 路线）**；A/B 降级为反例与技术记录，不作为生产路线。
+- **C 表情加强实验**：同一固定底图、同一 mask/裁切/seed，提高表情权重与 denoise（smile 0.88、laugh 0.92、angry/sad/surprised 0.90），生成 natural（基准）+ 5 表情：
+  - 指标：羽化编辑边界外 RGB 变化 **0.0000%**、alpha 差异 **0**、底部锚点/水平中心偏移 **0**（衣服/身体/姿态完全不变）；严格原始脸 mask 外约 6.3–6.5%，均在预定义羽化带内（与旧 C 同口径，非新漂移）。
+  - 主观：微笑露齿、大笑张口、生气皱眉瞪眼、悲伤含泪、惊讶睁眼张口，均明显强于旧 C。
+  - 产物：脱敏证据 `handoff/vnccs-s0-experiment/C_strong/`（workflows/logs/metrics）；彩色 sprites 与全身/脸部对照在本地 `F:\MyGal-AI\MyGal-S0-评分包\C-加强表情\`。
+- **结论**：C 强化版满足「衣服一致性」硬要求，作为后续真实人物表情差分的基线方法；整张重绘（A/B）不采用。

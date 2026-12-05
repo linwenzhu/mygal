@@ -46,5 +46,53 @@
     "likely_cause": "session/tool-registry snapshot predates plugin activation or was not a fresh post-enable Session; native subagent route allowlist is separate from router delegation",
     "fix": "create a fresh Session in the intended workspace after R3 enable, ensure parent route deepseek-flash and Settings -> Subagent policy includes kimi-custom/kimi-k3.1-pro; then send @mygal-route as first line"
   },
-  "verification_limit": "Provider bill/actual request ID/currency/cost still unknown; do not treat as formal paid acceptance"
+  "verification_limit": "Provider bill/actual request ID/currency/cost still unknown; do not treat as formal paid acceptance",
+  "latest_author_test": {
+    "checked_at": "2026-12-05T18:07+08:00",
+    "parent_session": "31f792bd-7314-41ea-aeec-5992e74b5774",
+    "workspace": "/Users/Admin1/Projects/mygal",
+    "title": "为海边悬疑故事起标题",
+    "started": "2026-12-05T18:04:23+08:00",
+    "tool_present": true,
+    "session_policy_present": true,
+    "call": {
+      "tool": "mygal_model_delegate",
+      "requested": {
+        "provider": "kimi-custom",
+        "model": "kimi-k3.1-pro"
+      }
+    },
+    "result": {
+      "status": "completed",
+      "hostChildRoute": {
+        "provider": "kimi-custom",
+        "model": "kimi-k3.1-pro"
+      },
+      "fallback": false,
+      "stopReason": "completed",
+      "childId": "fd39e3d8-e72e-4b52-aa73-0d73bb77e405",
+      "cleanup": "disposed"
+    },
+    "child": {
+      "provider": "kimi-custom",
+      "model": "kimi-k3.1-pro",
+      "request_config": {
+        "provider": "kimi-custom",
+        "model": "kimi-k3.1-pro",
+        "maxTokens": 2048
+      },
+      "contextWindow": 1048576,
+      "responseId": "chatcmpl-6b13e1ba05762e9281f9cfbc",
+      "stopReason": "stop",
+      "usage": {
+        "inputTokens": 202,
+        "outputTokens": 435,
+        "totalTokens": 1661,
+        "cacheWriteTokens": 1024
+      },
+      "output_chars": 37
+    },
+    "model_inference_called": true,
+    "provider_billing": "unknown; normal account usage; USD 5 special budget untouched"
+  }
 }

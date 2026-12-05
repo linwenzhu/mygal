@@ -103,3 +103,20 @@ dsh plugin --profile desktop remove mygal-desktop-model-router
 - 最可能原因：该 Session 创建/工具注册快照早于 R3 插件激活，或不是启用后的全新 Session。**请在该 workspace 新建 Session**，确保父模型为 `deepseek-official/deepseek-flash`、设置 → 子智能体设置中允许 `kimi-custom/kimi-k3.1-pro`，再以 `@mygal-route` 首行发送。
 
 证据：`evaluations/m22/evidence/router-r3-production/author-delegation-check.json`。
+
+## 8. 最新作者测试确认（2026-12-05 18:04）
+
+作者“已测试”后的自动日志核对：
+
+- 父 Session：`31f792bd-7314-41ea-aeec-5992e74b5774`（workspace `~/Projects/mygal`，标题“为海边悬疑故事起标题”）
+- 创建/运行时间：18:04:23–18:04:52
+- 该 Session **有** `mygal_model_delegate` 工具，且有精确 session policy。
+- 调用参数：`kimi-custom / kimi-k3.1-pro`
+- 结果：`status=completed`、`hostChildRoute=kimi-custom/kimi-k3.1-pro`、`fallback=false`、`stopReason=completed`、`cleanup=disposed`
+- child Session：`fd39e3d8-e72e-4b52-aa73-0d73bb77e405`
+- child 请求：`provider=kimi-custom, model=kimi-k3.1-pro, maxTokens=2048`，context 1,048,576
+- child 响应：`pi-ai provider=kimi-custom model=kimi-k3.1-pro`，`responseId=chatcmpl-6b13e1ba05762e9281f9cfbc`，`stopReason=stop`
+- usage：input 202 / output 435 / total 1661 / cache write 1024
+- 结论：**新版 Session 的 Kimi 委派已实际成功**；旧 Session `2c9037ba` 只是创建于插件启用前，不含 delegate 工具。
+
+Provider 实际请求 ID/计费仍 unknown；本次属于作者正常账户使用，USD 5 专项预算未用于此。证据：`evaluations/m22/evidence/router-r3-production/author-delegation-check.json`。

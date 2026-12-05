@@ -1,0 +1,7 @@
+PASS official offline file: install and identical packaged bytes
+PASS isolation-only registry observer; original delegate absent
+PASS rc.5 tool registered; live policy authorized and changed; zero spawn or discovery
+PASS rc.5 stream and prepared stream denied; two local metadata preparations precede denial; zero adapter streams
+PASS rc.5 unregistered; synthetic stream restored
+PASS rc.5 unregistered; synthetic stream restored
+PASS official uninstall and guarded tool absent after reboot

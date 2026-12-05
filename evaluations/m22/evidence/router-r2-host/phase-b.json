@@ -1,0 +1,70 @@
+{
+  "phase": "B/C candidate install (isolated profile only)",
+  "r2_candidate_commit": "3ca76f7b7bab416fd75d125310ba7debd7640101",
+  "r2_delivery_branch": "origin/feature/m22-router-codex",
+  "management_review_publication": "not observed on origin/main at 2026-12-05T14:55+08:00; install limited to isolated profile and reversible, no paid dispatch",
+  "package": {
+    "name": "mygal-m22-strict-router",
+    "version": "0.2.0",
+    "license": "MIT",
+    "lib_index_sha256": "6d7d67a3555b52d45e52e993046340f2e574b45c68c16839ef5363ee9121976b",
+    "package_sha256": "3380c773fcbc9db02ba56ff6c17a5056cfa442a8edb1bc8808a1f0004f2dc8cc",
+    "installed_by": "dsh plugin --profile m22-router-test add file:<fixed checkout> --offline --ignore-scripts"
+  },
+  "host": {
+    "version": "0.2.2-rc.5",
+    "isolated_profile": "m22-router-test",
+    "production_profile_untouched": true,
+    "test_web_port": 54674,
+    "test_web_running_for_author": true,
+    "test_web_auth": "token only in local 0600 file, not in Git/chat"
+  },
+  "virtual_config": {
+    "parent": [
+      "deepseek-official",
+      "deepseek-flash"
+    ],
+    "trial_child": [
+      "kimi-custom",
+      "kimi-k3.1-pro"
+    ],
+    "optional_glm": [
+      "glm-custom",
+      "glm-5.3"
+    ],
+    "tool": "mygal_strict_delegate",
+    "original_delegate_present": false
+  },
+  "verification": {
+    "r2_unit_tests": "18/18 pass",
+    "r2_rc5_smoke": "7/7 PASS marks",
+    "installed_bytes_match_fixed_checkout": true,
+    "registry_observer": {
+      "registered": true,
+      "originalPresent": false,
+      "source": "real isolated web console observer mygal-m22-verify-registry"
+    },
+    "model_inference_requests": 0,
+    "provider_metadata_requests_this_phase": 0,
+    "real_cross_model": false,
+    "paid_execution": "blocked",
+    "paid_cost_usd": "0.00"
+  },
+  "pending_before_paid": [
+    "management review/published R2 SHA (candidate 3ca76f7 installed only in isolated profile)",
+    "author GUI exact-route allowlist and Session policy",
+    "author/account-level balance, hard request/token limits, official bill linkage",
+    "strict host enforcement for parent-first request, parent tool loop, child and retries within USD 5 total",
+    "ChatGPT explicit first-trial dispatch"
+  ],
+  "budget": {
+    "total_usd": "5.00",
+    "charged_usd": "0.00",
+    "reserved_usd": "0.00",
+    "prior_metadata_request": {
+      "count": 1,
+      "billing": "unknown"
+    },
+    "remaining": "unknown until metadata charge/bill check"
+  }
+}

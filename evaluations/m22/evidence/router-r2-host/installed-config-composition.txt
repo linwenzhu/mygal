@@ -1,0 +1,14 @@
+# == mygal-m22-strict-router, patched by <local-path>
+- id: mygal-m22-strict-router
+  name: mygal-m22-strict-router
+  config:
+    workspaceRoot: <local-path>
+    parent:
+      provider: deepseek-official
+      model: deepseek-flash
+    trialChild:
+      provider: kimi-custom
+      model: kimi-k3.1-pro
+    children:
+      - provider: kimi-custom
+        model: kimi-k3.1-pro

@@ -1,79 +1,69 @@
-# M22-R2-D · Host 安装准备与 Kimi 首试前置
+# M22-R2-D · Host 安装、隔离注册与作者 GUI 交接
 
 2026-12-05 · 分支 `feature/m22-dsh-eval` · 基线 `075c335` · 仅 Model Router；Team Router 未安装/未测试/未研究
 
 ## 结论
 
-**阶段 A（不改插件的零费用准备）已完成；阶段 B 等待 ChatGPT 审阅发布的 R2 固定 SHA，因此尚未安装严格插件、未请求作者 GUI 授权、未执行任何真实模型请求。** 生产 Desktop profile 未改动；M22-R 的 USD 5.00 未被消费；专项模型推理请求 0。
+**阶段 A 完成；Codex R2 固定候选包已在隔离 profile 实际安装并完成真实 Host 工具注册观察；测试 Web 已保持运行供作者 GUI 授权。阶段 D 真实 Kimi 试次仍未执行，付费仍 blocked。**
 
 | 阶段 | 状态 |
 | --- | --- |
-| A 并行准备（Host/隔离/模型映射/费率/零费用清单） | **完成** |
-| B R2 严格插件安装（需固定 SHA） | **blocked：R2 交付未到** |
-| C 作者 GUI 授权交接 | **未发出**（按任务顺序，插件未安装前不应请求） |
-| D 首次 Kimi 试次 | **未执行**；当前仅准备请求/费用/停止方案 |
-| 本轮真实模型请求 / 付费 | **0 / 0.00 USD** |
+| A Host/隔离/费率/零费用准备 | **完成** |
+| B R2 严格插件安装 | **完成（隔离 profile）**：候选固定提交 `3ca76f7`；原版未安装；生产 profile 未动 |
+| C 作者 GUI 授权 | **就绪并请求作者操作**：测试 Web `127.0.0.1:54674`；只勾 Kimi 精确路由 |
+| D 首次 Kimi 试次 | **未执行**：缺账号硬限额/余额/账单、父/子全链可强制 cap 与 ChatGPT 明确调度 |
 
-## 1. 隔离 Host 与操作面
+> 审阅状态说明：Codex R2 交付提交 `3ca76f7b7bab416fd75d125310ba7debd7640101` 已出现在 `feature/m22-router-codex`；截至本次检查，`origin/main` 尚未发布 ChatGPT 的 R2 审阅完成提交。按“固定交付后隔离零调用安装”执行，仅限 `m22-router-test`，未请求作者授权之外的付费操作；若管理审阅要求不同版本，可立即卸载回滚，生产 Desktop 不受影响。
 
-- Host：`@deepseek-ai/dsh` **0.2.2-rc.5**；日常 profile `desktop` 未变。
-- 隔离：复用 `m22-router-test`（官方 `web` 模板创建），当前仅 base + web bundles，无 router 依赖/插件；原版插件已卸载。
-- 启动/停止（本机 help 已核实）：
-  ```sh
-  ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" "$DSH_INSTALL_DIR/lib/bin.js" \
-    --profile m22-router-test --port <port> --no-open
-  # 停止：结束该进程；测试 Web 当前停止
-  ```
-- Web UI 本地地址只在需要交接时按私有对话提供；token 只出现在本地启动输出，不写入 Git/聊天。默认生产 Web `127.0.0.1:54668` 未被使用。
-- 回滚基线：安装前已保存非敏感 profile `package.json`/`cordis.patch.yml` 快照；生产 profile 哈希前后一致（R1 预检证据）。
+## 1. R2 固定包独立验证与安装
 
-## 2. 模型映射（非敏感配置，未发请求）
+- 从固定提交检出：`3ca76f7b7bab416fd75d125310ba7debd7640101`；包 `mygal-m22-strict-router` v0.2.0，MIT，Host-only，工具名 `mygal_strict_delegate`。
+- 离线测试：`build.sh --check` 通过；**18/18 R2 单元测试通过**；rc.5 Host smoke **7/7 PASS**（安装字节一致、隔离注册观察、live policy 授权、stream/prepared stream 拒绝、禁用/卸载回滚）。
+- 官方 CLI 安装到隔离 profile：
+  `dsh plugin --profile m22-router-test add file:<fixed checkout> --offline --ignore-scripts`
+- `--dump-config` 确认 bundle 与配置：
+  - parent `deepseek-official/deepseek-flash`
+  - trialChild `kimi-custom/kimi-k3.1-pro`
+  - GLM `glm-custom/glm-5.3` 仅保留可选配置，不进入首试
+- 安装后 `lib/index.mjs` 与固定检出逐字节一致：
+  `6d7d67a3555b52d45e52e993046340f2e574b45c68c16839ef5363ee9121976b`；package.json `3380c773…`。
+- **真实 Host 注册证据**：隔离 Web 启动时控制台观察项输出
+  `{"check":"mygal-m22-verify-registry","registered":true,"originalPresent":false}`；原版 `delegate` 不存在，严格工具注册成功。未通过发送 prompt 验证。
+- 本轮 R2 安装/启动 **模型推理请求 0**；日志未出现 Provider 模型列表请求；无 child spawn、无 real cross-model。
 
-| 角色 | Provider | 模型 ID | 状态 |
-| --- | --- | --- | --- |
-| 父 | `deepseek-official` | `deepseek-flash` | 本会话可路由；官方 context 1,048,576 / max output 384K |
-| 子（首试） | `kimi-custom` | `kimi-k3.1-pro` | 作者 Desktop profile 已配置（`api.moonshot.cn/v1`）；本会话 provider 未授权；账号可用性未验证 |
-| 可选 | `glm-custom` | `glm-5.3` | 已配置；本轮不扩展；账号可用性/价格 unknown |
+## 2. 作者 GUI 授权交接（已就绪）
 
-- 未读取/打印 key；凭据文件仅做“是否含对应 provider 引用”的非敏感检查：deepseek/kimi/glm 引用存在，shell 环境变量不存在。隔离 CLI 能否通过共享凭据服务解析 kimi/glm **未验证**（不发送请求无法确认）。
-- 不把显示名称/上游内置目录名当成真实注册 ID；本机自定义 provider 是 `kimi-custom`/`glm-custom`。
+- 环境：隔离 profile **`m22-router-test`**，不是日常 Desktop；生产 profile 未改动。
+- 测试 Web 已运行：`http://127.0.0.1:54674/`（本机）。
+- 登录 token 完整 URL 仅存在本机权限 600 文件 `.local/m22/router-r2-host/author-url.txt`，不在 Git/本报告/聊天中发送。
+- 操作：
+  1. 本机打开上述 URL（可用 `open "$(cat .local/m22/router-r2-host/author-url.txt)"`）。
+  2. 按实际 UI 进入 **Plugins → Subagent → Model selection**（具体层级以实际界面为准）。
+  3. 只勾选精确路由 `kimi-custom` / `kimi-k3.1-pro`；若 UI 明确要求父路由同时勾选，再勾 `deepseek-official` / `deepseek-flash`。不要勾 GLM。
+  4. 保存后**不要发送 prompt**；仅在能确认新 Session 不自动推理时创建新 Session 使 policy 生效。
+  5. 回复“授权完成”；异常则关闭测试 Web 并告知。
+- 授权只表示路由可选，不等于费用批准；首次真实试次仍需单独调度与费用/上限证明。
+- 若测试 Web 停止，可运行本机 `.local/m22/router-r2-host/start-web.sh` 恢复（脚本不含 token）。
 
-## 3. 费率与成本
+## 3. 费率与付费门禁
 
-- DeepSeek 官方（USD/1M，off-peak/peak）：flash cache-hit 0.003/0.006、cache-miss input 0.15/0.30、output 0.60/1.20；v4-pro 0.022/0.044、0.66/1.32、1.98/3.96。来源：https://api-docs.deepseek.com/quick_start/pricing/ （2026-12-05）。
-- Kimi 官方（USD/1M）：`kimi-k3.1-pro` input 2.00、output 10.00、cached input 0.20、5m cache write 2.00、1h 4.00；context 1,048,576。来源：https://platform.kimi.ai/docs/pricing/chat （2026-12-05）。
-- GLM：官方页面未提供可提取费率，**unknown**；不阻塞 Kimi 首试，但 GLM 不进本轮真实实验。
-- 硬上限：原版 router 不强制 token/费用/并发/重试；父首次请求可在 delegate 之外计费。Provider 账号余额、单请求硬限额与账单入口未由 Agent 安全访问，unknown。
-- 结论：**父+子+循环+重试最坏成本无法证明 ≤ USD 5.00**；阶段 D 付费 blocked。计划中的 1 父 1 子、父 2k/1k、子 2k/1k tokens、无重试的保守示例约 **$0.026**（仅示例，不可作为可执行上限；须适配层强制）。
-- R1 有一次非推理 DeepSeek `/models` 元数据请求，是否计费 unknown；记为未决，**不假设剩余额度仍是 5.00 全额**。当前账本：总额 5.00、已结算 0.00、未决金额 unknown、报告标注 blocked。
+- DeepSeek 官方（USD/1M，off-peak/peak）：flash cache-hit 0.003/0.006、cache-miss input 0.15/0.30、output 0.60/1.20；v4-pro 0.022/0.044、0.66/1.32、1.98/3.96。来源：https://api-docs.deepseek.com/quick_start/pricing/ 。
+- Kimi 官方（USD/1M）：`kimi-k3.1-pro` input 2.00、output 10.00、cached input 0.20、5m write 2.00、1h write 4.00；context 1,048,576。来源：https://platform.kimi.ai/docs/pricing/chat 。
+- GLM：官方费率未取到，unknown；本轮不扩展。
+- 仍缺：账号实际余额/硬限额、官方账单与 request ID 关联、父首次请求/父工具循环/子请求/重试的可强制 cap。上游/严格包自身不能把所有收费路径封顶，因此**不能证明父子全链最坏成本 ≤ USD 5.00**；阶段 D 保持 blocked。
+- 预算：总额 5.00 USD；本轮已结算 0.00；未决预留 0.00；R1 有一次非推理 `/models` 请求计费 unknown，需在付费前核清，不能以“历史 0”当实时余额。
+- 拟首试（仅计划，不执行）：父 flash 最多 2 次请求、子 Kimi 1 次、重试/并发/递归/自动 reviewer 0；固定合成短提示；所有费用路径冻结后才申请调度。
 
-## 4. 零费用准备清单
+## 4. 回滚
 
-已完成：
-- [x] Host/隔离/启动停止/官方安装卸载命令核实，生产 profile 未变。
-- [x] 原版插件未重装；隔离 profile 干净，无 router bundle。
-- [x] 非敏感模型映射、DeepSeek/Kimi 官方费率、GLM unknown 记录。
-- [x] 本轮 0 Session、0 prompt、0 模型推理请求。
-- [x] 父子调用链图、最坏成本表、停止/回滚方案草案（evidence/cost-table.md）。
-- [x] 作者 GUI 授权消息草案（evidence/gui-handoff-draft.md，尚未发送）。
+- 测试 Web 可停止；保留包时可用 `--patch config/disable.yml` 禁用（注册观察应转 false）。
+- 卸载：`dsh plugin --profile m22-router-test remove mygal-m22-strict-router`；重启后观察严格工具消失、原版 `delegate` 不出现。
+- 恢复隔离 profile 非敏感快照；生产 Desktop profile 哈希未变；不删除/覆盖既有 R1 证据。
+- 若管理审阅要求不同版本，按上述卸载并重新安装审阅版。
 
-等待项：
-- [ ] ChatGPT 审阅的 R2 固定 SHA、R2_HANDOFF、安装/配置/启动/回滚命令。
-- [ ] 严格适配真实 Host 挂载、工具注册、exact allowlist、未知 ID pre-spawn 负例。
-- [ ] 作者 GUI 授权（安装完成、测试 Web 就绪后再发）。
-- [ ] Provider 账号余额/硬限额/账单回执与父/子全链可强制 cap。
-- [ ] ChatGPT 明确首次试次调度；任一缺失不发送真实请求。
+## 5. 交付与阻塞
 
-## 5. 收到 R2 后的执行顺序（未执行）
-
-1. 从固定 commit 检出 Codex R2 包，核对 `R2_HANDOFF`、源码/哈希/Host 版本；官方 CLI 安装到 `m22-router-test`，不装原版、不装生产 profile。
-2. 以 `kimi-custom/kimi-k3.1-pro` 与父 `deepseek-official/deepseek-flash` 精确配置；核对 bundle/启动日志/真实工具注册；若无法在不触发推理的情况下证明，标 partial，不请求授权。
-3. 测试 Web 就绪后向作者发私有 GUI 交接：隔离 profile、localhost URL（token 不入库）、实际菜单路径、只勾 Kimi 精确路由、保存不发 prompt；“授权完成/异常退出”说明。
-4. 作者授权后检查实际 allowlist、Session policy、delegate 可见性；全部满足且父/子全链 cap、官方费率、账号余额/限额可证、结算+未决+本次最坏上界 ≤5 USD，才由 ChatGPT 调度一次最小合成委派。
-5. 任一失败停止并保留隔离 profile/证据；不扩大 GLM、不并发/重试/重抽；不产生真实请求。
-
-## 6. 交付与阻塞
-
-- 证据：`evaluations/m22/evidence/router-r2-host/`（phase-a.json、deepseek/kimi/glm rates、cost-table、zero-fee-checklist、gui-handoff-draft）。
-- 当前环境：隔离 profile 干净、测试 Web 停止、插件未装；生产 profile 未变；M22-R 预算未用。
-- 主要阻塞：R2 固定交付未到；账号硬限额/余额/账单与可强制父/子 cap 未证；GUI/工具注册证据需 R2 安装后取得。**不伪造授权或真实调用。**
+- 证据：`evaluations/m22/evidence/router-r2-host/`（phase-a/phase-b、包哈希、安装/dump/注册日志、R2 测试/ smoke 摘要、费率、成本表、作者交接、零费用清单）。
+- 当前环境：隔离 profile 已装严格包并运行测试 Web；生产 profile 干净；专项模型请求 **0**；M22-R USD 5 未消费。
+- 阻塞：账号硬限额/余额/账单与全链可强制 cap；作者 GUI 授权完成；ChatGPT 明确首次试次调度。任一缺失不发送真实请求。
+- 未调用 Codex 子 Agent；未安装/研究 Team Router；未合并 main；未提交 token/key/完整配置/私有 URL。

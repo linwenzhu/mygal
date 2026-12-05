@@ -1,0 +1,28 @@
+{
+  "task": "M25-D",
+  "baseline": "f50fae137046b7a791bf6127930d69eca91c68d1",
+  "dsh": "0.2.2-rc.5",
+  "models": {
+    "kimi": "kimi-custom/kimi-k3.1-pro",
+    "glm": "glm-custom/glm-5.4",
+    "deepseek": "deepseek-official/deepseek-flash"
+  },
+  "skills": {
+    "mygal-avg": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+    "story-short-write": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34",
+    "story-review": "b3fda6632dc399cf594442b667c3d2c92267d9c1fea521d591909de38426733d",
+    "story-deslop": "fc65fb433538649de43c1299c717608850132e2337f2747eb0f87398ead76726",
+    "mygal-storyboard-v2": "b3988a5bba43995170416152e6f18ba2119caf24267f088eb4a7b314909b5439",
+    "mygal-storyboard-review": "918b8bf916c5092fd1de54d5a40183f14d677592132bbc0eb620e24b167c83a9"
+  },
+  "source_locks": {
+    "m21": "b379fb7e07acc1bf68686071749b81969a1cd38e",
+    "m21_dsh": "290c2a34fa12d096b3b41b6d8bcdefd764312adc",
+    "m23_dsh": "ad02d21556b6d7c39306818e40df352e91ea789d",
+    "m24_c": "436eb8d0740d77044d89032a86a40f13aeb1d5ed"
+  },
+  "m23_kimi_drafts": {
+    "K-W01": "2eeb68ba33f4cf489c02eff08caf4741a38dd9ad88fbab0d5070ff961bdbddc0",
+    "K-W02": "890e917a62f848766ec9cdae181cc6ce9ca51d66416995fcff8f37d76190ed80"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "task": "M25-D",
+  "approval_status": "NOT approved; zero-request preparation only",
+  "currency": "USD",
+  "requested_cap_usd": "2.00",
+  "baseline": "shared draft reused; no new baseline model request",
+  "logical_generation_tasks": 6,
+  "stages": [
+    {"stage": "Kimi independent review", "estimate_usd": ["0.06", "0.12"]},
+    {"stage": "GLM independent review", "estimate_usd": ["0.05", "0.10"]},
+    {"stage": "Kimi revision (S)", "estimate_usd": ["0.10", "0.18"]},
+    {"stage": "Kimi revision (M)", "estimate_usd": ["0.10", "0.18"]},
+    {"stage": "Kimi storyboard (S)", "estimate_usd": ["0.15", "0.25"], "reference": "M24 Kimi storyboard actual ~0.187"},
+    {"stage": "Kimi storyboard (M)", "estimate_usd": ["0.15", "0.25"]}
+  ],
+  "child_total_usd": ["0.61", "1.08"],
+  "tool_loops_and_parent_usd": ["0.25", "0.40"],
+  "total_before_reserve_usd": ["0.86", "1.48"],
+  "with_25pct_reserve_usd": ["1.08", "1.85"],
+  "notes": [
+    "preliminary; M25-C baseline length/skill outputs not fixed yet",
+    "includes tool-loop model responses and parent orchestration estimate based on M24 actuals",
+    "GLM billed in CNY converted at 7.2; actual provider bills unknown",
+    "no title requests assumed; actual titles/metadata to be counted if present",
+    "no new calls until explicit M25 budget and M25-C fixed SHA"
+  ]
+}

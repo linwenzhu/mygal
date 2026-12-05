@@ -1,0 +1,13 @@
+{
+  "task": "M25-D",
+  "baseline": "f50fae137046b7a791bf6127930d69eca91c68d1",
+  "m25_c_delivered": false,
+  "m25_c_sha": null,
+  "budget_approved": false,
+  "requested_cap_usd": "2.00",
+  "real_model_requests": 0,
+  "real_cost_usd": "0",
+  "baseline_reuse": "not directly compatible (K-W01/K-W02 vs SC001 assets)",
+  "stage_tasks": 6,
+  "blockers": ["M25-C fixed pack missing", "M25 budget not approved", "shared baseline not fixed", "private truth not frozen"]
+}

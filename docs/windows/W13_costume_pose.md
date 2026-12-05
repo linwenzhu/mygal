@@ -103,3 +103,15 @@
 
 - 证据：`handoff/w13-costume-pose/logs/W13_qi2_network_measurements.json`、`logs/W13_vnccs_utils_install.json`、`workflows/W13_qi2_pending_control_center_state.json`；本地进度 `F:\MyGal-AI\work\w13-experiment\logs\W13_qi2_http_progress.log`。
 - 结论口径：**W13 技术验证仍按 §0（fallback 完成、原生模块网络/预算阻塞）**；原生模块复跑只等模型下载，无新增代码/设计工作。
+
+## 10. 作者批准后的 QI2 原生升级尝试（2026-12-05，headless）
+
+- **模型下载完成**：QI2 五件套共 16,788.6 MiB，逐一校验 size + sha256（与 HF LFS oid 一致），报告 `handoff/w13-costume-pose/logs/W13_qi2_http_report.json`；VNCCS 另自动拉取 SAM-3D-body（Pose Studio 依赖）。权重只留本地，不入 Git。
+- **原生尝试与三层发现**：
+  1. `comfy_kitchen` 的 flash KV decode 需 cu130，而本机驱动 561.09 只到 CUDA 12.6 → `RuntimeError: CUDA driver version is insufficient for CUDA runtime version`（文本编码器阶段）。本地临时禁 flash KV 后可通过（已回滚）。
+  2. QI2 int8 attention（`sage_sdpa_quantize` / `detect_k_anchor`）同属 cu130 扩展，同样驱动不匹配。临时禁用 `_C.abi3.pyd` + `COMFY_KITCHEN_FORCE_INT4_INT8_FALLBACK=1` 可绕过该内核（已恢复）。
+  3. 到达 `VNCCS_PoseManager` 时，VNCCS-Utils Pose Studio 要求**浏览器前端实时捕获**：`Pose image frontend sync timed out` → `Pose Studio frontend sync failed: Live capture timed out; old captures cannot be used. Keep the executing workflow open in the browser and hard-reload ComfyUI before retrying`。该模块是前端 3D 姿态工作台，纯 API/headless 无法回传 capture → **架构性阻塞**。
+- **环境处理**：三处本地补丁全部回滚（`llama.py`、`pose_studio.py`、`comfy_kitchen/_C.abi3.pyd` 均已恢复），ComfyUI 已停止；QI2 权重保留本地供后续交互式复测。
+- **结论**：原生 QI2 **Clothes / Additional Poses = blocked（需交互式浏览器前端）**；W13 既有「原生 CharacterCreator 替代 + 普通局部编辑服装/姿态替代 + RenPy 单场景」结论不变（非 QI2 原生、质量待作者审）。
+- **若要完成原生 QI2**：需要交互式会话——打开 ComfyUI 网页、载入 VNCCS 工作流并保持前端连接，再执行；且需驱动支持 CUDA 13（或换 cu126 兼容的 comfy_kitchen 构建，本机 torch 为 cu126，当前 int8 内核不可用）。这两项均超出本轮 headless 自动范围，交作者决定。
+- **预算/资源**：本轮新增下载 16.4 GiB（QI2）+ SAM-3D-body 依赖；磁盘 F: 约 50.9 GiB 空余。

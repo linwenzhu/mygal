@@ -81,3 +81,8 @@ python work\w13-experiment\scripts\w13_finalize.py
 - 网络测量与目标文件清单：`handoff/w13-costume-pose/logs/W13_qi2_network_measurements.json`；VNCCS-Utils 安装证据：`logs/W13_vnccs_utils_install.json`。
 - 下载进度本地日志：`F:\MyGal-AI\work\w13-experiment\logs\W13_qi2_http_progress.log`；detached PID 18320。下载完成前不再重复尝试（避免无限重试），技术结论保持「原生模块 blocked-by-network、替代路线完成」。
 - 若作者希望本轮内看到原生模块结果，需等待下载完成（约 6–7 h 或更快的网络/离线模型）；否则可接受 W13 现有替代结论。
+
+## QI2 原生升级尝试证据（2026-12-05）
+- `logs/W13_qi2_http_report.json`：QI2 五件套下载完成记录（size + sha256，与 HF LFS 一致）。
+- `logs/W13_qi2_native_clothes_attempt.json`：原生 QI2 Clothes 真实运行失败记录（最终阻塞：VNCCS-Utils Pose Studio 需浏览器前端 live capture；此前已绕过 flash KV 与 int8 attention 的 CUDA 驱动不匹配）。
+- 结论：原生 QI2 Clothes/Additional Poses blocked（headless 无法满足前端捕获）；本地补丁已全部回滚，QI2 权重不入库。

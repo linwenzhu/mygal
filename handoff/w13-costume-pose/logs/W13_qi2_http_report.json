@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "files": [
+    {
+      "file": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\models\\diffusion_models\\qwen_image_2.1_turbo_int8_convrot.safetensors",
+      "status": "downloaded",
+      "bytes": 7256787829,
+      "sha256": "8144a0182964aa8403ad6dbc011db837304167d235161b9aabaa8532e967314c"
+    },
+    {
+      "file": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\models\\text_encoders\\qwen3vl_8b_int8_convrot.safetensors",
+      "status": "downloaded",
+      "bytes": 9350798360,
+      "sha256": "8bfd0f6e12abf2d2d697ecc888e5e90b0d6741d6708f05799f53afa560452e8f"
+    },
+    {
+      "file": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\models\\vae\\qwen_image_2.1_vae_bf16.safetensors",
+      "status": "downloaded",
+      "bytes": 675509688,
+      "sha256": "bb21f7473051e1ac368515dd3f2e15cd44d7a11748ee8823e1ddca3e4876b7c9"
+    },
+    {
+      "file": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\models\\loras\\QI2.1\\VNCCS\\VNCCS_QI2_ClothesCoreV3.1.safetensors",
+      "status": "downloaded",
+      "bytes": 159436400,
+      "sha256": "680ac1650f69efe917aa04976011467223885695ec3c92be42624f7c1da9d0c2"
+    },
+    {
+      "file": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\models\\loras\\QI2.1\\VNCCS\\VNCCS_QI2_PoseStudioV3.safetensors",
+      "status": "downloaded",
+      "bytes": 159436400,
+      "sha256": "52d63d76658f8098469e0346d287d88ad8e5ba6f76bb17ccfe57c7357bcbbdbb"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "route": "B_native",
+  "emotions": [
+    "smile",
+    "laughing",
+    "angry",
+    "sad",
+    "surprised"
+  ],
+  "run_tag": "clothed",
+  "workflow": "F:\\MyGal-AI\\work\\w11-experiment\\workflows\\B_native_smile+laughing+angry+sad+surprised_clothed.api.json",
+  "model": "Illustrious-XL-v0.1.safetensors",
+  "seed": 77002,
+  "steps": 26,
+  "cfg": 5.5,
+  "sampler": "euler",
+  "scheduler": "normal",
+  "source_pose": "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\Neutral\\pose_01.png",
+  "guide_size": 768,
+  "max_size": 768,
+  "bg_remove_tweaked": false,
+  "server_status": "success",
+  "elapsed_seconds": 156.272,
+  "gpu_peak_sampled_mib": 5698,
+  "ram_peak_sampled_mib": 14733,
+  "gpu_idle_before_mib": 2031,
+  "log": "F:\\MyGal-AI\\work\\w11-experiment\\logs\\B_native_smile+laughing+angry+sad+surprised_clothed.log.json",
+  "outputs_on_disk": {
+    "angry": [
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\angry\\sprite_angry_0001.png",
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\angry\\V1\\sprite_angry_0001.png"
+    ],
+    "laughing": [
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\laughing\\sprite_laughing_0001.png",
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\laughing\\V1\\sprite_laughing_0001.png"
+    ],
+    "Neutral": [
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\Neutral\\pose_01.png",
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\Neutral\\sprite_pose_0001.png",
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\Neutral\\sprite_pose_0002.png",
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\Neutral\\V1\\pose_01.png"
+    ],
+    "sad": [
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\sad\\sprite_sad_0001.png",
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\sad\\V1\\sprite_sad_0001.png"
+    ],
+    "smile": [
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\smile\\sprite_smile_0001.png",
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\smile\\V1\\sprite_smile_0001.png"
+    ],
+    "surprised": [
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\surprised\\sprite_surprised_0001.png",
+      "F:\\MyGal-AI\\ComfyUI_windows_portable\\ComfyUI\\output\\VNCCS\\Characters\\S0_TEST_B\\Sprites\\Casual\\surprised\\V1\\sprite_surprised_0001.png"
+    ]
+  },
+  "total_wall_seconds": 156.296,
+  "attempt": 1,
+  "note": "Real VNCCS 3.4.4 native Step 3 run after authorized Impact Pack/Subpack install."
+}

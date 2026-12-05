@@ -162,3 +162,12 @@
 - **重跑结果**（同底图/seed/表情强度）：羽化编辑边界外 RGB 变化 **0.0000%**、alpha 差异 **0**、底部锚点/水平中心偏移 **0**、**头发像素改变 0**（6 表情全部）。
 - **已知限制**：高倍放大时，刘海与眼睛交界处有轻微接缝（mask 边界处），正常游戏尺寸不明显；若要更平滑需做「含少量发丝的边缘混合」，会牺牲发丝 100% 不变，待作者决定。
 - **产物**：脱敏证据 `handoff/vnccs-s0-experiment/C_hairsafe/`（灰度 mask、definition、workflows、logs、metrics）；彩色成品在本地评分包 `F:\MyGal-AI\MyGal-S0-评分包\C-发丝安全版\`。
+
+## 12. VNCCS 原生 + 穿着完整底图（2026-12-05，作者选 B）
+
+- **做法**：用 VNCCS 原生 CharacterCreator 生成的「白衬衫 + 藏青百褶裙 + 棕色乐福鞋」立绘作底图（u2net 去背为 792×1408 RGBA），替换测试角色 `S0_TEST_B` 的 Casual/Neutral（原档已备份并在运行后恢复），再用 VNCCS 原生 Emotions 流程跑 6 表情（156.3 s）。
+- **后处理**：发丝像素从底图还原、alpha 统一使用底图 alpha（保证透明边界一致）。
+- **指标**：头发像素改变 **0**、下半身/衣服像素改变 **0**、alpha 差异 **0**、bbox/锚点偏移 **0** → 衣服/身体/头发完全一致，只有脸变化。
+- **表情**：smile / laughing / angry / sad / surprised 可辨，强度中等；作者可逐张审核，必要时对单个表情加强。
+- **产物**：脱敏证据 `handoff/vnccs-s0-experiment/B_clothed/`（workflow、运行日志、metrics、hair mask）；彩色成品在本地评分包 `F:\MyGal-AI\MyGal-S0-评分包\VNCCS-穿着完整版\`。
+- **与 C 的差异**：这条路线用 VNCCS 原生 face detailer + 穿着完整底图，衣服一致性与 C 同级；表情质感由 VNCCS/Illustrious 决定，可与 C 路线各自保留、由作者选择。

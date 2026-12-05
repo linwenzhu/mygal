@@ -1,0 +1,78 @@
+{
+  "route": "VNCCS_native_clothed",
+  "note": "VNCCS native emotions on clothed VNCCS base; shared alpha; hair restored",
+  "results": {
+    "natural": {
+      "hair_changed": 0,
+      "lower_body_changed": 0,
+      "alphabetical": 0,
+      "alpha_diff_vs_base": 0,
+      "bbox": [
+        116,
+        85,
+        688,
+        1365
+      ]
+    },
+    "smile": {
+      "hair_changed": 0,
+      "lower_body_changed": 0,
+      "alphabetical": 0,
+      "alpha_diff_vs_base": 0,
+      "bbox": [
+        116,
+        85,
+        688,
+        1365
+      ]
+    },
+    "laughing": {
+      "hair_changed": 0,
+      "lower_body_changed": 0,
+      "alphabetical": 0,
+      "alpha_diff_vs_base": 0,
+      "bbox": [
+        116,
+        85,
+        688,
+        1365
+      ]
+    },
+    "angry": {
+      "hair_changed": 0,
+      "lower_body_changed": 0,
+      "alphabetical": 0,
+      "alpha_diff_vs_base": 0,
+      "bbox": [
+        116,
+        85,
+        688,
+        1365
+      ]
+    },
+    "sad": {
+      "hair_changed": 0,
+      "lower_body_changed": 0,
+      "alphabetical": 0,
+      "alpha_diff_vs_base": 0,
+      "bbox": [
+        116,
+        85,
+        688,
+        1365
+      ]
+    },
+    "surprised": {
+      "hair_changed": 0,
+      "lower_body_changed": 0,
+      "alphabetical": 0,
+      "alpha_diff_vs_base": 0,
+      "bbox": [
+        116,
+        85,
+        688,
+        1365
+      ]
+    }
+  }
+}

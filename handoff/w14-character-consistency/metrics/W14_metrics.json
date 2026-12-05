@@ -1,0 +1,97 @@
+{
+  "base": {
+    "file": "W14_B_NEUTRAL_500x760.png",
+    "alpha_bbox_xyxy": [
+      99,
+      46,
+      407,
+      736
+    ],
+    "canvas": [
+      500,
+      760
+    ]
+  },
+  "frozen_face_edit_mask": {
+    "file": "W14_frozen_face_edit_mask_500x760.png",
+    "sha256": "e2bcee42f0d7dc7840b1fd068e6d0314331495999ca13e9f9039610abd74236e",
+    "coverage": 0.129111,
+    "bbox_xyxy": [
+      167,
+      102,
+      388,
+      324
+    ]
+  },
+  "expression_group": {
+    "neutral": {
+      "file": "W14_B_NEUTRAL_500x760.png",
+      "visible_pixels": 140424,
+      "mask_coverage": 0.129111,
+      "changed_outside_mask_pct": 0.0,
+      "changed_inside_mask_pct": 0.0,
+      "alpha_diff_pixels": 0,
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0
+    },
+    "smile": {
+      "file": "W14_B_SMILE_500x760.png",
+      "visible_pixels": 140424,
+      "mask_coverage": 0.129111,
+      "changed_outside_mask_pct": 0.0,
+      "changed_inside_mask_pct": 43.5244,
+      "alpha_diff_pixels": 0,
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0
+    },
+    "angry": {
+      "file": "W14_B_ANGRY_500x760.png",
+      "visible_pixels": 140424,
+      "mask_coverage": 0.129111,
+      "changed_outside_mask_pct": 0.0,
+      "changed_inside_mask_pct": 43.6942,
+      "alpha_diff_pixels": 0,
+      "bbox_offset_xyxy": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bottom_anchor_offset_px": 0,
+      "horizontal_center_offset_px": 0.0
+    }
+  },
+  "pose_group": {
+    "source_file": "W14_B_POSE_HIP_500x760.png",
+    "aligned_file": "W14_B_POSE_HIP_500x760_aligned.png",
+    "note": "different pose from W13 QI2 AdditionalPosesGenerator (static pose reference; partial/non-native pose source); pixel diff vs neutral not meaningful (different pipeline/framing)",
+    "translation_xy": [
+      20,
+      -4
+    ],
+    "residual_bottom_offset_px": 0,
+    "residual_center_offset_px": -0.5,
+    "aligned_bbox_xyxy": [
+      155,
+      35,
+      350,
+      736
+    ]
+  },
+  "targets": {
+    "changed_outside_mask_pct_max": 0.1,
+    "anchor_abs_offset_max_px": 2.0
+  }
+}

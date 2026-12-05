@@ -1,0 +1,133 @@
+{
+  "frames": {
+    "w14_01_neutral": {
+      "sprite_bbox": [
+        631,
+        99,
+        975,
+        871
+      ],
+      "changed_px": 173623,
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "w14_02_neutral_dialogue": {
+      "sprite_bbox": [
+        20,
+        99,
+        1585,
+        899
+      ],
+      "changed_px": 498402,
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "w14_03_smile": {
+      "sprite_bbox": [
+        631,
+        99,
+        975,
+        871
+      ],
+      "changed_px": 173663,
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "w14_04_smile_dialogue": {
+      "sprite_bbox": [
+        20,
+        99,
+        1585,
+        899
+      ],
+      "changed_px": 498417,
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "w14_05_angry": {
+      "sprite_bbox": [
+        631,
+        99,
+        975,
+        871
+      ],
+      "changed_px": 173633,
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "w14_06_back_neutral": {
+      "sprite_bbox": [
+        631,
+        99,
+        975,
+        871
+      ],
+      "changed_px": 173623,
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "w14_07_pose": {
+      "sprite_bbox": [
+        695,
+        86,
+        911,
+        871
+      ],
+      "changed_px": 88637,
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "w14_08_pose_dialogue": {
+      "sprite_bbox": [
+        20,
+        86,
+        1585,
+        899
+      ],
+      "changed_px": 429378,
+      "size": [
+        1600,
+        900
+      ]
+    },
+    "w14_09_back_neutral": {
+      "sprite_bbox": [
+        631,
+        99,
+        975,
+        871
+      ],
+      "changed_px": 173623,
+      "size": [
+        1600,
+        900
+      ]
+    }
+  },
+  "neutral_start_vs_return_pixel_identical": true,
+  "neutral_start_vs_return_diff_px": 0,
+  "neutral_start_vs_final_pixel_identical": true,
+  "neutral_start_vs_final_diff_px": 0,
+  "canvas": [
+    1600,
+    900
+  ],
+  "bg_size": [
+    1600,
+    900
+  ]
+}

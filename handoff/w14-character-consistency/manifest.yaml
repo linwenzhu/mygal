@@ -1,0 +1,70 @@
+# W14 minimal character asset pack - sanitized manifest
+# Color sprites and Ren'Py screenshots stay local (see README local paths); this repo holds metadata/evidence only.
+
+meta:
+  task: W14
+  date: 2026-12-05
+  branch: feature/s0-windows-assets
+  base_character: S0_TEST_B (fixed test adult character, not a production character)
+  canvas: [500, 760]
+  anchor_rule: "bottom-center; aligned residual bottom 0 px, horizontal center -0.5 px"
+  targets:
+    changed_outside_mask_pct_max: 0.1
+    anchor_abs_offset_max_px: 2.0
+  test_only: true
+  quality_status_default: generated
+  license_status: pending
+  public_release: false
+
+assets:
+  - id: W14_B_NEUTRAL_500x760
+    sha256: 5777054395593b76fe1afbb43ac73991149a270f053a64e51054796083f1b608
+    bytes: 248581
+    canvas: [500, 760]
+    description: "VNCCS native Emotions on the clothed VNCCS base - neutral"
+    provenance: "reused W13 B_clothed natural (no regeneration)"
+    workflow_ref: "handoff/vnccs-s0-experiment/B_clothed/workflows/B_native_smile+laughing+angry+sad+surprised_clothed.api.json"
+    quality_status: generated
+    license_status: pending
+    test_only: true
+
+  - id: W14_B_SMILE_500x760
+    sha256: b6370c003a230952e2cb4ea4f0f345d35ab452ed868a6ba632af54fe2bab8df1
+    bytes: 252389
+    canvas: [500, 760]
+    description: "same base/pose/outfit - smile"
+    provenance: "reused W13 B_clothed smile"
+    workflow_ref: "handoff/vnccs-s0-experiment/B_clothed/workflows/B_native_smile+laughing+angry+sad+surprised_clothed.api.json"
+    quality_status: generated
+    license_status: pending
+    test_only: true
+
+  - id: W14_B_ANGRY_500x760
+    sha256: 96d0f1018f9c563ffb049d0969e4fab5497b8bf75c5ce03890c843854e0665f0
+    bytes: 251139
+    canvas: [500, 760]
+    description: "same base/pose/outfit - angry (tense expression slot)"
+    provenance: "reused W13 B_clothed angry"
+    workflow_ref: "handoff/vnccs-s0-experiment/B_clothed/workflows/B_native_smile+laughing+angry+sad+surprised_clothed.api.json"
+    quality_status: generated
+    license_status: pending
+    test_only: true
+
+  - id: W14_B_POSE_HIP_500x760
+    sha256: e61c9018afe0fbb5e9c32b1c61b0ace808a2271029dcc7d8a4fd08a03b1a5501
+    bytes: 146046
+    canvas: [500, 760]
+    description: "different pose (one hand on hip) from QI2 AdditionalPosesGenerator with static pose reference; bottom/center aligned to neutral"
+    provenance: "reused W13 QI2 Additional Poses output (pose source is a static image, not Pose Studio)"
+    workflow_ref: "handoff/w13-costume-pose/workflows/W13_qi2_headless_pose.api.json"
+    quality_status: partial
+    license_status: pending
+    test_only: true
+
+local_only:
+  sprites: "F:\\MyGal-AI\\work\\w14-experiment\\export\\"
+  aligned_pose: "F:\\MyGal-AI\\work\\w14-experiment\\metrics\\W14_B_POSE_HIP_500x760_aligned.png"
+  renpy_project: "F:\\MyGal-AI\\work\\w14-experiment\\renpy\\w14_scene\\"
+  renpy_screenshots: "F:\\MyGal-AI\\work\\w14-experiment\\renpy\\w14_scene\\screenshots\\"
+  previews: "F:\\MyGal-AI\\work\\w14-experiment\\previews\\"
+  raw_792x1408: "F:\\MyGal-AI\\work\\w14-experiment\\export\\raw\\"

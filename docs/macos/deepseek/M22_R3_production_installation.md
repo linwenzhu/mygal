@@ -6,7 +6,7 @@
 
 **已按作者明确授权，在作者日常 Desktop profile 安装并启用 Codex R3 生产包 `mygal-desktop-model-router` v0.3.0；普通聊天未被全局 veto，插件默认仅在用户显式写下 `@mygal-route ...` 时开放一次子任务。安装/启用阶段 0 模型请求、0 费用。**
 
-真实跨模型派单**尚未执行**，由作者主动使用或另行调度；专项 USD 5 仍不等于日常消费授权。
+真实跨模型派单已由作者在 2026-12-05 18:04 主动执行并确认成功（Kimi 实际返回，fallback=false）；Provider 实际账单/请求身份仍需核对，专项 USD 5 仍不等于日常消费授权。
 
 > 管理审阅状态：R3 Codex 交付提交 `6cf18c7` 已出现在 `feature/m22-router-codex`，但 `origin/main` 尚未见 ChatGPT 的 R3 审阅完成提交。作者已明确授权生产安装，本次仅在隔离验证全部通过后安装；若管理审阅要求不同版本，可用本文回滚。
 
@@ -47,7 +47,7 @@
 ## 4. 证据与状态
 
 - 安装/启用：0 模型推理请求、0 Provider 元数据请求；当前生产会话继续正常运行，无全局 stream veto。
-- 真实跨模型：**未发送**。R3 生产包是否真正委派成功仍需作者主动使用或管理调度后，同时核对 childId、route、fallback、实际返回模型、usage/Provider 账单。
+- 真实跨模型：作者已在 18:04 发起并成功返回；child `fd39e3d8…` 的请求/响应 provider/model 为 `kimi-custom/kimi-k3.1-pro`，fallback=false，responseId 已记录；Provider 账单/请求 ID 仍待核对。
 - 专项 USD 5：已结算 0.00；未决 0.00；仍不视为可用消费额度；R1 一次非推理 `/models` 计费 unknown 继续挂账。
 - 隔离 R2 测试 Web 已停止；隔离 profile/证据保留，不删除。
 
@@ -73,7 +73,7 @@ dsh plugin --profile desktop remove mygal-desktop-model-router
 | 安装/启用/回滚 | 完成（生产 profile，审计 diff 仅 R3 行） |
 | 普通聊天不受影响 | 当前会话正常；R3 smoke 已验证 mock 路径不变 |
 | GUI 精确 allowlist | 生产 profile 已有 Kimi 配置；新 Session 实际 policy 仍未发送 prompt 验证 |
-| 真实首次 Kimi 委派 | 未执行；需作者主动使用或明确调度 |
+| 真实首次 Kimi 委派 | **已由作者主动执行成功**（18:04，child `fd39e3d8…`，fallback=false）；Provider 账单/请求 ID 未核 |
 | Provider 实际身份/usage/账单 | 未验证；childId/route 需实际派单后核对 |
 | 专项父子费用上界 | 未证；USD 5 付费门禁仍 blocked |
 

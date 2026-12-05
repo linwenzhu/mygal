@@ -48,10 +48,48 @@
     "python_launcher": "<local-path>"
   },
   "blockers": [
-    "real cross-model delegation not sent; requires explicit user message/authorized dispatch",
-    "Provider account balance/hard limits/bill linkage and enforceable parent+child cost caps still unknown",
-    "R1 non-inference /models charge unknown; USD 5 special budget remains untouched but not treated as spendable"
+    "Provider request IDs/usage/bill for the two successful Kimi delegations are not verified; parent/child title-llm intents unproven",
+    "account hard limits/caps not verified",
+    "USD 5 special budget remains untouched but not a production spending authorization"
   ],
   "model_requests_this_install": 0,
-  "pending": "actual first delegated Kimi request by author (normal account billing) or separately dispatched acceptance"
+  "pending": "actual first delegated Kimi request by author (normal account billing) or separately dispatched acceptance",
+  "actual_delegation": {
+    "status": "succeeded (author-initiated)",
+    "successful_sessions": [
+      {
+        "parent_session": "8dbe0ec0-38e9-4bab-b083-868523f8d61b",
+        "child_session": "940d21a5-8e9f-417a-8fff-1ec8f65fe63d",
+        "requested": "kimi-custom/kimi-k3.1-pro",
+        "fallback": false,
+        "child_response_id": "chatcmpl-6b13ce796a4f9a6ca32b59c8",
+        "child_usage": {
+          "inputTokens": 207,
+          "outputTokens": 402,
+          "totalTokens": 1633,
+          "cacheWriteTokens": 1024
+        }
+      },
+      {
+        "parent_session": "31f792bd-7314-41ea-aeec-5992e74b5774",
+        "child_session": "fd39e3d8-e72e-4b52-aa73-0d73bb77e405",
+        "requested": "kimi-custom/kimi-k3.1-pro",
+        "fallback": false,
+        "child_response_id": "chatcmpl-6b13e1ba05762e9281f9cfbc",
+        "child_usage": {
+          "inputTokens": 202,
+          "outputTokens": 435,
+          "totalTokens": 1661,
+          "cacheWriteTokens": 1024
+        }
+      }
+    ],
+    "failed_old_session": {
+      "session": "2c9037ba-7cc4-462a-877c-9bc75a46d732",
+      "reason": "session/tool registry created before R3 activation; no mygal_model_delegate in request tool list"
+    },
+    "provider_billing": "unknown; normal account usage; not charged to USD 5 special budget",
+    "extra_call_note": "parent and child sessions each contain a session/title-llm-request intent routed to deepseek-flash/kimi respectively, but no title assistant response/usage is recorded; actual extra title calls unproven and should be reconciled before formal cost acceptance"
+  },
+  "status": "production installed; real author-initiated Kimi delegation succeeded; provider billing/caps pending"
 }

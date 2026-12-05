@@ -1,0 +1,163 @@
+{
+  "dependencies": {
+    "Pillow": "12.3.0",
+    "PyYAML": "6.0.4",
+    "pytest": "9.2.0"
+  },
+  "os": "macOS arm64",
+  "python": [
+    3,
+    12,
+    14
+  ],
+  "real_model_requests": 0,
+  "reference_only": {
+    "all_line_frames": true,
+    "audio_listening": "unknown",
+    "author_command_smoke": "launched unchanged project; fixed SDK initialized GL2",
+    "author_score": null,
+    "compiled_sha256": "cf10a56321bcd3faf40bd95861decb9cd57e4fbddfe79848eb9eb9890bfdaa87",
+    "diagnostics": [],
+    "frame_count_including_probes": 85,
+    "input_sha256": "db92eb6ce95d1a6fd8a0372769fe1eeb1058a64ff6d2708246dcc78705fc5717",
+    "m21_trace_checks": 81,
+    "manually_viewed_sample_frames": {
+      "m21-v1_path1-mid-001": {
+        "sha256": "1cfc8392ca71555186e9d02eedbb2b63287209135f022f7c432baa2516e2354a",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "m21-v1_path1-mid-002": {
+        "sha256": "c98bdff8b5001b0327fd6abfdf61cc83f7a6f8c2fc1f74e631c4e29f5cdd8f11",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "v1-p1-SC001_L001": {
+        "sha256": "b0afaeaa90d0193cef1fcc24b7f99d6bcdbc5edadc312fcbffdaaea0264c4005",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "v1-p1-SC001_L019": {
+        "sha256": "fcaf8458766d33dcb4ce8237dee0b352f98990c7fee1459ed7a4bb3edd63a036",
+        "size": [
+          1920,
+          1080
+        ]
+      },
+      "v1-p2-SC001_L040": {
+        "sha256": "d9a10b75fb5a027b260201eb0f42c1d68ec9ec7d9fd9d2055048b7862d27f699",
+        "size": [
+          1920,
+          1080
+        ]
+      }
+    },
+    "minimum_middle_gap_px_at_settle": 462.0,
+    "motion_frames": [
+      {
+        "actor_a_zoom": 0.8801885332380022,
+        "frame": "m21-v1_path1-mid-001",
+        "probe": {
+          "duration": 0.42,
+          "kind": "step_back",
+          "mid_at": 0.21,
+          "segment": "sc001_intro",
+          "source_line_in_compiled_rpy": 19
+        },
+        "sha256": "0096cd6484306921d536fc8249d059c3a9cddc12dfce6b840f0fc1958d9b3666",
+        "testcase": "path1"
+      },
+      {
+        "actor_a_zoom": 0.880119732448033,
+        "frame": "m21-v1_path2-mid-001",
+        "probe": {
+          "duration": 0.42,
+          "kind": "step_back",
+          "mid_at": 0.21,
+          "segment": "sc001_intro",
+          "source_line_in_compiled_rpy": 19
+        },
+        "sha256": "e1f4dbd3b1aa1a22a0b1c9fd0c0c9ae5f48d481f03916b7d99b9b01a3ee56efb",
+        "testcase": "path2"
+      }
+    ],
+    "original_engine_lint_exit": 0,
+    "route_line_and_choice_checks": {
+      "path1": 35,
+      "path2": 36
+    },
+    "runtime_audio_channel_seen": {
+      "path1": {
+        "m21_fx_sfx_test_rain": true,
+        "m21_fx_sfx_test_tape": true,
+        "music": true
+      },
+      "path2": {
+        "m21_fx_sfx_test_rain": false,
+        "m21_fx_sfx_test_tape": false,
+        "music": true
+      }
+    },
+    "settled_geometry_issues": 0,
+    "strict_text_and_options": 48,
+    "transition_midpoints_unconfirmed": [
+      "path1/mid-002",
+      "path2/mid-002"
+    ],
+    "validations": [
+      "v1/lint: passed",
+      "v1/path1: passed",
+      "v1/path2: passed",
+      "v1/save: passed",
+      "v1/load: passed",
+      "v1/preferences_rollback: passed"
+    ],
+    "video_recorded": false
+  },
+  "sdk": "8.6.2.26112614",
+  "synthetic_negative_batch": {
+    "cases": {
+      "asset.yaml": {
+        "issues": [
+          {
+            "detail": "sc001_intro/SC001_SH01/event 1: unknown asset BG_NOT_REGISTERED",
+            "responsibility": "model",
+            "severity": "blocker"
+          }
+        ],
+        "raw_sha256": "1578bb1b04c07db19540fc7b297fa06c48ce12f609edd6b36926c4edf5648cd8",
+        "status": "blocked"
+      },
+      "overlap.yaml": {
+        "issues": [
+          {
+            "detail": "entry sc001_intro/SC001_SH01/event 3: CHR_TEST_A/CHR_TEST_B: two center actors",
+            "responsibility": "model",
+            "severity": "blocker"
+          }
+        ],
+        "raw_sha256": "bc94bc4335a57656708b37b5a297ea48394b758ee52adadafa0ebbb4314c92db",
+        "status": "blocked"
+      },
+      "route.yaml": {
+        "issues": [
+          {
+            "detail": "missing, repeated or reordered storyboard segments",
+            "responsibility": "model",
+            "severity": "blocker"
+          }
+        ],
+        "raw_sha256": "7a23a61879fd8742915f81d26a512ab009cf3e3c45a74b59685b5cc8e463957a",
+        "status": "blocked"
+      }
+    },
+    "compare_exit": 1
+  },
+  "unit_tests_passed": 40
+}

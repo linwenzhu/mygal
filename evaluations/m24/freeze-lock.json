@@ -1,0 +1,88 @@
+{
+  "management": "4bbae38a31cee13ffd2483cb5bb8e6ce5f783804",
+  "m23_dsh": "ad02d21556b6d7c39306818e40df352e91ea789d",
+  "m21": {
+    "commit": "b379fb7e07acc1bf68686071749b81969a1cd38e",
+    "files": {
+      "evaluations/m21/skills/mygal-storyboard-v2/SKILL.md": "b3988a5bba43995170416152e6f18ba2119caf24267f088eb4a7b314909b5439",
+      "evaluations/m21/skills/mygal-storyboard-v2/references/contract.md": "9d6a0dc6c0b0d614978140db6034a704d375997eaa7f20843de402e0faa37a7d",
+      "evaluations/m21/tests/native_support.rpy": "06fc600f9cc4bfe268549ca19cea46e8c5b2d9e013a492d5b8fd8d72cb9fbfd2",
+      "evaluations/m21/tools/m21.py": "31d7f0df111cc3456f50fb6cb361534bdb31d2ddf24050fd73e433891b222009",
+      "evaluations/m21/tools/compiler.py": "3eed90dfcc48bd11b164ef0f161d6fdd0084b572cbc24b17f38e99b96d2514e3",
+      "evaluations/m21/tools/staging.py": "e2b2761d9acc86ad7f1b4657193fb372978c0837abb166625ecb8b4ab59fcb33",
+      "evaluations/m21/tools/native_cases.py": "c1a58ebca03f1ee450a141795a17e5afc3b1c403e6ca9e96ecdc92a0b5427f34",
+      "evaluations/m21/tools/run_native.py": "348690db01eb04644fe6920d3d4ce9ddc91b69fa73aab2cb439c12e2b74efb0a",
+      "evaluations/m21/tools/skills_check.py": "0fe8bf6c05b5d1d40744165444dc524f1727e369f4ced8c011ee900afaa23094"
+    }
+  },
+  "dsh": {
+    "commit": "290c2a34fa12d096b3b41b6d8bcdefd764312adc",
+    "files": {
+      "evaluations/m21/inputs/SC001.yaml": "01ffedcc91df4002392a599a80f0c389067cb07d28b958a53064025c322fffd0",
+      "evaluations/m21/inputs/storyboard-schema.md": "4db9d4bd8d6d33a1229c49aa7895fae656b168887eb204223032a336df430e6a",
+      "evaluations/m21/inputs/characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+      "evaluations/m21/inputs/assets.md": "1e353280204d4a81818c5eb1262b770960b443c42ee018d08085e5955cd553f4",
+      "evaluations/m21/inputs/capabilities.yaml": "fb11b98cac2d82d254ffb791f799502eba41251f15aead0a5552b35faf267945",
+      "evaluations/m21/SC001/v2/scene.yaml": "db92eb6ce95d1a6fd8a0372769fe1eeb1058a64ff6d2708246dcc78705fc5717"
+    }
+  },
+  "runtime": {
+    "commit": "8abf49280db9fdff3378280174183cbe46b35faf",
+    "files": {
+      "assets/licenses.yaml": "e6b2ceb9444276e14c3db3b6482fee8043cd41ed16a763fdd7149b1baf316d18",
+      "assets/manifest.yaml": "0a31cbd664951803061dda554557dd5f8270ec9b540e432f0500ec6309d29b21",
+      "game/audio/imported/bgm_test_daily-899d148c7fd2ae52.opus": "899d148c7fd2ae5274302375bd559cae580ba257278091c464fe11c341853d81",
+      "game/audio/imported/sfx_test_rain-f675c335c56b60ba.opus": "f675c335c56b60baa0b304dc18c89d8f061158100ea6c96ee523131c1a000019",
+      "game/audio/imported/sfx_test_tape-edba7085c57f7fdd.wav": "edba7085c57f7fdde3a1163a52398e4961890ece20e1854e0a4d645aa2e809e5",
+      "game/audio/s0/daily.opus": "ab2c3924fd69beff24eb110f8eeba2f7d601501090814d1039c3dec1e9fd4995",
+      "game/audio/s0/rain.opus": "21f5031a099f9871b63df3b3b47bd392674900008afd56ebe0f1acc0e8994cb8",
+      "game/audio/s0/tape.wav": "2545a53bd4e172869e349d02ae94085c3cf03c4cf45e9e44d30a47049b9b316a",
+      "game/characters.rpy": "1de21a0e60aa987599e8b3de16e44524a4d369e44e1c0c5f16a002b5bc5dee36",
+      "game/fonts/MyGalSans-Regular.ttf": "cd52d23a0ed011cb75cfc9d5b5a176ca3f33a4e7abebf0fd96fe212b0e3958a2",
+      "game/fonts/OFL-Noto-Sans-SC.txt": "babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded",
+      "game/generated/SC001.rpy": "ac7b80cf973e3ae9dcf5c43f076f0637eb3c577febdb1fde9cf62da3fba6dec2",
+      "game/generated/assets.rpy": "978c3c9744246160af54b4be43614809294422d3dc310889f269b861647c7815",
+      "game/gui.rpy": "00b6b3a503a4e04aebd7562953afbf51d2de8e32f4c273d9d9f192ea689cba1a",
+      "game/images/imported/bg_test_room_day-8e8ad4cfbaebee99.webp": "8e8ad4cfbaebee99c88798300e11b824be84013aeb319180304d765d0bcf3426",
+      "game/images/imported/bg_test_room_night-53da360312ceb175.webp": "53da360312ceb1752a928672f6ee69e20bf80c17f1000f7f6e45fa493596a0ff",
+      "game/images/imported/spr_test_a_casual_neutral-b7e7fc254c401e32.png": "b7e7fc254c401e32b087d8b7ea151a52243d44b23c0022fc8cb8a52342b6f713",
+      "game/images/imported/spr_test_a_casual_smile-02d18ff70236e74a.png": "02d18ff70236e74a02c91c45cb3238a3a4b32b2fd472f196883673b462e3acc9",
+      "game/images/imported/spr_test_b_casual_neutral-ad6845cdb8a93934.png": "ad6845cdb8a93934941184ceda80d4c17cd6e8a34ebfb80d909dcbdd24113331",
+      "game/images/imported/spr_test_b_casual_smile-3fff3f0deaf30b31.png": "3fff3f0deaf30b313172927282f7a828ac78df0baac8c9562f00d568b73b6a3f",
+      "game/images/imported/spr_test_b_casual_uneasy-59fec24150232c5f.png": "59fec24150232c5f17b219eeb1071b63b4e6dd2ef3309e9dd7bf1453db04816d",
+      "game/images/s0/lin-neutral.png": "9c19e2c319c9aa309aa4f553b83be920bc899d81713fcdd25c28af29e3c0508d",
+      "game/images/s0/lin-smile.png": "c5dbb95bfdf88ca446684e34f143da23bf27a96e58974f051241a0bcc24ea414",
+      "game/images/s0/room-day.webp": "164fe7300f539ac469402190b6b44661baa92cde1001b1b4930f7706136475fa",
+      "game/images/s0/room-night.webp": "417fd9787a49197e7a624883d6606ebe933391785fbd6c0bb42277fc54ef7c5d",
+      "game/images/s0/zhou-neutral.png": "2fa2a00a22220ab1877dc5ce46f2e0a93df191c5202930f23f89031797c5a162",
+      "game/images/s0/zhou-smile.png": "dcf7cae72a6d5819d6114e86404ad8aca2758b533b229592d56206aab2df2af3",
+      "game/images/s0/zhou-uneasy.png": "5c235c2f2ed1f572b3c0d91dafb3613af9f5b5c0255ddf5181a7446129f83910",
+      "game/options.rpy": "11c4e81c51126e9fb65c0d92a8ffe49f2e7d785311b3a6bfe2d6fa9f466d208c",
+      "game/screens.rpy": "e11883762f374b0b49fb0d5f32008c9708c8ba17dce81780587237e8992f2dfb",
+      "game/script.rpy": "78e83688227ee0ae17e7ced82bcfa5e44e12d65bb4836b188cc4d0acb0b18d25",
+      "game/tests.rpy": "547fdb45477d12da0649931b2e08e838915d180d8f63c4107490de693528f21f",
+      "game/transforms.rpy": "04d9e792227480cd187d81631c1435ffb2d9fcfa955f73a589aa04d24ff8fbcf",
+      "pyproject.toml": "0925bacdab991d01b921b2b9444dbd40a6a5c444a16cc5aedbb82416739bf9db",
+      "story/characters.yaml": "f91f7ddff5dd179bf4aa7080f375bf37c72b44bde820c6905ef2bc371c1ca346",
+      "story/fixtures/scripts/SC001.yaml": "01ffedcc91df4002392a599a80f0c389067cb07d28b958a53064025c322fffd0",
+      "storyboard/schema/capabilities.yaml": "fb11b98cac2d82d254ffb791f799502eba41251f15aead0a5552b35faf267945",
+      "tools/check_dialogue.py": "88ba054ba80a2684eb1115e4dd57752af410c4863570fe3d98b1ab7be5b7a913",
+      "tools/project_data.py": "0d8ee1291579f004eadb978062e5ce002b1bd0217b7672484125e8ab96adafc1",
+      "tools/validate_assets.py": "0587d8bb533cb03e218986fd27b9bdb93900fd7fe27c35c464d9b7b21eb3cb79",
+      "tools/validate_story.py": "a9a048cc5c2687506f2e5b62d6275ac5cb67e105328330bb4b4c567f808524a1",
+      "tools/validate_storyboard.py": "036bb4cbef9537b6eb00d9d2293677419274f1c97167ca9af076aba4343b77ee",
+      "uv.lock": "9c6ab246edf7f14edcc1a24fd28fcc0ecef3252227556b5c19d18817aa50a812"
+    }
+  },
+  "sdk": {
+    "version": "8.6.2.26112614",
+    "files": {
+      "renpy.sh": "3a025322a42ded45090f9a0f9c1bf31de518143fc3a9e9af766febc9da99e02d",
+      "renpy/vc_version.py": "8c6428a8e7d768726cc7298611f5dee3e5050e13e52e0ce6ed32d2d1aaba6214"
+    }
+  },
+  "brief": {
+    "fixtures/task.md": "43e6e62a38761442c46b9bc36b65fa556593e3f80d6a3ba3c06219f27c004fea",
+    "fixtures/stage.md": "0a9878f24cfc3e108d85693abdc2fd079c5060ccafe96d49ab4ee79f971e77ae"
+  }
+}

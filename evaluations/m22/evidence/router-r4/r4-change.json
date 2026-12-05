@@ -1,0 +1,43 @@
+{
+  "host": "0.2.2-rc.5",
+  "profile": "desktop",
+  "plugin": "mygal-desktop-model-router",
+  "plugin_version": "0.3.0",
+  "r3_commit": "6cf18c7551ac90780ff9acb9b52534e5b4fd94f2",
+  "change": "GLM child route corrected from glm-custom/glm-5.3 to glm-custom/glm-5.4 in the single R3 managed row; Kimi and parent routes unchanged",
+  "evidence": {
+    "managed_row": {
+      "parent": "deepseek-official/deepseek-flash",
+      "kimi": "kimi-custom/kimi-k3.1-pro",
+      "glm": "glm-custom/glm-5.4"
+    },
+    "gui_allowlist": {
+      "kimi": "kimi-custom/kimi-k3.1-pro",
+      "glm": "glm-custom/glm-5.4",
+      "deepseek": [
+        "deepseek-official/deepseek-flash",
+        "deepseek-official/deepseek-v4-pro"
+      ]
+    },
+    "provider_catalog_glm5.4_present": true,
+    "plugin_entry_active": "include:mygal-desktop-model-router enabled=true fiberPhase=active",
+    "profile_patch_sha256": "2ab752a32bd2232db6f5c0c20eaee6b2079e47106bb7d3db48aea302a6cda89a",
+    "managed_block_boundaries_fixed": true,
+    "permission_row_preserved_outside_managed_block": true
+  },
+  "verification": {
+    "real_model_requests": 0,
+    "provider_metadata_requests": 0,
+    "paid_cost": "0.00",
+    "kimi_route_unchanged": true,
+    "default_parent_unchanged": true,
+    "hMR_claimed": false,
+    "effective_runtime_glm_route": "configuration written; runtime activation not directly observable without restart/GUI and not tested by a request"
+  },
+  "blockers": [
+    "GLM account/model availability and official per-token pricing/caps not verified without account console or a request",
+    "provider billing for prior Kimi author calls still unknown",
+    "R1 /models billing unknown"
+  ],
+  "next": "Author may, in a new Session, use @mygal-route glm-custom glm-5.4; this would be normal account usage and must not be treated as USD5 special trial. No automatic request was sent."
+}

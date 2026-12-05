@@ -1,0 +1,7 @@
+id,mode,raw_duration,master_duration,crossfade_s,opus_codec,sample_rate,channels,integrated_lufs,true_peak_db,three_loop_decode_ok,seam_step,lower_status
+W15_BGM_DAILY,crossfade_loop,60.0,57.9028,0.75,opus,48000,2,-20.0,-2.8,True,0.0013835090212523937,success
+W15_BGM_ROMANCE,crossfade_loop,60.0,58.0942,0.75,opus,48000,2,-20.0,-3.9,True,0.0014721136540174484,success
+W15_BGM_SAD,crossfade_loop,60.0,57.9735,0.75,opus,48000,2,-20.0,-3.5,True,0.0020817467011511326,success
+W15_BGM_TENSION,crossfade_loop,60.0,53.2115,0.75,opus,48000,2,-20.0,-3.8,True,0.0014958151150494814,success
+W15_BGM_CLIMAX,natural_end,90.0,90.0,None,opus,48000,2,-20.0,-3.8,,0.0018842442659661174,success
+W15_BGM_TITLE,crossfade_loop,90.0,86.7656,0.75,opus,48000,2,-20.0,-5.5,True,0.0002769036218523979,success

@@ -1,0 +1,83 @@
+{
+  "profile_id": "W15_GAL_CHAMBER_V1",
+  "description": "Unified fictional GAL soundtrack palette: warm chamber ensemble (soft felt piano, gentle acoustic guitar, small warm string section), intimate room space, moderate reverb, low-presence mix that leaves room for dialogue. Emotion changes via tempo, key, harmony and instrument intensity, not unrelated genres. Original instrumental only.",
+  "common_rules": {
+    "instrumental": true,
+    "lyrics": "[Instrumental]",
+    "no_vocals": "no vocals, no lyrics, no lead synth, no drums, no rain, no clock, no tape recorder sounds, no sound effects, no spoken words",
+    "mix_target": "gentle mix, low presence under dialogue, warm and cinematic gal game background music",
+    "no_audio_reference": "no copyrighted melody, no songwriter pastiche, no reference audio"
+  },
+  "tracks": [
+    {
+      "id": "W15_BGM_DAILY",
+      "function": "日常轻松",
+      "duration": 60,
+      "bpm": 76,
+      "keyscale": "C Major",
+      "seed": 1500601,
+      "caption": "Gentle slice-of-life GAL background music, soft felt piano with warm fingerpicked acoustic guitar, light and understated low presence so it never competes with dialogue, relaxed 76 BPM in C major, warm chamber room, cinematic but quiet, no vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder sounds, no sound effects"
+    },
+    {
+      "id": "W15_BGM_ROMANCE",
+      "function": "浪漫暧昧",
+      "duration": 60,
+      "bpm": 70,
+      "keyscale": "F Major",
+      "seed": 1500602,
+      "caption": "Intimate romantic GAL background music, tender soft piano with subtle warm string swells and light fingerpicked acoustic guitar, restrained and delicate emotional progression, 70 BPM in F major, warm intimate room, low presence under dialogue, no vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder sounds, no sound effects"
+    },
+    {
+      "id": "W15_BGM_SAD",
+      "function": "悲伤抒情",
+      "duration": 60,
+      "bpm": 66,
+      "keyscale": "A Minor",
+      "seed": 1500603,
+      "caption": "Melancholic sad GAL background music, sparse soft piano with sustained warm low strings, slow 66 BPM in A minor, generous space and silence between phrases, restrained sorrowful mood without over-dramatic climax, warm chamber room, no vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder sounds, no sound effects"
+    },
+    {
+      "id": "W15_BGM_TENSION",
+      "function": "紧张悬疑",
+      "duration": 60,
+      "bpm": 84,
+      "keyscale": "D Minor",
+      "seed": 1500604,
+      "caption": "Restrained tense mystery GAL background music, low held strings with quiet pulsing low piano and subtle unstable harmony, 84 BPM in D minor, suspenseful and uneasy but not horror, no loud hits or jump scares, warm chamber room, no vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder sounds, no sound effects"
+    },
+    {
+      "id": "W15_BGM_CLIMAX",
+      "function": "情感高潮",
+      "duration": 90,
+      "bpm": 72,
+      "keyscale": "D Major",
+      "seed": 1500605,
+      "caption": "Emotional climax GAL background music, warm piano and rising small string section building to a controlled emotional release then settling into calm, 72 BPM in D major, cinematic but never overpowering the dialogue, warm chamber room, no vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder sounds, no sound effects"
+    },
+    {
+      "id": "W15_BGM_TITLE",
+      "function": "主菜单主题",
+      "duration": 90,
+      "bpm": 80,
+      "keyscale": "G Major",
+      "seed": 1500606,
+      "caption": "Memorable GAL main theme, warm felt piano carrying a recognizable original melodic line with gentle acoustic guitar and small warm strings, 80 BPM in G major, nostalgic and unified with the rest of the soundtrack, warm chamber room, no vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder sounds, no sound effects"
+    }
+  ],
+  "model": {
+    "source": "ACE-Music/Ace-Step1.5",
+    "revision": "19671f406d603126926c1b7e2adc169acbcade22",
+    "config_path": "acestep-v15-turbo",
+    "package": "ace_step 1.5.0",
+    "torch": "2.7.1+cu128",
+    "quantization": "int8_weight_only",
+    "compile_model": false,
+    "language_model_initialized": false,
+    "device": "cuda",
+    "offload_to_cpu": true,
+    "offload_dit_to_cpu": true,
+    "use_flash_attention": false,
+    "inference_steps": 8,
+    "guidance_scale": 7.0
+  }
+}

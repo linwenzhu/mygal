@@ -1,0 +1,29 @@
+{"t": "2026-12-05T22:14:50", "event": "autotest_start", "playing": null, "sound_playing": null, "idx": 0, "label": "未播放"}
+{"t": "2026-12-05T22:14:51", "event": "play", "playing": "audio/W15_BGM_DAILY.opus", "sound_playing": null, "idx": 0, "label": "日常轻松 60s", "track": "W15_BGM_DAILY", "file": "audio/W15_BGM_DAILY.opus"}
+{"t": "2026-12-05T22:14:53", "event": "autotest_play", "playing": "audio/W15_BGM_DAILY.opus", "sound_playing": null, "idx": 0, "label": "日常轻松 60s", "track": "W15_BGM_DAILY"}
+{"t": "2026-12-05T22:14:53", "event": "play", "playing": "audio/W15_BGM_DAILY.opus", "sound_playing": null, "idx": 1, "label": "浪漫暧昧 60s", "track": "W15_BGM_ROMANCE", "file": "audio/W15_BGM_ROMANCE.opus"}
+{"t": "2026-12-05T22:14:55", "event": "autotest_play", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": null, "idx": 1, "label": "浪漫暧昧 60s", "track": "W15_BGM_ROMANCE"}
+{"t": "2026-12-05T22:14:55", "event": "play", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": null, "idx": 2, "label": "悲伤抒情 60s", "track": "W15_BGM_SAD", "file": "audio/W15_BGM_SAD.opus"}
+{"t": "2026-12-05T22:14:57", "event": "autotest_play", "playing": "audio/W15_BGM_SAD.opus", "sound_playing": null, "idx": 2, "label": "悲伤抒情 60s", "track": "W15_BGM_SAD"}
+{"t": "2026-12-05T22:14:57", "event": "play", "playing": "audio/W15_BGM_SAD.opus", "sound_playing": null, "idx": 3, "label": "紧张悬疑 60s", "track": "W15_BGM_TENSION", "file": "audio/W15_BGM_TENSION.opus"}
+{"t": "2026-12-05T22:14:59", "event": "autotest_play", "playing": "audio/W15_BGM_TENSION.opus", "sound_playing": null, "idx": 3, "label": "紧张悬疑 60s", "track": "W15_BGM_TENSION"}
+{"t": "2026-12-05T22:15:00", "event": "play", "playing": "audio/W15_BGM_TENSION.opus", "sound_playing": null, "idx": 4, "label": "情感高潮 90s（自然结束）", "track": "W15_BGM_CLIMAX", "file": "audio/W15_BGM_CLIMAX.opus"}
+{"t": "2026-12-05T22:15:02", "event": "autotest_play", "playing": "audio/W15_BGM_CLIMAX.opus", "sound_playing": null, "idx": 4, "label": "情感高潮 90s（自然结束）", "track": "W15_BGM_CLIMAX"}
+{"t": "2026-12-05T22:15:02", "event": "play", "playing": "audio/W15_BGM_CLIMAX.opus", "sound_playing": null, "idx": 5, "label": "主菜单主题 90s", "track": "W15_BGM_TITLE", "file": "audio/W15_BGM_TITLE.opus"}
+{"t": "2026-12-05T22:15:04", "event": "autotest_play", "playing": "audio/W15_BGM_TITLE.opus", "sound_playing": null, "idx": 5, "label": "主菜单主题 90s", "track": "W15_BGM_TITLE"}
+{"t": "2026-12-05T22:15:04", "event": "pause", "playing": "audio/W15_BGM_TITLE.opus", "sound_playing": null, "idx": 5, "label": "主菜单主题 90s"}
+{"t": "2026-12-05T22:15:05", "event": "autotest_paused", "playing": "audio/W15_BGM_TITLE.opus", "sound_playing": null, "idx": 5, "label": "主菜单主题 90s"}
+{"t": "2026-12-05T22:15:05", "event": "resume", "playing": "audio/W15_BGM_TITLE.opus", "sound_playing": null, "idx": 5, "label": "主菜单主题 90s"}
+{"t": "2026-12-05T22:15:06", "event": "autotest_resumed", "playing": "audio/W15_BGM_TITLE.opus", "sound_playing": null, "idx": 5, "label": "主菜单主题 90s"}
+{"t": "2026-12-05T22:15:06", "event": "stop", "playing": "audio/W15_BGM_TITLE.opus", "sound_playing": null, "idx": 5, "label": "已停止"}
+{"t": "2026-12-05T22:15:07", "event": "autotest_stopped", "playing": "audio/W15_BGM_TITLE.opus", "sound_playing": null, "idx": 5, "label": "已停止"}
+{"t": "2026-12-05T22:15:07", "event": "play", "playing": "audio/W15_BGM_TITLE.opus", "sound_playing": null, "idx": 0, "label": "日常轻松 60s", "track": "W15_BGM_DAILY", "file": "audio/W15_BGM_DAILY.opus"}
+{"t": "2026-12-05T22:15:08", "event": "play", "playing": "audio/W15_BGM_DAILY.opus", "sound_playing": null, "idx": 0, "label": "日常轻松 60s", "track": "W15_BGM_DAILY", "file": "audio/W15_BGM_DAILY.opus"}
+{"t": "2026-12-05T22:15:09", "event": "autotest_replayed", "playing": "audio/W15_BGM_DAILY.opus", "sound_playing": null, "idx": 0, "label": "日常轻松 60s"}
+{"t": "2026-12-05T22:15:10", "event": "switch_fade", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": null, "idx": 1, "label": "浪漫暧昧 60s", "to": "W15_BGM_ROMANCE"}
+{"t": "2026-12-05T22:15:11", "event": "autotest_switched", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": null, "idx": 1, "label": "浪漫暧昧 60s"}
+{"t": "2026-12-05T22:15:11", "event": "sfx_rain_on", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": "audio/rain_sfx.ogg", "idx": 1, "label": "浪漫暧昧 60s"}
+{"t": "2026-12-05T22:15:13", "event": "autotest_sfx_rain", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": "audio/rain_sfx.ogg", "idx": 1, "label": "浪漫暧昧 60s"}
+{"t": "2026-12-05T22:15:14", "event": "sfx_rain_off", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": "audio/rain_sfx.ogg", "idx": 1, "label": "浪漫暧昧 60s"}
+{"t": "2026-12-05T22:15:14", "event": "stop", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": null, "idx": 1, "label": "已停止"}
+{"t": "2026-12-05T22:15:14", "event": "autotest_end", "playing": "audio/W15_BGM_ROMANCE.opus", "sound_playing": null, "idx": 1, "label": "已停止"}

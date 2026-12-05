@@ -1,0 +1,221 @@
+meta:
+  task: W15
+  date: '2026-12-05'
+  branch: feature/s0-windows-assets
+  objective: GAL music generation, looping post-process, RenPy in-engine audition
+  public_release: false
+  test_only: true
+model:
+  source: ACE-Music/Ace-Step1.5
+  revision: 19671f406d603126926c1b7e2adc169acbcade22
+  config_path: acestep-v15-turbo
+  package: ace_step 1.5.0
+  torch: 2.7.1+cu128
+  quantization: int8_weight_only
+  compile_model: false
+  language_model_initialized: false
+  device: cuda
+  offload_to_cpu: true
+  offload_dit_to_cpu: true
+  use_flash_attention: false
+  inference_steps: 8
+  guidance_scale: 7.0
+style_profile: W15_GAL_CHAMBER_V1
+tracks:
+- id: W15_BGM_DAILY
+  function: 日常轻松
+  duration_requested: 60
+  bpm: 76
+  keyscale: C Major
+  seed: 1500601
+  caption: Gentle slice-of-life GAL background music, soft felt piano with warm fingerpicked
+    acoustic guitar, light and understated low presence so it never competes with
+    dialogue, relaxed 76 BPM in C major, warm chamber room, cinematic but quiet, no
+    vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder
+    sounds, no sound effects
+  mode: crossfade_loop
+  raw_duration: 60.0
+  final_duration: 57.9028
+  crossfade_seconds: 0.75
+  tail_trimmed_seconds: 1.3472
+  integrated_lufs: -20.0
+  true_peak_db: -2.8
+  codec: opus
+  sample_rate: 48000
+  channels: 2
+  three_loop_decode_ok: true
+  seam_step: 0.0013835090212523937
+  opus_sha256: 34dd68aaf9c50717b7608261da0b34f3edcb7e6f016e59d36c222297eda88ecf
+  loop_master_wav: W15_BGM_DAILY_LOOP.wav
+  loop_master_sha256: b4bd933692903ded496a5a3bb6a54c13a3e5fd824eccedd3967d6e5715a69db6
+  local_opus: work/w15-music/final/audio/W15_BGM_DAILY.opus
+  local_loop_master: work/w15-music/loop_masters/W15_BGM_DAILY_LOOP.wav
+  test_only: true
+  quality_status: generated
+  license_status: pending
+- id: W15_BGM_ROMANCE
+  function: 浪漫暧昧
+  duration_requested: 60
+  bpm: 70
+  keyscale: F Major
+  seed: 1500602
+  caption: Intimate romantic GAL background music, tender soft piano with subtle warm
+    string swells and light fingerpicked acoustic guitar, restrained and delicate
+    emotional progression, 70 BPM in F major, warm intimate room, low presence under
+    dialogue, no vocals, no lyrics, instrumental only, no drums, no rain, no clock,
+    no tape recorder sounds, no sound effects
+  mode: crossfade_loop
+  raw_duration: 60.0
+  final_duration: 58.0942
+  crossfade_seconds: 0.75
+  tail_trimmed_seconds: 1.1558
+  integrated_lufs: -20.0
+  true_peak_db: -3.9
+  codec: opus
+  sample_rate: 48000
+  channels: 2
+  three_loop_decode_ok: true
+  seam_step: 0.0014721136540174484
+  opus_sha256: 491be0eaa8991ef9cdb26bb6d06d4548fa5914d125e8e8ee27a573dbe8b3ff51
+  loop_master_wav: W15_BGM_ROMANCE_LOOP.wav
+  loop_master_sha256: 77d4f62e26fc805c6820b096978aa374b7a72d3bdb4ec72a0f35a92da81888eb
+  local_opus: work/w15-music/final/audio/W15_BGM_ROMANCE.opus
+  local_loop_master: work/w15-music/loop_masters/W15_BGM_ROMANCE_LOOP.wav
+  test_only: true
+  quality_status: generated
+  license_status: pending
+- id: W15_BGM_SAD
+  function: 悲伤抒情
+  duration_requested: 60
+  bpm: 66
+  keyscale: A Minor
+  seed: 1500603
+  caption: Melancholic sad GAL background music, sparse soft piano with sustained
+    warm low strings, slow 66 BPM in A minor, generous space and silence between phrases,
+    restrained sorrowful mood without over-dramatic climax, warm chamber room, no
+    vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder
+    sounds, no sound effects
+  mode: crossfade_loop
+  raw_duration: 60.0
+  final_duration: 57.9735
+  crossfade_seconds: 0.75
+  tail_trimmed_seconds: 1.2765
+  integrated_lufs: -20.0
+  true_peak_db: -3.5
+  codec: opus
+  sample_rate: 48000
+  channels: 2
+  three_loop_decode_ok: true
+  seam_step: 0.0020817467011511326
+  opus_sha256: aff3e1d4ad21306ef8ae3c9212954bccc4e2b6c17db0ef7fe1d218f8e0681b61
+  loop_master_wav: W15_BGM_SAD_LOOP.wav
+  loop_master_sha256: b7cf00de9413a040e4b5a1b30268160c01b5ae9e1f6f0c5e91d22f57e5fd2f07
+  local_opus: work/w15-music/final/audio/W15_BGM_SAD.opus
+  local_loop_master: work/w15-music/loop_masters/W15_BGM_SAD_LOOP.wav
+  test_only: true
+  quality_status: generated
+  license_status: pending
+- id: W15_BGM_TENSION
+  function: 紧张悬疑
+  duration_requested: 60
+  bpm: 84
+  keyscale: D Minor
+  seed: 1500604
+  caption: Restrained tense mystery GAL background music, low held strings with quiet
+    pulsing low piano and subtle unstable harmony, 84 BPM in D minor, suspenseful
+    and uneasy but not horror, no loud hits or jump scares, warm chamber room, no
+    vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder
+    sounds, no sound effects
+  mode: crossfade_loop
+  raw_duration: 60.0
+  final_duration: 53.2115
+  crossfade_seconds: 0.75
+  tail_trimmed_seconds: 6.0385
+  integrated_lufs: -20.0
+  true_peak_db: -3.8
+  codec: opus
+  sample_rate: 48000
+  channels: 2
+  three_loop_decode_ok: true
+  seam_step: 0.0014958151150494814
+  opus_sha256: 8e5afa904d73509f8517f4df4a1e3d9cb0bf2c479b8e31ae9b80bc49406b3e0f
+  loop_master_wav: W15_BGM_TENSION_LOOP.wav
+  loop_master_sha256: 38a6f79c2cf875d1e487b7eb3166022c87009106122c7d4dd4242fa4ac64eb04
+  local_opus: work/w15-music/final/audio/W15_BGM_TENSION.opus
+  local_loop_master: work/w15-music/loop_masters/W15_BGM_TENSION_LOOP.wav
+  test_only: true
+  quality_status: generated
+  license_status: pending
+- id: W15_BGM_CLIMAX
+  function: 情感高潮
+  duration_requested: 90
+  bpm: 72
+  keyscale: D Major
+  seed: 1500605
+  caption: Emotional climax GAL background music, warm piano and rising small string
+    section building to a controlled emotional release then settling into calm, 72
+    BPM in D major, cinematic but never overpowering the dialogue, warm chamber room,
+    no vocals, no lyrics, instrumental only, no drums, no rain, no clock, no tape
+    recorder sounds, no sound effects
+  mode: natural_end
+  raw_duration: 90.0
+  final_duration: 90.0
+  crossfade_seconds: null
+  tail_trimmed_seconds: null
+  integrated_lufs: -20.0
+  true_peak_db: -3.8
+  codec: opus
+  sample_rate: 48000
+  channels: 2
+  three_loop_decode_ok: null
+  seam_step: 0.0018842442659661174
+  opus_sha256: 63e91f30b983e8c6fd49f250a143d38adb4c6614259ac1357c41be0b48e00a98
+  loop_master_wav: W15_BGM_CLIMAX_NATURAL.wav
+  loop_master_sha256: 2b5704bb44c74f51689932ccb1af151dfb4e5603a9571f8d8866963a1039e592
+  local_opus: work/w15-music/final/audio/W15_BGM_CLIMAX.opus
+  local_loop_master: work/w15-music/loop_masters/W15_BGM_CLIMAX_NATURAL.wav
+  test_only: true
+  quality_status: generated
+  license_status: pending
+- id: W15_BGM_TITLE
+  function: 主菜单主题
+  duration_requested: 90
+  bpm: 80
+  keyscale: G Major
+  seed: 1500606
+  caption: Memorable GAL main theme, warm felt piano carrying a recognizable original
+    melodic line with gentle acoustic guitar and small warm strings, 80 BPM in G major,
+    nostalgic and unified with the rest of the soundtrack, warm chamber room, no vocals,
+    no lyrics, instrumental only, no drums, no rain, no clock, no tape recorder sounds,
+    no sound effects
+  mode: crossfade_loop
+  raw_duration: 90.0
+  final_duration: 86.7656
+  crossfade_seconds: 0.75
+  tail_trimmed_seconds: 2.4844
+  integrated_lufs: -20.0
+  true_peak_db: -5.5
+  codec: opus
+  sample_rate: 48000
+  channels: 2
+  three_loop_decode_ok: true
+  seam_step: 0.0002769036218523979
+  opus_sha256: bdb7480bbb9547eba122fc8accf7cb33e6d621639b707def96b3e6cc1b647913
+  loop_master_wav: W15_BGM_TITLE_LOOP.wav
+  loop_master_sha256: 4a47e6243a5ae2f2198c5e72de8dcb6e6d932e5c89acbf10b6cae99286c98ee0
+  local_opus: work/w15-music/final/audio/W15_BGM_TITLE.opus
+  local_loop_master: work/w15-music/loop_masters/W15_BGM_TITLE_LOOP.wav
+  test_only: true
+  quality_status: generated
+  license_status: pending
+local_only:
+  raw_wav: work/w15-music/raw/
+  final_opus: work/w15-music/final/audio/
+  loop_masters: work/w15-music/loop_masters/
+  renpy_project: work/w15-music/renpy/w15_audition/
+  renpy_screenshots: work/w15-music/renpy/w15_audition/screenshots/
+  previews: work/w15-music/previews/
+author_review:
+  status: pending_author_review
+  instruction: play the local RenPy audition project or the six opus files; one 0-100
+    total score per track plus optional notes

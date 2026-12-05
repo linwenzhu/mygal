@@ -1,0 +1,62 @@
+[
+  {
+    "file": "W15_BGM_CLIMAX.opus",
+    "sha256": "63e91f30b983e8c6fd49f250a143d38adb4c6614259ac1357c41be0b48e00a98",
+    "bytes": 1622661
+  },
+  {
+    "file": "W15_BGM_DAILY.opus",
+    "sha256": "34dd68aaf9c50717b7608261da0b34f3edcb7e6f016e59d36c222297eda88ecf",
+    "bytes": 1082689
+  },
+  {
+    "file": "W15_BGM_ROMANCE.opus",
+    "sha256": "491be0eaa8991ef9cdb26bb6d06d4548fa5914d125e8e8ee27a573dbe8b3ff51",
+    "bytes": 1033173
+  },
+  {
+    "file": "W15_BGM_SAD.opus",
+    "sha256": "aff3e1d4ad21306ef8ae3c9212954bccc4e2b6c17db0ef7fe1d218f8e0681b61",
+    "bytes": 1016443
+  },
+  {
+    "file": "W15_BGM_TENSION.opus",
+    "sha256": "8e5afa904d73509f8517f4df4a1e3d9cb0bf2c479b8e31ae9b80bc49406b3e0f",
+    "bytes": 992817
+  },
+  {
+    "file": "W15_BGM_TITLE.opus",
+    "sha256": "bdb7480bbb9547eba122fc8accf7cb33e6d621639b707def96b3e6cc1b647913",
+    "bytes": 1651578
+  },
+  {
+    "file": "W15_BGM_CLIMAX_NATURAL.wav",
+    "sha256": "2b5704bb44c74f51689932ccb1af151dfb4e5603a9571f8d8866963a1039e592",
+    "bytes": 25920044
+  },
+  {
+    "file": "W15_BGM_DAILY_LOOP.wav",
+    "sha256": "b4bd933692903ded496a5a3bb6a54c13a3e5fd824eccedd3967d6e5715a69db6",
+    "bytes": 16676042
+  },
+  {
+    "file": "W15_BGM_ROMANCE_LOOP.wav",
+    "sha256": "77d4f62e26fc805c6820b096978aa374b7a72d3bdb4ec72a0f35a92da81888eb",
+    "bytes": 16731182
+  },
+  {
+    "file": "W15_BGM_SAD_LOOP.wav",
+    "sha256": "b7cf00de9413a040e4b5a1b30268160c01b5ae9e1f6f0c5e91d22f57e5fd2f07",
+    "bytes": 16696400
+  },
+  {
+    "file": "W15_BGM_TENSION_LOOP.wav",
+    "sha256": "38a6f79c2cf875d1e487b7eb3166022c87009106122c7d4dd4242fa4ac64eb04",
+    "bytes": 15324944
+  },
+  {
+    "file": "W15_BGM_TITLE_LOOP.wav",
+    "sha256": "4a47e6243a5ae2f2198c5e72de8dcb6e6d932e5c89acbf10b6cae99286c98ee0",
+    "bytes": 24988538
+  }
+]

@@ -1,0 +1,205 @@
+{
+  "mode": "manual-dsh",
+  "charged": "0",
+  "charge_or_hold": "0",
+  "unknown_attempts": 0,
+  "jobs": [
+    {
+      "id": "R0-VISION__kimi-candidate",
+      "blocked": [
+        "required capability is unavailable or unverified",
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-TOOLS__deepseek-flash",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-TOOLS__glm-candidate",
+      "blocked": [
+        "required capability is unavailable or unverified",
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-TEXT__glm-candidate",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-TEXT__deepseek-v4-pro",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-VISION__deepseek-v4-pro",
+      "blocked": [
+        "required capability is unavailable or unverified",
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-TEXT__kimi-candidate",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-VISION__deepseek-flash",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-VISION__glm-candidate",
+      "blocked": [
+        "required capability is unavailable or unverified",
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-TOOLS__kimi-candidate",
+      "blocked": [
+        "required capability is unavailable or unverified",
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-TEXT__deepseek-flash",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "R0-TOOLS__deepseek-v4-pro",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T02__deepseek-v4-pro",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T02__kimi-candidate",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T02__glm-candidate",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T01__glm-candidate",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T01__deepseek-v4-pro",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T01__kimi-candidate",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T03__kimi-candidate",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T03__glm-candidate",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T03__deepseek-v4-pro",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T01__deepseek-flash",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T03__deepseek-flash",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    },
+    {
+      "id": "T02__deepseek-flash",
+      "blocked": [
+        "DSH provider/model capability not verified",
+        "pricing or enforceable request caps unknown"
+      ],
+      "attempts": []
+    }
+  ]
+}

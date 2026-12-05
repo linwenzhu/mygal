@@ -1,0 +1,90 @@
+{
+  "profiles": [
+    {
+      "id": "deepseek-flash",
+      "provider": "deepseek-official",
+      "request_model": "deepseek-flash",
+      "accepted_return_models": [],
+      "status": "pending",
+      "harness_version": "0.2.2-rc.5",
+      "endpoint_type": "native",
+      "endpoint": "https://api.deepseek.com",
+      "capability_source": "installed dsh-llm-deepseek README + list_subagent_models; no R0 call",
+      "context_tokens": 1048576,
+      "output_tokens": null,
+      "max_requests": null,
+      "efforts": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "effort": "high",
+      "temperature": null,
+      "vision": true,
+      "tools": true
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "provider": "deepseek-official",
+      "request_model": "deepseek-v4-pro",
+      "accepted_return_models": [],
+      "status": "pending",
+      "harness_version": "0.2.2-rc.5",
+      "endpoint_type": "native",
+      "endpoint": "https://api.deepseek.com",
+      "capability_source": "built-in catalog; not authorized for this session",
+      "context_tokens": 1048576,
+      "output_tokens": null,
+      "max_requests": null,
+      "efforts": [
+        "off",
+        "low",
+        "high",
+        "max"
+      ],
+      "effort": "high",
+      "temperature": null,
+      "vision": false,
+      "tools": true
+    },
+    {
+      "id": "kimi-candidate",
+      "provider": "moonshotai",
+      "request_model": "unknown",
+      "accepted_return_models": [],
+      "status": "pending",
+      "harness_version": "0.2.2-rc.5",
+      "endpoint_type": "unknown",
+      "endpoint": "https://api.moonshot.ai/v1",
+      "capability_source": "provider not configured; model id must come from account discovery",
+      "context_tokens": null,
+      "output_tokens": null,
+      "max_requests": null,
+      "efforts": null,
+      "effort": null,
+      "temperature": null,
+      "vision": null,
+      "tools": null
+    },
+    {
+      "id": "glm-candidate",
+      "provider": "zai",
+      "request_model": "unknown",
+      "accepted_return_models": [],
+      "status": "pending",
+      "harness_version": "0.2.2-rc.5",
+      "endpoint_type": "unknown",
+      "endpoint": "https://api.z.ai/api/coding/paas/v4",
+      "capability_source": "provider not configured; model id must come from account discovery",
+      "context_tokens": null,
+      "output_tokens": null,
+      "max_requests": null,
+      "efforts": null,
+      "effort": null,
+      "temperature": null,
+      "vision": null,
+      "tools": null
+    }
+  ]
+}

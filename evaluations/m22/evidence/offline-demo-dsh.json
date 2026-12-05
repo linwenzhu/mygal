@@ -1,0 +1,97 @@
+{
+  "mode": "mock",
+  "real_requests": 0,
+  "real_cost": "0",
+  "simulated_jobs_completed": 24,
+  "vision_capability_blocks": 2,
+  "confirmed_transient_retries": 1,
+  "blind_candidates": 8,
+  "m21_structure_checks": 0,
+  "author_graded": false,
+  "aggregate": [
+    {
+      "phase": "R0",
+      "task": "R0-TEXT",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R0",
+      "task": "R0-TOOLS",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R0",
+      "task": "R0-VISION",
+      "status": "ok",
+      "attempt_count": 1
+    },
+    {
+      "phase": "R1",
+      "task": "T01",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R1",
+      "task": "T02",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R1",
+      "task": "T03",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R1",
+      "task": "T03",
+      "status": "transient",
+      "attempt_count": 1
+    },
+    {
+      "phase": "R2",
+      "task": "T01B",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R2",
+      "task": "T02B",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R2",
+      "task": "T03B",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R2",
+      "task": "T04",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R2",
+      "task": "T05",
+      "status": "ok",
+      "attempt_count": 2
+    },
+    {
+      "phase": "R2",
+      "task": "T06",
+      "status": "ok",
+      "attempt_count": 1
+    },
+    {
+      "phase": "R2",
+      "task": "T07",
+      "status": "ok",
+      "attempt_count": 2
+    }
+  ]
+}

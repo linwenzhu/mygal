@@ -1,0 +1,1 @@
+M22: real DSH input workspace must be outside Git worktrees

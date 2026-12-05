@@ -1,0 +1,15 @@
+{
+  "task": "M24-D",
+  "fixed_pack": "436eb8d0740d77044d89032a86a40f13aeb1d5ed",
+  "sdk": "8.6.2.26112614",
+  "candidates": 3,
+  "playable": ["A", "C"],
+  "blocked": ["B"],
+  "model_responses": 58,
+  "title_requests": 0,
+  "conditions_match": false,
+  "cost_estimate_usd_range": ["0.724527", "0.790572"],
+  "budget_cap_usd": "1.00",
+  "author_scored": false,
+  "mapping_public": false
+}

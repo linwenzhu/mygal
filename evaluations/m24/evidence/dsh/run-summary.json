@@ -1,0 +1,65 @@
+{
+  "task": "M24-D SC001 storyboard playtest",
+  "fixed_pack": "436eb8d0740d77044d89032a86a40f13aeb1d5ed",
+  "baseline": "ad02d21556b6d7c39306818e40df352e91ea789d",
+  "sdk": "8.6.2.26112614",
+  "scene": "SC001",
+  "skill_mode": "read",
+  "conditions_match": false,
+  "deviations": [
+    "subagent harness appended a 364-character final-answer suffix; prompt body matches frozen task.md",
+    "candidates used read/bash tools to inspect the workspace; no parent rewrite or candidate editing",
+    "read mode: Skill and contract were inlined in task.md; skill-source copy kept in each input workspace"
+  ],
+  "candidate_count": 3,
+  "model_responses": 58,
+  "title_requests": 0,
+  "by_slot": {
+    "A": "playable",
+    "B": "blocked",
+    "C": "playable"
+  },
+  "playable": 2,
+  "blocked": 1,
+  "slots": {
+    "A": {
+      "status": "playable",
+      "routes_compiled": 2,
+      "strict_text_and_options": 48,
+      "frame_count": 99,
+      "all_line_frames": true,
+      "minimum_middle_gap_px": 462,
+      "lint_exit": 0,
+      "native_runner_exit": 0,
+      "issues": [
+        "some motion/transition midpoints were not captured (coverage, minor)"
+      ],
+      "audio_listening": "unknown"
+    },
+    "B": {
+      "status": "blocked",
+      "responsibility": "model",
+      "issue": "entry/SC001_L016_2:sc001_return sc001_end/SC001_S009/event 1: branch state leaks into a shared interaction; explicitly reconcile it",
+      "repaired": false
+    },
+    "C": {
+      "status": "playable",
+      "routes_compiled": 2,
+      "strict_text_and_options": 48,
+      "frame_count": 112,
+      "all_line_frames": true,
+      "minimum_middle_gap_px": 36,
+      "narrow_gap_lines": ["SC001_L046", "SC001_L047"],
+      "lint_exit": 0,
+      "native_runner_exit": 0,
+      "issues": [
+        "some motion/transition midpoints were not captured (coverage, minor)",
+        "minimum middle gap 36 px at L046/L047; author visual review needed"
+      ],
+      "audio_listening": "unknown"
+    }
+  },
+  "author_packet": ".local/m24/author/",
+  "private_mapping": ".local/m24/private/anonymous-map.json (not committed)",
+  "cost": "see cost.json"
+}

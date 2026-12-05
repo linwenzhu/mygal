@@ -1,0 +1,17 @@
+{
+  "files": {
+    "SC001-routes.json": "a06a91e2d64a82f305d99aae06742296a63d2f702440998347e0695b058d5d43",
+    "assets/registry.json": "5e593cbccc19ac4280bb83f217d21eb97d70cebdd2edcc4ca229dce19790ddf5",
+    "assets/stage.md": "0a9878f24cfc3e108d85693abdc2fd079c5060ccafe96d49ab4ee79f971e77ae",
+    "skill-source/mygal-storyboard-v2/SKILL.md": "b3988a5bba43995170416152e6f18ba2119caf24267f088eb4a7b314909b5439",
+    "skill-source/mygal-storyboard-v2/references/contract.md": "9d6a0dc6c0b0d614978140db6034a704d375997eaa7f20843de402e0faa37a7d",
+    "stage-geometry.json": "6d6be3698a1e695fe0a3eb3996cc847c31d8ad66f5279dc5123a724e53d0fe6d",
+    "story/characters.md": "9bece3e4c70738946bd73ba13f51c2a9276c6d59ee1a5c499b784f561399fd1c",
+    "story/fixtures/scripts/SC001.yaml": "01ffedcc91df4002392a599a80f0c389067cb07d28b958a53064025c322fffd0",
+    "storyboard/schema/README.md": "4db9d4bd8d6d33a1229c49aa7895fae656b168887eb204223032a336df430e6a",
+    "storyboard/schema/capabilities.yaml": "fb11b98cac2d82d254ffb791f799502eba41251f15aead0a5552b35faf267945",
+    "task.md": "139d6e1f902e3a591af42592260d64a52ffb881b4862c02c7058945bd32d59e7"
+  },
+  "sha256": "03c313fa4766300d5fd643c8ff54cd77669c5a4cbd151f2b2c70aaf16e2e4f60",
+  "skill_mode": "read"
+}

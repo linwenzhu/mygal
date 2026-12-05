@@ -76,3 +76,7 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新追加：M22-D 多模型真实使用
 读取 [M22任务书](m22_multimodel_evaluation.md)。保留M21验收及M19独立任务；先核对本机DSH/Provider/模型实际能力与固定输入、准备成本估算，API仅作者本机配置。Codex固定工具交付后用feature/m22-dsh-eval；未经作者明确批准费用范围不发付费/消耗余额请求（含R0）。先四候选三题12项，未配置不凑数；后续按筛选和预算扩展。真实DSH、独立会话、相同Skill、无自动路由，匿名总分和客观审稿指标；不自行调用Codex、不重复开发、不上传密钥/正式企划、不合并main。
+
+
+## 最新追加：M22-R 两个多模型插件试验
+执行 [M22-R](m22_router_plugin_trial.md) §2 DSH 任务。当前 0.2.2-rc.5 先在隔离 profile 验证 dsh-model-router v0.4.0（固定 f97a824），按实际 Kimi/GLM provider ID 覆盖目录，启用精确 Subagent model-selection allowlist 并新开 Session。先做安装/设置/负例 dry-run；真实委派前提交每次及总费用估算，作者明确预算前不发 API 调用。核对结果真实 route/fallback，串行，不并发。dsh-team-router v2.2.2 固定要求 0.2.3-alpha.3，当前 host 禁止强装/绕过；待 Codex 提供完全隔离 host 方案后再评估。已有 M22 mock 探针不是实机证据。单模型基准关闭 router，不混入模型对比。分支 feature/m22-dsh-eval，不手传、不调用 Codex、不合并 main。

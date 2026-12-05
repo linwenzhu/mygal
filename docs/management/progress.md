@@ -30,3 +30,5 @@
 2026-12-05 作者明确要求今后主动安排Codex高价值研发；D013固化长期分工。当前M21拆为[M21-C](../tasks/m21_codex_toolchain.md)（Codex接管R1核心修复、V2 Skill设计、编译器与校验器/P1写作Skill审查）与[M21-D](../tasks/m21_dsh_validation.md)（Mac DSH交接、M19匿名、内容创作与独立实机验收）。以固定提交自动交接，保护DSH本地已做成果；远端尚未见新R1/M21代码，任务已安排，未宣称执行完成。Windows既有任务继续。
 
 2026-12-05：作者准备第三方API，新增[M22多模型评测](../tasks/m22_multimodel_evaluation.md)，Codex研发评测工具及路由研究，DSH真实执行、作者匿名评分；首轮拟四模型三题，后续筛选与组合复验。具体API可用性、费率和预算尚待核实/批准，不宣称模型优劣；M21当前远端有新提交，未在本任务中审阅，仍按既有验收门禁。Windows后续视觉实验，既有任务不变。
+
+2026-12-05：作者配置 Kimi API 后要求测试两个 DSH 多模型插件。M22-R 已下发：model-router v0.4.0 在当前 0.2.2-rc.5 声明范围内，可先隔离实测；team-router v2.2.2 固定要求 0.2.3-alpha.3，不可强装，Codex 研究隔离 host。M22-D 已有 mock probe 但 host_loaded=false/network_requests=0，当前仍无真实插件加载/跨模型委派证据。先零调用验证，真实 API 派单待作者明确预算。

@@ -30,3 +30,7 @@ R3组合验证：基于R1/R2结果（非既定排名）挑2个主笔候选、合
 作者尚未给具体金额，默认授权新增付费预算0（包括消耗付费余额），不是建议最终测试费用为0。Codex/DSH在R0前列出每provider币种、官方费率及时间/链接、缓存/输出/推理计费规则、预计每项token和保守上限、计划请求次数（含R0、失败重试、修订、审稿）、预计总费用、预算上限及单provider限额；作者确认后仅在该范围执行。建议初轮额度作为待批准估算，不擅自设定具体金额或充值。优先官方控制台限额；预算不足、费率或实际消耗不可核实、请求状态不明时停止相关付费项，保留状态并继续免费/独立任务；不无限重试、自动续费、自动升级模型。真实费用以provider usage账单为准；估算单独标注，无法读取账单写unknown，不声称准确。API key本地保管，不上传凭据。
 ## 6. 交付与选型
 DSH提交 evaluations/m22/{runs/（脱敏且允许共享）,metrics.csv,provider-capabilities.md,cost-estimate.md,blind-scores-template.csv,report.md,decision-matrix.md}、docs/macos/deepseek/M22_dsh_validation.md；本地匿名阅读入口和真实路径/打开命令，映射及未批准输出本地gitignored，不在public仓库泄露。每任务保留请求/返回模型、源hash、日志、raw/final、失败与重试、费用、工具成功率、作者评分状态。明确首选/备选/廉价模式/触发升级的条件与证据置信度，给每阶段选择理由与预算模型；高质量但昂贵时用作者分数/严重缺陷/人工返工解释取舍。作者评分前只能初步技术筛选，不替作者宣布文学优胜。只有实际验证且作者认可后才提议静态角色配置或router，默认手动选择，保留回退；不更改正式游戏或自动启动生产、不合并main。
+
+
+## 最新追加：M22-R 路由插件试验
+执行 [M22-R 插件专项](m22_router_plugin_trial.md)。固定源码：dsh-model-router 0.4.0/f97a824；dsh-team-router 2.2.2/0c480ee。当前 DSH 0.2.2-rc.5 只先实机验证前者（声明兼容 >=0.2.2-rc.1，rc.5 具体实测仍待做）；后者固定要求 0.2.3-alpha.3，不可在当前 host 强装/绕过，Codex 研究隔离 host 方案。M22-D 已有纯模块 mock 探针，host_loaded=false/network_requests=0，不代表真实安装。用户已配置 Kimi API，DSH 先核对实际非敏感 provider/model IDs 并覆盖插件内置 moonshot/zai provider 映射；精确 Session allowlist、新 Session、检查 fallback，先无调用验证。实际跨模型请求先报一次最小费用及总上限，待作者明确预算后执行。单模型基准实验关闭路由器，防止模型串组。

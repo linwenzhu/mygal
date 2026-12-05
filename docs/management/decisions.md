@@ -32,3 +32,7 @@ Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP�
 
 ## D014 · 多模型分阶段实测后选型
 作者准备API并要求M22；优先四模型小规模同DSH/Skill对照，按任务质量、客观错误、成本、人工返工选角色，不以通用榜单直接定生产模型。Codex负责可复用工具，DSH执行，作者匿名总分；模型ID/实际能力现场核查，未经作者明确预算批准新增付费调用默认0，不暴露密钥，不启用自动路由或未批准外发数据。M21视觉门槛仍有效，后续组合通过后才提议部署。
+
+
+## D015 · M22 路由插件分阶段试验
+作者明确要求测试 dsh-model-router 与 dsh-team-router。先在当前 DSH 0.2.2-rc.5 试验前者 v0.4.0；它声明 >=0.2.2-rc.1，仍须本机实测；按真实自定义 provider ID 映射，启用 Subagent model-selection 策略并新建 Session，检查 unknown ID fallback。后者 v2.2.2 的上游 manifest/peerDependencies 固定要求 DSH 0.2.3-alpha.3，不在现有 host 强装，Codex 研究隔离 host 方案。M22-D 已有静态/mock 探针，不等于 host 加载/真实委派。付费跨模型调用需先估算并获得作者预算金额；单模型能力评测关闭路由器。不得为测试破坏现有 DSH 配置。

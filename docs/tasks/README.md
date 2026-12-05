@@ -56,3 +56,6 @@ Mac DSH优先完成R1共用演出修复并开展 [M21 分镜Skill V2](m21_storyb
 
 ## 最新追加：M22 多模型选型
 作者准备API，新增 [M22任务书](m22_multimodel_evaluation.md)。Codex负责固定评测工具与router研究，M21 P0先收尾；Mac DSH接入能力核查及实际对照，预算批准前只做无收费准备。P0 DeepSeek Flash/Pro、Kimi、GLM，实际ID以Provider为准；Windows第二阶段视觉测试，当前原任务继续。默认不启用自动路由、不上传密钥/正式企划、不手传、不合并main。
+
+## M22-R · 多模型路由插件实机试验
+作者要求测试两个插件，执行 [M22-R](m22_router_plugin_trial.md)。当前 0.2.2-rc.5 先实测 dsh-model-router v0.4.0；dsh-team-router v2.2.2 要求 0.2.3-alpha.3，先由 Codex 研究隔离宿主方案，禁止强装或升级现有环境。DSH 先做零调用安装/配置/负例验证，实际 API 派单需单独估算并取得作者预算批准。单模型基准关闭 router。

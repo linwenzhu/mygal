@@ -53,3 +53,6 @@
 
 
 2026-12-05：审阅 DSH 4f8f964，实际4篇旁路预览已经生成、两Skill证据齐全，prompt hash差异和output超限导致原严格ledger不能导入；约USD0.247145为usage估算而非账单，额外费用未知。管理决定接受四篇为探索性内部选型样本，不要求作者重跑，保留历史严格ledger与限制。发布 [M23-R1](../tasks/m23_r1_internal_writing.md) 给DSH：现有匿名包交付、总分后揭盲、GLM两篇预算/能力准备、M24只准备。新付费预算尚无明确批准；旧USD5不挪用。Codex不追加评测工程，Windows W14结项。
+
+
+2026-12-05：审阅 ad02d21，M23 内部六稿（DeepSeek/Kimi/GLM各2），作者暂定 Kimi > GLM > DeepSeek，无数值分；GLM真实可用，probe+2稿，已知费用估算合计约USD0.5564（不含全部额外路径，实际账单未知，原严格ledger 0）。内部写作选型结项。发布 [M24-C](../tasks/m24_codex_storyboard.md)、[M24-D](../tasks/m24_macos_dsh_storyboard.md)，首轮单SC001×3候选，统一M21契约/素材/编译与匿名真实演出，费用需新审批，先准备；SC002/M25后续另派。W14结项。

@@ -93,3 +93,7 @@ R3 Codex 6cf18c7 及 DSH 9baab10 已审阅：112项自动化测试、11项真实
 
 ## 最新调度 · M23-R1 内部创作对照（2026-12-05）
 DSH 4f8f964 已生成4篇实际旁路预览（DeepSeek Flash/Kimi 各两篇），原严格 ledger 仍0、prompt差异及 output cap 超限如实保留，估算约 USD0.247145（非账单）。接受四篇为探索性内部样本，**不重跑**。执行 [M23-R1](m23_r1_internal_writing.md)：DSH 先交匿名阅读与单一总分表，再准备 GLM5.4 两篇补测、M24 零费用准备；新增付费预算未批准，不挪用 USD5 Router 专项。原严格 ledger 不修改、不伪造票据；Codex 暂不追加工程，Windows W14 结项。
+
+
+## 最新调度 · M24 三模型分镜实机对照（2026-12-05）
+M23-R1 DSH ad02d21 已完成3模型×2题共6篇，作者临时排序 Kimi > GLM > DeepSeek（无数字分，跨批次、小样本），内部写作选型结项；已知估算约USD0.5564含GLM探针，不是账单。发布 [M24-C](m24_codex_storyboard.md)（Codex复用M21统一题包与实机验收）和 [M24-D](m24_macos_dsh_storyboard.md)（DSH三模型同SC001分镜、匿名可玩演出）。首轮最多3份，SC002不提前生成；先零费用准备，M24真实费用须新明确审批，旧Router USD5不可挪用。W14结项，M25待另派。

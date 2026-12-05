@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "renpy": "8.6.2.26112614",
+  "upstream": [
+    {
+      "checkout": "drama-skills",
+      "git_url": "https://github.com/zenstory-ai/drama-skills.git",
+      "commit": "028d8698c5ce18d66dba4d6e975fa82fb294869e",
+      "license_note": "MIT License",
+      "files": {
+        "skills/short-drama-storyboard/SKILL.md": "dc075ff0e294be9b0ea6e0dc13106d10326eb9b7d751ff980fe4eaca62ac25e8",
+        "skills/short-drama-storyboard/references/blocking-playbooks.md": "6381bc79adda4b8a2a53f6c8766c4efebef92b065f679436fd1438ad29201f34",
+        "skills/short-drama-storyboard/references/shot-craft.md": "956f2c64e7eec123a20d52521ad4927b09616667ec0f601df3fd9eb34ae59014",
+        "skills/short-drama-storyboard/references/stage-contract.md": "affca08ec1555f6db73bb2312e0fd70f76535347a01107e9892f119597e03d05",
+        "skills/short-drama-storyboard/references/format-spec.md": "147f9cd8bf7c166e34818b6351d564a83b536b0d5b1089c2e642073a9a5f7efb",
+        "skills/short-drama-review/SKILL.md": "e6e19374e281fa191672e922ce343bcb094862b747e551056aa76da02f840c0d",
+        "skills/short-drama-review/references/rubric-visual-motion.md": "613a0a626d5fffdb32f716abd01aaaa03fcacb3387a6b0c45b2d235f4f86b250",
+        "skills/short-drama-review/references/stage-contract.md": "69f34e7f10efc9aac86149f11a1d79541249140816e4c406b8024b4e189c28a9",
+        "skills/short-drama-review/references/generated-media.md": "9b9b6970559e55df51aa666ebcffa05d5dbe75365a38e71dad6ad3d81bd26fcb",
+        "skills/short-drama-assets/references/continuity-and-locks.md": "16a01e544e9df9e2a843af130dd337362308b569a89839439b6d44d38bd308b8",
+        "LICENSE": "840bdb5ba503ca4397f5a6049e6e8da182330f83bb70006d5656d7dd00674e9b"
+      }
+    },
+    {
+      "checkout": "galforge",
+      "git_url": "https://github.com/lyra-planet/galforge.git",
+      "commit": "e80718864e6b0d6cfc95ee16cca72c2ebeb0872a",
+      "license_note": "MIT License",
+      "files": {
+        "SKILL.md": "71c9a3d805fa2bcdbc0a4269605c2fb32bd38022d44d87c4aa125b92824add04",
+        "references/consistency-review.md": "ae4e55ee9f891cc0300dfd9bb4a72b590cac05a58b7b228e6258fd29f521f027",
+        "references/character-writing.md": "d2c2d0fd4bd31e05a60517aefaa4a33f7d76aada4b76e924802f42dfe5c8cd71",
+        "references/defaults-check.md": "e80c2318756652fde5ab724591f5e5b31c7922d27f2ebfc38f98ade86d3b5236",
+        "references/engine-notes.md": "7ea56532d4e8f6b2d4515b8959af3012aa0687d0c05582049f6e19b32ac8eb8f",
+        "LICENSE": "a27478fd9b3e03812cbf50a0b35bc48e8d9a36597be3fa44ead7b7559d88a34a"
+      }
+    },
+    {
+      "checkout": "renpy-agent",
+      "git_url": "https://github.com/little-KaoKao/renpy-agent.git",
+      "commit": "9664c1af2d9e2920dcf1d00134e37417770984be",
+      "license_note": "no root LICENSE file located at pin",
+      "files": {
+        "resources/renpy-storyboard/SKILL.md": "6405a6474bdb338a162f7cc5796e0b00d75930a0499a786dbb4ba57354862219",
+        "resources/renpy-storyboard/assets/storyboard-template.md": "4f84265d0c309ff7b2a4525b28dde1417b2ed177f04a875798f158988c2ecad6",
+        "resources/renpy-storyboard/references/full-inventory.md": "b51794fb74f9cd05793a48c7f0c429648d0557998594925744a720afb229a7b4",
+        "resources/renpy-storyboard/references/effects-catalog.md": "fa0badfc11d79d0ad26aa3bab696c59f1a20e1731ecf1746d67504ae16edb165",
+        "resources/renpy-storyboard/references/renpy-mapping.md": "560ab7218269e27c54f15e3acaddcdc9743795d4bf42b10429bbd18120c56311"
+      }
+    },
+    {
+      "checkout": "oh-story",
+      "git_url": "https://github.com/zenstory-ai/oh-story-claudecode.git",
+      "commit": "545d022adfe00484d98d415747db7210c8a787aa",
+      "license_note": "MIT License",
+      "files": {
+        "skills/story-short-write/SKILL.md": "0e4178483877d01714372d19eb68461a3183af647ab7dabfbd6bb81a24cc5b34",
+        "skills/story-review/SKILL.md": "b3fda6632dc399cf594442b667c3d2c92267d9c1fea521d591909de38426733d",
+        "skills/story-review/references/solo.md": "a836ed8f06a2d4c7a3570ca7cbe3a89484a42674a87c0c26959a8b91bae8b877",
+        "skills/story-review/references/style-resolution.md": "466b6d66756c0cce6c94887262d8c8f9c457fbc74871d7207493509e36d48315",
+        "skills/story-deslop/SKILL.md": "fc65fb433538649de43c1299c717608850132e2337f2747eb0f87398ead76726",
+        "LICENSE": "52c71355258924a967927780245f70677b38ff7d073c03f9096df33888f34653"
+      }
+    }
+  ],
+  "mygal": {
+    "management": {
+      "commit": "f5636c9e37c266039717f61d53294fec11ed1e85",
+      "files": {
+        "docs/tasks/m21_codex_toolchain.md": "a3bd108cd264063d176f82031dac496abba40ffd4c722012f16e5b3b10e76b51",
+        "docs/tasks/m20_visual_repair.md": "e2707b973b3996bab82e75645ca891c3771cda0cb25e900bfa3089853d3b7fb0"
+      }
+    },
+    "content": {
+      "commit": "1dfc5c4bd911ad814044c368b32173d004a36212",
+      "files": {
+        ".agents/skills/mygal-avg/SKILL.md": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
+        ".agents/skills/mygal-storyboard/SKILL.md": "8e8a18dc4f24a427a50160039f339135cb1e37b97c1a46d8e99daaef483661e7",
+        "storyboard/schema/README.md": "4db9d4bd8d6d33a1229c49aa7895fae656b168887eb204223032a336df430e6a",
+        "storyboard/schema/capabilities.yaml": "fb11b98cac2d82d254ffb791f799502eba41251f15aead0a5552b35faf267945",
+        "assets/manifest.yaml": "0a31cbd664951803061dda554557dd5f8270ec9b540e432f0500ec6309d29b21",
+        "story/fixtures/scripts/SC001.yaml": "01ffedcc91df4002392a599a80f0c389067cb07d28b958a53064025c322fffd0",
+        "story/writing_style.md": "394b78bb17523060bf7a057eaa47c6031586932e25b180513e75b4c961f8a7d9",
+        "evaluations/dsh/SC002/SC002.yaml": "5fcb007918f17d062fd83c61c9297830170a480ffcf17bbba0a95330b201283a"
+      }
+    },
+    "runtime": {
+      "commit": "8abf49280db9fdff3378280174183cbe46b35faf",
+      "files": {
+        "game/characters.rpy": "1de21a0e60aa987599e8b3de16e44524a4d369e44e1c0c5f16a002b5bc5dee36",
+        "game/transforms.rpy": "04d9e792227480cd187d81631c1435ffb2d9fcfa955f73a589aa04d24ff8fbcf",
+        "tools/validate_storyboard.py": "036bb4cbef9537b6eb00d9d2293677419274f1c97167ca9af076aba4343b77ee",
+        "uv.lock": "9c6ab246edf7f14edcc1a24fd28fcc0ecef3252227556b5c19d18817aa50a812"
+      }
+    },
+    "m20": {
+      "commit": "7eb7eb5736dec34bfe41a88369221b48e010afea",
+      "files": {
+        "evaluations/m20/inputs/SC002.yaml": "5fcb007918f17d062fd83c61c9297830170a480ffcf17bbba0a95330b201283a",
+        "evaluations/m20/inputs/SC003.yaml": "0905bb90edfc918e47c9e100e2f65491e61bb4bdd7718dc2fbf3c8617b3f1188"
+      }
+    },
+    "legacy_tools": {
+      "commit": "434821b6b88214c073f419d998941cc66be778bf",
+      "files": {
+        "evaluations/m20/tools/render_scene.py": "8698b9b085d6c76f78b2731f456eabb24296860320e14b95d62d3c1a8cad2370",
+        "evaluations/m20/tools/build_blind.py": "52cd591889f88837c93787c8e7fc541b33c58e261810c8a00ee9b360f0c09579"
+      }
+    },
+    "r1": {
+      "commit": "33370b3924b348cfb9857dfa4803f63fbaa354d8",
+      "files": {
+        "evaluations/m20/repair-r1/state/A-SC001-r1.yaml": "7ad1eb0406fdfef37ab5776044539ade1df0e4b6643b87b5d8b3d193c2f54aef",
+        "evaluations/m20/repair-r1/state/B-SC001-r1.yaml": "416860f668aa7cdbf728955f48c6f2a97cfee78ef0bb72236d5091fa87e131b6",
+        "evaluations/m20/repair-r1/state/C-SC001-r1.yaml": "4a0fccb7443114b38f21cbb67ff80d2dd471d9b10b18b25a682d2dad418aa164",
+        "evaluations/m20/repair-r1/tools/build_r1.py": "b805cc09e899a2638fd8240f2d7987dde9713c2dd76f362f03fd9e7dbcc8b6d9",
+        "evaluations/m20/repair-r1/tools/repair_scene_v2.py": "32a6db92c51dbec7a48825f69819ebd229107a970252e8fab9f1de0e845a1b1f",
+        "evaluations/m20/repair-r1/tools/staging_check.py": "07441333e1dc432e30df791cda851c440e55697e5a5e848a0a8629476a6c6673"
+      }
+    },
+    "r1_initial": {
+      "commit": "d8de20cc687c409ed77418ba54ed19ec7973b78c",
+      "files": {
+        "evaluations/m20/repair-r1/tools/staging_check.py": "07441333e1dc432e30df791cda851c440e55697e5a5e848a0a8629476a6c6673",
+        "evaluations/m20/repair-r1/state/A-SC001-r1.yaml": "7ad1eb0406fdfef37ab5776044539ade1df0e4b6643b87b5d8b3d193c2f54aef",
+        "evaluations/m20/repair-r1/state/B-SC001-r1.yaml": "b32c0eed3754322e88e96ce02b56eb378b48104193103370184954dbd0755609",
+        "evaluations/m20/repair-r1/state/C-SC001-r1.yaml": "9189f1e175bd53e52ec70df808e5475f2e2553eabfa58c4fa49d6e98a654ca9a"
+      }
+    }
+  }
+}

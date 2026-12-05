@@ -1,0 +1,50 @@
+[
+  {
+    "base": "SPR_TEST_A_CASUAL_NEUTRAL",
+    "asset": "SPR_TEST_A_CASUAL_SMILE",
+    "canvas": [
+      500,
+      760
+    ],
+    "alpha_bbox": [
+      65,
+      2,
+      470,
+      760
+    ],
+    "alpha_mask_identical": true,
+    "changed_visible_rgb_pixels": 231662
+  },
+  {
+    "base": "SPR_TEST_B_CASUAL_NEUTRAL",
+    "asset": "SPR_TEST_B_CASUAL_UNEASY",
+    "canvas": [
+      500,
+      760
+    ],
+    "alpha_bbox": [
+      80,
+      0,
+      419,
+      760
+    ],
+    "alpha_mask_identical": true,
+    "changed_visible_rgb_pixels": 195272
+  },
+  {
+    "base": "SPR_TEST_B_CASUAL_NEUTRAL",
+    "asset": "SPR_TEST_B_CASUAL_SMILE",
+    "canvas": [
+      500,
+      760
+    ],
+    "alpha_bbox": [
+      80,
+      0,
+      419,
+      760
+    ],
+    "alpha_mask_identical": true,
+    "changed_visible_rgb_pixels": 195283
+  }
+]

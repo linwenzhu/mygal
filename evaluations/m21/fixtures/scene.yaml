@@ -1,0 +1,70 @@
+schema_version: 2
+scene_id: STG001
+route_id: ROUTE_CONTROL
+source_script: story/fixtures/scripts/STG001.yaml
+shots:
+- shot_id: STG001_SH01
+  segment: stg_intro
+  emotional_intent: 两人依次到位并保持原有左右关系。
+  events:
+  - {type: background, asset_id: BG_TEST_ROOM_DAY}
+  - type: show_character
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_NEUTRAL
+    position: left
+    animation: enter_left
+    anchor_line_id: STG001_L01
+    reason: 以独立进场验证单人画面和底锚。
+  - {type: narration, line_id: STG001_L01}
+  - type: show_character
+    character_id: CHR_TEST_B
+    asset_id: SPR_TEST_B_CASUAL_NEUTRAL
+    position: right
+    animation: fade_in
+    anchor_line_id: STG001_L02
+    reason: 另一角色加入时保留已在场演员。
+  - {type: dialogue, line_id: STG001_L02}
+  - type: expression
+    character_id: CHR_TEST_A
+    asset_id: SPR_TEST_A_CASUAL_SMILE
+    anchor_line_id: STG001_L03
+    reason: 听见对方确认，左侧听者露出短暂笑意，用于单独验证换图。
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: close_up
+    anchor_line_id: STG001_L03
+    reason: 控制样例测缩放峰值和复位。
+  - type: animation
+    character_id: CHR_TEST_A
+    animation: step_back
+    anchor_line_id: STG001_L03
+    reason: 控制样例测缩小峰值和复位。
+  - {type: dialogue, line_id: STG001_L03}
+  - {type: music, asset_id: BGM_TEST_DAILY, fadeout: 0.2, fadein: 0.3}
+  - {type: sound, asset_id: SFX_TEST_TAPE}
+  - {type: sound, asset_id: SFX_TEST_RAIN}
+  - {type: choice, line_id: STG001_L04}
+- shot_id: STG001_SH02
+  segment: stg_left
+  emotional_intent: 只在此来路出现一次画外发言。
+  events:
+  - type: animation
+    character_id: CHR_TEST_B
+    animation: fade_out
+    anchor_line_id: STG001_L05
+    reason: 离开画面后以画外声音说话。
+  - {type: dialogue, line_id: STG001_L05, offstage: true}
+  - {type: show_character, character_id: CHR_TEST_B, asset_id: SPR_TEST_B_CASUAL_NEUTRAL, position: right}
+  - {type: jump, target: stg_end}
+- shot_id: STG001_SH03
+  segment: stg_right
+  emotional_intent: 一路保持静止。
+  events:
+  - {type: narration, line_id: STG001_L06}
+  - {type: jump, target: stg_end}
+- shot_id: STG001_SH04
+  segment: stg_end
+  emotional_intent: 换到夜景，两人保持原位。
+  events:
+  - {type: background, asset_id: BG_TEST_ROOM_NIGHT, transition: dissolve}
+  - {type: dialogue, line_id: STG001_L07}

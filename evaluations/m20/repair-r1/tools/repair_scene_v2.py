@@ -118,8 +118,9 @@ class Repairer:
                 if self.visible(cid) is None:
                     self.defect(segment, shot["shot_id"], "position", "conversion", event, {"type": "noop"}, "position for hidden character")
                     continue
-                if target in CENTER and self.slot_owner("center") not in (None, cid):
-                    self.defect(segment, shot["shot_id"], "position", "conversion", event, {"type": "noop"}, "two characters may not share the center slot")
+                other_visible = [c for c in self.state if c != cid]
+                if target in CENTER and other_visible:
+                    self.defect(segment, shot["shot_id"], "position", "conversion", event, {"type": "noop"}, "center move is unsafe while another character is visible (real 500px sprites overlap); centered pose downgraded to static current slot")
                     continue
                 fixed.append({**event, "animation": None} if "animation" in event else event)
                 if "animation" in event:
@@ -146,6 +147,10 @@ class Repairer:
                     if owner not in (None, cid):
                         self.defect(segment, shot["shot_id"], etype, "conversion", event,
                                     {"position": DEFAULT_SLOT[cid]}, f"slot {slot} already occupied by {owner}")
+                        slot = DEFAULT_SLOT[cid]
+                    if slot == "center" and any(c != cid for c in self.state):
+                        self.defect(segment, shot["shot_id"], etype, "conversion", event,
+                                    {"position": DEFAULT_SLOT[cid]}, "center while another character is visible would overlap real 500px sprites")
                         slot = DEFAULT_SLOT[cid]
                     old = self.visible(cid)
                     new = {"asset": asset, "slot": slot}

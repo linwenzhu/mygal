@@ -1,0 +1,22 @@
+
+[rpytest] Starting test run
+[rpytest] Platform:      macOS-26.6.2-arm64-arm-64bit
+[rpytest] Python:        3.12.8
+[rpytest] Ren'Py:        Ren'Py 8.6.2.26112614
+[rpytest] Game Version:  0.1.0-s0
+
+[rpytest] [exc] + global
+[rpytest] [exc]   + m21
+[rpytest] [exc]     - v1_preferences_rollback
+M21_STAGE {"id": "v1-rollback-menu", "actors": {"chr_test_a": {"x": 0.2, "y": 1.0, "alpha": 1.0, "zoom": 1.0, "xoffset": 0.0, "yoffset": 0.0, "image": "m21_spr_test_a_casual_neutral", "z": 1}, "chr_test_b": {"x": 0.8, "y": 1.0, "alpha": 1.0, "zoom": 1.0, "xoffset": 0.0, "yoffset": 0.0, "image": "m21_spr_test_b_casual_neutral", "z": 2}}, "background": "m21_bg_test_room_day", "music": "audio/imported/bgm_test_daily-899d148c7fd2ae52.opus", "expected_music": "audio/imported/bgm_test_daily-899d148c7fd2ae52.opus", "pass": true}
+M21_STAGE {"id": "v1-rollback-return", "actors": {"chr_test_a": {"x": 0.2, "y": 1.0, "alpha": 1.0, "zoom": 1.0, "xoffset": 0.0, "yoffset": 0.0, "image": "m21_spr_test_a_casual_neutral", "z": 1}, "chr_test_b": {"x": 0.8, "y": 1.0, "alpha": 1.0, "zoom": 1.0, "xoffset": 0.0, "yoffset": 0.0, "image": "m21_spr_test_b_casual_neutral", "z": 2}}, "background": "m21_bg_test_room_day", "music": "audio/imported/bgm_test_daily-899d148c7fd2ae52.opus", "expected_music": "audio/imported/bgm_test_daily-899d148c7fd2ae52.opus", "pass": true}
+[rpytest] [exc]     - v1_preferences_rollback (1.450 s)
+
+[rpytest] Test outcomes (Summary)
+[rpytest] Test suites:     2 |     2 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Test cases :    15 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |    14 skipped |     0 not run
+[rpytest] Test hooks :     1 |     1 passed |     0 xfailed |     0 failed |     0 xpassed |     0 skipped |     0 not run
+[rpytest] Assertions :     5 |     5 passed |     0 xfailed |     0 failed |     0 xpassed |
+
+[rpytest] Time: 2.310 s
+[rpytest] Status: PASSED

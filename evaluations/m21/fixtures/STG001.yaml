@@ -1,0 +1,27 @@
+scene_id: STG001
+route_id: ROUTE_CONTROL
+status: draft
+use: internal_test
+start: stg_intro
+segments:
+- label: stg_intro
+  lines:
+  - {line_id: STG001_L01, type: narration, text: "控制样例，先观察入场。"}
+  - {line_id: STG001_L02, type: dialogue, character_id: CHR_TEST_B, text: "第二名角色就位。"}
+  - {line_id: STG001_L03, type: dialogue, character_id: CHR_TEST_A, text: "回应后，独立动作已结束。"}
+  - line_id: STG001_L04
+    type: choice
+    options:
+    - {option_id: STG001_L04_1, text: "从左侧来路检查", target: stg_left}
+    - {option_id: STG001_L04_2, text: "从右侧来路检查", target: stg_right}
+- label: stg_left
+  next: stg_end
+  lines:
+  - {line_id: STG001_L05, type: dialogue, character_id: CHR_TEST_B, text: "我这一句在画外。"}
+- label: stg_right
+  next: stg_end
+  lines:
+  - {line_id: STG001_L06, type: narration, text: "右侧来路保持双人静态。"}
+- label: stg_end
+  lines:
+  - {line_id: STG001_L07, type: dialogue, character_id: CHR_TEST_A, text: "两条来路汇合，检查夜景和立绘。"}

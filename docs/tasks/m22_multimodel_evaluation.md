@@ -10,7 +10,7 @@ P0候选：已有DeepSeek Flash、Pro，拟接入Kimi K3.1 Pro、GLM-5.3（系�
 - 固定任务包：inputs/、prompts/、expected/（客观答案不进入执行上下文）、skills-lock、fixtures-lock；SHA256冻结、任务ID、输入/输出格式、版本、随机化种子和运行计划。创作/审稿隔离会话和上下文；审稿真值与盲评映射仅评测端本地隔离，不让被测模型读取，公开仓库不得上传可被测端轻易发现的答案/真实映射；提供从本地种子构造合成真值、自动校验及安全导出方式。
 - runner/plan：先preview/dry-run，支持按model/task选择、断点续跑、失败分类、显式重试限额、成本与额度门禁；记录真实请求模型、实际工具调用/Skill load或read、输入/输出/缓存/推理token（无字段则unknown，不能将缓存读重复计费）、耗时、错误/超时、provider usage、费用与人工干预、重试、最终产物hash；原始日志脱敏，不能因未知费率假定零成本。模拟测试覆盖预算不足、未知费率、异常/并发/重复扣费、泄密、映射泄露、会话污染、失败后续跑。预算硬上限与单次预留/请求限额（如输出上限无法控制则拒绝自动付费运行）；若provider无法保证硬上限，明确限制并用保守预留、官方额度上限与人工门禁，不声称绝对不超费。
 - 匿名工具：各题随机编号，原稿不润色、不泄露provider/文件名/顺序；本地映射gitignored、对照样本相同；评分仅0–100总分、严重问题、可选备注；审稿/工具测试自动指标（下节），评分导入与揭盲分开。可输出本地Markdown/CSV/简单HTML，不建前后端。
-- 路由研究P1：固定检出 https://github.com/yunxiao11xie/dsh-model-router 与 https://github.com/MorseWayne/dsh-team-router 的实际可用commit，读源码、支持版本/依赖/路由规则/模型指定/权限/并行费用/失败回退/安全边界；若仓库不存在或不兼容如实记。比较原生模型选择、静态role配置、插件；只在隔离profile用mock或不消费额度的控制样例验证，不默认安装到生产DSH、不启用自动路由、不使用此前被作者拒绝的dsh-subagent-codex。预设建议是待测假设，不作为实验评分；未获模型实测和预算批准前不启用自动付费分派。插件不可用不阻塞主实验。
+- 路由研究P1（范围已收窄）：只对 dsh-model-router v0.4.0 做静态源码与兼容性审查，核查版本/依赖/模型指定/权限/fallback/失败恢复/安全边界；不测试、不安装、不研究 dsh-team-router。仅在隔离 profile 做 mock 或零费用控制样例，不启用生产自动路由，不使用此前被作者拒绝的 dsh-subagent-codex。
 - 交付 evaluations/m22/{README.md,tools/,tests/,fixtures/,prompts/,schemas/,locks/,router-study.md,HANDOFF.md}、docs/macos/M22_codex_evaluation_handoff.md，命令与退出码、实际版本、模拟验证、可用DSH入口、成本门禁限制。固定commit交DSH；不调用付费API、不生产正式候选、不代替作者评分、不合并main。
 ### M22-D（macOS DSH）接入/执行
 独立 feature/m22-dsh-eval 从Codex固定交付commit建worktree，先并行准备非敏感Provider能力表、固定测试输入、实际可用的DSH模型与Skill加载方式；保留M21验收与M19匿名任务，不重复核心开发。API未就绪先执行模拟与免费获准的本地测试；缺key/预算/某模型时完成独立任务、只记录阻塞，不循环等待。明确批准付费后按同一工具/固定计划运行，不切换模型作弊，不把直API输出冒充DSH，不自行调用Codex。问题给最小复现交指挥/Codex修复。
@@ -33,8 +33,8 @@ DSH提交 evaluations/m22/{runs/（脱敏且允许共享）,metrics.csv,provider
 
 
 ## 最新追加：M22-R 路由插件试验
-执行 [M22-R 插件专项](m22_router_plugin_trial.md)。固定源码：dsh-model-router 0.4.0/f97a824；dsh-team-router 2.2.2/0c480ee。当前 DSH 0.2.2-rc.5 只先实机验证前者（声明兼容 >=0.2.2-rc.1，rc.5 具体实测仍待做）；后者固定要求 0.2.3-alpha.3，不可在当前 host 强装/绕过，Codex 研究隔离 host 方案。M22-D 已有纯模块 mock 探针，host_loaded=false/network_requests=0，不代表真实安装。用户已配置 Kimi API，DSH 先核对实际非敏感 provider/model IDs 并覆盖插件内置 moonshot/zai provider 映射；精确 Session allowlist、新 Session、检查 fallback，先无调用验证。实际跨模型请求先报一次最小费用及总上限，待作者明确预算后执行。单模型基准实验关闭路由器，防止模型串组。
+执行 [M22-R 插件专项](m22_router_plugin_trial.md)。本轮只使用 dsh-model-router v0.4.0/f97a824；不测试、不安装、不研究 dsh-team-router。当前 DSH 0.2.2-rc.5 声明落在前者 >=0.2.2-rc.1 范围内，但 rc.5 仍待本机实测。M22-D 已有纯模块 mock 探针，host_loaded=false/network_requests=0，不代表真实安装。DSH 先核对实际非敏感 Kimi provider/model IDs 并按本机ID覆盖插件默认目录；精确 Session allowlist、新 Session、检查 fallback，先无调用验证。作者已批准本插件合成跨模型实测总预算 USD 5.00，按 M22-R 任务书逐次预留。单模型基准实验关闭路由器，防止模型串组。
 
 
 ## M22-R 预算审批范围澄清（2026-12-05）
-作者另行批准 M22-R 插件实测总预算 USD 5.00，仅适用于 `docs/tasks/m22_router_plugin_trial.md` 中两个路由插件的合成跨模型调用；两个插件及所有模型共用一个上限。该审批**不改变**本任务 M22 单模型 R0/R1/R2/R3 的默认新增付费预算 0，也不授权正式内容生产。M22-R 必须单独记账、逐次预留，已结算费用 + 未决预留 + 本次最坏成本不得超过 USD 5.00；未知费率/模型 ID/用量、无法控制最坏成本或请求状态不明时停止。
+作者另行批准 M22-R dsh-model-router 单插件实测总预算 USD 5.00，仅适用于 `docs/tasks/m22_router_plugin_trial.md` 中该插件的合成跨模型调用。该审批**不改变**本任务 M22 单模型 R0/R1/R2/R3 的默认新增付费预算 0，也不授权正式内容生产。M22-R 必须单独记账、逐次预留，已结算费用 + 未决预留 + 本次最坏成本不得超过 USD 5.00；未知费率/模型 ID/用量、无法控制最坏成本或请求状态不明时停止。

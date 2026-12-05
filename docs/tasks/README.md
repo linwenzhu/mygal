@@ -58,10 +58,10 @@ Mac DSH优先完成R1共用演出修复并开展 [M21 分镜Skill V2](m21_storyb
 作者准备API，新增 [M22任务书](m22_multimodel_evaluation.md)。Codex负责固定评测工具与router研究，M21 P0先收尾；Mac DSH接入能力核查及实际对照，预算批准前只做无收费准备。P0 DeepSeek Flash/Pro、Kimi、GLM，实际ID以Provider为准；Windows第二阶段视觉测试，当前原任务继续。默认不启用自动路由、不上传密钥/正式企划、不手传、不合并main。
 
 ## M22-R · 多模型路由插件实机试验
-作者要求测试两个插件，执行 [M22-R](m22_router_plugin_trial.md)。当前 0.2.2-rc.5 先实测 dsh-model-router v0.4.0；dsh-team-router v2.2.2 要求 0.2.3-alpha.3，先由 Codex 研究隔离宿主方案，禁止强装或升级现有环境。DSH 先做零调用安装/配置/负例验证，实际 API 派单需单独估算并取得作者预算批准。单模型基准关闭 router。
+作者最初提出的双插件试验方案已被后续决定收窄；当前只执行 [M22-R](m22_router_plugin_trial.md) 中的 dsh-model-router v0.4.0 实测，不测试、不安装、不研究 dsh-team-router。单模型基准关闭 router。
 
 
-**M22-R 预算：** 作者已批准本轮两个路由插件跨模型合计 USD 5.00，详见 [M22-R 任务书](m22_router_plugin_trial.md) 的预算审批段。此授权不覆盖 M22 单模型评测或正式内容生产。
+**M22-R 预算：** 作者已批准本轮 dsh-model-router 单插件跨模型实测合计 USD 5.00，详见 [M22-R 任务书](m22_router_plugin_trial.md) 的预算审批段。此授权不覆盖 M22 单模型评测或正式内容生产。
 
 
 **M22-R 范围更新：** 本轮仅测试 [dsh-model-router](m22_router_plugin_trial.md)，不测试、不安装、不研究 dsh-team-router。作者批准的 USD 5.00 总预算全部适用于 Model Router 合成跨模型实测，其他 M22 单模型任务预算不变。

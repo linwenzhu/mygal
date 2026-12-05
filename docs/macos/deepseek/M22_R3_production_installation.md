@@ -132,3 +132,14 @@ Provider 实际请求 ID/计费仍 unknown；本次属于作者正常账户使�
 - 旧失败会话 `2c9037ba` 确认为插件启用前的旧 Session，无 delegate 工具。
 - 费用：两次 Kimi child usage 分别约 1,633/1,661 total tokens；按官方费率估算合计约 **USD 0.0133**，父 DeepSeek 约 **USD 0.0031**，仅估算、**不是账单**。Provider request ID/账单/币种仍 unknown；USD 5 专项额度未使用，本次为作者正常账户调用。
 - 证据：`evaluations/m22/evidence/router-r3-production/post-install-audit.json`。
+
+## 10. 费用核验状态（必须明确：未完成）
+
+- 已完成：两次 Kimi child 的 usage（tokens/缓存写）、父 DeepSeek usage、官方费率页面读取、按费率计算的**估算**（Kimi 两公约 $0.0133，父 DeepSeek 约 $0.0031，合计约 $0.0164，仅估算）。
+- **未完成**：Provider 实际账单金额、请求 ID 对账、币种、缓存/推理实际计费口径、账号余额/限额、R1 一次 `/models` 是否收费。
+- 因此当前验收不能写“费用核验通过”：R3 状态应为 **production install/real delegation 技术通过，费用核验 partial/未完成**。
+- 原因：Agent 无权访问作者账户的 Provider 账单/用量页面，且不能读取/打印 API Key；仅用 token×官方费率不能替代实际扣费。
+- 关闭条件：作者提供 Kimi/BigModel 在 2026-12-05 16:42、18:04 两次 `kimi-k3.1-pro` 调用的用量/账单导出（或官方 usage API 结果），并提供对应 DeepSeek 父调用账单；据此核对 request ID、币种与实收金额。
+- 这两次是作者正常账户调用；USD 5 专项预算未使用。
+
+证据：`evaluations/m22/evidence/router-r3-production/install.json` 的 `cost_verification` 字段。

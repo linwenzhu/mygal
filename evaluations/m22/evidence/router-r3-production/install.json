@@ -91,5 +91,28 @@
     "provider_billing": "unknown; normal account usage; not charged to USD 5 special budget",
     "extra_call_note": "parent and child sessions each contain a session/title-llm-request intent routed to deepseek-flash/kimi respectively, but no title assistant response/usage is recorded; actual extra title calls unproven and should be reconciled before formal cost acceptance"
   },
-  "status": "production installed; real author-initiated Kimi delegation succeeded; provider billing/caps pending"
+  "status": "production installed; real author-initiated Kimi delegation succeeded; provider billing/caps pending",
+  "cost_verification": {
+    "status": "partial / NOT completed",
+    "usage_evidence": "child Kimi sessions record input/output/cache-write tokens; parent DeepSeek sessions record DSH usage",
+    "tariff_evidence": "DeepSeek and Kimi official pricing pages read on 2026-12-05",
+    "calculated_estimate_only": {
+      "kimi_two_calls_usd": "0.013284",
+      "parent_deepseek_estimate_usd": "approx 0.0031",
+      "total_estimate_usd": "approx 0.0164",
+      "note": "tokens x official tariff; not a bill"
+    },
+    "actual_provider_bill": "unknown",
+    "provider_request_ids": "unknown; chatcmpl response IDs exist but are not confirmed billing request IDs",
+    "currency_and_balance": "unknown",
+    "metadata_pending": "R1 /models request still unresolved",
+    "reason_not_completed": "No authorized access to provider billing/usage console/API; API keys must not be read/printed. Agent cannot turn token usage into an actual charged amount without provider statement.",
+    "required_to_close": [
+      "Kimi/BigModel account usage or bill export for 2026-12-05 16:42 and 18:04 (model kimi-k3.1-pro), or an official usage API result imported locally",
+      "DeepSeek account usage/bill for the corresponding parent calls",
+      "request/response ID mapping or provider statement lines",
+      "currency and any cache/reasoning pricing applied"
+    ]
+  },
+  "acceptance_status": "production install + real Kimi delegation technical pass; cost verification incomplete -> overall partial"
 }

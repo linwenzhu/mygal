@@ -34,9 +34,8 @@ Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP�
 作者准备API并要求M22；优先四模型小规模同DSH/Skill对照，按任务质量、客观错误、成本、人工返工选角色，不以通用榜单直接定生产模型。Codex负责可复用工具，DSH执行，作者匿名总分；模型ID/实际能力现场核查，未经作者明确预算批准新增付费调用默认0，不暴露密钥，不启用自动路由或未批准外发数据。M21视觉门槛仍有效，后续组合通过后才提议部署。
 
 
-## D015 · M22 路由插件分阶段试验
-作者明确要求测试 dsh-model-router 与 dsh-team-router。先在当前 DSH 0.2.2-rc.5 试验前者 v0.4.0；它声明 >=0.2.2-rc.1，仍须本机实测；按真实自定义 provider ID 映射，启用 Subagent model-selection 策略并新建 Session，检查 unknown ID fallback。后者 v2.2.2 的上游 manifest/peerDependencies 固定要求 DSH 0.2.3-alpha.3，不在现有 host 强装，Codex 研究隔离 host 方案。M22-D 已有静态/mock 探针，不等于 host 加载/真实委派。付费跨模型调用需先估算并获得作者预算金额；单模型能力评测关闭路由器。不得为测试破坏现有 DSH 配置。
+## D015 · M22 路由插件单插件试验
+作者决定本轮只测试 dsh-model-router v0.4.0（当前 DSH 0.2.2-rc.5 声明满足 >=0.2.2-rc.1，但仍需本机验证）。不测试、不安装、不研究 dsh-team-router，也不创建其独立 host sandbox。按本机真实自定义 provider ID 配置 Subagent model-selection allowlist，创建新 Session，检查未知 ID fallback、授权、失败/取消和真实返回 route。已有 mock probe 不等于 host 加载或真实委派。作者另行批准本插件合成跨模型测试总预算 USD 5.00，费用门禁见 M22-R；单模型基准仍关闭 delegate。不得破坏现有 DSH 配置。
 
-
-## D016 · M22-R 跨模型插件实测预算审批
-作者于 2026-12-05 明确批准 dsh-model-router / dsh-team-router 本轮合计 USD 5.00。仅限任务书 M22-R 的合成跨模型插件测试；两个插件与所有模型共用一个总额。请求前核对实际 model/provider ID、官方价格、token上限与单次最坏成本并预留，已结算+未决+本次最坏成本不得超过USD 5.00。未知费率/用量、账单不明、不可控最坏成本或到达上限即停；不自动重试/并发/充值。此授权不包括 M22 单模型评测、正式内容生产或其他任务，其他预算仍为0。
+## D016 · M22-R Model Router 实测预算审批
+作者于 2026-12-05 明确批准 dsh-model-router 单插件实测合计 USD 5.00。仅限 M22-R 合成任务的真实跨模型委派；本轮不测试 dsh-team-router。请求前核对实际 model/provider ID、官方价格、token上限与单次最坏成本并预留，已结算+未决+本次最坏成本不得超过USD 5.00。未知费率/用量、账单不明、不可控最坏成本或到达上限即停；不自动重试/并发/充值。此授权不包括 M22 单模型评测、正式内容生产或其他任务，其他预算仍为0。

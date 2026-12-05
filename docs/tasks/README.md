@@ -62,3 +62,6 @@ Mac DSH优先完成R1共用演出修复并开展 [M21 分镜Skill V2](m21_storyb
 
 
 **M22-R 预算：** 作者已批准本轮两个路由插件跨模型合计 USD 5.00，详见 [M22-R 任务书](m22_router_plugin_trial.md) 的预算审批段。此授权不覆盖 M22 单模型评测或正式内容生产。
+
+
+**M22-R 范围更新：** 本轮仅测试 [dsh-model-router](m22_router_plugin_trial.md)，不测试、不安装、不研究 dsh-team-router。作者批准的 USD 5.00 总预算全部适用于 Model Router 合成跨模型实测，其他 M22 单模型任务预算不变。

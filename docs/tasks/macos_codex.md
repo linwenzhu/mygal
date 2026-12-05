@@ -32,5 +32,5 @@ M19 六篇已交并审阅，停止创作，等待作者盲评，不再消耗Code
 读取 [M22任务书](m22_multimodel_evaluation.md) §2–6，当前M21 P0优先收尾，独立worktree feature/m22-codex-eval 复用已有匿名/校验工具，开发固定题包、可复现评测、脱敏、断点、预算门禁、模拟负例与匿名评分工具，P1核查两个DSH router插件（不启用生产）。作者准备API期间先做不收费研发；不调用付费API、不接触密钥，不覆盖M21或正式剧本，固定commit/HANDOFF交DSH。不要猜DSH接口。
 
 
-## 最新追加：M22-R Codex 静态审查与隔离宿主研究
-执行 [M22-R](m22_router_plugin_trial.md) §2 Codex 任务。独立分支 feature/m22-router-codex，固定 dsh-model-router f97a824 和 dsh-team-router 0c480ee，复核模型目录覆盖、fallback、授权、数据边界和取消/重试。重点研究如何在不升级/覆盖用户现有 DSH 0.2.2-rc.5 的前提下，官方支持地独立运行 DSH 0.2.3-alpha.3 供 team-router 实机验证；不读取 key、不安装生产、不发 API 调用。交可复现证据与阻塞结论。不要暂停/覆盖 M21 核心任务，不能把 mock 通过称实机通过。
+## 最新追加：M22-R Model Router 静态审查
+只执行 [M22-R](m22_router_plugin_trial.md) §2 的 dsh-model-router 静态审查：固定上游 v0.4.0 commit f97a824f8ad4c5d507762a6a46874cb32a5778a8，检查自定义 provider/model 配置、delegate、allowlist、fallback、授权、失败/取消、重复派单和上下文隔离，输出 docs/macos/M22_model_router_codex_review.md 及复现证据。不要测试、安装或研究 dsh-team-router；不读取 API Key、不发 API 请求、不操作用户本机 DSH、不调用 dsh-subagent-codex。独立分支 feature/m22-router-codex，不抢占 M21-C 核心任务。

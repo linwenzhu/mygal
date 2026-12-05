@@ -78,9 +78,5 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 读取 [M22任务书](m22_multimodel_evaluation.md)。保留M21验收及M19独立任务；先核对本机DSH/Provider/模型实际能力与固定输入、准备成本估算，API仅作者本机配置。Codex固定工具交付后用feature/m22-dsh-eval；未经作者明确批准费用范围不发付费/消耗余额请求（含R0）。先四候选三题12项，未配置不凑数；后续按筛选和预算扩展。真实DSH、独立会话、相同Skill、无自动路由，匿名总分和客观审稿指标；不自行调用Codex、不重复开发、不上传密钥/正式企划、不合并main。
 
 
-## 最新追加：M22-R 两个多模型插件试验
-执行 [M22-R](m22_router_plugin_trial.md) §2 DSH 任务。当前 0.2.2-rc.5 先在隔离 profile 验证 dsh-model-router v0.4.0（固定 f97a824），按实际 Kimi/GLM provider ID 覆盖目录，启用精确 Subagent model-selection allowlist 并新开 Session。先做安装/设置/负例 dry-run；真实委派前提交每次及总费用估算，作者明确预算前不发 API 调用。核对结果真实 route/fallback，串行，不并发。dsh-team-router v2.2.2 固定要求 0.2.3-alpha.3，当前 host 禁止强装/绕过；待 Codex 提供完全隔离 host 方案后再评估。已有 M22 mock 探针不是实机证据。单模型基准关闭 router，不混入模型对比。分支 feature/m22-dsh-eval，不手传、不调用 Codex、不合并 main。
-
-
-## M22-R 预算审批更新（2026-12-05）
-作者已明确批准本轮两个路由插件跨模型实测**合计 USD 5.00**，仅覆盖 [M22-R](m22_router_plugin_trial.md) 合成测试。可在任务书的费率核实、provider/model ID确认、单次最坏成本预留与账本门禁通过后进行真实跨模型调用，无需对上限内每次小额请求重复请示。两个插件及所有模型共用同一总上限，不是每个模型各5美元。已结算 + 未决预留 + 本次最坏成本必须 <= USD 5.00；未知价格/用量、无法控制最坏成本、请求状态不明或达到上限时立即停止。禁止自动重试（仅已确认瞬态错误且核账后最多一次）、并发、自动充值、额外reviewer。M22其他单模型评测仍是独立预算0；不得挪用本次审批。
+## 最新追加：M22-R 仅测试 Model Router
+执行 [M22-R](m22_router_plugin_trial.md)。作者决定本轮**只使用 dsh-model-router v0.4.0**（固定 commit f97a824f8ad4c5d507762a6a46874cb32a5778a8），不测试、不安装、不研究 dsh-team-router。当前 DSH 0.2.2-rc.5 声明落在其 >=0.2.2-rc.1 范围内，但必须本机实测。先隔离 profile 安装、核实真实 Kimi provider/model ID、配置 Subagent model-selection allowlist 并新建 Session；先完成零费用配置与负例 dry-run。作者已批准本插件合成跨模型实测合计 USD 5.00；每次调用前核对官方费率、token上限、单次最坏成本并预留，已结算+未决+本次最坏成本不得超过5美元。先做一条 Kimi 真实委派，再根据结果与剩余预算决定是否加测最多2条串行合成任务。GLM只有已配置且路由可用才加测。严格检查 result.model/route/fallback，不得将回退默认模型误记为目标模型。无并发、无自动重试、无自动reviewer；请求状态/费用未知即停止。M22单模型基准关闭delegate。分支 feature/m22-dsh-eval，不手传、不调用Codex、不合并main。

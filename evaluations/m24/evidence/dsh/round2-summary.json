@@ -14,7 +14,6 @@
   "repair": "B original SC001_S009 background transition moved after expression/position/stop_music; no dialogue, line ID, choice, route or story changes",
   "original_b": "preserved blocked; not replaced",
   "new_model_requests": 0,
-  "new_cost_usd": "0",
   "conditions_match": false,
   "metrics": {
     "routes": 2,
@@ -48,5 +47,9 @@
       "B": "deepseek-official/deepseek-flash",
       "C": "glm-custom/glm-5.4"
     }
-  }
+  },
+  "new_child_model_requests": 0,
+  "new_child_model_cost_usd": "0",
+  "parent_orchestration_included": false,
+  "note": "no new child model requests; parent tokens still consumed and included in the M24 parent estimate, not zero total"
 }

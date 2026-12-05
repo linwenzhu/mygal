@@ -23,7 +23,9 @@
     ],
     "repaired_variants": 1,
     "new_model_requests": 0,
-    "new_cost_usd": "0"
+    "new_child_model_requests": 0,
+    "new_child_model_cost_usd": "0",
+    "parent_orchestration_included": false
   },
   "conditions_match": false,
   "cost_estimate_usd_range": [
@@ -41,5 +43,16 @@
       "B"
     ],
     "note": "B characters vary in size"
+  },
+  "m24_all_in_usd": {
+    "off_peak": "0.919412",
+    "peak": "1.180342"
+  },
+  "grand_all_in_usd": {
+    "off_peak_range": [
+      "1.809201",
+      "1.829600"
+    ],
+    "peak": "2.444344"
   }
 }

@@ -9,7 +9,11 @@
     "output_tokens": 74882,
     "cache_read_tokens": 3466624,
     "cache_write_tokens": 0,
-    "rates": {"input_usd_per_m": 0.30, "output_usd_per_m": 1.20, "cache_hit_usd_per_m": 0.006},
+    "rates": {
+      "input_usd_per_m": 0.3,
+      "output_usd_per_m": 1.2,
+      "cache_hit_usd_per_m": 0.006
+    },
     "peak_usd": 0.13209,
     "off_peak_usd": 0.06605
   },
@@ -20,7 +24,12 @@
     "output_tokens": 12617,
     "cache_read_tokens": 29696,
     "cache_write_tokens": 27392,
-    "rates": {"input_usd_per_m": 2.00, "output_usd_per_m": 10.00, "cache_read_usd_per_m": 0.20, "cache_write_usd_per_m": 2.00},
+    "rates": {
+      "input_usd_per_m": 2.0,
+      "output_usd_per_m": 10.0,
+      "cache_read_usd_per_m": 0.2,
+      "cache_write_usd_per_m": 2.0
+    },
     "usd": 0.187305
   },
   "glm": {
@@ -30,14 +39,53 @@
     "output_tokens": 55213,
     "cache_read_tokens": 584064,
     "cache_write_tokens": 0,
-    "rates_cny_per_m": {"input": 8, "output": 28, "cache_hit": 2},
+    "rates_cny_per_m": {
+      "input": 8,
+      "output": 28,
+      "cache_hit": 2
+    },
     "cny": 3.392476,
     "usd": 0.471177
   },
   "total_peak_usd": 0.790572,
   "total_off_peak_usd": 0.724527,
   "title_requests": 0,
-  "parent_orchestration": "excluded",
+  "parent_orchestration": "see parent_orchestration_m24; parent tokens not in child sample totals",
   "actual_bill": "unknown",
-  "note": "usage x official rates; DeepSeek peak/off-peak range uses actual requests at 21:xx-22:04 CST; not a provider bill"
+  "note": "usage x official rates; DeepSeek peak/off-peak range uses actual requests at 21:xx-22:04 CST; not a provider bill",
+  "parent_orchestration_m24": {
+    "scope": "DSH parent session, assistant responses after 2026-12-05 21:42 CST",
+    "responses": 82,
+    "input_tokens": 57038,
+    "output_tokens": 100594,
+    "cache_read_tokens": 41990912,
+    "peak_usd": 0.38977,
+    "off_peak_usd": 0.194885
+  },
+  "m24_all_in_usd": {
+    "off_peak": 0.919412,
+    "peak": 1.180342,
+    "note": "child samples + M24 parent orchestration; actual off-peak ~0.919 under 1.00 self cap"
+  },
+  "m23_reference": {
+    "child_usd_range": [
+      "0.535974",
+      "0.556373"
+    ],
+    "parent_off_peak_usd": 0.353815,
+    "parent_peak_usd": 0.707629,
+    "all_in_off_peak_range": [
+      "0.889789",
+      "0.910188"
+    ],
+    "all_in_peak_usd": 1.264002
+  },
+  "grand_all_in_usd": {
+    "off_peak_range": [
+      "1.809201",
+      "1.829600"
+    ],
+    "peak": 2.444344,
+    "note": "M23+M24 child samples + parent orchestration; R3 earlier author Kimi calls ~0.0164 not included; actual provider bills unknown"
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "base": "F:\\MyGal-AI\\work\\s0-assets\\raw\\B_neutral_final.png",
+  "face_box_ltrb": [
+    250,
+    120,
+    398,
+    300
+  ],
+  "hair_pixels_total": 67767,
+  "raw_coverage": 0.031102,
+  "dilated_coverage": 0.029863,
+  "feather_coverage": 0.032065,
+  "hair_in_raw": 1484,
+  "hair_in_dilated": 0,
+  "hair_in_feather_band": 0,
+  "note": "mask built from face box minus background minus blue hair; dilation/feather forced off hair pixels"
+}

@@ -1,0 +1,39 @@
+{
+  "first-1.yaml": {
+    "raw_sha256": "6d9994269ae7494351642da6be3e5af287c9fb07285a1df7916aad43081b129d",
+    "input_sha256": "03c313fa4766300d5fd643c8ff54cd77669c5a4cbd151f2b2c70aaf16e2e4f60",
+    "prompt_sha256": "52454eaa5e6cfadd73e20a05575c7c876c45557c088bfe8aec186537ec7a3104",
+    "skill_mode": "read",
+    "skill_evidence": "local M24 run; task.md inlines mygal-storyboard-v2 SKILL and contract; child read workspace files",
+    "preview_sha256": {},
+    "deviations": [
+      "subagent harness appended a 364-character final-answer suffix; prompt body matches frozen task.md",
+      "child used read/bash tools to inspect the workspace; no parent rewrite or candidate editing"
+    ]
+  },
+  "first-3.yaml": {
+    "raw_sha256": "153974892ad92603eefe0fc55522fcc5f888250920598e84da3bc966c04954f1",
+    "input_sha256": "03c313fa4766300d5fd643c8ff54cd77669c5a4cbd151f2b2c70aaf16e2e4f60",
+    "prompt_sha256": "52454eaa5e6cfadd73e20a05575c7c876c45557c088bfe8aec186537ec7a3104",
+    "skill_mode": "read",
+    "skill_evidence": "local M24 run; task.md inlines mygal-storyboard-v2 SKILL and contract; child read workspace files",
+    "preview_sha256": {},
+    "deviations": [
+      "subagent harness appended a 364-character final-answer suffix; prompt body matches frozen task.md",
+      "child used read/bash tools to inspect the workspace; no parent rewrite or candidate editing"
+    ]
+  },
+  "first-2-repaired.yaml": {
+    "raw_sha256": "5dea63b99ce41fca214d92dbb517ba13c120123d52d990d0c7a80ddf00683340",
+    "input_sha256": "03c313fa4766300d5fd643c8ff54cd77669c5a4cbd151f2b2c70aaf16e2e4f60",
+    "prompt_sha256": "52454eaa5e6cfadd73e20a05575c7c876c45557c088bfe8aec186537ec7a3104",
+    "skill_mode": "read",
+    "skill_evidence": "local M24 run; task.md inlines mygal-storyboard-v2 SKILL and contract; child read workspace files",
+    "preview_sha256": {},
+    "deviations": [
+      "subagent harness appended a 364-character final-answer suffix; prompt body matches frozen task.md",
+      "child used read/bash tools to inspect the workspace; no parent rewrite or candidate editing",
+      "repaired variant: background transition moved after branch-state reconciliation; not the model original"
+    ]
+  }
+}

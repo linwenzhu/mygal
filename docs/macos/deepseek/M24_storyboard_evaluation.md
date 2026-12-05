@@ -4,7 +4,7 @@
 
 ## 结论
 
-**三份 SC001 首稿已各生成一份：A/C 可实际游玩，B 在共享结局段被编译器判为 branch state 泄漏（模型问题，保留原稿、不修复、不重生成）。** 作者入口已就绪，A/C 两条路线均可点选；B 标为无法试玩。作者尚未评分，A/B/C 与模型映射在评分锁定前不公开。费用为 usage 估算：约 **USD 0.725–0.791**，低于本次自设 **USD 1.00** 上限；实际账单 unknown。
+**Round 1：三份 SC001 首稿各一份；A/C 可实际游玩，B 在共享结局段被编译器判为 branch state 泄漏（模型问题，原稿保留、未修复、未重生成）。Round 2：作者要求修复 B 并重新盲评；B 的修复版仅重排共享段状态收束事件（不改台词/路线/剧情），与原始 A/C 一起重新随机后三份均可玩。** 原始 B 仍保留 blocked；修复版不是模型首稿，不能当严格对照。作者入口为 `author2`，评分前不公开 A/B/C 与模型映射。费用仍为 round 1 的 usage 估算 **USD 0.725–0.791**（低于自设 USD 1.00 上限）；Round 2 无新增模型请求、费用 0；实际账单 unknown。
 
 ## 固定输入与执行条件
 
@@ -27,13 +27,26 @@
 - 音频触发已记录（BGM/雨声/磁带），但未实听，音质/时长均为 `unknown`。
 - `midpoint_missing` 各为 2–4 个中点采样缺口（minor/coverage），不冒充完整动作中间帧验收。
 
-## 作者匿名体验
+## Round 2 · 修复 B 与重新盲评
 
-- A：`sh /Users/Admin1/Projects/mygal/.local/m24/author/试玩-A.command`
-- C：`sh /Users/Admin1/Projects/mygal/.local/m24/author/试玩-C.command`
-- B：本轮无法试玩，跳过评分；不修稿、不重生成。
-- 使用说明：`.local/m24/author/开始试玩.md`；每条路线各看一遍，填 `.local/m24/author/scores.csv` 的 A/C 0–100 总分和可选备注。
-- 作者界面不含模型名、Provider、费用和 A/B/C 映射；映射只在本地私有目录。
+作者要求修复 B 并重新打乱顺序后盲评。原始 B 保留、仍 blocked；修复版仅对 `SC001_S009` 做**最低限度的状态收束重排**：
+
+- 把 `background`（含 `dissolve`）从共享段第 1 事件移到 `expression`×2、`position`×2、`stop_music` 之后、第一句 `narration` 之前。
+- 不改任何台词、line ID、选项、分支、角色、素材或剧情；原始 `first-2.yaml` 完整保留。修复不是模型生成，是 DSH 的确定性重排。
+- 修复后与原始 A/C 重新交给 `m24.py compare`，**三份均 playable**：2 路线、严格 48 项、lint 0、native 0、逐句帧 100/112/99、最小中缝 36/36/462 px、中点覆盖 minor。
+- 新 A/B/C 已重新随机；其中一份是修复版，作者界面不标明哪份、也不标明模型。新映射只留本地。
+- Round 2 是探索性可玩性复核，不是严格三模型首稿对照：修复版不是模型原稿，原始 B 的失败仍留在记录中。Round 2 无新增模型请求、无新增费用。
+
+## 作者匿名体验（Round 2，当前入口）
+
+- A/B/C 均可玩；其中一份是修复版（作者界面不标明哪份），模型名、Provider、费用和映射均隐藏。
+- 入口：`.local/m24/author2/开始试玩.md`。
+  - `sh /Users/Admin1/Projects/mygal/.local/m24/author2/试玩-A.command`
+  - `sh /Users/Admin1/Projects/mygal/.local/m24/author2/试玩-B.command`
+  - `sh /Users/Admin1/Projects/mygal/.local/m24/author2/试玩-C.command`
+- 每条各走两条路线；填 `.local/m24/author2/scores.csv` 的 A/B/C 0–100 总分和可选备注。
+- Round 1 包保留在 `.local/m24/author/`（A/C 可玩、B skip），仅作记录；当前请用 `author2`。
+- 作者界面不含模型名、Provider、费用和 A/B/C 映射；映射只在本地私有目录，评分锁定后揭盲。
 
 ## 费用（usage 估算，不是账单）
 
@@ -50,14 +63,15 @@
 ## 限制
 
 - 公共素材债：旧表情整身 RGB 差异、A 无 uneasy、磁带/标签/盒子/录音机/钟声/关灯缺素材、雨声约 2.51 秒；不计入模型分镜能力。
-- B 的失败是模型分支状态问题，不是共用编译器问题；未修复。
-- C 的 36 px 中缝在工具判可玩范围内，但明显小于 A 的 462 px；作者实机判断。
+- 原始 B 的失败是模型分支状态问题，不是共用编译器问题；Round 2 修复版是确定性重排，不是模型原稿，不能替代或掩盖原始失败。
+- Round 2 三份的最小中缝为 36/36/462 px；36 px 的两份需作者实机判断是否拥挤/遮挡，工具判可玩不等于审美通过。
 - 音频未实听、动作中间帧覆盖不足、旧 R1-C 断言遗留；不能宣称完整视觉/听觉验收通过。
 - 本轮只有 SC001 一个场景，作者分数与 A/B/C 映射在锁定前不公开；写作暂定名次不能外推为分镜结果。
 
 ## 交付与本地入口
 
-- 本报告；`evaluations/m24/evidence/dsh/`（`run-summary.json`、`cost.json`、`author-entry.md`、`limitations.md`、`machine-summary.json`、`input-lock.json`、`conditions.json`）。
-- 作者入口：`.local/m24/author/`（A/C 可玩，B skip；不提交 Git）。
-- 私有原稿、A/B/C 映射、原始会话、截图与逐篇费用：`.local/m24/private/`（不提交 Git）。
+- 本报告；`evaluations/m24/evidence/dsh/`（`run-summary.json`、`round2-summary.json`、`cost.json`、`author-entry.md`、`limitations.md`、`machine-summary.json`、`input-lock.json`、`conditions.json`、`conditions-round2.json`）。
+- 作者入口：`.local/m24/author2/`（Round 2，A/B/C 均可玩，其中一份为修复版；不提交 Git）。
+- Round 1 入口保留：`.local/m24/author/`（A/C 可玩、B skip），仅作记录。
+- 私有原稿、A/B/C 映射、原始会话、截图与逐篇费用：`.local/m24/private/` 与 `.local/m24/private/round2/`（不提交 Git）。
 - 固定包：M24-C `436eb8d0740d77044d89032a86a40f13aeb1d5ed`；本报告与证据只 push `feature/m22-dsh-eval`，不合并 main。

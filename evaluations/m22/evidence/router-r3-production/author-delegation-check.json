@@ -1,0 +1,50 @@
+{
+  "checked_at": "2026-12-05T16:47+08:00",
+  "method": "local DSH session JSONL scan for tool/call mygal_model_delegate and child session records; no prompt sent",
+  "successful_delegation": {
+    "parent_session": "8dbe0ec0-38e9-4bab-b083-868523f8d61b",
+    "workspace": "/Users/Admin1/Documents/deepseek-harness/default-workspace",
+    "requested": {
+      "provider": "kimi-custom",
+      "model": "kimi-k3.1-pro"
+    },
+    "host_child_route": {
+      "provider": "kimi-custom",
+      "model": "kimi-k3.1-pro"
+    },
+    "child_session": "940d21a5-8e9f-417a-8fff-1ec8f65fe63d",
+    "fallback": false,
+    "status": "completed",
+    "stopReason": "completed",
+    "cleanup": "disposed",
+    "child_request_config": {
+      "provider": "kimi-custom",
+      "model": "kimi-k3.1-pro",
+      "maxTokens": 2048
+    },
+    "child_response": {
+      "provider": "kimi-custom",
+      "model": "kimi-k3.1-pro",
+      "responseId": "chatcmpl-6b13ce796a4f9a6ca32b59c8",
+      "stopReason": "stop"
+    },
+    "usage": {
+      "inputTokens": 207,
+      "outputTokens": 402,
+      "totalTokens": 1633,
+      "cacheWriteTokens": 1024
+    },
+    "providerReturnedIdentity": "unknown (tool result); child session records provider/model",
+    "providerRequestId": "unknown",
+    "model_inference_called": true
+  },
+  "non_delegating_session": {
+    "session": "2c9037ba-7cc4-462a-877c-9bc75a46d732",
+    "workspace": "/Users/Admin1/Projects/mygal",
+    "title": "虚构海边悬疑故事标题",
+    "finding": "no mygal_model_delegate in request tool list; assistant did not call tool and answered itself; it also tried list_subagent_models(kimi-custom) and got not-allowed (that is native route authorization, not router tool)",
+    "likely_cause": "session/tool-registry snapshot predates plugin activation or was not a fresh post-enable Session; native subagent route allowlist is separate from router delegation",
+    "fix": "create a fresh Session in the intended workspace after R3 enable, ensure parent route deepseek-flash and Settings -> Subagent policy includes kimi-custom/kimi-k3.1-pro; then send @mygal-route as first line"
+  },
+  "verification_limit": "Provider bill/actual request ID/currency/cost still unknown; do not treat as formal paid acceptance"
+}

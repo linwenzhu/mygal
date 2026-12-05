@@ -78,3 +78,28 @@ dsh plugin --profile desktop remove mygal-desktop-model-router
 | 专项父子费用上界 | 未证；USD 5 付费门禁仍 blocked |
 
 - 未上传 key/token/完整配置/私密对话；未安装 Team Router；未合并 main。
+
+## 7. 作者实际委派检测（2026-12-05 16:47）
+
+自动扫描本机 DSH 会话日志（只读技术字段，不读取/上传完整私密内容）发现：
+
+### 已成功调用 Kimi 的会话
+
+- 父 Session：`8dbe0ec0-38e9-4bab-b083-868523f8d61b`
+  （workspace: `~/Documents/deepseek-harness/default-workspace`）
+- 工具：`mygal_model_delegate`，参数 `{"provider":"kimi-custom","model":"kimi-k3.1-pro"}`
+- 返回：`status=completed`、`hostChildRoute=kimi-custom/kimi-k3.1-pro`、`fallback=false`、`stopReason=completed`、`cleanup=disposed`
+- child Session：`940d21a5-8e9f-417a-8fff-1ec8f65fe63d`
+- child 请求配置：`provider=kimi-custom, model=kimi-k3.1-pro, maxTokens=2048`
+- child 返回来源：`pi-ai provider=kimi-custom model=kimi-k3.1-pro responseId=chatcmpl-6b13ce796a4f9a6ca32b59c8`
+- usage：input 207 / output 402 / total 1633 / cache write 1024
+- 结论：**Kimi 实际被调用并返回内容**（output 为合成故事标题）；`providerReturnedIdentity`/`providerRequestId` 在工具回执里仍是 unknown，实际账单未核对。
+
+### 未调用 Kimi 的会话
+
+- Session：`2c9037ba-7cc4-462a-877c-9bc75a46d732`（workspace: `~/Projects/mygal`，标题“虚构海边悬疑故事标题”）
+- 该 Session 的请求工具列表中**没有** `mygal_model_delegate`；模型只调用了 `list_subagent_models(kimi-custom)` 得到“不被允许”，然后自行回答。
+- 这是 DSH **原生 subagent 路由授权**提示，不等于 Model Router 的 `delegate`；该 Session 也没有 R3 条件工具，因此没有委派。
+- 最可能原因：该 Session 创建/工具注册快照早于 R3 插件激活，或不是启用后的全新 Session。**请在该 workspace 新建 Session**，确保父模型为 `deepseek-official/deepseek-flash`、设置 → 子智能体设置中允许 `kimi-custom/kimi-k3.1-pro`，再以 `@mygal-route` 首行发送。
+
+证据：`evaluations/m22/evidence/router-r3-production/author-delegation-check.json`。

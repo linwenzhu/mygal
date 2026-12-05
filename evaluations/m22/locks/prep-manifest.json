@@ -1,0 +1,17 @@
+{
+  "evaluations/m22/.gitignore": "219d7a48bf2c03da0606b30033997a40ff3d95235c12ae13361770f78eb31427",
+  "evaluations/m22/README.md": "0c912070a92e54c68c6308d7d95b2733875b1942904f5ea315bb0c30e634adef",
+  "evaluations/m22/blind-scores-template.csv": "2e889bd0090d04e2fc1466377b79375558cd4455f56203f15497eb6d2a15a37c",
+  "evaluations/m22/cost-estimate.md": "d0d952f89e8cf9ba4a50796deaeb813765b6906392b0a708574d9acaf7435a4a",
+  "evaluations/m22/metrics.csv": "28d69f032d2c20e1c87dd73c7556f3ef924b82fe3f1f4ff8e0caba613338f424",
+  "evaluations/m22/plan.md": "df3260f3f4b5676751dcd023639df8a9bcd7342652aa007f18a435e49f1ad891",
+  "evaluations/m22/prompts/T01-prompt.md": "3006a9c094045b89b1156c5269efd91758daa3d747c7c4195833ee7d19532403",
+  "evaluations/m22/prompts/T02-prompt.md": "99f6725e6854370d9076067a65526daa8f7f29dd8ba76099d62340207af4aab5",
+  "evaluations/m22/prompts/T03-prompt.md": "4069b13167ed9e769cac716526db6e51a11e443cbdcb881dd0dfc32d07c3635f",
+  "evaluations/m22/prompts/common-system.md": "268a6bf95ef3449ef5e97f5679d7291ed4b8c0c2afc64cfdc22db8556ee68900",
+  "evaluations/m22/provider-capabilities.md": "f13a7a1669b6e11b424fc4c738c5f74386f1da36c46f378a01896e05be170ace",
+  "evaluations/m22/report.md": "36fa43a890362618a01fc79172e3f352df0fd79bb83623fe8a2aa00a96402c66",
+  "evaluations/m22/tasks/T01-outline.md": "1dd83b124863a5b68ae3783c74946e939e24eb84bab505cec0cd2a9f77b1536a",
+  "evaluations/m22/tasks/T02-scene.md": "e97854123c460eb94f13633d39248a53d5a8645f8c5dc7ddf105c14b24f855f9",
+  "evaluations/m22/tasks/T03-review-scene.md": "07b4d5b4c8bc2031c920358797aacf8e4782f9b47a7831de2c1e2ffd6377d5db"
+}

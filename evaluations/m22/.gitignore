@@ -1,0 +1,6 @@
+# M22 local-only evaluation material: never commit answers, mappings, raw outputs
+runs/local/
+expected/
+mapping/
+*.local.json
+*.raw.jsonl

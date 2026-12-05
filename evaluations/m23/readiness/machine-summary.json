@@ -3,6 +3,9 @@
   "budget": "0 approved; cost plan only",
   "real_requests": 0,
   "real_cost": "0.00",
+  "preview_requests": 4,
+  "preview_cost_estimate_usd": "0.247145",
+  "preview_status": "non-official subagent preview; prompt SHA differs from frozen task; output cap exceeded; not importable",
   "models_ready": [
     "deepseek-official/deepseek-flash",
     "kimi-custom/kimi-k3.1-pro"
@@ -16,9 +19,9 @@
     "sha256": "f48bfd5e02bd4dd893490e606eaeca0ac75a6de391ef3de07cea6a9637c1ca1d",
     "native_load": "ok"
   },
-  "dry_run": "Codex M23 fixed tools: 12/12 tests, native/read freeze, 6 mock jobs all ok, rc5 native skill smoke 2/2 PASS, 0 real requests",
+  "dry_run": "Codex M23 fixed tools: 12/12 tests, native/read freeze, 6 mock jobs all ok, rc5 native skill smoke 2/2 PASS, 0 official requests",
   "codex_m23_fixed_sha": "e098f905263a04d9aa8f88c54e3a9babfe06f5c0",
   "blockers": "see blockers.md",
-  "note": "no M23 candidate generated; no author scores",
-  "real_evaluation": "blocked: no exact approved budget amount; GLM rate/caps unknown; manual single-model DSH execution not performed"
+  "note": "official M23 candidate 0; 4 non-official preview drafts; no author scores",
+  "real_evaluation": "blocked: no exact approved budget amount; GLM rate/caps unknown; official runner cannot issue tickets; preview drafts exist but are not official samples"
 }

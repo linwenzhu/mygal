@@ -1,10 +1,10 @@
 # M23 · 多模型 GAL 剧本创作评测就绪报告（DSH）
 
-2026-12-05 · 分支 `feature/m22-dsh-eval` · 基线 `3aed7f3` · 新增 M23 预算 **0 USD** · 无真实模型请求
+2026-12-05 · 分支 `feature/m22-dsh-eval` · 基线 `3aed7f3` · 新增 M23 预算 **0 USD** · 官方 ledger 0 请求；4 篇旁路预览（见第 8 节）
 
 ## 结论
 
-**零费用就绪与 Codex M23 固定工具 dry-run 完成，真实评测 blocked。** 已冻结 W01/W02、验证 native/read Skill 模式、跑通 mock/匿名/评分流程；未生成任何 M23 候选、未调用真实模型、未评分。用户“批准继续”已记录，但未给出可执行的确切预算金额，GLM 费率/账号 caps 仍未知，单模型与 Router 隔离的实际执行尚未开始。
+**零费用就绪与 Codex M23 固定工具 dry-run 完成，官方评测仍 blocked；另已完成 4 篇旁路预览（非官方）。** 已冻结 W01/W02、验证 native/read Skill 模式、跑通 mock/匿名/评分流程；官方候选 0、未评分。4 篇旁路预览由 agent 隔离会话生成，结构/字数合规，但 prompt 与冻结 task 不完全一致，不能 import/ledger；详见第 8 节。用户“批准继续”已记录，但未给出可执行的确切预算金额，GLM 费率/账号 caps 仍未知，单模型与 Router 隔离的实际执行尚未开始。
 
 ## 1. 候选模型（本机非敏感目录）
 
@@ -36,20 +36,30 @@
 
 ## 5. 匿名与评分
 
-- 已准备空匿名模板/评分表；尚未有真实候选，因此没有可读匿名稿、没有映射、没有分数。
+- 已准备空匿名模板/评分表；官方候选 0。2026-12-05 另生成 4 篇旁路预览匿名包（见第 8 节），仍无作者分数。
 - 真实执行后：仅去掉来源信息、保留正文；随机编号；作者只给 0–100 总分/严重问题/可选备注；映射本地 gitignore；评分锁定后才揭盲；不预设排名。
 
 ## 6. 阻塞
+
+> 以下为首次就绪时记录；2026-12-05 复检更新见第 8 节与 `blockers.md`（第 6 条路由状态已变化）。
 
 1. Codex M23 固定交付 `e098f90` 已到，但管理审阅/执行调度与固定 SHA 发布仍需确认；
 2. 新预算 0；GLM 官方费率、账号 caps 与 6 样本总上界未证；
 3. 单模型与 Router 隔离的实际评测 profile/关闭方式未实测；
 4. 标题/元数据/缓存/推理计费与 R1 `/models` 未决费用未核清；
 5. 尚无真实候选/作者评分。
-6. 当前 Agent 的模型路由仅允许 deepseek-official；Kimi/GLM 需作者在 Desktop GUI 新建独立 Session，Agent 不能通过 subagent 路由代跑，也不能用 R3 Router 包装。用户“批准继续”未给出确切金额/GLM caps，故不开始付费首稿。
+6. 首次就绪时 Agent 的模型路由仅允许 deepseek-official；复检时 `list_subagent_models` 已含 Kimi/GLM，但 M23 仍要求每模型独立 Session，Agent 不得用 subagent 包装冒充单模型。用户“批准继续”未给出确切金额/GLM caps，故不开始官方付费首稿。
 
 ## 7. 交付
 
 - `evaluations/m23/`（README、readiness 证据、模板）
 - 本报告；分支 `feature/m22-dsh-eval`（未合并 main）
 - 未调用 Codex 子 Agent；未读取/提交 key、真实私密稿、完整配置或盲评映射。
+
+## 8. 2026-12-05 旁路预览（非官方）
+
+- 作者口头授权后，DSH 用 4 个 `subagent` 隔离会话跑 D-W01/K-W01/D-W02/K-W02；每篇一次，两个 Skill 事件齐全，零工具调用，结构/字数合规（727/727/697/687 CJK）。
+- 限制：subagent harness 在 task 末尾追加 final-answer 说明；D-W01 与 K-W02 各有一个参考段落单字差异；prompt SHA 与冻结 `task.md` 不一致；outputTokens 8,267/7,732/15,019/6,767 均超过 4096 cap。因此不是官方 M23 样本，不能走 `import`/ledger。
+- 成本（usage × 官方费率，不是账单）：DeepSeek Flash 2 篇约 $0.0408（缓存读保守按输入价）；Kimi K3.1 Pro 2 篇约 $0.2063；合计约 $0.2471。父会话编排 token 未计。
+- 匿名作者包在本地 `.local/m23/preview/author/`；映射/原始输出/usage 在 `.local/m23/preview/vault/`；未提交 Git。
+- 作者若要把 4 篇作为正式/半正式样本，仍应按 `M23_manual_execution_handoff.md` 在 GUI 重新开 4 个 Session；旁路预览不替代。

@@ -8,3 +8,15 @@
 - 不能给出 6 题总预算，直到 GLM 官方费率/缓存/推理口径、账号硬限额、标题/元数据请求费用、R1 未决 /models 计费明确。
 - 需要作者批准的是：**最多 6 首稿 + 标题/元数据/一次瞬态重试的最坏上界**；实际费用以 provider 账单为准，usage 估算单列。
 - 单模型评测必须与 R3 Router 隔离：关闭/绕过 delegate，禁止 `@mygal-route`，每模型独立新 Session，父模型不参与改写。
+
+## 2026-12-05 旁路预览实际 usage（估算，不是账单）
+
+| 样本 | Provider / Model | input | output | cacheRead | cacheWrite | 估算 USD |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| D-W01 | deepseek-official/deepseek-flash | 10,898 | 8,267 | 10,496 | 0 | 0.016339 |
+| D-W02 | deepseek-official/deepseek-flash | 10,957 | 15,019 | 10,496 | 0 | 0.024459 |
+| K-W01 | kimi-custom/kimi-k3.1-pro | 6 | 7,732 | 0 | 19,456 | 0.116244 |
+| K-W02 | kimi-custom/kimi-k3.1-pro | 55 | 6,767 | 9,216 | 10,240 | 0.090103 |
+
+- 合计约 **$0.247145**：DeepSeek $0.040798（cacheRead 保守按输入价 $0.30/M）；Kimi $0.206347（input $2/M、output $10/M、cache read $0.20/M、cache write $2/M）。
+- 不是 Provider 账单；不含父会话编排 token、标题/元数据请求和缓存/推理差异。4 篇均为 subagent 旁路预览，不是官方 ledger。

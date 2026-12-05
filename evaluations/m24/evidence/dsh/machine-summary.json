@@ -42,7 +42,13 @@
       "C",
       "B"
     ],
-    "note": "B characters vary in size"
+    "note": "B characters vary in size",
+    "temporary_conclusion": "Kimi (A, repaired) is best for this SC001 scene; keep A>C>B",
+    "caveats": [
+      "one scene",
+      "A repaired not original",
+      "Round 1 Kimi blocked"
+    ]
   },
   "m24_all_in_usd": {
     "off_peak": "0.919412",

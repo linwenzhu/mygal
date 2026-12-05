@@ -46,7 +46,14 @@
       "A": "kimi-custom/kimi-k3.1-pro (repaired)",
       "B": "deepseek-official/deepseek-flash",
       "C": "glm-custom/glm-5.4"
-    }
+    },
+    "temporary_conclusion": "Kimi (A, repaired) is best for this SC001 scene; keep A>C>B",
+    "caveats": [
+      "one SC001 scene only",
+      "A is a deterministic repair, not Kimi original",
+      "Round 1 Kimi original remains blocked",
+      "no universal model ranking"
+    ]
   },
   "new_child_model_requests": 0,
   "new_child_model_cost_usd": "0",

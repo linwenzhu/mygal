@@ -46,6 +46,13 @@
 - B 的尺寸变化对应 DeepSeek 稿的 `step_back`（L010）、`close_up`（L015）、`move_center`（L046）；`close_up`/`step_back` 改变立绘缩放，`move_center` 还使 L046/L047 中缝缩到 36 px。
 - 本场景结论（带限制）：Kimi 修复版 > GLM > DeepSeek。A 不是模型原稿，Round 1 的 Kimi 原稿 B 仍 blocked；这不是严格三模型首稿排名，只是单场景探索。
 
+## 作者暂时结论（2026-12-05）
+
+- 作者确认并暂时保留：**Kimi（A，修复版）效果最好**；Round 2 排序 **A > C > B** 保留。
+- 暂定方向：本 SC001 场景以 Kimi 修复版为首选；GLM-5.4 备选；DeepSeek Flash 暂不适合需要稳定立绘大小的场景，可继续做低成本结构初稿。
+- 限制：只有一个 SC001 场景；A 是确定性修复版，不是 Kimi 原始首稿；Round 1 的 Kimi 原稿仍 blocked；小样本，不作普适模型排名，也不外推 M25。
+- 未新增模型请求或费用；结论先保留，等 M24 正式验收/更多场景再复核。
+
 ## 作者匿名体验（Round 2，已完成）
 
 - 作者已完成序数评价 **A > C > B**；B 的备注为“人物忽大忽小”；未给 0–100，`scores.csv` 保持空白。

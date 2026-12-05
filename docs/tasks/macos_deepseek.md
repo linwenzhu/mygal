@@ -88,3 +88,19 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新任务：M22-R2-D（覆盖此前原版安装/实测调度）
 执行 [M22-R2-D](m22_r2_macos_dsh.md)，继续 feature/m22-dsh-eval。先并行准备隔离 profile、官方费率、硬限额；收到经审阅的 R2 固定 SHA 后安装严格插件，再给作者真实测试 Web 与 GUI 手动授权步骤。就绪后不要提前卸载，授权后核验 allowlist；本任务不发真实推理请求，USD5 预算仍仅限后续单插件专项。禁止 Team Router、生产改动、索要密钥。
+
+
+## 最新任务：M22-R3-D（覆盖隔离 GUI 调度）
+按 [M22-R3 §B](m22_r3_production_router.md) 先准备生产端，收到审阅固定 SHA 后备份并用官方入口安装新生产包，必要时引导作者在日常 Desktop 授权。不得重装 R2 检查包、擅自发真实模型请求或影响普通聊天；失败回滚。旧隔离 GUI 不要求作者操作。
+
+
+## 最新任务：M22-R4 与 M23-D
+优先 [M22-R4](m22_r4_glm_route.md) 最小修正GLM实际精确ID，保留Kimi/默认模型与显式opt-in，费用未核继续挂账。并行执行 [M23 §B](m23_writing_evaluation.md) 写作Skill接入准备及成本方案；收到固定Codex交付后dry-run。M23新增预算0，不自动发模型评测请求，不挪用5 USD专项，不涉及Team Router。作者日常主动调用单列，不等于Agent付费授权。
+
+
+## 最新任务：M23-R1（覆盖要求作者重跑四篇的旧手动交接）
+执行 [M23-R1 内部写作对照](m23_r1_internal_writing.md)。复用 4f8f964 已有四篇旁路原稿，保留实际 prompt/token/费用差异，以内部探索性样本交匿名阅读和0–100总分；不要重生成、不要强行import原ledger。先准备 GLM两篇补测及M24证据清单，新增付费须明确审批，未审批只做零费用工作。仅 push 自己分支。
+
+
+## 最新任务：M24-D
+执行 [M24-D 三模型分镜实测](m24_macos_dsh_storyboard.md)，继续 feature/m22-dsh-eval。M23六篇内部选型结项，保留作者暂定排序，不重跑。先准备同Skill/模型/费用和Codex固定交付接入，明确M24预算后才生成3份SC001分镜。必须提供匿名Ren'Py可玩演出与两路线验收，作者只给总分/备注；不提前SC002/M25，不挪用Router专项，不研究Team Router。

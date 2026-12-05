@@ -44,3 +44,18 @@
 
 
 2026-12-05：R1 Codex 4ff4bc0 交付 48+23 离线测试、真实 Host 挂载未完成；DSH 075c335 隔离原版安装/启动部分通过、会话授权和 delegate 未验、已回滚，专项推理0（一次非推理目录请求计费未知）。作者同意先 Codex 封装，再 DSH 安装并准备 GUI，最后作者手动授权。已发布 [R2-C](../tasks/m22_r2_codex.md) / [R2-D](../tasks/m22_r2_macos_dsh.md)；付费仍 blocked，5 USD 专项不变。Windows 继续 W14；4a47f613 是 W11 clothed B 六表情新证据，尚未完整审阅，不认定 W14 已验收。
+
+
+2026-12-05：R2 Codex 3ca76f7（89 项自动测试与7项真实 Host smoke 标记）及 DSH 0417c22 隔离注册证据已审阅；R2 仅检查模式，生产试装被守卫拒绝并回滚。作者明确要求直接使用日常生产 Desktop，发布 [M22-R3](../tasks/m22_r3_production_router.md)。开发独立最小生产包而非移除 R2 守卫；普通聊天保持、明确委派、精确授权，先审阅再备份安装。真实委派待验，5 USD 合成实验额度不扩展。W14 b97a92f 技术结项，审美/静态参考姿态限制保留。
+
+
+2026-12-05：R3 6cf18c7/9baab10 审阅接受生产安装与Kimi两次实际委派技术通过；账单与额外标题调用待核，整体费用partial，5 USD专项保持原范围。GLM 5.3/5.4配置差异待修。发布 [M22-R4](../tasks/m22_r4_glm_route.md) 和 [M23](../tasks/m23_writing_evaluation.md)，停止Router工程扩张，先固定写作两题/最多六样本及匿名总分，真实评测新增预算0等待审批。M24/M25后续另派；W14已结项。
+
+
+2026-12-05：审阅 DSH 4f8f964，实际4篇旁路预览已经生成、两Skill证据齐全，prompt hash差异和output超限导致原严格ledger不能导入；约USD0.247145为usage估算而非账单，额外费用未知。管理决定接受四篇为探索性内部选型样本，不要求作者重跑，保留历史严格ledger与限制。发布 [M23-R1](../tasks/m23_r1_internal_writing.md) 给DSH：现有匿名包交付、总分后揭盲、GLM两篇预算/能力准备、M24只准备。新付费预算尚无明确批准；旧USD5不挪用。Codex不追加评测工程，Windows W14结项。
+
+
+2026-12-05：审阅 ad02d21，M23 内部六稿（DeepSeek/Kimi/GLM各2），作者暂定 Kimi > GLM > DeepSeek，无数值分；GLM真实可用，probe+2稿，已知费用估算合计约USD0.5564（不含全部额外路径，实际账单未知，原严格ledger 0）。内部写作选型结项。发布 [M24-C](../tasks/m24_codex_storyboard.md)、[M24-D](../tasks/m24_macos_dsh_storyboard.md)，首轮单SC001×3候选，统一M21契约/素材/编译与匿名真实演出，费用需新审批，先准备；SC002/M25后续另派。W14结项。
+
+
+2026-12-05：核查Windows 14aa832 既有 W05/W06 音乐证据：ACE-Step 1.5 Turbo 原始45秒日常纯音乐，循环约44.25秒，生成约25秒（首次加载约1108秒），技术通过，作者试听pending；两种NumPy音效已有。发布 [W15](../tasks/w15_music_generation.md) 六类配乐、统一循环/响度及Ren'Py实际试听，复用本地环境、无外部付费API或新大型权重，与M24并行；W14保持结项，正式音乐审美及发行授权待验。

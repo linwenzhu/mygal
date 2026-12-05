@@ -81,3 +81,23 @@ Codex 静态审查 46b6d782bb07fa4c4b80aa327f8479baf0395368 已接受：23/23 �
 
 ## 最新调度 · M22-R2（2026-12-05）
 R1 Codex 4ff4bc052cd7aff143fd77cade0b46c27df5770b（48+23 离线测试通过）已接受离线交付；DSH 075c335607b9951bbbc865ee88a2b27d33ea5c37 原版隔离安装/启动部分通过，delegate 与 GUI Session 授权未完成且已回滚。现推进 [M22-R2-C 插件封装](m22_r2_codex.md) 与 [M22-R2-D 安装/作者授权](m22_r2_macos_dsh.md)。Codex 先交可安装严格包，DSH 并行查官方费率/准备隔离环境，固定 SHA 经审阅后安装，再通知作者手动授权；不要提前卸载就绪环境。真实推理暂不放行，5 USD 专项预算不增加，仅 Model Router。Windows 继续 W14，不重复派单；最新 4a47f613 为 W11 clothed B 六表情证据，不能直接替代 W14 全部验收。
+
+
+## 最新调度 · M22-R3 生产端（2026-12-05）
+作者明确希望直接在日常 Desktop 使用 Model Router。R2 3ca76f7 安装/注册证据接受，但其隔离守卫与全局 veto 不适合生产；DSH 0417c22 生产试装拒绝后已回滚。发布 [M22-R3 生产插件](m22_r3_production_router.md)，Codex 优先最小兼容生产包，DSH 先准备，审阅后备份并安装到日常 Desktop，必要时请作者 GUI 授权。旧隔离授权调度取消，R2 检查包保留。专项 USD5 范围不扩大，Agent 不擅自付费试验；仅 Model Router。W14 技术结项，不重派。
+
+
+## 最新调度 · M22-R4 / M23（2026-12-05）
+R3 Codex 6cf18c7 及 DSH 9baab10 已审阅：112项自动化测试、11项真实Host检查；生产安装和作者两次Kimi委派技术通过，实际费用未核、专项5 USD仍未放行。GLM插件配置5.3与GUI5.4不一致。发布 [M22-R4](m22_r4_glm_route.md)（DSH最小配置修正）及 [M23创作评测](m23_writing_evaluation.md)（Codex复用评测工具、DSH并行准备）。M23新增付费预算0，等作者批准成本方案；M24分镜/M25流水线仅后续计划。Router工程停止扩张，仅Model Router。W14结项，不重派。
+
+
+## 最新调度 · M23-R1 内部创作对照（2026-12-05）
+DSH 4f8f964 已生成4篇实际旁路预览（DeepSeek Flash/Kimi 各两篇），原严格 ledger 仍0、prompt差异及 output cap 超限如实保留，估算约 USD0.247145（非账单）。接受四篇为探索性内部样本，**不重跑**。执行 [M23-R1](m23_r1_internal_writing.md)：DSH 先交匿名阅读与单一总分表，再准备 GLM5.4 两篇补测、M24 零费用准备；新增付费预算未批准，不挪用 USD5 Router 专项。原严格 ledger 不修改、不伪造票据；Codex 暂不追加工程，Windows W14 结项。
+
+
+## 最新调度 · M24 三模型分镜实机对照（2026-12-05）
+M23-R1 DSH ad02d21 已完成3模型×2题共6篇，作者临时排序 Kimi > GLM > DeepSeek（无数字分，跨批次、小样本），内部写作选型结项；已知估算约USD0.5564含GLM探针，不是账单。发布 [M24-C](m24_codex_storyboard.md)（Codex复用M21统一题包与实机验收）和 [M24-D](m24_macos_dsh_storyboard.md)（DSH三模型同SC001分镜、匿名可玩演出）。首轮最多3份，SC002不提前生成；先零费用准备，M24真实费用须新明确审批，旧Router USD5不可挪用。W14结项，M25待另派。
+
+
+## 最新调度 · W15 音乐专项（2026-12-05）
+Windows 已有 ACE-Step 1.5 Turbo 日常45秒BGM、循环Opus与两种合成音效技术证据，人工试听和多情绪配乐未完成。作者要求下发 [W15 音乐生成与实机试听](w15_music_generation.md)，复用现有Windows模型，一次初始化串行生成六类纯器乐，统一音频/循环/响度，独立Ren'Py试听场景，作者单一总分。无新模型下载/外部付费API/生产改动；与M24并行，不改变SC001冻结素材。W14保留结项。

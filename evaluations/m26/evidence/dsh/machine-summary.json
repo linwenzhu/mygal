@@ -1,0 +1,48 @@
+{
+  "task": "M26-D",
+  "platform": "macOS",
+  "fixed": {
+    "generator_commit": "beb7bb437a5f77a09df3e9a222469403341196b7",
+    "game_commit": "bb7abbde4cec557997a32c5ccd423043a92fb341"
+  },
+  "target_remotes": {
+    "generator": "https://github.com/linwenzhu/mygal-generator",
+    "game": "https://github.com/linwenzhu/mygal-game",
+    "status": "public/empty; ls-remote no refs; push pending"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "uv": "0.12.7",
+    "generator_tests": 6,
+    "game_tests": 19,
+    "independent_checkouts": true,
+    "origin_removed": true,
+    "network_sandbox": "not kernel-enforced"
+  },
+  "generator": {
+    "projects": ["MyStory/SceneOne", "OtherStory/SceneTwo"],
+    "beacon_repeat_sha256": "135b72c0297060222949ee27f1332fc578a5956f09070c2cad53a6597060fb1d",
+    "validated_packages": ["beacon", "reading"],
+    "model_requests": 0
+  },
+  "game": {
+    "packages": {
+      "beacon": {"sha256": "135b72c0297060222949ee27f1332fc578a5956f09070c2cad53a6597060fb1d", "scenes": 2, "paths": 2, "strict_text_options": 13, "namespace": "mygal-beacon--lampwatch-r1-787d1fcd3bc1"},
+      "reading": {"sha256": "656fe35263ec74f57d00ad3f56018b915f07d4072780968505561413fa3d29bf", "scenes": 1, "paths": 2, "strict_text_options": 48, "namespace": "mygal-readingroom--closingtime-r1-d536dcbc522a"}
+    },
+    "native": {"beacon": "pass", "reading": "pass", "save_load_rollback": "pass"},
+    "bad_import": {"exit": 1, "old_current_unchanged": true},
+    "repair": {"installed": false, "operation_count": 1},
+    "build": {"zip_sha256": "592e2fd6e8b0d8ac3732af506f4ea4f39320ac32a99340971a3570ae7f8a9449", "manifest_sha256": "787d1fcd3bc1a39bfb8e081a915a284dac0f47b5cd901c5cf1215b4a35096afe", "channel": "internal"},
+    "standalone_launch": "process_alive_no_stderr; screenshot_unavailable"
+  },
+  "protocol": {
+    "schema_sha256": "3a019c82412e822736a9accd3fa99a2783bd65e4cdc84256e1aec1714597f317",
+    "profile_sha256": "0eb26ff5cb36c982d82a9e5f445629f60a59a1743cd69e4c5bec472977809256",
+    "contract_sha256": "bf8ec474b79d52ced215aa7d3534bb3e8416b28f15bf529a892913ed0e7166bb"
+  },
+  "new_model_requests": 0,
+  "new_cost": "0",
+  "windows": "pending",
+  "verdict": "macOS independent run pass with remotes/visual limits; remote and Windows pending"
+}

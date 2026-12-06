@@ -84,6 +84,6 @@
 ## 8. 交付
 
 - 本报告；`evaluations/m25/evidence/dsh/`（`run-summary.json`、`review-metrics.json`、`cost.json`、`author-entry.md`、`machine-summary.json`、`readiness.md`、`cost-application.json`、`baseline-compatibility.md`、`skill-locks.json`）。
-- 作者入口：`.local/m25/author/`（B 可玩；A 无终稿）。
+- 作者入口：`.local/m25/author/`（B 可玩；A 为 R1 批准阅读稿，无试玩）。
 - 私有原稿/truth/映射/会话日志/账单：`.local/m25/private/`，不提交。
 - 固定包 M25-C `62ad2d8`；只 push `feature/m22-dsh-eval`，不合并 main。

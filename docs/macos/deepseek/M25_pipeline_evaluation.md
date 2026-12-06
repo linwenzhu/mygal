@@ -1,5 +1,7 @@
 # M25-D · 最小多模型创作流水线：单链成功、GLM 审稿链在修订门禁失败
 
+> **2026-12-06 M25-R1 后续**：旧 M 候选的 L023 为 hard，旧候选未冻结；作者开 L023 专项后，新候选保留 L023 原文、只改 L013，finalize accepted。M 现在有可阅读终稿，但仍无分镜/试玩；S 的 B 仍可玩。详见 [M25-R1 验收](M25_R1_revision_approval_acceptance.md)。不能据此宣布两条流水线均完成。
+
 2026-12-05 · 任务书 [M25-D](https://github.com/linwenzhu/mygal/blob/main/docs/tasks/m25_macos_dsh_pipeline.md) · 固定包 `62ad2d86e9453038b9044427aea2de0ab61fb84d` · 分支 `feature/m22-dsh-eval` · 预算 USD 2.00 · Ren'Py `8.6.2.26112614`
 
 ## 结论
@@ -43,9 +45,9 @@
 
 ## 4. 作者体验与评分
 
-- 作者包：`.local/m25/author/`；只有 **B** 可阅读/可玩；A 无终稿（修订 gate blocked）。
+- 作者包：`.local/m25/author/`；**B** 可阅读/可玩（S 链）；**A** 为 M25-R1 批准的 M 阅读稿，无分镜/试玩。
 - A 链失败说明在 `A-失败说明.md`；未把失败稿伪装成终稿，未重抽。
-- 作者只给 B 一个 0–100 总分/备注；`scores.csv` 只含 B。A/B 与 S/M 映射在评分锁定前不公开。
+- 作者只给 B 一个 0–100 总分/备注；`scores.csv` 只含 B。A 不评分。A/B 与 S/M 映射在评分锁定前不公开。
 - 评分锁定后再揭盲；一条链失败时不做 A/B 质量胜负结论。
 
 ## 5. 费用（usage 估算，不是账单）

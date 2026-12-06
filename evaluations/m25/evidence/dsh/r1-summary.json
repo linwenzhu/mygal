@@ -4,29 +4,57 @@
   "dsh_baseline": "228d119",
   "actual_archive": true,
   "tests": 88,
-  "default_rejection": "unauthorized plot or prose change at SC001_L013",
-  "hard_diagnostic": "unauthorized plot or prose change at SC001_L023",
-  "extra_approval": {
-    "id": "Extra-1",
-    "line_id": "SC001_L013",
-    "before": "可以留下听半分钟。",
-    "after": "可以留下听十秒。",
-    "origin": "operator_backfill",
-    "status": "approved",
-    "request_sha256": "c5d4c32564aff3bab5a91bf3a582907c9102305c5338d0b86000d4b492e63d63",
-    "decision_sha256": "0a6aa53c4e252cdc58feaa490bd89974ef63c17b70fac29c960f1f69e1df770c"
+  "old_candidate": {
+    "candidate_sha256": "f116e7ccd264f0d4ee682258ccd1568c044f9da45bf097033ba94e9900ce9f37",
+    "base_sha256": "dc2c8bcff2b91cea8e1ed41dd838694e602a68c4e02bf9fd42f9302eec13c1f8",
+    "default_rejection": "unauthorized plot or prose change at SC001_L013",
+    "hard_diagnostic": "unauthorized plot or prose change at SC001_L023",
+    "extra_approval": {
+      "id": "Extra-1",
+      "line_id": "SC001_L013",
+      "origin": "operator_backfill",
+      "status": "approved",
+      "request_sha256": "c5d4c32564aff3bab5a91bf3a582907c9102305c5338d0b86000d4b492e63d63",
+      "decision_sha256": "0a6aa53c4e252cdc58feaa490bd89974ef63c17b70fac29c960f1f69e1df770c"
+    },
+    "revalidate": {
+      "status": "blocked",
+      "approved_line_ids": ["SC001_L013"],
+      "remaining_lines": [],
+      "hard_diagnostic": "SC001_L023"
+    },
+    "frozen": false
   },
-  "author_confirmation": "approved Extra-1 on 2026-12-06 (全都批准); L023 not covered",
-  "revalidate": {
-    "status": "blocked",
-    "approved_line_ids": ["SC001_L013"],
-    "decisions": {"Extra-1": "approve"},
-    "remaining_lines": [],
-    "hard_diagnostic": "SC001_L023"
+  "l023_task": {
+    "status": "accepted",
+    "base_sha256": "dc2c8bcff2b91cea8e1ed41dd838694e602a68c4e02bf9fd42f9302eec13c1f8",
+    "new_candidate_sha256": "5733ef4e6f0cda80c8baac023b7936e41e2f41dcdc00acaa47c9da3ce1f9677f",
+    "case_id": "eaf430833c347b526bf755fe98f96465",
+    "l023_preserved": true,
+    "extra_approval": {
+      "id": "Extra-1",
+      "line_id": "SC001_L013",
+      "origin": "operator_backfill",
+      "status": "approved",
+      "request_sha256": "c06d67ebca3957ba86f7ae90c0fcddfdd3335064c20d2dfd553891bb35384b1a",
+      "decision_sha256": "48bb1fda67399fb825083efd262de7c4949e6939e30bca814b9d4f47cf3708e7"
+    },
+    "revalidate": {"status": "pending_fact_review", "strict_count": 48, "route_line_counts": [35, 36]},
+    "finalize": "accepted",
+    "final_reading": true,
+    "storyboard": false,
+    "provider_responses": 4,
+    "title_requests": 1,
+    "child_cost_usd": "0.168987",
+    "parent_off_peak_usd": "0.055962",
+    "all_in_off_peak_usd": "0.224949",
+    "note": "all-in about 12% above the <0.2 estimate because of parent orchestration; still under M25 2.00 cap"
   },
-  "old_metrics": {"M": {"tp": 3, "fp": 0, "fn": 1, "recall": 0.75}},
-  "new_model_requests": 0,
-  "new_cost": "0",
+  "author_confirmation": "Extra-1 approved; author opened L023; new L013 decision bound to new candidate",
+  "old_review_metrics": {"M": {"tp": 3, "fp": 0, "fn": 1, "recall": 0.75}},
+  "new_review_requests": 0,
   "s_chain_playable": true,
-  "m_final": false
+  "m_final_reading": true,
+  "m_storyboard": false,
+  "two_pipelines_complete": false
 }

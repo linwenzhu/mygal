@@ -1,20 +1,22 @@
 # M26-D · macOS 双引擎独立验收
 
+> **2026-12-06 M26-R1 后续**：两个目标仓库已由作者改为 Private，Codex 固定提交已正常推送至远端 `main`（Generator `beb7bb43…`、Game `bb7abbde…`）；远端 SHA/可见性/克隆复验见 [M26 远端交付](M26_remote_delivery.md)。本报告“远端 pending”条目已由该交付关闭，Windows 仍 pending。
+
 2026-12-06 · 任务书 [M26-D](https://github.com/linwenzhu/mygal/blob/main/docs/tasks/m26_dsh_independent_acceptance.md) · 旧仓库 `feature/m22-dsh-eval` · 真实模型请求 **0** · 费用 **0** · Windows 未验收
 
 ## 结论
 
-**macOS 端独立运行通过，但远端仓库与 Windows 仍 pending。** Generator `beb7bb4` 与 Game `bb7abbd` 已在互不依赖的独立物理目录复验；协议/schema/profile 与黄金包 hash 一致；两个不同项目的内容包分别导入、编译、原生 Ren’Py 双路线、存读档/回滚、GUI/音频触发和内部 Mac 构建通过。目标 GitHub 仓库仍为 public/空，代码未推送，因此不能把远端称为已交付。没有新增模型调用，没有切换正式生产。
+**macOS 端独立运行通过；M26-R1 私有远端已推送；Windows 仍 pending。** Generator `beb7bb4` 与 Game `bb7abbd` 已在互不依赖的独立物理目录复验；协议/schema/profile 与黄金包 hash 一致；两个不同项目的内容包分别导入、编译、原生 Ren’Py 双路线、存读档/回滚、GUI/音频触发和内部 Mac 构建通过。目标 GitHub 仓库当时为 public/空；M26-R1 已改为 Private 并推送固定提交，详见 M26_remote_delivery.md。没有新增模型调用，没有切换正式生产。
 
 ## 1. 固定交付与远端状态
 
 | 端 | 固定提交 | 获取方式 | 远端 |
 | --- | --- | --- | --- |
-| Generator | `beb7bb437a5f77a09df3e9a222469403341196b7` | 本机独立 Git 仓库 clone 到 `/private/tmp/m26-dsh/generator` | [mygal-generator](https://github.com/linwenzhu/mygal-generator) public、`ls-remote` 无 refs；推送 pending |
-| Game | `bb7abbde4cec557997a32c5ccd423043a92fb341` | 本机独立 Git 仓库 clone 到 `/private/tmp/m26-dsh/game` | [mygal-game](https://github.com/linwenzhu/mygal-game) public、`ls-remote` 无 refs；推送 pending |
+| Generator | `beb7bb437a5f77a09df3e9a222469403341196b7` | 本机独立 Git 仓库 clone；M26-R1 已从远端重新 clone 验证 | [mygal-generator](https://github.com/linwenzhu/mygal-generator) private；main 已推送 |
+| Game | `bb7abbde4cec557997a32c5ccd423043a92fb341` | 本机独立 Git 仓库 clone；M26-R1 已从远端重新 clone 验证 | [mygal-game](https://github.com/linwenzhu/mygal-game) private；main 已推送 |
 
 - 两个 clone 均移除 `origin`，不与旧 MyGal 仓库或 Codex 工作目录保持引用；固定提交、干净工作树。
-- 目标仓库尚未私有化/推送，未把旧 checkout 冒充新远端；本报告只验证固定本地交付。
+- M26-R1 已私有化并推送；本报告的本地验收保留，远端 clone 复验见 M26_remote_delivery.md。
 
 ## 2. 独立环境与隔离
 
@@ -75,7 +77,7 @@
 
 ## 7. 限制与剩余 blockers
 
-1. **远端未推送**：两个 GitHub 目标仍 public/空；私有发布和真实远端固定 SHA 待权限条件。
+1. ~~远端未推送~~：M26-R1 已私有化并推送固定提交；远端 SHA/可见性见 M26_remote_delivery.md。
 2. **Windows 未验收**：W15 优先；Windows 原生/SDK/build 仍 pending。
 3. **无内核网络 sandbox**：环境隔离已做，未做 OS 级网络拒绝；运行测试未发现网络依赖。
 4. **视觉/音频**：独立 app 进程能启动但未取得 GL2 截图；音频未实听；动作中间帧/旧素材债沿用历史 unknown，不宣称审美通过。
@@ -83,4 +85,4 @@
 
 ## 8. 判定
 
-**macOS 独立运行：通过（带上述限制）；远端交付与 Windows：pending；正式生产切换：未执行。** 旧 MyGal 仓库继续作为管理与历史；不启动 M27、不公开内部包、不合并他人分支。
+**macOS 独立运行：通过（带上述限制）；M26-R1 私有远端：已交付；Windows：pending；正式生产切换：未执行。** 旧 MyGal 仓库继续作为管理与历史；不启动 M27、不公开内部包、不合并他人分支。

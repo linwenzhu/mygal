@@ -8,7 +8,7 @@
   "target_remotes": {
     "generator": "https://github.com/linwenzhu/mygal-generator",
     "game": "https://github.com/linwenzhu/mygal-game",
-    "status": "public/empty; ls-remote no refs; push pending"
+    "status": "private; main pushed; see remote-delivery.json"
   },
   "environment": {
     "python": "3.12.14",
@@ -20,20 +20,52 @@
     "network_sandbox": "not kernel-enforced"
   },
   "generator": {
-    "projects": ["MyStory/SceneOne", "OtherStory/SceneTwo"],
+    "projects": [
+      "MyStory/SceneOne",
+      "OtherStory/SceneTwo"
+    ],
     "beacon_repeat_sha256": "135b72c0297060222949ee27f1332fc578a5956f09070c2cad53a6597060fb1d",
-    "validated_packages": ["beacon", "reading"],
+    "validated_packages": [
+      "beacon",
+      "reading"
+    ],
     "model_requests": 0
   },
   "game": {
     "packages": {
-      "beacon": {"sha256": "135b72c0297060222949ee27f1332fc578a5956f09070c2cad53a6597060fb1d", "scenes": 2, "paths": 2, "strict_text_options": 13, "namespace": "mygal-beacon--lampwatch-r1-787d1fcd3bc1"},
-      "reading": {"sha256": "656fe35263ec74f57d00ad3f56018b915f07d4072780968505561413fa3d29bf", "scenes": 1, "paths": 2, "strict_text_options": 48, "namespace": "mygal-readingroom--closingtime-r1-d536dcbc522a"}
+      "beacon": {
+        "sha256": "135b72c0297060222949ee27f1332fc578a5956f09070c2cad53a6597060fb1d",
+        "scenes": 2,
+        "paths": 2,
+        "strict_text_options": 13,
+        "namespace": "mygal-beacon--lampwatch-r1-787d1fcd3bc1"
+      },
+      "reading": {
+        "sha256": "656fe35263ec74f57d00ad3f56018b915f07d4072780968505561413fa3d29bf",
+        "scenes": 1,
+        "paths": 2,
+        "strict_text_options": 48,
+        "namespace": "mygal-readingroom--closingtime-r1-d536dcbc522a"
+      }
     },
-    "native": {"beacon": "pass", "reading": "pass", "save_load_rollback": "pass"},
-    "bad_import": {"exit": 1, "old_current_unchanged": true},
-    "repair": {"installed": false, "operation_count": 1},
-    "build": {"zip_sha256": "592e2fd6e8b0d8ac3732af506f4ea4f39320ac32a99340971a3570ae7f8a9449", "manifest_sha256": "787d1fcd3bc1a39bfb8e081a915a284dac0f47b5cd901c5cf1215b4a35096afe", "channel": "internal"},
+    "native": {
+      "beacon": "pass",
+      "reading": "pass",
+      "save_load_rollback": "pass"
+    },
+    "bad_import": {
+      "exit": 1,
+      "old_current_unchanged": true
+    },
+    "repair": {
+      "installed": false,
+      "operation_count": 1
+    },
+    "build": {
+      "zip_sha256": "592e2fd6e8b0d8ac3732af506f4ea4f39320ac32a99340971a3570ae7f8a9449",
+      "manifest_sha256": "787d1fcd3bc1a39bfb8e081a915a284dac0f47b5cd901c5cf1215b4a35096afe",
+      "channel": "internal"
+    },
     "standalone_launch": "process_alive_no_stderr; screenshot_unavailable"
   },
   "protocol": {
@@ -44,5 +76,13 @@
   "new_model_requests": 0,
   "new_cost": "0",
   "windows": "pending",
-  "verdict": "macOS independent run pass with remotes/visual limits; remote and Windows pending"
+  "verdict": "macOS independent run pass; private remotes pushed; Windows pending",
+  "remote_delivery": {
+    "generator_sha": "beb7bb437a5f77a09df3e9a222469403341196b7",
+    "game_sha": "bb7abbde4cec557997a32c5ccd423043a92fb341",
+    "visibility": "private",
+    "default_branch": "main",
+    "engine_changed": false,
+    "new_model_requests": 0
+  }
 }

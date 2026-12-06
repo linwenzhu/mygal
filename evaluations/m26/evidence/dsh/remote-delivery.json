@@ -1,0 +1,51 @@
+{
+  "task": "M26-R1",
+  "auth_login": "linwenzhu",
+  "gh_cli": "not installed; git credential + GitHub REST API used",
+  "repos": {
+    "generator": {
+      "url": "https://github.com/linwenzhu/mygal-generator",
+      "visibility": "private",
+      "default_branch": "main",
+      "fixed_sha": "beb7bb437a5f77a09df3e9a222469403341196b7",
+      "remote_main_sha": "beb7bb437a5f77a09df3e9a222469403341196b7",
+      "refs_before": "empty",
+      "admin": true,
+      "push": true
+    },
+    "game": {
+      "url": "https://github.com/linwenzhu/mygal-game",
+      "visibility": "private",
+      "default_branch": "main",
+      "fixed_sha": "bb7abbde4cec557997a32c5ccd423043a92fb341",
+      "remote_main_sha": "bb7abbde4cec557997a32c5ccd423043a92fb341",
+      "refs_before": "empty",
+      "admin": true,
+      "push": true
+    }
+  },
+  "push": "non-force first push of main; exact fixed SHAs; no code/history changes",
+  "security_audit": {
+    "secrets": "none found",
+    "old_history": false,
+    "private_approval_truth_session_logs": false,
+    "tracked_files": {"generator": 62, "game": 40},
+    "note": "one short SC001 test example in migrated storyboard skill reference; not a full script/approval/truth"
+  },
+  "remote_clone_verify": {
+    "generator_tests": 6,
+    "game_tests": 19,
+    "protocol_sha256": {
+      "schema": "3a019c82412e822736a9accd3fa99a2783bd65e4cdc84256e1aec1714597f317",
+      "profile": "0eb26ff5cb36c982d82a9e5f445629f60a59a1743cd69e4c5bec472977809256",
+      "contract": "bf8ec474b79d52ced215aa7d3534bb3e8416b28f15bf529a892913ed0e7166bb"
+    },
+    "generator_validate": "beacon/reading exit 0",
+    "game_import": "beacon exit 0; 2 scenes/13 strict",
+    "native_build_rerun": false
+  },
+  "new_model_requests": 0,
+  "new_cost": "0",
+  "windows": "pending",
+  "verdict": "private remote delivery complete; engine unchanged"
+}

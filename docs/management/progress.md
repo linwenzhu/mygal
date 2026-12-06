@@ -71,3 +71,6 @@
 
 
 2026-12-06：M26 macOS 本地拆分及独立验收已报告通过（Codex 168503d/DSH 7c372af；Generator beb7bb4、Game bb7abbd，6+19测试及历史88回归，两个不同项目和内部Mac构建）；两个GitHub目标均public空仓库，未推送，Windows待验。作者明确授权改为Private，发布 [M26-R1](../tasks/m26_r1_private_remote.md) 核验并修改两目标可见性、安全推送现有代码、确认实际远端SHA。授权不含旧repo或第三方共享；任务书提交不代表设置已经修改。
+
+
+2026-12-06：作者已手动将 mygal-generator 与 mygal-game 改为 Private，认证接口核实两仓库 private/空，原 mygal public 不变。M26-R1 更新为仅复核、检查并推送已有独立代码；远端实际代码交付仍 pending。

@@ -17,3 +17,7 @@ gh repo view linwenzhu/mygal-game --json nameWithOwner,visibility
 3. 使用正常非强制首次推送，将各自经检查的固定代码发布到相应 private 仓库 main（已有 refs 冲突则停止）。从 GitHub 认证读回 visibility、default branch/main SHA；与本地固定提交对应核验。可使用 git ls-remote、gh repo view；报告实际远端 commit、代码是否完全交付、是否发生必要安全修订。不要把 local commit 当 remote commit。
 4. 更新旧 repo feature/m26-decouple 的 docs/macos/M26_remote_delivery.md，记录两目标私有状态、固定远端 SHA、可复验 clone/安装入口、权限阻塞/剩余工作。只提交脱敏报告，原 M26 历史验收保留。
 5. macOS DSH 在固定远端可访问后只需认证 clone/检查 SHA/协议/测试包，独立复验必要入口，不重跑已通过的模型实验，不重复大规模测试。Windows W15 优先，完成后按 M26-E 固定 Game 私有远端及合法 Beacon 包验收；不公开仓库或素材来解决访问问题。若私有仓库对 ChatGPT 或 Windows connector 不可见，报告需要用户授权该仓库访问，不扩大权限。
+
+
+## 最新执行确认（2026-12-06，覆盖第1步中的可见性修改操作）
+作者已经亲自修改两个仓库为 Private；管理端通过认证 GitHub 接口核实两目标均为 private、size=0、admin/push=true，原 mygal 仍 public。Codex 不需要再次改可见性，只在本机复核 PRIVATE 与空 refs 后直接执行第2–4步安全检查、正常首次推送、远端SHA验证与报告。若发现状态变化则停止。无需重做 M26 或请求作者重复修改。

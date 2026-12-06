@@ -1,0 +1,42 @@
+{
+  "task": "M25-R1",
+  "codex_fixed": "e2cbf70cf6b04262d0a665bb324bf9ba1f3983fa",
+  "actual_archive": true,
+  "tests": 88,
+  "default_rejection": "unauthorized plot or prose change at SC001_L013",
+  "hard_diagnostic": "unauthorized plot or prose change at SC001_L023",
+  "extra_approval": {
+    "id": "Extra-1",
+    "line_id": "SC001_L013",
+    "before": "可以留下听半分钟。",
+    "after": "可以留下听十秒。",
+    "origin": "operator_backfill",
+    "status": "pending",
+    "request_sha256": "c5d4c32564aff3bab5a91bf3a582907c9102305c5338d0b86000d4b492e63d63"
+  },
+  "revalidate": {
+    "status": "blocked",
+    "approved_line_ids": [],
+    "decisions": {
+      "Extra-1": "pending"
+    },
+    "remaining_lines": [
+      "SC001_L013"
+    ],
+    "hard_diagnostic": "SC001_L023"
+  },
+  "author_confirmation": "pending; not self-approved",
+  "old_metrics": {
+    "M": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "recall": 0.75
+    }
+  },
+  "new_model_requests": 0,
+  "new_cost": "0",
+  "s_chain_playable": true,
+  "m_final": false,
+  "dsh_baseline": "228d119"
+}

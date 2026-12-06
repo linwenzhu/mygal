@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:mygal:content-package:v1",
+  "title": "MyGal Content Package v1 Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "schema_sha256", "package_id", "game_id", "project_id", "revision", "capability", "entry", "status", "files"],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"},
+    "sha": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  },
+  "properties": {
+    "format": {"const": "mygal-content"},
+    "version": {"const": 1},
+    "schema_sha256": {"$ref": "#/$defs/sha"},
+    "package_id": {"$ref": "#/$defs/id"},
+    "game_id": {"$ref": "#/$defs/id"},
+    "project_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1, "maximum": 1000000000},
+    "entry": {"$ref": "#/$defs/id"},
+    "status": {"enum": ["internal_test", "release_approved"]},
+    "capability": {
+      "type": "object", "additionalProperties": false, "required": ["id", "version", "sha256"],
+      "properties": {"id": {"const": "renpy-v2"}, "version": {"const": 1}, "sha256": {"$ref": "#/$defs/sha"}}
+    },
+    "files": {
+      "type": "object", "maxProperties": 191,
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false, "required": ["type", "size", "sha256"],
+        "properties": {"type": {"enum": ["data", "media"]}, "size": {"type": "integer", "minimum": 0, "maximum": 25165824}, "sha256": {"$ref": "#/$defs/sha"}}
+      }
+    }
+  }
+}

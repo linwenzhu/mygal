@@ -1,0 +1,153 @@
+{
+  "entry": "watch_start",
+  "flags": {
+    "climbed": false
+  },
+  "scenes": [
+    {
+      "route_id": "WATCH",
+      "scene_id": "PIER",
+      "segments": [
+        {
+          "label": "watch_start",
+          "lines": [
+            {
+              "line_id": "ARRIVE",
+              "text": "The tide is low. Bram keeps watch beside the beacon.",
+              "type": "narration"
+            },
+            {
+              "character_id": "IONA",
+              "line_id": "DUTY",
+              "text": "The signal repeats after three ticks.",
+              "type": "dialogue"
+            },
+            {
+              "character_id": "BRAM",
+              "line_id": "PAUSE",
+              "text": "I keep my eyes on the lamp.",
+              "type": "dialogue"
+            },
+            {
+              "line_id": "DECIDE",
+              "options": [
+                {
+                  "option_id": "CLIMB",
+                  "set": {
+                    "climbed": true
+                  },
+                  "target": "stairs",
+                  "text": "Take the stairs."
+                },
+                {
+                  "option_id": "WALK",
+                  "target": "ramp",
+                  "text": "Take the ramp."
+                }
+              ],
+              "type": "choice"
+            }
+          ]
+        },
+        {
+          "label": "stairs",
+          "lines": [
+            {
+              "character_id": "BRAM",
+              "line_id": "STAIR_LINE",
+              "text": "Iona climbs the short iron stairs.",
+              "type": "dialogue"
+            }
+          ],
+          "next": "lantern"
+        },
+        {
+          "label": "ramp",
+          "lines": [
+            {
+              "character_id": "BRAM",
+              "line_id": "RAMP_LINE",
+              "text": "Iona follows the sheltered ramp.",
+              "type": "dialogue"
+            }
+          ],
+          "next": "lantern"
+        }
+      ],
+      "start": "watch_start",
+      "title": "The Beacon"
+    },
+    {
+      "route_id": "WATCH",
+      "scene_id": "LANTERN",
+      "segments": [
+        {
+          "label": "lantern",
+          "lines": [
+            {
+              "line_id": "REJOIN",
+              "text": "Both routes meet at the lamp room.",
+              "type": "narration"
+            },
+            {
+              "line_id": "SIGNAL",
+              "options": [
+                {
+                  "option_id": "HIGH",
+                  "target": "answer_high",
+                  "text": "Answer from the landing.",
+                  "when": {
+                    "climbed": true
+                  }
+                },
+                {
+                  "option_id": "LOW",
+                  "target": "answer_low",
+                  "text": "Answer beside the door.",
+                  "when": {
+                    "climbed": false
+                  }
+                }
+              ],
+              "type": "choice"
+            }
+          ]
+        },
+        {
+          "label": "answer_high",
+          "lines": [
+            {
+              "line_id": "HIGH_LINE",
+              "text": "Bram hears the landing bell.",
+              "type": "narration"
+            }
+          ],
+          "next": "home"
+        },
+        {
+          "label": "answer_low",
+          "lines": [
+            {
+              "line_id": "LOW_LINE",
+              "text": "Bram hears the door bell.",
+              "type": "narration"
+            }
+          ],
+          "next": "home"
+        },
+        {
+          "label": "home",
+          "lines": [
+            {
+              "line_id": "FINISH",
+              "text": "The beacon is ready for another watch.",
+              "type": "narration"
+            }
+          ]
+        }
+      ],
+      "start": "lantern",
+      "title": "Lamp Room"
+    }
+  ]
+}

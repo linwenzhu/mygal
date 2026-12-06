@@ -1,0 +1,64 @@
+[
+  {
+    "asset_id": "PIER_BG",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "path": "assets/pier_bg.png",
+    "quality": "accepted",
+    "test_only": true,
+    "type": "background"
+  },
+  {
+    "asset_id": "LAMP_BG",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "path": "assets/lamp_bg.png",
+    "quality": "accepted",
+    "test_only": true,
+    "type": "background"
+  },
+  {
+    "asset_id": "IONA_IMG",
+    "character_id": "IONA",
+    "dimensions": [
+      380,
+      620
+    ],
+    "path": "assets/iona_img.png",
+    "quality": "accepted",
+    "test_only": true,
+    "type": "sprite"
+  },
+  {
+    "asset_id": "BRAM_IMG",
+    "character_id": "BRAM",
+    "dimensions": [
+      380,
+      620
+    ],
+    "path": "assets/bram_img.png",
+    "quality": "accepted",
+    "test_only": true,
+    "type": "sprite"
+  },
+  {
+    "asset_id": "WIND",
+    "duration": 2,
+    "path": "assets/wind.wav",
+    "quality": "accepted",
+    "test_only": true,
+    "type": "bgm"
+  },
+  {
+    "asset_id": "BELL",
+    "duration": 0.35,
+    "path": "assets/bell.wav",
+    "quality": "accepted",
+    "test_only": true,
+    "type": "sfx"
+  }
+]

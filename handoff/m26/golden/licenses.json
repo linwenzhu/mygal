@@ -1,0 +1,32 @@
+[
+  {
+    "asset_id": "PIER_BG",
+    "status": "internal_approved",
+    "terms": "Original deterministic CC0 test placeholder."
+  },
+  {
+    "asset_id": "LAMP_BG",
+    "status": "internal_approved",
+    "terms": "Original deterministic CC0 test placeholder."
+  },
+  {
+    "asset_id": "IONA_IMG",
+    "status": "internal_approved",
+    "terms": "Original deterministic CC0 test placeholder."
+  },
+  {
+    "asset_id": "BRAM_IMG",
+    "status": "internal_approved",
+    "terms": "Original deterministic CC0 test placeholder."
+  },
+  {
+    "asset_id": "WIND",
+    "status": "internal_approved",
+    "terms": "Original deterministic CC0 test placeholder."
+  },
+  {
+    "asset_id": "BELL",
+    "status": "internal_approved",
+    "terms": "Original deterministic CC0 test placeholder."
+  }
+]

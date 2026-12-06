@@ -1,0 +1,73 @@
+{
+  "capability": {
+    "id": "renpy-v2",
+    "sha256": "0eb26ff5cb36c982d82a9e5f445629f60a59a1743cd69e4c5bec472977809256",
+    "version": 1
+  },
+  "entry": "watch_start",
+  "files": {
+    "assets.json": {
+      "sha256": "697d5d902e1ba2e957a38ad73e3145a1b34c2aeda837bd9084751556d7cfdc21",
+      "size": 1136,
+      "type": "data"
+    },
+    "assets/bell.wav": {
+      "sha256": "7fe389fb9748fffc9591837d0b6d23f32e0f3dfe40c676d2e99c6004ad890aff",
+      "size": 11244,
+      "type": "media"
+    },
+    "assets/bram_img.png": {
+      "sha256": "a8765e1897c7b474b6b3dff786921cbc9ab0ca31754854169be14870aa1f69d3",
+      "size": 3374,
+      "type": "media"
+    },
+    "assets/iona_img.png": {
+      "sha256": "889fcca0a5d61e329d16d71b6b7f73a4e1becf8a615172b332946372ed75dce0",
+      "size": 3373,
+      "type": "media"
+    },
+    "assets/lamp_bg.png": {
+      "sha256": "ab7441522294d49d3373ff60fb4ca2ba77897699f38b36eb77565f5806a14058",
+      "size": 9433,
+      "type": "media"
+    },
+    "assets/pier_bg.png": {
+      "sha256": "fb778695408d720c36a61c8ff4e5c34c7e3122345ed50292928a471089353253",
+      "size": 9444,
+      "type": "media"
+    },
+    "assets/wind.wav": {
+      "sha256": "8bcfca2a6396c4ad18c2ea438348b572168aa909b197ea67b16182d0928d63c6",
+      "size": 64044,
+      "type": "media"
+    },
+    "characters.json": {
+      "sha256": "fe55f0e2547ed32e72249cc33fc2b17b83dcc163ac58f90e50a165103a349e29",
+      "size": 115,
+      "type": "data"
+    },
+    "licenses.json": {
+      "sha256": "5cd9589afa0a14fa6c642451ef28cbb704657e6155aeb898eb3848a5cd7d7f9f",
+      "size": 785,
+      "type": "data"
+    },
+    "story.json": {
+      "sha256": "9b937e0deb220dbd93d854dc24b32a90f5ccf3bec702ed88d5253edaa919ea39",
+      "size": 3850,
+      "type": "data"
+    },
+    "storyboard.json": {
+      "sha256": "9b8c36dbb5faaa0db672f1df9f47bf5b2ac94721443b407c2ff16901e5846f7b",
+      "size": 3743,
+      "type": "data"
+    }
+  },
+  "format": "mygal-content",
+  "game_id": "Beacon",
+  "package_id": "Pkg_3acc838a6129cedd_r1",
+  "project_id": "Lampwatch",
+  "revision": 1,
+  "schema_sha256": "3a019c82412e822736a9accd3fa99a2783bd65e4cdc84256e1aec1714597f317",
+  "status": "internal_test",
+  "version": 1
+}

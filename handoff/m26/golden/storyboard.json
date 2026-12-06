@@ -1,0 +1,165 @@
+{
+  "LANTERN": {
+    "route_id": "WATCH",
+    "scene_id": "LANTERN",
+    "schema_version": 2,
+    "shots": [
+      {
+        "emotional_intent": "Leave the beacon safe.",
+        "events": [
+          {
+            "asset_id": "LAMP_BG",
+            "transition": "dissolve",
+            "type": "background"
+          },
+          {
+            "line_id": "REJOIN",
+            "type": "narration"
+          },
+          {
+            "line_id": "SIGNAL",
+            "type": "choice"
+          }
+        ],
+        "segment": "lantern",
+        "shot_id": "LANTERN_shot0"
+      },
+      {
+        "emotional_intent": "Leave the beacon safe.",
+        "events": [
+          {
+            "asset_id": "BELL",
+            "type": "sound"
+          },
+          {
+            "line_id": "HIGH_LINE",
+            "type": "narration"
+          },
+          {
+            "target": "home",
+            "type": "jump"
+          }
+        ],
+        "segment": "answer_high",
+        "shot_id": "LANTERN_shot1"
+      },
+      {
+        "emotional_intent": "Leave the beacon safe.",
+        "events": [
+          {
+            "asset_id": "BELL",
+            "type": "sound"
+          },
+          {
+            "line_id": "LOW_LINE",
+            "type": "narration"
+          },
+          {
+            "target": "home",
+            "type": "jump"
+          }
+        ],
+        "segment": "answer_low",
+        "shot_id": "LANTERN_shot2"
+      },
+      {
+        "emotional_intent": "Leave the beacon safe.",
+        "events": [
+          {
+            "line_id": "FINISH",
+            "type": "narration"
+          }
+        ],
+        "segment": "home",
+        "shot_id": "LANTERN_shot3"
+      }
+    ]
+  },
+  "PIER": {
+    "route_id": "WATCH",
+    "scene_id": "PIER",
+    "schema_version": 2,
+    "shots": [
+      {
+        "emotional_intent": "Leave the beacon safe.",
+        "events": [
+          {
+            "asset_id": "PIER_BG",
+            "type": "background"
+          },
+          {
+            "asset_id": "WIND",
+            "type": "music"
+          },
+          {
+            "asset_id": "IONA_IMG",
+            "character_id": "IONA",
+            "position": "left",
+            "type": "show_character"
+          },
+          {
+            "asset_id": "BRAM_IMG",
+            "character_id": "BRAM",
+            "position": "right",
+            "type": "show_character"
+          },
+          {
+            "line_id": "ARRIVE",
+            "type": "narration"
+          },
+          {
+            "line_id": "DUTY",
+            "type": "dialogue"
+          },
+          {
+            "anchor_line_id": "PAUSE",
+            "animation": "step_back",
+            "character_id": "BRAM",
+            "reason": "Step away from the rail.",
+            "type": "animation"
+          },
+          {
+            "line_id": "PAUSE",
+            "type": "dialogue"
+          },
+          {
+            "line_id": "DECIDE",
+            "type": "choice"
+          }
+        ],
+        "segment": "watch_start",
+        "shot_id": "PIER_shot0"
+      },
+      {
+        "emotional_intent": "Leave the beacon safe.",
+        "events": [
+          {
+            "line_id": "STAIR_LINE",
+            "type": "dialogue"
+          },
+          {
+            "target": "lantern",
+            "type": "jump"
+          }
+        ],
+        "segment": "stairs",
+        "shot_id": "PIER_shot1"
+      },
+      {
+        "emotional_intent": "Leave the beacon safe.",
+        "events": [
+          {
+            "line_id": "RAMP_LINE",
+            "type": "dialogue"
+          },
+          {
+            "target": "lantern",
+            "type": "jump"
+          }
+        ],
+        "segment": "ramp",
+        "shot_id": "PIER_shot2"
+      }
+    ]
+  }
+}

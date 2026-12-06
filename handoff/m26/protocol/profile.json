@@ -1,0 +1,190 @@
+{
+  "animations": [
+    "enter_left",
+    "enter_right",
+    "fade_in",
+    "fade_out",
+    "shake",
+    "bounce",
+    "move_center",
+    "close_up",
+    "step_back",
+    "slow_zoom"
+  ],
+  "canvas": [
+    1920,
+    1080
+  ],
+  "events": {
+    "animation": {
+      "fields": [
+        "character_id",
+        "animation"
+      ],
+      "required": [
+        "animation",
+        "character_id"
+      ]
+    },
+    "background": {
+      "asset_type": "background",
+      "fields": [
+        "asset_id",
+        "transition"
+      ],
+      "required": [
+        "asset_id"
+      ]
+    },
+    "choice": {
+      "fields": [
+        "line_id"
+      ],
+      "required": [
+        "line_id"
+      ]
+    },
+    "dialogue": {
+      "fields": [
+        "line_id"
+      ],
+      "required": [
+        "line_id"
+      ]
+    },
+    "expression": {
+      "asset_type": "sprite",
+      "fields": [
+        "character_id",
+        "asset_id"
+      ],
+      "required": [
+        "character_id",
+        "asset_id"
+      ]
+    },
+    "hide_character": {
+      "fields": [
+        "character_id",
+        "transition"
+      ],
+      "required": [
+        "character_id"
+      ]
+    },
+    "jump": {
+      "fields": [
+        "target"
+      ],
+      "required": [
+        "target"
+      ]
+    },
+    "music": {
+      "asset_type": "bgm",
+      "fields": [
+        "asset_id",
+        "fadein",
+        "fadeout"
+      ],
+      "required": [
+        "asset_id"
+      ]
+    },
+    "narration": {
+      "fields": [
+        "line_id"
+      ],
+      "required": [
+        "line_id"
+      ]
+    },
+    "pause": {
+      "fields": [
+        "seconds"
+      ],
+      "required": [
+        "seconds"
+      ]
+    },
+    "position": {
+      "fields": [
+        "character_id",
+        "position",
+        "animation"
+      ],
+      "required": [
+        "character_id",
+        "position"
+      ]
+    },
+    "show_cg": {
+      "asset_type": "cg",
+      "fields": [
+        "asset_id",
+        "transition"
+      ],
+      "required": [
+        "asset_id"
+      ]
+    },
+    "show_character": {
+      "asset_type": "sprite",
+      "fields": [
+        "character_id",
+        "asset_id",
+        "position",
+        "animation"
+      ],
+      "required": [
+        "character_id",
+        "asset_id",
+        "position"
+      ]
+    },
+    "sound": {
+      "asset_type": "sfx",
+      "fields": [
+        "asset_id"
+      ],
+      "required": [
+        "asset_id"
+      ]
+    },
+    "stop_music": {
+      "fields": [
+        "fadeout"
+      ],
+      "required": []
+    },
+    "transition": {
+      "fields": [
+        "transition"
+      ],
+      "required": [
+        "transition"
+      ]
+    }
+  },
+  "positions": [
+    "left",
+    "center",
+    "right"
+  ],
+  "profile_id": "renpy-v2",
+  "slots": {
+    "center": 0.5,
+    "left": 0.2,
+    "right": 0.8
+  },
+  "state": {
+    "max_flags": 32,
+    "type": "boolean"
+  },
+  "storyboard_version": 2,
+  "transitions": [
+    "fade",
+    "dissolve"
+  ],
+  "version": 1
+}

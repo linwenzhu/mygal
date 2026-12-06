@@ -1,0 +1,38 @@
+{
+  "task": "M25-R1-C",
+  "management_sha": "e1b9080abc328f676a0dcbacc49abc296d7a50ee",
+  "codex_baseline": "62ad2d86e9453038b9044427aea2de0ab61fb84d",
+  "dsh_baseline": "228d119056f512cc1d5915c6ba40c957ac1d6d1b",
+  "test_counts": {"baseline": 60, "r1": 28, "passed": 88},
+  "new_model_requests": 0,
+  "additional_api_cost": 0,
+  "synthetic_approval": {
+    "without_decision": "pending_extra_approval",
+    "after_exact_independent_decision": "pending_fact_review",
+    "after_confirmed_factual_signoff": "accepted",
+    "frozen_bytes_match_candidate": true,
+    "old_review_and_metrics_unchanged": true
+  },
+  "actual_historical_m": {
+    "original_files_present": true,
+    "old_rejection_reproduced_at": "SC001_L013",
+    "operator_backfill_request": "pending",
+    "additional_protected_change": "SC001_L023",
+    "status": "blocked",
+    "original_artifact_hashes_unchanged": true,
+    "author_decision_recorded": false,
+    "final_frozen": false,
+    "board": "not_run",
+    "review": {"tp": 3, "fp": 0, "fn": 1, "recall": 0.75}
+  },
+  "existing_offline_native_control": {
+    "sdk": "8.6.2.26112614",
+    "synthetic_pipeline_controls": true,
+    "historical_m24_board_in_control": true,
+    "historical_m24_initial": "blocked",
+    "historical_m24_repaired": "playable",
+    "normal_control": "playable",
+    "both_native_suites": ["lint", "path1", "path2", "save", "load", "preferences_rollback"],
+    "audio_listening": "unknown"
+  }
+}

@@ -115,7 +115,9 @@ def score_review(review, truth, decisions):
             "duplicate_hits": duplicates, "false_findings": false}
 
 
-def revision(base, revised, review):
+def revision(base, revised, review, *, extra_text=None):
+    """Apply a caller-verified exact text allowance, independently of the review."""
+    allowed = {} if extra_text is None else extra_text
     require(set(base) == set(revised) and all(base[k] == revised[k] for k in base if k != "segments"),
             "protected story metadata changed")
     require(isinstance(revised["segments"], list) and len(base["segments"]) == len(revised["segments"]),
@@ -123,6 +125,8 @@ def revision(base, revised, review):
     before = lines(base)
     reported = {r["line_id"] for r in review}
     known = set(before)
+    protected = {lid(i) for i in PROTECTED}
+    applied = set()
     present, touched = set(), set()
     for old, new in zip(base["segments"], revised["segments"], strict=True):
         require(isinstance(new, dict) and old.keys() == new.keys() and
@@ -142,8 +146,12 @@ def revision(base, revised, review):
                 require(same.keys() == item.keys() and all(same[k] == item[k] for k in same if k != "text"),
                         "line kind, speaker or choice contract changed")
                 if item != same:
-                    require(key in reported and key not in {lid(i) for i in PROTECTED},
+                    extra = (key in allowed and key not in reported and same["type"] in ("narration", "dialogue")
+                             and allowed[key] == (same["text"], item["text"]))
+                    require(key not in protected and (key in reported or extra),
                             f"unauthorized plot or prose change at {key}")
+                    if extra:
+                        applied.add(key)
                     touched.add(key)
                 near.append(key)
             else:
@@ -163,7 +171,7 @@ def revision(base, revised, review):
                 text_token(text)
         require(order == [key for key in old_ids if key in order], "existing line order changed")
         deleted = set(old_ids) - present
-        require(deleted <= (reported - {lid(i) for i in PROTECTED}), "unauthorized removal")
+        require(deleted <= (reported - protected), "unauthorized removal")
         touched.update(deleted)
         for key in new_ids:
             i = near.index(key)
@@ -171,6 +179,7 @@ def revision(base, revised, review):
                     "new line needs an adjacent review finding")
         if old["lines"][-1]["type"] == "choice":
             require(new["lines"][-1] == old["lines"][-1], "choice must remain last")
+    require(applied == allowed.keys(), "unused or imprecise extra text allowance")
     graph = script_graph(dump(revised), require_frozen_ids=False)
     return {"changed_or_removed_ids": sorted(touched), "added_ids": sorted(present - known),
             "route_line_counts": [len(row["line_ids"]) for row in graph["routes"]],

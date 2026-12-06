@@ -92,3 +92,32 @@ m25 lock-scores --file "$LAB/filled-scores.csv"
 只交 `$RUN/author`。作者打开「阅读指南.md」，读 A/B 终稿并用同编号 `.command` 启动 Mac 试玩，走完两个选择再评分。只为可完整体验的版本给一个 0–100 总分和可选备注。不可玩版本可以保留文字阅读，数值不补。若只给序数偏好，原样存私有记录。评分锁定前 A/B 映射留在 `vault`。统一存档、窗口、音量、字体和文本速度，剧情措辞允许不同。实机画面、声音、构建、原稿、真值和映射留本地。
 
 复盘分别列审稿命中/误报与严重漏报、修订确实修了什么、分镜原始状态与修复后的状态、作者单项分数、实际请求与总成本、人工返工。没有较强证据时可选择单模型，或按审稿缺陷类型选独立备选。正式生产前由作者确认企划、剧本定稿、追加修复额度和任何新资产发布。本对照只有一个场景，不另起生产或扩展模型。
+
+## M25-R1 额外修订申请
+
+现有 `m25.py ingest` 默认规则不变。问题单外的改文仍保存原始字节和旧拒绝诊断，不能进入分镜。R1 提供独立、无模型调用的补录与验收入口。以下 `ARCHIVE` 指既有的私有 `RUN/vault` 或 DSH 历史 `.local/m25/private`，其中有 `config.json`、`common-draft.yaml` 及所选链的 review/revision 原始材料。无需重新导入或迁移。
+
+```sh
+umask 077
+R1="$LAB/code/evaluations/m25/tools/m25_r1.py"
+CASE="$LAB/r1-case"
+"$PY" "$R1" inspect --archive "$ARCHIVE" --chain M > "$LAB/observed-delta.json"
+# 从真实 diff 与共同事实填写 extra-requests.json，独立指定 extra-roles.json。
+"$PY" "$R1" prepare --archive "$ARCHIVE" --chain M --case "$CASE" \
+  --requests "$LAB/extra-requests.json" --roles "$LAB/extra-roles.json"
+"$PY" "$R1" revalidate --case "$CASE"
+```
+
+- 在私有工作区用 [申请模板](templates/extra-requests.json) 和 [角色模板](templates/extra-roles.json)。模型已经随同一份候选提出的申请记 `model_proposed`。由操作员从历史字节和证据整理的申请记 `operator_backfill`。摘要列出待批行；`delta.json` 有精确前后文字，`revision.diff` 有完整原始差异。仅将相关短句、理由和影响给作者确认。旧审稿原件、命中率、失败报告和原始运行摘要维持原样。
+- 初稿与候选的 SHA 均绑定逐行 before/after。引用只能来自冻结剧本（有效于所有涉及路径）、固定共同事实或人物档案。一项只改一条既有普通对白或旁白的正文。原审稿单的增删行和邻接规则不受申请影响。案例出现其它硬错误时，报告同时记录待复核申请与整体 blocked。
+- `CASE` 必须位于 Git 和所有模型可见目录之外，由可信操作员控制。模型产物只作为申请输入。可信操作员核对独立复核者对事实、路线和修改必要性的结论，并确认作者在会话外明确授权后，填写 [决定模板](templates/extra-decision.json)。`request_sha256` 取本案状态报告。拒绝用 `reject`。主笔不得充当复核者或批准者，作者可以亲自复核。决定记录以本案独立 0600 密钥封存、只增不覆写，防止未经可信入口写入或跨案重用。该封存证明本地记录完整性，人的身份和同意仍由可信操作员在会话外核对。默认七天有效，过期或稿件发生变化时重新开案和独立确认。
+
+```sh
+# 收到作者针对该精确申请的明确决定后才运行。
+"$PY" "$R1" decide --case "$CASE" --file "$LAB/extra-decision.json"
+"$PY" "$R1" revalidate --case "$CASE"
+# 仅在结构通过并完成对同一候选两条路线的事实复核后运行。
+"$PY" "$R1" finalize --case "$CASE" --file "$LAB/extra-fact-check.json"
+```
+
+待批准退出码 2，待事实复核退出码 3，阻塞或输入无效退出码 1。已通过事实复核并且每条额外纠正都有明确结论时，才生成独立 `CASE/final/frozen.yaml` 和 `reading.txt`，终稿字节与原候选完全一致。每次重验写入 `CASE/checks/`，旧运行目录保持可用。事实复核用 [R1 模板](templates/extra-fact-check.json)。审批、私有原稿、truth、映射、完整 diff 与会话证据均留在本机。流程不补生成 M 链分镜。

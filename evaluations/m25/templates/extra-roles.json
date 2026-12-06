@@ -1,0 +1,5 @@
+{
+  "writer": "<private stable writer identity or model alias>",
+  "reviewer": "<independent human reviewer alias>",
+  "author": "<author alias>"
+}

@@ -1,0 +1,9 @@
+{
+  "decision": "approve",
+  "request_id": "Extra-1",
+  "request_sha256": "<from case initial.json or revalidate>",
+  "reviewer": "<same alias as in trusted roles>",
+  "author": "<same alias as in trusted roles>",
+  "review_notes": "<facts, route applicability, and why this exact correction is necessary>",
+  "author_confirmation": "<explicit approval of this exact request or a private reliable evidence reference>"
+}

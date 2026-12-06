@@ -1,0 +1,8 @@
+{
+  "candidate_sha256": "<exact candidate SHA256>",
+  "status": "confirmed",
+  "evidence": "<independent review of both routes, established facts, and all candidate changes>",
+  "issues": [
+    {"line_id": "<approved line ID>", "status": "fixed", "notes": "<concrete evidence that the issue is resolved>"}
+  ]
+}

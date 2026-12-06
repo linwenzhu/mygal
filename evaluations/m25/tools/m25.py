@@ -92,6 +92,10 @@ def setup_workspace(root, chain, phase, oh):
     if phase == "revision":
         report = open_stage(vault, chain, "review") / "raw"
         content["review.json"] = report.read_bytes()
+        guidance = checked((HERE / "fixtures/revision-extra.md").read_bytes(),
+                           LOCK["contract"]["revision-extra.md"], "revision-extra.md")
+        content["revision-extra.md"] = guidance
+        task += b"\n" + guidance
     content["task.md"] = (skill_prompt + task if mode == "native" else
                           task + b"\n\n" + content["roles.md"] + skill_prompt)
     workspaces = root / "workspaces"
@@ -153,19 +157,23 @@ def adjudicate(root, chain, decisions_path):
     return result
 
 
-def confirm_facts(root, chain, path):
-    review = open_stage(root / "vault", chain, "revision")
-    signoff = read_json(path)
-    require(signoff.keys() == {"status", "evidence", "issues"} and signoff["status"] in ("confirmed", "partial", "blocked")
+def check_fact_signoff(signoff, facts):
+    require(isinstance(signoff, dict) and signoff.keys() == {"status", "evidence", "issues"}
+            and signoff["status"] in ("confirmed", "partial", "blocked")
             and isinstance(signoff["evidence"], str) and signoff["evidence"].strip()
             and isinstance(signoff["issues"], list) and all(isinstance(row, dict) and
                 row.keys() == {"line_id", "status", "notes"} and row["status"] in
                 ("fixed", "open", "new", "unverified", "style") for row in signoff["issues"]),
             "record fact-check status, evidence and line-level issues")
-    known = read_json(review / "report.json")["facts"]["known_defects"]
-    unresolved = "untouched" in known.values() or any(issue["status"] in ("new", "open", "unverified")
-                                                    for issue in signoff["issues"])
+    unresolved = "untouched" in facts["known_defects"].values() or any(
+        issue["status"] in ("new", "open", "unverified") for issue in signoff["issues"])
     require(signoff["status"] != "confirmed" or not unresolved, "confirmed sign-off cannot contain unresolved facts")
+    return signoff
+
+
+def confirm_facts(root, chain, path):
+    review = open_stage(root / "vault", chain, "revision")
+    signoff = check_fact_signoff(read_json(path), read_json(review / "report.json")["facts"])
     record(review / "fact-check.json", signoff)
     return signoff
 

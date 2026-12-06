@@ -1,0 +1,18 @@
+[
+  {
+    "id": "Extra-1",
+    "origin": "operator_backfill",
+    "base_sha256": "<inspect.base_sha256>",
+    "candidate_sha256": "<inspect.candidate_sha256>",
+    "line_id": "<actual line ID>",
+    "before": "<exact original text>",
+    "after": "<exact proposed text>",
+    "kind": "time",
+    "evidence": [
+      {"source": "facts.md", "line_id": null, "quote": "<exact common-fact quote>"},
+      {"source": "script", "line_id": "<other applicable line ID>", "quote": "<exact source quote>"}
+    ],
+    "reason": "<objective conflict and minimal correction>",
+    "impact": "<affected text and applicable routes>"
+  }
+]

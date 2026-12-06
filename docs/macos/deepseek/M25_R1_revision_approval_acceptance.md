@@ -4,7 +4,7 @@
 
 ## 结论
 
-**已接入 R1 新门禁并在真实 M 链失败稿上复现：默认仍拒绝 L013；L013 可作为操作员补录的 Extra-1 待批；但 L023 被原门禁判 hard 未授权，即使批准 L013 也不能通过。** 作者批准尚未取得，案例停在 `pending + blocked`；没有生成/覆盖 M 终稿或分镜，没有重跑模型，S 链既有可玩版本不变。
+**已接入 R1 新门禁并在真实 M 链失败稿上复现：L013 作为操作员补录的 Extra-1 已获作者批准并绑定；但 L023 被原门禁判 hard 未授权，revalidate 仍 blocked。** 批准 EXTRA-1 没有让 M 通过；没有生成/覆盖 M 终稿或分镜，没有重跑模型，S 链既有可玩版本不变。
 
 ## 1. 实际稿件复核
 
@@ -19,8 +19,9 @@
 ## 2. R1 案例状态
 
 - `prepare` 已建立独立案例（`case_id fbfa94ff…`），Extra-1 绑定原稿/候选/行/前后文，`request_sha256 c5d4c3…`。
-- `revalidate` 当前：`status=blocked`、`approved_line_ids=[]`、`decisions Extra-1=pending`、`remaining_lines=[SC001_L013]`、`hard_diagnostic=SC001_L023`。
-- 审批有效期至 2026-12-13；未写真实 author decision，未 finalize，未产生 M 冻结终稿。
+- 作者 2026-12-06 回复“全都批准”；已记录为 Extra-1 的明确批准，`decision_sha256 0a6aa53c…`。
+- `revalidate` 当前：`status=blocked`、`approved_line_ids=[SC001_L013]`、`decisions Extra-1=approve`、`remaining_lines=[]`、`hard_diagnostic=SC001_L023`。
+- 审批有效期至 2026-12-13；未 finalize，未产生 M 冻结终稿；L023 仍阻断。
 
 ## 3. 作者确认页
 
@@ -29,7 +30,7 @@
 - Extra-1：L013 `可以留下听半分钟。` → `可以留下听十秒。`；依据 facts“只同意试听十秒”与 L014/L015；只影响开场选择前的时长。
 - 申请来源明确标为 `operator_backfill`，不是模型主动申请。
 - 重要：即使批准 Extra-1，L023（`只剩钟声` → `只剩挂钟的滴答声`）仍是 hard 阻塞，M 链不会因此通过；不产生 M 终稿/分镜，不能宣称两链完成。
-- 需作者明确回复“批准 Extra-1 / 拒绝 / 先不处理”；DSH 不代签。
+- 作者已回复“全都批准”；Extra-1 已记录并复验，但 L023 的 hard 规则不受该批准影响。
 
 ## 4. 测试与费用
 
@@ -44,6 +45,6 @@
 ## 6. 边界与下一步
 
 - M 链仍无终稿/分镜；S 链可玩版本保留，作者评分入口不变。
-- 若作者只批准 Extra-1：L013 可进入复验，但 L023 仍 blocked，M 不通过。
+- Extra-1 已批准并复验；L023 仍 blocked，M 不通过。
 - 若要让 M 通过：需另开针对 L023 的修订/授权（会涉及新模型调用/新预算）或接受 M 失败；本轮不重跑、不补分镜、不伪造结果。
 - 交付：本报告；`evaluations/m25/evidence/dsh/r1-summary.json`；作者确认页。

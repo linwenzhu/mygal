@@ -112,3 +112,7 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新任务：M25-R1 §4–5 DSH验收
 执行 [M25-R1](m25_r1_revision_approval.md)，继续 feature/m22-dsh-eval 从228d119基线。并行找回既有M链失败修订原件，接入Codex固定交付，核对L013及全部diff，给作者最小事实/改文确认页。明确批准后用原字节重新验收；未批准pending。不重跑审稿/修订、不补分镜、不修改旧失败或召回率、新模型请求0。S既有可玩结果保留，M26另派。
+
+
+## 最新任务：M26-D 独立验收
+执行 [M26-D/E](m26_dsh_independent_acceptance.md) macOS 部分，先读 [总任务](m26_architecture_decoupling.md)。并行盘点已有合法稿件/Skill/素材及SDK，收到Codex两仓库固定SHA后分别独立checkout，验证Generator无Game源码/SDK、Game无Generator/AI/网络，使用同一协议包两个不同项目跨场景实机。旧M25-R1阅读/试玩保留，不补M分镜，不再调用模型评测。给作者真实使用入口；正式创作待M27。

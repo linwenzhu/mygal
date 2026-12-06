@@ -109,3 +109,7 @@ M24-C 436eb8d 工具交付，40测试通过；DSH f50fae1 首轮2/3可玩、Kimi
 
 ## 最新调度 · M25-R1 修订门禁收尾（2026-12-06）
 M25-C 62ad2d8（60测试），DSH 228d119（S Kimi链可玩、M GLM审稿漏F02后Kimi改L013被拒；无M终稿/分镜，作者未评分，估算$0.9706–$1.1076，实账未知）。发布 [M25-R1](m25_r1_revision_approval.md)：Codex 最小申请/独立审批/精确绑定及回归，DSH 复用历史失败稿生成待批申请并在作者明确批准后重新验收同一候选；不重跑模型，不修改历史审稿分，不补M分镜。新增模型请求0，W15继续，M26另派。
+
+
+## 最新调度 · M26 生成引擎与游戏引擎解耦（2026-12-06）
+作者确认长期目标是复用一套生成引擎与游戏核心制作多部 GAL。M26 改为架构专项，正式企划顺延 M27。发布 [M26 总任务](m26_architecture_decoupling.md)、[M26-A/B/C Codex 工程](m26_codex_decouple.md)、[M26-D/E DSH 验收](m26_dsh_independent_acceptance.md)。目标 mygal-generator 与 mygal-game 两个独立仓库，唯一内容交付接口为版本化 Content Package v1，能力描述只作静态数据；旧仓库保留管理与历史。两端干净独立环境、两个不同项目（含跨场景）、真实 Ren'Py/构建、安全负例。新增模型预算0，不重跑旧评测、不加前后端。Windows 优先 W15，交付后复验 Game。

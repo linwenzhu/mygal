@@ -65,3 +65,6 @@
 
 
 2026-12-06：审阅M25 62ad2d8/228d119，S单Kimi链完成（4/4审稿，首稿分镜可玩、92检查），M GLM审稿3/4漏F02，Kimi修订改L013被原gate拒，未生成M分镜；作者尚未评分，实际账单未知。发布 [M25-R1](../tasks/m25_r1_revision_approval.md) 最小额外修订申请、独立作者批准、精确绑定与回归；DSH复用历史失败稿，不重跑模型、不改历史结果。新增模型请求0，默认Kimi独立审稿/GLM备选，W15继续，正式企划待M26。
+
+
+2026-12-06：M25-R1 Codex e2cbf70（28新增+60原回归）；DSH bfd6afc：原M稿L013批准但L023受保护仍blocked，作者批准L023专项新Kimi修订保留L023，L013重批后终稿accepted；M可阅读但无分镜，S可玩不变，旧GLM召回率3/4保留。专项估算非高峰$0.224949，实账未知。作者确认生成引擎与游戏引擎彻底拆分，发布 [M26](../tasks/m26_architecture_decoupling.md)、[Codex](../tasks/m26_codex_decouple.md)、[DSH](../tasks/m26_dsh_independent_acceptance.md)。目标两个独立仓库、内容包v1、跨项目独立运行；旧仓库保留历史。M26不新增模型请求，W15继续，正式企划顺延M27。远端仓库实际创建/访问待执行端核实。

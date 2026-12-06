@@ -62,3 +62,7 @@ M19 六篇已交并审阅，停止创作，等待作者盲评，不再消耗Code
 
 ## 最新任务：M25-R1 §2–3、§5 Codex交付
 执行 [M25-R1](m25_r1_revision_approval.md)，继续 feature/m21-codex-toolchain 从62ad2d8基线。允许主笔申请额外有依据的局部修订，独立作者批准绑定原稿/候选/精确行与改文，默认严格、拒绝越权；保留原稿和原审稿指标。兼容现有gate，零真实模型请求，固定SHA供DSH复核。
+
+
+## 最新任务：M26-A/B/C 架构解耦
+执行 [M26 总任务](m26_architecture_decoupling.md) 与 [Codex 工程任务](m26_codex_decouple.md)。从固定 e2cbf70/M21/M24/8abf492 等历史来源提取已验证代码，冻结内容包/能力协议，创建独立 mygal-generator 与 mygal-game（默认私有，权限冲突停在本地独立工程），清除生产 SC001/旧仓库硬编码，两个不同项目、隔离环境、真实游戏运行与安全负例。原分支/历史保留，真实模型请求0，不新建平台/Router，不提前正式创作。

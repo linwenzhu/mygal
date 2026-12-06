@@ -17,3 +17,7 @@ ChatGPT 负责管理文档、技术决策、任务与验收审查；作者转发
 
 ## 工作区与安全
 三个执行端独立分支/工作树，不并行修改同一文件。核心端冻结契约后由 ChatGPT 评审再供内容端使用。开发端不改 docs/management、docs/tasks、docs/reviews；验收写各自 docs/windows 或 docs/macos 子目录。只提交可共享且必要的素材；大型权重、缓存、密钥、废稿不入 Git。禁止未批准付费、破坏性操作、强推、擅自合并 main。
+
+
+## V2 目标架构（2026-12-06，作者已确认，尚未迁移验收）
+制作端 mygal-generator（DSH/Skills、项目/事实管理、创作审稿修订分镜、Windows素材请求/适配、校验导出）→ 版本化 Content Package v1（批准剧本、逻辑分镜、角色/资产/授权、manifest/hash）→ 独立 mygal-game（数据导入/确定性编译、Ren'Py运行、GUI、存读档、构建）。Game可导出静态能力描述供Generator预检，不依赖对方源码/进程或联网；两端通过同一版本协议快照兼容。Generator不需Ren'Py，Game不需DSH/LLM或制作端，玩家包不需制作Python。原仓库保留管理与历史，目标新仓库默认私有；无新Web服务/数据库/微服务。生产工具移出评测专用路径并支持不同game_id、跨场景、隔离存档。以 [M26任务](../tasks/m26_architecture_decoupling.md) 的真实隔离验收为准，现有V1仍为历史实现依据。

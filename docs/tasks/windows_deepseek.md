@@ -58,3 +58,7 @@ Windows 重建包的 ZIP SHA256 可以不同于 Mac 原先构建的 Windows ZIP�
 
 ## 最新任务：W15 音乐专项
 执行 [W15](w15_music_generation.md)，继续 feature/s0-windows-assets，从14aa832核对已有成果。复用W05/W06 ACE-Step 1.5 Turbo和FFmpeg，六首GAL不同情绪纯音乐，串行生成、统一循环与音量、独立Ren'Py试听场景、作者总分/备注。原始音频/成品/试听工程本地保留，公共Git仅脚本、脱敏清单和证据。无新大型模型下载、驱动升级、付费API或正式游戏修改，不重复W14；不干扰M24。
+
+
+## 后续任务：M26-E 独立游戏验收（W15之后）
+当前 W15 继续优先；随后按 [M26-D/E](m26_dsh_independent_acceptance.md) Windows 部分和固定Game SHA/内容包独立checkout运行、构建并启动exe，验证无需Generator/模型环境/旧工程，中文、分支/跨场景、存读档与音频。可以先零费用核查环境和现有素材接口；不重做W14/W15，不干扰W15、不新增下载或付费。

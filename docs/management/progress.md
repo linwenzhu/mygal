@@ -68,3 +68,6 @@
 
 
 2026-12-06：M25-R1 Codex e2cbf70（28新增+60原回归）；DSH bfd6afc：原M稿L013批准但L023受保护仍blocked，作者批准L023专项新Kimi修订保留L023，L013重批后终稿accepted；M可阅读但无分镜，S可玩不变，旧GLM召回率3/4保留。专项估算非高峰$0.224949，实账未知。作者确认生成引擎与游戏引擎彻底拆分，发布 [M26](../tasks/m26_architecture_decoupling.md)、[Codex](../tasks/m26_codex_decouple.md)、[DSH](../tasks/m26_dsh_independent_acceptance.md)。目标两个独立仓库、内容包v1、跨项目独立运行；旧仓库保留历史。M26不新增模型请求，W15继续，正式企划顺延M27。远端仓库实际创建/访问待执行端核实。
+
+
+2026-12-06：M26 macOS 本地拆分及独立验收已报告通过（Codex 168503d/DSH 7c372af；Generator beb7bb4、Game bb7abbd，6+19测试及历史88回归，两个不同项目和内部Mac构建）；两个GitHub目标均public空仓库，未推送，Windows待验。作者明确授权改为Private，发布 [M26-R1](../tasks/m26_r1_private_remote.md) 核验并修改两目标可见性、安全推送现有代码、确认实际远端SHA。授权不含旧repo或第三方共享；任务书提交不代表设置已经修改。

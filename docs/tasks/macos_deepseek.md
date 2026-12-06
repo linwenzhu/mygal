@@ -116,3 +116,7 @@ M20 7eb7eb5736dec34bfe41a88369221b48e010afea 已交9份设计、3组SC001实机�
 
 ## 最新任务：M26-D 独立验收
 执行 [M26-D/E](m26_dsh_independent_acceptance.md) macOS 部分，先读 [总任务](m26_architecture_decoupling.md)。并行盘点已有合法稿件/Skill/素材及SDK，收到Codex两仓库固定SHA后分别独立checkout，验证Generator无Game源码/SDK、Game无Generator/AI/网络，使用同一协议包两个不同项目跨场景实机。旧M25-R1阅读/试玩保留，不补M分镜，不再调用模型评测。给作者真实使用入口；正式创作待M27。
+
+
+## 最新任务：M26-R1 远端推送（DSH 接管）
+执行 [M26-R1](m26_r1_private_remote.md) 最新执行分工。两目标已为 Private；macOS DSH 只读核查已有独立引擎、按固定提交安全推送并核验，提交脱敏交付报告至自己的执行分支。无代码改动、无重做、无新增模型测试。

@@ -70,3 +70,7 @@ M19 六篇已交并审阅，停止创作，等待作者盲评，不再消耗Code
 
 ## 最新任务：M26-R1 私有化与推送
 执行 [M26-R1](m26_r1_private_remote.md)。作者明确授权仅将 mygal-generator 与 mygal-game 改为 Private；确认远端私有后检查并推送本地固定 beb7bb4/bb7abbd，核验远端实际 SHA，旧 repo 提交脱敏交付报告。不得公开或更改原仓库，权限不足报告阻塞，不重做 M26。
+
+
+## M26-R1 分工更新
+作者指定简单任务交 macOS DSH；本轮远端核查和推送由 DSH 接管，Codex 不必执行。若出现实际代码问题再单独派单。

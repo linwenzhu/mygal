@@ -117,3 +117,6 @@ M25-C 62ad2d8（60测试），DSH 228d119（S Kimi链可玩、M GLM审稿漏F02�
 
 ## M26-R1 私有仓库远端交付（2026-12-06）
 作者明确批准两个新仓库改为 Private。执行 [M26-R1](m26_r1_private_remote.md)，Codex 核验身份权限、仅修改两目标可见性、确认 PRIVATE 后安全推送已有独立固定代码，验证远端 SHA；原 mygal 不变。无需重做迁移或模型测试；Windows W15 优先。
+
+
+M26-R1 更新：作者指定 macOS DSH 接管远端核查、推送及交付报告；Codex 不必参与简单推送工作。任务见 [M26-R1](m26_r1_private_remote.md)。

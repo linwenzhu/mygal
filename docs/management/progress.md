@@ -74,3 +74,6 @@
 
 
 2026-12-06：作者已手动将 mygal-generator 与 mygal-game 改为 Private，认证接口核实两仓库 private/空，原 mygal public 不变。M26-R1 更新为仅复核、检查并推送已有独立代码；远端实际代码交付仍 pending。
+
+
+2026-12-06：作者要求简单任务交 DSH；M26-R1 已有独立代码远端交付改由 macOS DSH 执行，不修改源码、不重做 M26；如遇实际代码阻塞再派 Codex。

@@ -21,3 +21,7 @@ gh repo view linwenzhu/mygal-game --json nameWithOwner,visibility
 
 ## 最新执行确认（2026-12-06，覆盖第1步中的可见性修改操作）
 作者已经亲自修改两个仓库为 Private；管理端通过认证 GitHub 接口核实两目标均为 private、size=0、admin/push=true，原 mygal 仍 public。Codex 不需要再次改可见性，只在本机复核 PRIVATE 与空 refs 后直接执行第2–4步安全检查、正常首次推送、远端SHA验证与报告。若发现状态变化则停止。无需重做 M26 或请求作者重复修改。
+
+
+## 最新执行分工（覆盖此前 Codex 推送安排）
+作者要求简单任务交 DSH。M26-R1 远端交付由 **macOS DSH** 全权执行：只读核查 Codex 已完成的两个独立本地 Git 仓库/bundle、固定 SHA、敏感文件及许可、远端 PRIVATE 和空 refs；满足门禁后正常推送并核验两个远端 main SHA。不得修改引擎代码、重写历史、强推、再次改仓库可见性或重新生成。若源码/bundle 缺失、固定提交不符、安全扫描失败、权限/冲突等实际工程阻塞，停下报告；仅需要代码修改时才另派 Codex。交付报告写入旧 repo 自己的 feature/m22-dsh-eval：docs/macos/deepseek/M26_remote_delivery.md（覆盖此前第4步的 Codex 分支及报告路径），记录实际远端状态与 SHA。无需重复独立验收。Windows W15 不变。

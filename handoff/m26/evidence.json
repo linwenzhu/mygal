@@ -1,0 +1,199 @@
+{
+  "audio_listening": "unknown",
+  "game_commit": "bb7abbde4cec557997a32c5ccd423043a92fb341",
+  "generator_commit": "beb7bb437a5f77a09df3e9a222469403341196b7",
+  "historical_shared_state_repair": {
+    "diagnostic": "entry/SC001_L016_2:sc001_return sc001_end/SC001_S009/event 1: branch state leaks into a shared interaction; explicitly reconcile it",
+    "installed": false,
+    "operation_count": 1,
+    "original_sha256": "58cb78ec015bf8c952b37b911263fcf5462d7c1bf4f994b9607dc694d1609202",
+    "paths": 2,
+    "proposed_sha256": "08f622feed7da6209510f0ac5cb76fc3a3b065b02381b9b144b3d74a39a9af0d"
+  },
+  "local_sc001_sha256": "656fe35263ec74f57d00ad3f56018b915f07d4072780968505561413fa3d29bf",
+  "native": {
+    "beacon": {
+      "cases": {
+        "lint": 0,
+        "load_slot": 0,
+        "path1": 0,
+        "path2": 0,
+        "rollback": 0,
+        "save_slot": 0
+      },
+      "independent_namespace": "mygal-beacon--lampwatch-r1-787d1fcd3bc1",
+      "probes": {
+        "lint": {
+          "active_audio": [],
+          "frames": 0,
+          "line_checks": 0,
+          "motion_checks": 0,
+          "music_seen": false
+        },
+        "load_slot": {
+          "active_audio": [
+            "m21_fx_bell"
+          ],
+          "frames": 4,
+          "line_checks": 4,
+          "motion_checks": 0,
+          "music_seen": true
+        },
+        "path1": {
+          "active_audio": [
+            "m21_fx_bell"
+          ],
+          "frames": 10,
+          "line_checks": 9,
+          "motion_checks": 1,
+          "music_seen": true
+        },
+        "path2": {
+          "active_audio": [
+            "m21_fx_bell"
+          ],
+          "frames": 10,
+          "line_checks": 9,
+          "motion_checks": 1,
+          "music_seen": true
+        },
+        "rollback": {
+          "active_audio": [
+            "m21_fx_bell"
+          ],
+          "frames": 10,
+          "line_checks": 9,
+          "motion_checks": 1,
+          "music_seen": true
+        },
+        "save_slot": {
+          "active_audio": [
+            "m21_fx_bell"
+          ],
+          "frames": 10,
+          "line_checks": 9,
+          "motion_checks": 1,
+          "music_seen": true
+        }
+      },
+      "requested_motion_midpoints": [
+        {
+          "delay": 0.21,
+          "id": "motion-1",
+          "kind": "step_back"
+        }
+      ],
+      "routes": 2,
+      "scenes": 2,
+      "strict_text_options": 13
+    },
+    "reading": {
+      "cases": {
+        "lint": 0,
+        "load_slot": 0,
+        "path1": 0,
+        "path2": 0,
+        "rollback": 0,
+        "save_slot": 0
+      },
+      "independent_namespace": "mygal-readingroom--closingtime-r1-d536dcbc522a",
+      "probes": {
+        "lint": {
+          "active_audio": [],
+          "frames": 0,
+          "line_checks": 0,
+          "motion_checks": 0,
+          "music_seen": false
+        },
+        "load_slot": {
+          "active_audio": [
+            "m21_fx_sfx_test_rain",
+            "m21_fx_sfx_test_tape"
+          ],
+          "frames": 21,
+          "line_checks": 21,
+          "motion_checks": 0,
+          "music_seen": true
+        },
+        "path1": {
+          "active_audio": [
+            "m21_fx_sfx_test_rain",
+            "m21_fx_sfx_test_tape"
+          ],
+          "frames": 36,
+          "line_checks": 35,
+          "motion_checks": 1,
+          "music_seen": true
+        },
+        "path2": {
+          "active_audio": [],
+          "frames": 37,
+          "line_checks": 36,
+          "motion_checks": 1,
+          "music_seen": true
+        },
+        "rollback": {
+          "active_audio": [
+            "m21_fx_sfx_test_rain",
+            "m21_fx_sfx_test_tape"
+          ],
+          "frames": 36,
+          "line_checks": 35,
+          "motion_checks": 1,
+          "music_seen": true
+        },
+        "save_slot": {
+          "active_audio": [
+            "m21_fx_sfx_test_rain",
+            "m21_fx_sfx_test_tape"
+          ],
+          "frames": 36,
+          "line_checks": 35,
+          "motion_checks": 1,
+          "music_seen": true
+        }
+      },
+      "requested_motion_midpoints": [
+        {
+          "delay": 0.21,
+          "id": "motion-1",
+          "kind": "step_back"
+        }
+      ],
+      "routes": 2,
+      "scenes": 1,
+      "strict_text_options": 48
+    }
+  },
+  "new_model_requests": 0,
+  "new_private_remote": "pending_targets_report_public",
+  "portable_beacon_sha256": "135b72c0297060222949ee27f1332fc578a5956f09070c2cad53a6597060fb1d",
+  "protocol_sha256": {
+    "contract.py": "bf8ec474b79d52ced215aa7d3534bb3e8416b28f15bf529a892913ed0e7166bb",
+    "profile.json": "0eb26ff5cb36c982d82a9e5f445629f60a59a1743cd69e4c5bec472977809256",
+    "schema.json": "3a019c82412e822736a9accd3fa99a2783bd65e4cdc84256e1aec1714597f317"
+  },
+  "protocol_version": 1,
+  "pytest": {
+    "game": 19,
+    "generator": 6,
+    "original_legacy": 88
+  },
+  "sdk": "8.6.2.26112614",
+  "standalone_mac": {
+    "file_count": 1493,
+    "renderer": "GL2",
+    "sdk": "8.6.2.26112614",
+    "standalone": true,
+    "zip_sha256": "e6251fbc77414d7533f2581838053d5ca57f7168621331e68c1b27393ea1c544"
+  },
+  "strict_independent_runs": {
+    "dependencies": "separate Python 3.12 environments populated from already-installed locked distributions",
+    "game": "clean-mygal-game/code",
+    "generator": "clean-mygal-generator/delivered",
+    "nonmatching_source_roots_denied": true,
+    "old_source_denied": true,
+    "outbound_ip_denied": true
+  },
+  "windows_native": "pending_dsh"
+}
